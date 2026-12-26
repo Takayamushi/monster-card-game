@@ -34,4 +34,4 @@
 *.otf filter=lfs diff=lfs merge=lfs -text
 
 # The URP template's icon was committed before LFS and stays in plain Git.
-Assets/TutorialInfo/Icons/URP.png -filter -diff -merge
+Assets/URP/TutorialInfo/Icons/URP.png -filter -diff -merge

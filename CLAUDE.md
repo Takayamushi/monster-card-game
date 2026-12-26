@@ -21,7 +21,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | `Assets/Game/Tests/PlayMode/<Feature>/` | Tests that need the game running |
 | `Assets/Game/Tests/Support/` | Code shared by tests |
 
-Outside `Assets/Game/`, `Assets/Scenes/`, `Assets/Settings/`, `Assets/TutorialInfo/` and the files at the root of `Assets/` come from the Unity URP template.
+`Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
 Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`.
 
@@ -32,8 +32,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
-| `Assets/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
-| `Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
+| `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
+| `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
 
 ## Tests
 
