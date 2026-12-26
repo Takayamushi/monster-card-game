@@ -1,112 +1,168 @@
-using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using Game.Data.Editor;
 using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
 
 namespace Game.Data.Tests
 {
     public class GameDataTests
     {
-        [Test]
-        public void CommittedDataLoadsWithEveryKindOfEntry()
-        {
-            var data = GameDataLoader.Load();
+        private const string Folder = "Assets/GameDataTestOutput";
+        private string sheetPath;
 
-            Assert.IsNotEmpty(data.Monsters);
-            Assert.IsNotEmpty(data.Equipment);
-            Assert.IsNotEmpty(data.Abilities);
-            Assert.IsNotEmpty(data.Encounters);
-            Assert.AreEqual(SettingIds.Count, data.Settings.Length);
-            Assert.Greater(data.WholeSetting(SettingIds.HeroHealth), 0);
-            Assert.IsNotEmpty(data.Encounter("ENC-001").monsters);
-            Assert.IsNotEmpty(data.Monster("MON-001").name);
+        [SetUp]
+        public void SetUp()
+        {
+            sheetPath = Path.Combine(Path.GetTempPath(), "monster-card-game-test.xlsx");
+            AssetDatabase.DeleteAsset(Folder);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            AssetDatabase.DeleteAsset(Folder);
+            File.Delete(sheetPath);
         }
 
         [Test]
-        public void UnknownBehaviourIsReported()
+        public void EachEntryBecomesAnAssetWithItsValuesAndLinks()
         {
-            var data = GameDataLoader.Load();
-            data.Monsters[0].behaviourId = "BEH-999";
+            Build(new SampleSheet());
 
-            AssertReported(data, "unknown behaviour");
+            var database = Database();
+            var hound = database.monsters.Single();
+            Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.health, hound.points));
+            Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.kind);
+            Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.kind);
+            Assert.AreEqual(1, database.equipment.Single().attack);
+            Assert.AreEqual(AbilityEffect.Hold, database.abilities.Single().effect);
+            var placed = database.encounters.Single().monsters.Single();
+            Assert.AreSame(hound, placed.monster);
+            Assert.AreEqual(new Vector2Int(4, 6), placed.square);
+            Assert.AreEqual(7, database.settings.gridWidth);
         }
 
         [Test]
-        public void UnknownEffectIsReported()
+        public void BuildingAgainUpdatesTheSameAsset()
         {
-            var data = GameDataLoader.Load();
-            data.Abilities[0].effect = "Explode";
+            var sheet = new SampleSheet();
+            Build(sheet);
+            var path = AssetDatabase.GetAssetPath(Database().monsters.Single());
+            var guid = AssetDatabase.AssetPathToGUID(path);
 
-            AssertReported(data, "unknown effect");
+            sheet.Set("Monsters", "Health", 9);
+            sheet.Set("Monsters", "Name", "Old Hound");
+            sheet.Tabs["Monster checks"][2][0] = "Old Hound";
+            sheet.Set("Encounters", "Monster 1", "Old Hound");
+            Build(sheet);
+
+            var hound = Database().monsters.Single();
+            Assert.AreEqual(9, hound.health);
+            Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(hound)));
         }
 
         [Test]
-        public void ZeroHealthIsReported()
+        public void BuildingAnUnchangedSheetChangesNothing()
         {
-            var data = GameDataLoader.Load();
-            data.Monsters[0].health = 0;
+            var sheet = new SampleSheet();
+            Build(sheet);
 
-            AssertReported(data, "health and range");
+            Assert.IsEmpty(Build(sheet));
         }
 
         [Test]
-        public void RepeatedIdIsReported()
+        public void ARemovedRowRemovesItsAsset()
         {
-            var data = GameDataLoader.Load();
-            data.Monsters[1].id = data.Monsters[0].id;
+            var sheet = new SampleSheet();
+            Build(sheet);
+            var path = AssetDatabase.GetAssetPath(Database().equipment.Single());
 
-            AssertReported(data, "used twice");
+            sheet.Tabs["Equipment"].RemoveAt(1);
+            Build(sheet);
+
+            Assert.IsEmpty(Database().equipment);
+            Assert.IsNull(AssetDatabase.LoadAssetAtPath<EquipmentCard>(path));
+        }
+
+        [TestCase("Monsters", "Health", "lots", "must be a number")]
+        [TestCase("Monsters", "Health", null, "is empty")]
+        [TestCase("Monsters", "Health", 0, "at least")]
+        [TestCase("Monsters", "Behaviour", "Dancer", "unknown behaviour")]
+        [TestCase("Monsters", "Keyword", "Flying", "unknown keyword")]
+        [TestCase("Monsters", "ID", null, "'ID' is empty")]
+        [TestCase("Abilities", "Effect code", "Explode", "unknown effect code")]
+        [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
+        [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
+        [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
+        [TestCase("Encounters", "Type", "Leader", "needs an enemy hero")]
+        public void ABadEntryIsReportedAndNothingChanges(string tab, string column, object value, string expected)
+        {
+            var sheet = new SampleSheet();
+            Build(sheet);
+            sheet.Set("Monsters", "Attack", 9);
+            sheet.Set(tab, column, value);
+
+            var error = Assert.Throws<SheetException>(() => Build(sheet));
+
+            Assert.That(error.Problems, Has.Some.Contains(expected));
+            Assert.AreEqual(3, Database().monsters.Single().attack);
         }
 
         [Test]
-        public void UnknownMonsterInAnEncounterIsReported()
+        public void AMissingTabColumnAndSettingAreReported()
         {
-            var data = GameDataLoader.Load();
-            data.Encounters[0].monsters[0].monsterId = "MON-999";
+            var sheet = new SampleSheet();
+            sheet.Tabs.Remove("Keywords");
+            sheet.Tabs["Equipment"][0][1] = "Price";
+            sheet.Tabs["Settings"].RemoveAt(sheet.Tabs["Settings"].Count - 1);
 
-            AssertReported(data, "unknown monster");
+            var error = Assert.Throws<SheetException>(() => Build(sheet));
+
+            var text = string.Join("\n", error.Problems);
+            StringAssert.Contains("'Keywords' is missing", text);
+            StringAssert.Contains("missing column(s) Cost", text);
+            StringAssert.Contains("SET-033 is missing", text);
         }
 
         [Test]
-        public void SquareOutsideTheGridIsReported()
+        public void CommittedAssetsMatchTheSheet()
         {
-            var data = GameDataLoader.Load();
-            data.Encounters[0].monsters[0].square = "H1";
+            var database = GameDatabase.Load();
+            Assert.IsNotNull(database, "Run Game > Rebuild game data");
 
-            AssertReported(data, "not on the grid");
+            var sheet = SheetParser.Parse(GameDataImport.SheetPath);
+
+            CollectionAssert.AreEqual(sheet.Monsters.Select(entry => entry.Id), database.monsters.Select(card => card.id));
+            CollectionAssert.AreEqual(sheet.Equipment.Select(entry => entry.Id), database.equipment.Select(card => card.id));
+            CollectionAssert.AreEqual(sheet.Abilities.Select(entry => entry.Id), database.abilities.Select(card => card.id));
+            CollectionAssert.AreEqual(sheet.Encounters.Select(entry => entry.Id), database.encounters.Select(e => e.id));
+            Assert.AreEqual(sheet.Settings["SET-001"], database.settings.heroHealth);
+
+            // A rebuild into a scratch folder gives the same values as the committed assets.
+            GameDataBuilder.Build(GameDataImport.SheetPath, Folder);
+            var rebuilt = Database();
+            CollectionAssert.AreEqual(rebuilt.monsters.Select(Values), database.monsters.Select(Values));
+            CollectionAssert.AreEqual(rebuilt.equipment.Select(Values), database.equipment.Select(Values));
+            CollectionAssert.AreEqual(rebuilt.abilities.Select(Values), database.abilities.Select(Values));
+            Assert.AreEqual(EditorJsonUtility.ToJson(rebuilt.settings), EditorJsonUtility.ToJson(database.settings));
         }
 
-        [Test]
-        public void EnemyHeroInAWildEncounterIsReported()
+        /// <summary>An asset's values without the links, which differ between two folders.</summary>
+        private static string Values(CardDefinition card)
         {
-            var data = GameDataLoader.Load();
-            var wild = data.Encounters.First(encounter => !encounter.IsLeader);
-            wild.enemyHeroHealth = 20;
-
-            AssertReported(data, "cannot have an enemy hero");
+            var json = EditorJsonUtility.ToJson(card);
+            return System.Text.RegularExpressions.Regex.Replace(json, "\"(behaviour|keyword|m_Script)\":\\{[^}]*\\}", "");
         }
 
-        [Test]
-        public void MissingSettingIsReported()
+        private System.Collections.Generic.List<string> Build(SampleSheet sheet)
         {
-            var data = GameDataLoader.Load();
-            data.Settings = data.Settings.Where(setting => setting.id != SettingIds.HeroHealth).ToArray();
-
-            AssertReported(data, "SET-001 is missing");
+            sheet.Write(sheetPath);
+            return GameDataBuilder.Build(sheetPath, Folder);
         }
 
-        [Test]
-        public void BrokenFileIsReported()
-        {
-            var problems = new List<string>();
-
-            GameDataLoader.Parse<MonsterDefinition>("monsters", "{ not json", problems);
-
-            Assert.That(problems, Has.Some.Contains("monsters"));
-        }
-
-        private static void AssertReported(GameData data, string expected)
-        {
-            Assert.That(GameDataValidator.Validate(data), Has.Some.Contains(expected));
-        }
+        private static GameDatabase Database() =>
+            AssetDatabase.LoadAssetAtPath<GameDatabase>($"{Folder}/Resources/{GameDatabase.ResourceName}.asset");
     }
 }

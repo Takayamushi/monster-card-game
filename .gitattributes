@@ -35,3 +35,6 @@
 
 # The URP template's icon was committed before LFS and stays in plain Git.
 Assets/URP/TutorialInfo/Icons/URP.png -filter -diff -merge
+
+# The balancing sheet read by the game data import (small, so not in LFS)
+*.xlsx binary

@@ -1,0 +1,160 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+
+namespace Game.Data.Editor
+{
+    /// <summary>
+    /// Creates and updates the data assets from checked sheet data. An asset is matched by its ID and updated
+    /// in place, so references to it survive. An asset whose row is gone is deleted.
+    /// </summary>
+    public class GameDataBuilder
+    {
+        private readonly string root;
+        private readonly SheetData.Links links = new();
+        private readonly List<string> changes = new();
+
+        private GameDataBuilder(string root)
+        {
+            this.root = root;
+        }
+
+        /// <summary>Returns what changed. Throws SheetException, changing nothing, if the sheet has bad entries.</summary>
+        public static List<string> Build(string sheetPath, string root)
+        {
+            var data = SheetParser.Parse(sheetPath);
+            var builder = new GameDataBuilder(root);
+            builder.Build(data);
+            return builder.changes;
+        }
+
+        private void Build(SheetData data)
+        {
+            var behaviours = BuildAll("Behaviours", data.Behaviours);
+            var keywords = BuildAll("Keywords", data.Keywords);
+            var monsters = BuildAll("Cards/Monsters", data.Monsters);
+            var equipment = BuildAll("Cards/Equipment", data.Equipment);
+            var abilities = BuildAll("Cards/Abilities", data.Abilities);
+            var encounters = BuildAll("Encounters", data.Encounters);
+
+            var settings = LoadOrCreate<GameSettings>($"{root}/GameSettings.asset");
+            Update(settings, "settings", () =>
+            {
+                foreach (var field in typeof(GameSettings).GetFields())
+                {
+                    var id = field.GetCustomAttribute<SheetSettingAttribute>().Id;
+                    var value = data.Settings[id];
+                    field.SetValue(settings, field.FieldType == typeof(int) ? (object)(int)value : value);
+                }
+            });
+
+            var database = LoadOrCreate<GameDatabase>($"{root}/Resources/{GameDatabase.ResourceName}.asset");
+            Update(database, "database", () =>
+            {
+                database.behaviours = behaviours;
+                database.keywords = keywords;
+                database.monsters = monsters;
+                database.equipment = equipment;
+                database.abilities = abilities;
+                database.encounters = encounters;
+                database.settings = settings;
+            });
+
+            AssetDatabase.SaveAssets();
+        }
+
+        private T[] BuildAll<T>(string folder, List<SheetData.Entry<T>> entries) where T : DataDefinition
+        {
+            var path = $"{root}/{folder}";
+            CreateFolder(path);
+
+            var existing = new Dictionary<string, T>();
+            var wanted = new HashSet<string>(entries.Select(entry => entry.Id));
+            foreach (var guid in AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { path }))
+            {
+                var assetPath = AssetDatabase.GUIDToAssetPath(guid);
+                var asset = AssetDatabase.LoadAssetAtPath<T>(assetPath);
+                if (asset == null)
+                {
+                    continue;
+                }
+
+                if (wanted.Contains(asset.id) && !existing.ContainsKey(asset.id))
+                {
+                    existing.Add(asset.id, asset);
+                }
+                else
+                {
+                    changes.Add($"removed {asset.id} {asset.displayName}");
+                    AssetDatabase.DeleteAsset(assetPath);
+                }
+            }
+
+            var result = new List<T>();
+            foreach (var entry in entries)
+            {
+                var fileName = string.Concat($"{entry.Id} {entry.Name}".Split(Path.GetInvalidFileNameChars()));
+                if (!existing.TryGetValue(entry.Id, out var asset))
+                {
+                    asset = ScriptableObject.CreateInstance<T>();
+                    AssetDatabase.CreateAsset(asset, $"{path}/{fileName}.asset");
+                    changes.Add($"added {entry.Id} {entry.Name}");
+                }
+                else if (asset.name != fileName)
+                {
+                    AssetDatabase.RenameAsset(AssetDatabase.GetAssetPath(asset), fileName);
+                }
+
+                links.Assets[entry.Id] = asset;
+                Update(asset, $"{entry.Id} {entry.Name}", () =>
+                {
+                    asset.id = entry.Id;
+                    asset.displayName = entry.Name;
+                    entry.Apply(asset, links);
+                });
+                result.Add(asset);
+            }
+
+            return result.ToArray();
+        }
+
+        private void Update(Object asset, string label, System.Action apply)
+        {
+            var before = EditorJsonUtility.ToJson(asset);
+            apply();
+            if (EditorJsonUtility.ToJson(asset) != before)
+            {
+                EditorUtility.SetDirty(asset);
+                changes.Add($"updated {label}");
+            }
+        }
+
+        private static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset == null)
+            {
+                CreateFolder(Path.GetDirectoryName(path).Replace('\\', '/'));
+                asset = ScriptableObject.CreateInstance<T>();
+                AssetDatabase.CreateAsset(asset, path);
+            }
+
+            return asset;
+        }
+
+        private static void CreateFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path))
+            {
+                return;
+            }
+
+            var parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            CreateFolder(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+    }
+}

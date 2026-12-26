@@ -5,6 +5,7 @@
         "UnityEngine.TestRunner",
         "Game.Tests.Support",
         "Game.Data",
+        "Game.Data.Editor",
         "UnityEditor.TestRunner"
     ],
     "includePlatforms": [

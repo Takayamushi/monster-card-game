@@ -12,8 +12,8 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/<Feature>/` | Game code |
 | `Assets/Game/Scripts/Editor/<Feature>/` | Editor-only tools |
-| `Assets/Game/Data/Resources/GameData/` | Cards, encounters and settings exported from the balancing sheet. Never edit by hand |
-| `Tools/` | Scripts run outside Unity, and their tests in `Tools/tests/` |
+| `Assets/Game/Data/` | Scriptable Objects built from the balancing sheet. Never edit by hand |
+| `Assets/Game/Data/Source/` | The downloaded balancing sheet they are built from |
 | `Assets/Game/Scenes/` | Game scenes |
 | `Assets/Game/Prefabs/` | Prefabs |
 | `Assets/Game/Art/Models/`, `Assets/Game/Art/Textures/` | 3D models, textures and images |
@@ -30,16 +30,22 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 
 | Script | Role |
 | --- | --- |
-| `Tools/export_balancing_sheet.py` | Checks a downloaded balancing sheet and writes the data files |
-| `Tools/tests/test_export_balancing_sheet.py` | Tests of the export |
-| `Assets/Game/Scripts/Runtime/Data/GameData.cs` | All loaded data, with lookups by ID |
-| `Assets/Game/Scripts/Runtime/Data/Definitions.cs` | Types of a monster, card, encounter, keyword, behaviour and setting |
-| `Assets/Game/Scripts/Runtime/Data/KnownIds.cs` | Behaviours, keywords, effects and settings that code depends on |
-| `Assets/Game/Scripts/Runtime/Data/GridSquare.cs` | Reads a square such as D6 |
-| `Assets/Game/Scripts/Runtime/Data/GameDataLoader.cs` | Loads the data files and reports every bad entry |
-| `Assets/Game/Scripts/Runtime/Data/GameDataValidator.cs` | The checks on loaded data |
-| `Assets/Game/Scripts/Editor/Data/CheckGameDataMenu.cs` | Game > Check game data menu |
-| `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Committed data loads; bad entries are reported |
+| `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every data asset and every card shares |
+| `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card |
+| `Assets/Game/Scripts/Runtime/Data/EquipmentCard.cs` | An equipment card |
+| `Assets/Game/Scripts/Runtime/Data/AbilityCard.cs` | An ability card and the effects code knows |
+| `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight: type, monsters, squares, enemy hero |
+| `Assets/Game/Scripts/Runtime/Data/BehaviourDefinition.cs` | A monster behaviour |
+| `Assets/Game/Scripts/Runtime/Data/KeywordDefinition.cs` | A monster keyword |
+| `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting |
+| `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
+| `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
+| `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
+| `Assets/Game/Scripts/Editor/Data/SheetData.cs` | The checked entries before they become assets |
+| `Assets/Game/Scripts/Editor/Data/GameDataBuilder.cs` | Creates, updates and removes assets, matched by ID |
+| `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
+| `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Building assets, bad entries, committed assets match the sheet |
+| `Assets/Game/Tests/EditMode/Data/SampleSheet.cs` | A small sheet the tests write and change |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
@@ -48,13 +54,13 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 
 ## Balancing sheet
 
-The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the source of every card, encounter and setting. To bring a change into the game, export the sheet as .xlsx (Claude Docs `read` with `{"export":{"format":"xlsx"}}`, or the download button), then run:
+The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the source of every card, encounter and setting. To bring a change into the game, export the sheet as .xlsx (Claude Docs `read` with `{"export":{"format":"xlsx"}}`, or the download button) and save it as `Assets/Game/Data/Source/balancing_sheet.xlsx`. Unity rebuilds the assets when it sees the file, or use Game > Rebuild game data. With the editor closed:
 
 ```
-python3 Tools/export_balancing_sheet.py <sheet.xlsx>
+Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log
 ```
 
-It writes nothing if any entry is bad. A new behaviour, keyword, effect or setting also needs a change in `KnownIds.cs` and the script.
+Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, effect or setting also needs code.
 
 ## Tests
 
@@ -65,8 +71,6 @@ Each feature has its own test assembly, named `Game.<Feature>.EditModeTests` or 
 - Run only the assemblies for the features a change touches. Run everything only when asked.
 
 In the editor: Window > General > Test Runner, then pick the feature's assembly.
-
-The export has its own tests: `python3 -m unittest discover -s Tools/tests`.
 
 From the command line, with the editor closed:
 
