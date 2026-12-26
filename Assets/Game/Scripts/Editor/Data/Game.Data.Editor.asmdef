@@ -1,0 +1,10 @@
+{
+    "name": "Game.Data.Editor",
+    "rootNamespace": "Game.Data.Editor",
+    "references": [
+        "Game.Data"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "id": "SET-001",
+      "name": "Hero health",
+      "value": 20
+    },
+    {
+      "id": "SET-002",
+      "name": "Hero attack",
+      "value": 2
+    },
+    {
+      "id": "SET-003",
+      "name": "Hero move",
+      "value": 3
+    },
+    {
+      "id": "SET-004",
+      "name": "Hero range",
+      "value": 1
+    },
+    {
+      "id": "SET-005",
+      "name": "Grid width",
+      "value": 7
+    },
+    {
+      "id": "SET-006",
+      "name": "Grid height",
+      "value": 7
+    },
+    {
+      "id": "SET-007",
+      "name": "Placement distance from the hero",
+      "value": 2
+    },
+    {
+      "id": "SET-008",
+      "name": "Monsters on the grid at first",
+      "value": 1
+    },
+    {
+      "id": "SET-009",
+      "name": "Monsters on the grid at end game",
+      "value": 3
+    },
+    {
+      "id": "SET-010",
+      "name": "Starting mana",
+      "value": 2
+    },
+    {
+      "id": "SET-011",
+      "name": "Mana gained each turn",
+      "value": 1
+    },
+    {
+      "id": "SET-012",
+      "name": "Highest mana",
+      "value": 8
+    },
+    {
+      "id": "SET-013",
+      "name": "Deck size limit",
+      "value": 20
+    },
+    {
+      "id": "SET-014",
+      "name": "Starting hand",
+      "value": 3
+    },
+    {
+      "id": "SET-015",
+      "name": "Cards drawn each turn",
+      "value": 1
+    },
+    {
+      "id": "SET-016",
+      "name": "Points for 1 health",
+      "value": 1
+    },
+    {
+      "id": "SET-017",
+      "name": "Points for 1 attack",
+      "value": 2
+    },
+    {
+      "id": "SET-018",
+      "name": "Points for 1 move",
+      "value": 1
+    },
+    {
+      "id": "SET-019",
+      "name": "Points for 1 range beyond the first",
+      "value": 2
+    },
+    {
+      "id": "SET-020",
+      "name": "Points for 1 speed",
+      "value": 0.5
+    },
+    {
+      "id": "SET-021",
+      "name": "Points for 1 effect amount",
+      "value": 1
+    },
+    {
+      "id": "SET-022",
+      "name": "Allowed difference from the average",
+      "value": 0.15
+    },
+    {
+      "id": "SET-023",
+      "name": "Rows where the hero can start",
+      "value": 2
+    },
+    {
+      "id": "SET-024",
+      "name": "Team size at the start",
+      "value": 5
+    },
+    {
+      "id": "SET-025",
+      "name": "Team size at end game",
+      "value": 7
+    },
+    {
+      "id": "SET-026",
+      "name": "Fights in the zone",
+      "value": 8
+    },
+    {
+      "id": "SET-027",
+      "name": "Puzzles in the zone",
+      "value": 3
+    },
+    {
+      "id": "SET-028",
+      "name": "Side paths in the zone",
+      "value": 2
+    },
+    {
+      "id": "SET-029",
+      "name": "Target play time of the zone",
+      "value": 60
+    },
+    {
+      "id": "SET-030",
+      "name": "Simulated Encounters per rules change",
+      "value": 1000
+    },
+    {
+      "id": "SET-031",
+      "name": "Good placement wins more often than random by",
+      "value": 20
+    },
+    {
+      "id": "SET-032",
+      "name": "Flag a strategy that wins more than",
+      "value": 0.9
+    },
+    {
+      "id": "SET-033",
+      "name": "Copies of each monster",
+      "value": 1
+    }
+  ]
+}

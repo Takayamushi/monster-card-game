@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "KEY-001",
+      "name": "Battle-Ready",
+      "description": "The monster can attack on the turn it is played. Others wait until the next round."
+    },
+    {
+      "id": "KEY-002",
+      "name": "Watchful",
+      "description": "The monster hits the first enemy that moves next to it, once per round."
+    }
+  ]
+}
