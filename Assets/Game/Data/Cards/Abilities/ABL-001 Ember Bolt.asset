@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.AbilityCard
   id: ABL-001
   displayName: Ember Bolt
-  cost: 2
-  copies: 2
+  manaCost: 2
+  copiesPerDeck: 2
   effect: 0
-  effectText: Deals 3 damage to a target within 3 squares of the hero
-  type: Damage
-  target: Any enemy
-  amount: 3
-  reach: 3
-  lastsTurns: 0
+  effectDescription: Deals 3 damage to a target within 3 squares of the hero
+  abilityCategory: Damage
+  allowedTarget: Any enemy
+  effectAmount: 3
+  rangeFromHero: 3
+  durationInTurns: 0

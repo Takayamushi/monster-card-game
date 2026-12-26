@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.BehaviourDefinition
   id: BEH-005
   displayName: Supporter
-  kind: 4
+  monsterBehaviour: 4
   description: Follows the most wounded ally and heals or strengthens it. When no
     ally is hurt, it uses its default attack

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.BehaviourDefinition
   id: BEH-002
   displayName: Guardian
-  kind: 1
+  monsterBehaviour: 1
   description: Stays next to its hero and attacks whatever comes in reach. With no
     hero on its side, it acts like a Hunter

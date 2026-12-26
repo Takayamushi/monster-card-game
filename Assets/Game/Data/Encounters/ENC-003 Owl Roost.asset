@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EncounterDefinition
   id: ENC-003
   displayName: Owl Roost
-  type: 0
+  encounterType: 0
   playerMonsterLimit: 2
   monsters:
   - monster: {fileID: 11400000, guid: 3f44e411b54129a4fa920fa487b1563b, type: 2}

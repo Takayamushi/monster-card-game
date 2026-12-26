@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.AbilityCard
   id: ABL-002
   displayName: Mend
-  cost: 1
-  copies: 2
+  manaCost: 1
+  copiesPerDeck: 2
   effect: 1
-  effectText: Restores 3 health to the hero or a monster within 3 squares
-  type: Healing
-  target: Hero or own monster
-  amount: 3
-  reach: 3
-  lastsTurns: 0
+  effectDescription: Restores 3 health to the hero or a monster within 3 squares
+  abilityCategory: Healing
+  allowedTarget: Hero or own monster
+  effectAmount: 3
+  rangeFromHero: 3
+  durationInTurns: 0

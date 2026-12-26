@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EquipmentCard
   id: EQP-004
   displayName: Long Thorn
-  cost: 2
-  copies: 2
-  effectText: +1 range
-  health: 0
-  attack: 0
-  move: 0
-  range: 1
-  damageBlocked: 0
+  manaCost: 2
+  copiesPerDeck: 2
+  effectDescription: +1 range
+  healthBonus: 0
+  attackBonus: 0
+  moveBonus: 0
+  rangeBonus: 1
+  damageBlockedPerHit: 0

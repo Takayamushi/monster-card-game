@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.MonsterCard
   id: MON-005
   displayName: Candle Wisp
-  cost: 2
+  manaCost: 2
   behaviour: {fileID: 11400000, guid: ccaaf3d1cfa68c34ea51802566776dc9, type: 2}
   keyword: {fileID: 0}
   health: 4
-  attack: 1
-  move: 2
-  range: 2
+  attackDamage: 1
+  moveDistance: 2
+  attackRange: 2
   speed: 2
-  effectAmount: 2
-  effectText: Heals an ally for 2 instead of attacking
-  defeatsToEarn: 2
-  points: 13
+  healAmount: 2
+  effectDescription: Heals an ally for 2 instead of attacking
+  defeatsToEarnCard: 2
+  balancePoints: 13

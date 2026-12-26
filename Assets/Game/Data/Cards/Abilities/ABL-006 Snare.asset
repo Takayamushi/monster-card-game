@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.AbilityCard
   id: ABL-006
   displayName: Snare
-  cost: 2
-  copies: 2
+  manaCost: 2
+  copiesPerDeck: 2
   effect: 5
-  effectText: An enemy monster within 3 squares of the hero cannot move on its next
-    turn
-  type: Control
-  target: Enemy monster
-  amount: 0
-  reach: 3
-  lastsTurns: 1
+  effectDescription: An enemy monster within 3 squares of the hero cannot move on
+    its next turn
+  abilityCategory: Control
+  allowedTarget: Enemy monster
+  effectAmount: 0
+  rangeFromHero: 3
+  durationInTurns: 1

@@ -13,27 +13,27 @@ MonoBehaviour:
   m_Name: GameSettings
   m_EditorClassIdentifier: Game.Data::Game.Data.GameSettings
   heroHealth: 20
-  heroAttack: 2
-  heroMove: 3
-  heroRange: 1
+  heroAttackDamage: 2
+  heroMoveDistance: 3
+  heroAttackRange: 1
   gridWidth: 7
   gridHeight: 7
-  placementDistance: 2
+  monsterPlacementDistanceFromHero: 2
   monstersOnGridAtFirst: 1
   monstersOnGridAtEnd: 3
   startingMana: 2
   manaPerTurn: 1
-  highestMana: 8
+  maximumMana: 8
   deckSizeLimit: 20
   startingHand: 3
   cardsDrawnPerTurn: 1
-  pointsPerHealth: 1
-  pointsPerAttack: 2
-  pointsPerMove: 1
-  pointsPerExtraRange: 2
-  pointsPerSpeed: 0.5
-  pointsPerEffectAmount: 1
-  allowedPointsDifference: 0.15
+  balancePointsPerHealth: 1
+  balancePointsPerAttack: 2
+  balancePointsPerMove: 1
+  balancePointsPerExtraRange: 2
+  balancePointsPerSpeed: 0.5
+  balancePointsPerEffectAmount: 1
+  allowedBalancePointsDifference: 0.15
   heroStartRows: 2
   teamSizeAtStart: 5
   teamSizeAtEnd: 7

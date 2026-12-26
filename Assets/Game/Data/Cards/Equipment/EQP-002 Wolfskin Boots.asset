@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EquipmentCard
   id: EQP-002
   displayName: Wolfskin Boots
-  cost: 1
-  copies: 2
-  effectText: +1 move
-  health: 0
-  attack: 0
-  move: 1
-  range: 0
-  damageBlocked: 0
+  manaCost: 1
+  copiesPerDeck: 2
+  effectDescription: +1 move
+  healthBonus: 0
+  attackBonus: 0
+  moveBonus: 1
+  rangeBonus: 0
+  damageBlockedPerHit: 0

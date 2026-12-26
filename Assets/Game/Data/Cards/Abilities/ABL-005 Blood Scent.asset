@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.AbilityCard
   id: ABL-005
   displayName: Blood Scent
-  cost: 1
-  copies: 2
+  manaCost: 1
+  copiesPerDeck: 2
   effect: 4
-  effectText: Choose the target that one of your monsters, within 3 squares of the
-    hero, attacks this turn
-  type: Steering
-  target: Own monster
-  amount: 0
-  reach: 3
-  lastsTurns: 1
+  effectDescription: Choose the target that one of your monsters, within 3 squares
+    of the hero, attacks this turn
+  abilityCategory: Steering
+  allowedTarget: Own monster
+  effectAmount: 0
+  rangeFromHero: 3
+  durationInTurns: 1

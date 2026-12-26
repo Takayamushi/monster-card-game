@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.AbilityCard
   id: ABL-004
   displayName: Gust
-  cost: 1
-  copies: 2
+  manaCost: 1
+  copiesPerDeck: 2
   effect: 3
-  effectText: Pushes a piece 2 squares away from the hero. It must be within 3 squares
-  type: Movement
-  target: Any piece
-  amount: 2
-  reach: 3
-  lastsTurns: 0
+  effectDescription: Pushes a piece 2 squares away from the hero. It must be within
+    3 squares
+  abilityCategory: Movement
+  allowedTarget: Any piece
+  effectAmount: 2
+  rangeFromHero: 3
+  durationInTurns: 0

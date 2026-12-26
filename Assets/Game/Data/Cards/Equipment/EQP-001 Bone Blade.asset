@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EquipmentCard
   id: EQP-001
   displayName: Bone Blade
-  cost: 1
-  copies: 2
-  effectText: +1 attack
-  health: 0
-  attack: 1
-  move: 0
-  range: 0
-  damageBlocked: 0
+  manaCost: 1
+  copiesPerDeck: 2
+  effectDescription: +1 attack
+  healthBonus: 0
+  attackBonus: 1
+  moveBonus: 0
+  rangeBonus: 0
+  damageBlockedPerHit: 0

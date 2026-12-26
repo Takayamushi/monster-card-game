@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EncounterDefinition
   id: ENC-004
   displayName: Barrow Gate
-  type: 0
+  encounterType: 0
   playerMonsterLimit: 2
   monsters:
   - monster: {fileID: 11400000, guid: f5e2ede5f92baf44596bac0d58639c4d, type: 2}

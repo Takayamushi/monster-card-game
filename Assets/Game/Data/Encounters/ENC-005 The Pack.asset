@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EncounterDefinition
   id: ENC-005
   displayName: The Pack
-  type: 0
+  encounterType: 0
   playerMonsterLimit: 2
   monsters:
   - monster: {fileID: 11400000, guid: cf4175f843093d94ab0f102b81d821e4, type: 2}

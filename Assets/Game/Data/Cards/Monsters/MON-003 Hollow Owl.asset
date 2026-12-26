@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.MonsterCard
   id: MON-003
   displayName: Hollow Owl
-  cost: 3
+  manaCost: 3
   behaviour: {fileID: 11400000, guid: 03279da596b66334baf9f57bb4ef1415, type: 2}
   keyword: {fileID: 0}
   health: 4
-  attack: 3
-  move: 2
-  range: 3
+  attackDamage: 3
+  moveDistance: 2
+  attackRange: 3
   speed: 3
-  effectAmount: 0
-  effectText: 
-  defeatsToEarn: 3
-  points: 17.5
+  healAmount: 0
+  effectDescription: 
+  defeatsToEarnCard: 3
+  balancePoints: 17.5

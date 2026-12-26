@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EquipmentCard
   id: EQP-003
   displayName: Bark Shield
-  cost: 2
-  copies: 2
-  effectText: Takes 1 less damage from each hit
-  health: 0
-  attack: 0
-  move: 0
-  range: 0
-  damageBlocked: 1
+  manaCost: 2
+  copiesPerDeck: 2
+  effectDescription: Takes 1 less damage from each hit
+  healthBonus: 0
+  attackBonus: 0
+  moveBonus: 0
+  rangeBonus: 0
+  damageBlockedPerHit: 1

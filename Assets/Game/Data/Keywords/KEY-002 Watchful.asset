@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.KeywordDefinition
   id: KEY-002
   displayName: Watchful
-  kind: 1
+  monsterKeyword: 1
   description: The monster hits the first enemy that moves next to it, once per round.

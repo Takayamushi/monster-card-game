@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EncounterDefinition
   id: ENC-008
   displayName: Rival Cardmancer
-  type: 1
+  encounterType: 1
   playerMonsterLimit: 3
   monsters:
   - monster: {fileID: 11400000, guid: f5e2ede5f92baf44596bac0d58639c4d, type: 2}

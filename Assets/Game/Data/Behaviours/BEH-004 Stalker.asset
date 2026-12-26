@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.BehaviourDefinition
   id: BEH-004
   displayName: Stalker
-  kind: 3
+  monsterBehaviour: 3
   description: Goes for the opposing hero, or the strongest monster if there is no
     hero. Strongest means the most Points on the Monster checks tab

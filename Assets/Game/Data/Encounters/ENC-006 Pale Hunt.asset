@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EncounterDefinition
   id: ENC-006
   displayName: Pale Hunt
-  type: 0
+  encounterType: 0
   playerMonsterLimit: 2
   monsters:
   - monster: {fileID: 11400000, guid: 090c9de2b6ddb574599b12ff1c138270, type: 2}

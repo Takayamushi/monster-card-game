@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.MonsterCard
   id: MON-002
   displayName: Barrow Warden
-  cost: 2
+  manaCost: 2
   behaviour: {fileID: 11400000, guid: 678defc7a63d1384ba145f5d3ed28db5, type: 2}
   keyword: {fileID: 11400000, guid: 7f61deb3ba7824949a480d18fb90fd11, type: 2}
   health: 7
-  attack: 2
-  move: 2
-  range: 1
+  attackDamage: 2
+  moveDistance: 2
+  attackRange: 1
   speed: 1
-  effectAmount: 0
-  effectText: 
-  defeatsToEarn: 2
-  points: 15.5
+  healAmount: 0
+  effectDescription: 
+  defeatsToEarnCard: 2
+  balancePoints: 15.5
