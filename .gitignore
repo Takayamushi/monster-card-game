@@ -12,6 +12,9 @@
 # Asset meta files must always be committed
 !/[Aa]ssets/**/*.meta
 
+# Local data from Claude tests and requests
+/ClaudeTests/
+
 # IDE and generated project files
 .vs/
 .idea/
