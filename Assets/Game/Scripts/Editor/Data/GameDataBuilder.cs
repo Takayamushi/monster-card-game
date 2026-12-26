@@ -14,7 +14,7 @@ namespace Game.Data.Editor
     public class GameDataBuilder
     {
         private readonly string root;
-        private readonly SheetData.Links links = new();
+        private readonly AssetLinks links = new();
         private readonly List<string> changes = new();
 
         private GameDataBuilder(string root)
@@ -64,7 +64,7 @@ namespace Game.Data.Editor
             AssetDatabase.SaveAssets();
         }
 
-        private T[] BuildAll<T>(string folder, List<SheetData.Entry<T>> entries) where T : DataDefinition
+        private T[] BuildAll<T>(string folder, List<SheetEntry<T>> entries) where T : DataDefinition
         {
             var path = $"{root}/{folder}";
             CreateFolder(path);

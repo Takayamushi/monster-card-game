@@ -8,17 +8,6 @@ using UnityEngine;
 
 namespace Game.Data.Editor
 {
-    public class SheetException : Exception
-    {
-        public IReadOnlyList<string> Problems { get; }
-
-        public SheetException(IReadOnlyList<string> problems)
-            : base("Nothing was changed. Problems in the balancing sheet:\n" + string.Join("\n", problems))
-        {
-            Problems = problems;
-        }
-    }
-
     /// <summary>Checks every entry of the sheet. Throws SheetException listing all the bad ones.</summary>
     public class SheetParser
     {
@@ -65,7 +54,7 @@ namespace Game.Data.Editor
                 var description = row.Text("What the monster does");
                 data.Behaviours.Add(row.Entry<BehaviourDefinition>((asset, _) =>
                 {
-                    asset.kind = (MonsterBehaviour)index;
+                    asset.monsterBehaviour = (MonsterBehaviour)index;
                     asset.description = description;
                 }));
             }
@@ -87,7 +76,7 @@ namespace Game.Data.Editor
                 var description = row.Text("What it does");
                 data.Keywords.Add(row.Entry<KeywordDefinition>((asset, _) =>
                 {
-                    asset.kind = (MonsterKeyword)index;
+                    asset.monsterKeyword = (MonsterKeyword)index;
                     asset.description = description;
                 }));
             }
@@ -98,7 +87,7 @@ namespace Game.Data.Editor
         private Dictionary<string, string> ParseMonsters(
             SheetData data, Dictionary<string, string> behaviours, Dictionary<string, string> keywords)
         {
-            var points = new Dictionary<string, Row>();
+            var points = new Dictionary<string, SheetRow>();
             foreach (var row in Table("Monster checks", "Monster", "Points"))
             {
                 points[row.Text("Monster", false)] = row;
@@ -130,16 +119,16 @@ namespace Game.Data.Editor
                 {
                     asset.behaviour = links.Get<BehaviourDefinition>(behaviour);
                     asset.keyword = links.Get<KeywordDefinition>(keyword);
-                    asset.cost = cost;
+                    asset.manaCost = cost;
                     asset.health = health;
-                    asset.attack = attack;
-                    asset.move = move;
-                    asset.range = range;
+                    asset.attackDamage = attack;
+                    asset.moveDistance = move;
+                    asset.attackRange = range;
                     asset.speed = speed;
-                    asset.effectAmount = effectAmount;
-                    asset.effectText = effectText;
-                    asset.defeatsToEarn = defeats;
-                    asset.points = worth;
+                    asset.healAmount = effectAmount;
+                    asset.effectDescription = effectText;
+                    asset.defeatsToEarnCard = defeats;
+                    asset.balancePoints = worth;
                 }));
             }
 
@@ -163,14 +152,14 @@ namespace Game.Data.Editor
 
                 data.Equipment.Add(row.Entry<EquipmentCard>((asset, _) =>
                 {
-                    asset.cost = cost;
-                    asset.copies = copies;
-                    asset.effectText = effectText;
-                    asset.health = health;
-                    asset.attack = attack;
-                    asset.move = move;
-                    asset.range = range;
-                    asset.damageBlocked = blocked;
+                    asset.manaCost = cost;
+                    asset.copiesPerDeck = copies;
+                    asset.effectDescription = effectText;
+                    asset.healthBonus = health;
+                    asset.attackBonus = attack;
+                    asset.moveBonus = move;
+                    asset.rangeBonus = range;
+                    asset.damageBlockedPerHit = blocked;
                 }));
             }
         }
@@ -197,15 +186,15 @@ namespace Game.Data.Editor
 
                 data.Abilities.Add(row.Entry<AbilityCard>((asset, _) =>
                 {
-                    asset.cost = cost;
-                    asset.copies = copies;
+                    asset.manaCost = cost;
+                    asset.copiesPerDeck = copies;
                     asset.effect = (AbilityEffect)Enum.Parse(typeof(AbilityEffect), effect);
-                    asset.effectText = effectText;
-                    asset.type = type;
-                    asset.target = target;
-                    asset.amount = amount;
-                    asset.reach = reach;
-                    asset.lastsTurns = lasts;
+                    asset.effectDescription = effectText;
+                    asset.abilityCategory = type;
+                    asset.allowedTarget = target;
+                    asset.effectAmount = amount;
+                    asset.rangeFromHero = reach;
+                    asset.durationInTurns = lasts;
                 }));
             }
         }
@@ -299,7 +288,7 @@ namespace Game.Data.Editor
                 var limit = row.Whole("Player monster limit");
                 data.Encounters.Add(row.Entry<EncounterDefinition>((asset, links) =>
                 {
-                    asset.type = type;
+                    asset.encounterType = type;
                     asset.playerMonsterLimit = limit;
                     asset.monsters = placed.Select(entry => new EncounterMonster
                     {
@@ -313,7 +302,7 @@ namespace Game.Data.Editor
         }
 
         /// <summary>A square such as D6 as column and row, counted from 1.</summary>
-        private static Vector2Int Square(Row row, string column, int width, int height, HashSet<Vector2Int> used)
+        private static Vector2Int Square(SheetRow row, string column, int width, int height, HashSet<Vector2Int> used)
         {
             var text = row.Text(column);
             var match = Regex.Match(text, "^([A-Z])([1-9][0-9]?)$");
@@ -338,7 +327,7 @@ namespace Game.Data.Editor
             return match.Success && int.TryParse(match.Value, out var number) ? number : 0;
         }
 
-        private static Dictionary<string, string> ByName(List<Row> rows)
+        private static Dictionary<string, string> ByName(List<SheetRow> rows)
         {
             var result = new Dictionary<string, string>();
             foreach (var row in rows)
@@ -350,9 +339,9 @@ namespace Game.Data.Editor
         }
 
         /// <summary>Rows below the header row, read by header text. Extra columns are ignored.</summary>
-        private List<Row> Table(string tab, params string[] columns)
+        private List<SheetRow> Table(string tab, params string[] columns)
         {
-            var result = new List<Row>();
+            var result = new List<SheetRow>();
             if (!tabs.TryGetValue(tab, out var rows))
             {
                 problems.Add($"Tab '{tab}' is missing");
@@ -386,7 +375,7 @@ namespace Game.Data.Editor
 
                 if (values.Count > 0)
                 {
-                    result.Add(new Row(problems, tab, row.Key, values));
+                    result.Add(new SheetRow(problems, tab, row.Key, values));
                 }
             }
 
@@ -394,7 +383,7 @@ namespace Game.Data.Editor
         }
 
         /// <summary>A table whose rows each need a name in the first column and a unique ID.</summary>
-        private List<Row> Entries(string tab, string prefix, params string[] columns)
+        private List<SheetRow> Entries(string tab, string prefix, params string[] columns)
         {
             var rows = Table(tab, columns.Append("ID").ToArray());
             var ids = new HashSet<string>();
@@ -420,102 +409,6 @@ namespace Game.Data.Editor
             }
 
             return rows;
-        }
-
-        private class Row
-        {
-            private readonly List<string> problems;
-            private readonly string tab;
-            private readonly int number;
-            private readonly Dictionary<string, string> values;
-
-            public string Id = "";
-            public string Name = "";
-
-            public Row(List<string> problems, string tab, int number, Dictionary<string, string> values)
-            {
-                this.problems = problems;
-                this.tab = tab;
-                this.number = number;
-                this.values = values;
-            }
-
-            public void Problem(string message)
-            {
-                var label = values.TryGetValue("ID", out var id) ? id : "no ID";
-                problems.Add($"{tab} row {number} ({label}): {message}");
-            }
-
-            public bool Has(string column) => values.ContainsKey(column);
-
-            public string Text(string column, bool required = true)
-            {
-                if (values.TryGetValue(column, out var value))
-                {
-                    return value;
-                }
-
-                if (required)
-                {
-                    Problem($"'{column}' is empty");
-                }
-
-                return "";
-            }
-
-            public float Decimal(string column, bool required = true, float minimum = 0)
-            {
-                var text = Text(column, required);
-                if (text == "")
-                {
-                    return 0;
-                }
-
-                if (!float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value))
-                {
-                    Problem($"'{column}' must be a number, not '{text}'");
-                    return 0;
-                }
-
-                if (value < minimum)
-                {
-                    Problem($"'{column}' must be at least {minimum}, not {text}");
-                }
-
-                return value;
-            }
-
-            public int Whole(string column, bool required = true, int minimum = 0)
-            {
-                var value = Decimal(column, required, minimum);
-                if (value != Mathf.Floor(value))
-                {
-                    Problem($"'{column}' must be a whole number");
-                }
-
-                return (int)value;
-            }
-
-            /// <summary>Looks up a name. Returns null when empty or unknown.</summary>
-            public string Reference(string column, Dictionary<string, string> byName, string what, bool required = true)
-            {
-                var name = Text(column, required);
-                if (name == "")
-                {
-                    return null;
-                }
-
-                if (byName.TryGetValue(name, out var id))
-                {
-                    return id;
-                }
-
-                Problem($"unknown {what} '{name}'");
-                return null;
-            }
-
-            public SheetData.Entry<T> Entry<T>(Action<T, SheetData.Links> apply) where T : DataDefinition =>
-                new() { Id = Id, Name = Name, Apply = apply };
         }
     }
 }

@@ -30,18 +30,29 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 
 | Script | Role |
 | --- | --- |
-| `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every data asset and every card shares |
+| `Assets/Game/Scripts/Runtime/Data/DataDefinition.cs` | What every data asset shares |
+| `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every card shares |
 | `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card |
 | `Assets/Game/Scripts/Runtime/Data/EquipmentCard.cs` | An equipment card |
-| `Assets/Game/Scripts/Runtime/Data/AbilityCard.cs` | An ability card and the effects code knows |
-| `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight: type, monsters, squares, enemy hero |
-| `Assets/Game/Scripts/Runtime/Data/BehaviourDefinition.cs` | A monster behaviour |
-| `Assets/Game/Scripts/Runtime/Data/KeywordDefinition.cs` | A monster keyword |
+| `Assets/Game/Scripts/Runtime/Data/AbilityCard.cs` | An ability card |
+| `Assets/Game/Scripts/Runtime/Data/AbilityEffect.cs` | The ability effects code knows |
+| `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight |
+| `Assets/Game/Scripts/Runtime/Data/EncounterType.cs` | Wild or Leader |
+| `Assets/Game/Scripts/Runtime/Data/EncounterMonster.cs` | A monster and its starting square |
+| `Assets/Game/Scripts/Runtime/Data/BehaviourDefinition.cs` | A monster behaviour asset |
+| `Assets/Game/Scripts/Runtime/Data/MonsterBehaviour.cs` | The behaviours code knows |
+| `Assets/Game/Scripts/Runtime/Data/KeywordDefinition.cs` | A monster keyword asset |
+| `Assets/Game/Scripts/Runtime/Data/MonsterKeyword.cs` | The keywords code knows |
 | `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting |
+| `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
+| `Assets/Game/Scripts/Editor/Data/SheetRow.cs` | One row of a tab and its problems |
+| `Assets/Game/Scripts/Editor/Data/SheetException.cs` | The list of bad entries |
 | `Assets/Game/Scripts/Editor/Data/SheetData.cs` | The checked entries before they become assets |
+| `Assets/Game/Scripts/Editor/Data/SheetEntry.cs` | One checked entry |
+| `Assets/Game/Scripts/Editor/Data/AssetLinks.cs` | Built assets by ID, for links between them |
 | `Assets/Game/Scripts/Editor/Data/GameDataBuilder.cs` | Creates, updates and removes assets, matched by ID |
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
 | `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Building assets, bad entries, committed assets match the sheet |
@@ -61,6 +72,10 @@ Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataIm
 ```
 
 Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, effect or setting also needs code.
+
+## Code best practices
+
+One type per file, named after it. Names say what they hold (`monsterKeyword`, not `kind`; `copiesPerDeck`, not `copies`). The `code-best-practices` skill has the full list.
 
 ## Tests
 

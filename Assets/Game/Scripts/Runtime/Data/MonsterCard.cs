@@ -1,17 +1,18 @@
 namespace Game.Data
 {
+    /// <summary>A monster card.</summary>
     public class MonsterCard : CardDefinition
     {
         public BehaviourDefinition behaviour;
         public KeywordDefinition keyword;
         public int health;
-        public int attack;
-        public int move;
-        public int range;
+        public int attackDamage;
+        public int moveDistance;
+        public int attackRange;
         public int speed;
-        public int effectAmount;
-        public string effectText;
-        public int defeatsToEarn;
-        public float points;
+        public int healAmount;
+        public string effectDescription;
+        public int defeatsToEarnCard;
+        public float balancePoints;
     }
 }

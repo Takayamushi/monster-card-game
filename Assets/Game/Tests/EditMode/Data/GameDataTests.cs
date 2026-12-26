@@ -33,10 +33,10 @@ namespace Game.Data.Tests
 
             var database = Database();
             var hound = database.monsters.Single();
-            Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.health, hound.points));
-            Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.kind);
-            Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.kind);
-            Assert.AreEqual(1, database.equipment.Single().attack);
+            Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.health, hound.balancePoints));
+            Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.monsterBehaviour);
+            Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.monsterKeyword);
+            Assert.AreEqual(1, database.equipment.Single().attackBonus);
             Assert.AreEqual(AbilityEffect.Hold, database.abilities.Single().effect);
             var placed = database.encounters.Single().monsters.Single();
             Assert.AreSame(hound, placed.monster);
@@ -107,7 +107,7 @@ namespace Game.Data.Tests
             var error = Assert.Throws<SheetException>(() => Build(sheet));
 
             Assert.That(error.Problems, Has.Some.Contains(expected));
-            Assert.AreEqual(3, Database().monsters.Single().attack);
+            Assert.AreEqual(3, Database().monsters.Single().attackDamage);
         }
 
         [Test]

@@ -1,13 +1,14 @@
 namespace Game.Data
 {
+    /// <summary>An equipment card. The bonuses are added to whoever holds it.</summary>
     public class EquipmentCard : CardDefinition
     {
-        public int copies;
-        public string effectText;
-        public int health;
-        public int attack;
-        public int move;
-        public int range;
-        public int damageBlocked;
+        public int copiesPerDeck;
+        public string effectDescription;
+        public int healthBonus;
+        public int attackBonus;
+        public int moveBonus;
+        public int rangeBonus;
+        public int damageBlockedPerHit;
     }
 }
