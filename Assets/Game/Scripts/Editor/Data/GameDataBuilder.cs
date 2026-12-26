@@ -40,8 +40,7 @@ namespace Game.Data.Editor
             var abilities = BuildAll("Cards/Abilities", data.Abilities);
             var encounters = BuildAll("Encounters", data.Encounters);
 
-            var settings = LoadOrCreate<GameSettings>($"{root}/GameSettings.asset");
-            Update(settings, "settings", () =>
+            var settings = Write<GameSettings>($"{root}/GameSettings.asset", "settings", settings =>
             {
                 foreach (var field in typeof(GameSettings).GetFields())
                 {
@@ -51,8 +50,7 @@ namespace Game.Data.Editor
                 }
             });
 
-            var database = LoadOrCreate<GameDatabase>($"{root}/Resources/{GameDatabase.ResourceName}.asset");
-            Update(database, "database", () =>
+            Write<GameDatabase>($"{root}/Resources/{GameDatabase.ResourceName}.asset", "database", database =>
             {
                 database.behaviours = behaviours;
                 database.keywords = keywords;
@@ -97,24 +95,29 @@ namespace Game.Data.Editor
             foreach (var entry in entries)
             {
                 var fileName = string.Concat($"{entry.Id} {entry.Name}".Split(Path.GetInvalidFileNameChars()));
+                void Apply(T target)
+                {
+                    target.id = entry.Id;
+                    target.displayName = entry.Name;
+                    entry.Apply(target, links);
+                }
+
                 if (!existing.TryGetValue(entry.Id, out var asset))
                 {
-                    asset = ScriptableObject.CreateInstance<T>();
-                    AssetDatabase.CreateAsset(asset, $"{path}/{fileName}.asset");
+                    asset = Create<T>($"{path}/{fileName}.asset", Apply);
                     changes.Add($"added {entry.Id} {entry.Name}");
                 }
-                else if (asset.name != fileName)
+                else
                 {
-                    AssetDatabase.RenameAsset(AssetDatabase.GetAssetPath(asset), fileName);
+                    if (asset.name != fileName)
+                    {
+                        AssetDatabase.RenameAsset(AssetDatabase.GetAssetPath(asset), fileName);
+                    }
+
+                    Update(asset, $"{entry.Id} {entry.Name}", () => Apply(asset));
                 }
 
                 links.Assets[entry.Id] = asset;
-                Update(asset, $"{entry.Id} {entry.Name}", () =>
-                {
-                    asset.id = entry.Id;
-                    asset.displayName = entry.Name;
-                    entry.Apply(asset, links);
-                });
                 result.Add(asset);
             }
 
@@ -128,20 +131,35 @@ namespace Game.Data.Editor
             if (EditorJsonUtility.ToJson(asset) != before)
             {
                 EditorUtility.SetDirty(asset);
+                // Saved at once: creating later assets can reload this one and drop unsaved values.
+                AssetDatabase.SaveAssetIfDirty(asset);
                 changes.Add($"updated {label}");
             }
         }
 
-        private static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        private T Write<T>(string path, string label, System.Action<T> apply) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
             if (asset == null)
             {
                 CreateFolder(Path.GetDirectoryName(path).Replace('\\', '/'));
-                asset = ScriptableObject.CreateInstance<T>();
-                AssetDatabase.CreateAsset(asset, path);
+                asset = Create(path, apply);
+                changes.Add($"added {label}");
+            }
+            else
+            {
+                Update(asset, label, () => apply(asset));
             }
 
+            return asset;
+        }
+
+        // The values are set before the file is written, so a new asset is never on disk without them.
+        private static T Create<T>(string path, System.Action<T> apply) where T : ScriptableObject
+        {
+            var asset = ScriptableObject.CreateInstance<T>();
+            apply(asset);
+            AssetDatabase.CreateAsset(asset, path);
             return asset;
         }
 

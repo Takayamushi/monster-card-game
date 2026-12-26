@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca38b2d06c6a47119d5db8875c1f272f, type: 3}
+  m_Name: GameSettings
+  m_EditorClassIdentifier: Game.Data::Game.Data.GameSettings
+  heroHealth: 20
+  heroAttack: 2
+  heroMove: 3
+  heroRange: 1
+  gridWidth: 7
+  gridHeight: 7
+  placementDistance: 2
+  monstersOnGridAtFirst: 1
+  monstersOnGridAtEnd: 3
+  startingMana: 2
+  manaPerTurn: 1
+  highestMana: 8
+  deckSizeLimit: 20
+  startingHand: 3
+  cardsDrawnPerTurn: 1
+  pointsPerHealth: 1
+  pointsPerAttack: 2
+  pointsPerMove: 1
+  pointsPerExtraRange: 2
+  pointsPerSpeed: 0.5
+  pointsPerEffectAmount: 1
+  allowedPointsDifference: 0.15
+  heroStartRows: 2
+  teamSizeAtStart: 5
+  teamSizeAtEnd: 7
+  fightsInZone: 8
+  puzzlesInZone: 3
+  sidePathsInZone: 2
+  zonePlayMinutes: 60
+  simulatedEncountersPerChange: 1000
+  goodPlacementAdvantage: 20
+  dominantStrategyWinRate: 0.9
+  copiesOfEachMonster: 1
