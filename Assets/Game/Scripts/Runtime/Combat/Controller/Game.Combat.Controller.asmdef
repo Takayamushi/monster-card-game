@@ -1,0 +1,10 @@
+{
+    "name": "Game.Combat.Controller",
+    "rootNamespace": "Game.Combat.Controller",
+    "references": [
+        "Game.Data",
+        "Game.Cards.Model",
+        "Game.Combat.Model",
+        "Game.Combat.View"
+    ]
+}

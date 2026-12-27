@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="PieceBadge.uss" />
+    <combat:BadgeShape class="piece-badge" picking-mode="Ignore">
+        <ui:Label name="health" class="piece-badge__health" picking-mode="Ignore" />
+    </combat:BadgeShape>
+</ui:UXML>

@@ -1,0 +1,39 @@
+@import url("Theme.uss");
+
+.piece-badge-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.piece-badge {
+    position: absolute;
+    translate: -50% -30%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: var(--badge-height);
+    min-width: var(--badge-width-minimum);
+    padding-left: var(--badge-padding);
+    padding-right: var(--badge-padding);
+    --badge-fill-color: var(--color-badge-background);
+    --badge-border-color: var(--color-player-border);
+    --badge-border-width: var(--badge-border);
+    --badge-point-width: 0;
+}
+
+.piece-badge--enemy {
+    --badge-border-color: var(--color-enemy-border);
+    --badge-point-width: var(--badge-point);
+}
+
+.piece-badge__health {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-health);
+    -unity-font-definition: var(--font-bold);
+    -unity-text-align: middle-center;
+}

@@ -15,6 +15,8 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | `Assets/Game/Data/` | Scriptable Objects built from the balancing sheet. Never edit by hand |
 | `Assets/Game/Data/Source/` | The downloaded balancing sheet they are built from |
 | `Assets/Game/Scenes/` | Game scenes |
+| `Assets/Game/Settings/` | Settings for how things look, edited in Unity |
+| `Assets/Game/UI/<Feature>/` | UI Toolkit layouts, style sheets, fonts and panel settings |
 | `Assets/Game/Prefabs/` | Prefabs |
 | `Assets/Game/Art/Models/`, `Assets/Game/Art/Textures/` | 3D models, textures and images |
 | `Assets/Game/Audio/` | Music and sound effects |
@@ -123,6 +125,22 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceHeldResult.cs` | A monster was held |
 | `Assets/Game/Scripts/Runtime/Combat/Model/TargetChosenResult.cs` | A monster was given a target |
 | `Assets/Game/Scripts/Runtime/Combat/Model/AssemblyInfo.cs` | Lets the combat tests place monsters directly |
+| `Assets/Game/Scripts/Runtime/Combat/View/BoardViewSettings.cs` | How the board looks: camera angle, margins and colours |
+| `Assets/Game/Scripts/Runtime/Combat/View/BoardLayout.cs` | Where each square is in the world |
+| `Assets/Game/Scripts/Runtime/Combat/View/BoardView.cs` | Draws the squares and frame |
+| `Assets/Game/Scripts/Runtime/Combat/View/BoardCameraFit.cs` | Where the camera goes so the board fits inside the margins |
+| `Assets/Game/Scripts/Runtime/Combat/View/BoardCamera.cs` | Applies the view settings to the camera |
+| `Assets/Game/Scripts/Runtime/Combat/View/PlainMeshes.cs` | Makes the boxes, cones, stars and balls |
+| `Assets/Game/Scripts/Runtime/Combat/View/PlainShapeBuilder.cs` | The plain silhouette of each monster and hero, and the bases |
+| `Assets/Game/Scripts/Runtime/Combat/View/PieceView.cs` | One piece on the board |
+| `Assets/Game/Scripts/Runtime/Combat/View/BadgeShape.cs` | Paints a round or pointed badge outline |
+| `Assets/Game/Scripts/Runtime/Combat/View/PieceBadgeView.cs` | The health badge under a piece |
+| `Assets/Game/Scripts/Runtime/Combat/View/CombatView.cs` | Creates the board and pieces from the running fight |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the chosen line-up and places the hero |
+| `Assets/Game/Scripts/Editor/Combat/CombatSceneBuilder.cs` | Creates the Combat scene and its assets; Game menu |
+| `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera fit and view settings |
+| `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
+| `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
 | `Assets/Game/Scripts/Editor/Data/SheetRow.cs` | One row of a tab and its problems |
