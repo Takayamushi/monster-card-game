@@ -1,4 +1,5 @@
 using System.Linq;
+using Game.Cards;
 using Game.Data;
 using UnityEngine;
 
@@ -21,6 +22,16 @@ namespace Game.Combat.Tests
             settings.gridWidth = 7;
             settings.gridHeight = 7;
             settings.heroStartRows = 2;
+            settings.startingMana = 2;
+            settings.manaPerTurn = 1;
+            settings.maximumMana = 8;
+            settings.deckSizeLimit = 20;
+            settings.startingHand = 3;
+            settings.cardsDrawnPerTurn = 1;
+            settings.monsterPlacementDistanceFromHero = 2;
+            settings.copiesOfEachMonster = 1;
+            settings.copiesOfEachEquipment = 2;
+            settings.copiesOfEachAbility = 2;
             return settings;
         }
 
@@ -43,6 +54,7 @@ namespace Game.Combat.Tests
             var encounterDefinition = ScriptableObject.CreateInstance<EncounterDefinition>();
             encounterDefinition.encounterType = EncounterType.Wild;
             encounterDefinition.monsters = encounterMonsters;
+            encounterDefinition.playerMonsterLimit = 3;
             return encounterDefinition;
         }
 
@@ -63,6 +75,49 @@ namespace Game.Combat.Tests
             encounter.PerformAction(new PlaceHeroAction(Square(column, row)));
             return encounter;
         }
+
+        public static CardEffectEntry Effect<TEffect>(int effectAmount = 0, int durationInTurns = 0)
+            where TEffect : CardEffect => new CardEffectEntry
+        {
+            effect = ScriptableObject.CreateInstance<TEffect>(),
+            effectAmount = effectAmount,
+            durationInTurns = durationInTurns
+        };
+
+        public static EquipmentCard Equipment(params CardEffectEntry[] cardEffects)
+        {
+            var equipmentCard = ScriptableObject.CreateInstance<EquipmentCard>();
+            equipmentCard.manaCost = 1;
+            equipmentCard.cardEffects = cardEffects;
+            return equipmentCard;
+        }
+
+        public static AbilityCard Ability(AllowedTarget allowedTarget, int rangeFromHero,
+            params CardEffectEntry[] cardEffects)
+        {
+            var abilityCard = ScriptableObject.CreateInstance<AbilityCard>();
+            abilityCard.manaCost = 1;
+            abilityCard.allowedTarget = allowedTarget;
+            abilityCard.rangeFromHero = rangeFromHero;
+            abilityCard.cardEffects = cardEffects;
+            return abilityCard;
+        }
+
+        /// <summary>
+        /// Like <see cref="Started"/>, with a deck of at most three cards, so that all of them start in hand.
+        /// </summary>
+        public static Encounter StartedWithCards(EncounterDefinition encounterDefinition,
+            params CardDefinition[] cards)
+        {
+            var encounter = new Encounter(encounterDefinition, Settings(), new DeckList(cards, cards));
+            encounter.PerformAction(new PlaceHeroAction(Square(4, 1)));
+            return encounter;
+        }
+
+        /// <summary>The number of this card in the player's hand.</summary>
+        public static int InHand(Encounter encounter, CardDefinition card) =>
+            encounter.CardsOf(CombatSide.Player).Piles.Hand.First(cardInstance => cardInstance.Card == card)
+                .CardNumber;
 
         public static int PlayerHeroNumber(Encounter encounter) => encounter.FindHero(CombatSide.Player).PieceNumber;
 

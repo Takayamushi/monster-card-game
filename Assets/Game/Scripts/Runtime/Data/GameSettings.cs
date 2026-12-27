@@ -38,5 +38,7 @@ namespace Game.Data
         [SheetSetting("SET-031")] public float goodPlacementAdvantage;
         [SheetSetting("SET-032")] public float dominantStrategyWinRate;
         [SheetSetting("SET-033")] public int copiesOfEachMonster;
+        [SheetSetting("SET-034")] public int copiesOfEachEquipment;
+        [SheetSetting("SET-035")] public int copiesOfEachAbility;
     }
 }

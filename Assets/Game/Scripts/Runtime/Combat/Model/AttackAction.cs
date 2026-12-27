@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace Game.Combat
@@ -39,10 +38,7 @@ namespace Game.Combat
             var attacker = encounter.FindPiece(AttackerPieceNumber);
             var target = encounter.FindPiece(TargetPieceNumber);
             encounter.TurnOrder.HasAttacked = true;
-            target.Health = Math.Max(0, target.Health - attacker.AttackDamage);
-            combatResults.Add(new PieceDamagedResult(TargetPieceNumber, attacker.AttackDamage, target.Health));
-            if (target.IsDefeated)
-                encounter.DefeatPiece(target, combatResults);
+            encounter.DamagePiece(target, attacker.AttackDamage, combatResults);
         }
     }
 }

@@ -34,11 +34,11 @@ namespace Game.Data.Tests
                 Row("Monster", "Points"),
                 Row("Hound", 18.5)),
             ["Equipment"] = Rows(
-                Row("Name", "Cost", "Copies", "ID"),
-                Row("Blade", 1, 2, "EQP-001")),
+                Row("Name", "Cost", "ID"),
+                Row("Blade", 1, "EQP-001")),
             ["Abilities"] = Rows(
-                Row("Name", "Cost", "Copies", "Type", "Target", "Reach", "ID"),
-                Row("Snare", 2, 2, "Control", "Enemy monster", 3, "ABL-001")),
+                Row("Name", "Cost", "Type", "Target", "Reach", "ID"),
+                Row("Snare", 2, "Control", "Enemy monster", 3, "ABL-001")),
             ["Card effects"] = Rows(
                 Row("Card", "Effect", "Amount", "Turns"),
                 Row("Blade", "Attack bonus", 1, null),

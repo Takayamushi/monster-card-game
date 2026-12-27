@@ -6,6 +6,7 @@
         "UnityEditor.TestRunner",
         "Game.Tests.Support",
         "Game.Data",
+        "Game.Cards.Model",
         "Game.Combat.Model"
     ],
     "includePlatforms": [

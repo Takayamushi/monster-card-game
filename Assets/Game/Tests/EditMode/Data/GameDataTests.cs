@@ -63,7 +63,7 @@ namespace Game.Data.Tests
         public void TwoCardsShareOneEffectAssetWithTheirOwnAmounts()
         {
             var sheet = new SampleSheet();
-            sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, 1, "EQP-002" });
+            sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, "EQP-002" });
             sheet.Tabs["Card effects"].Add(new object[] { "Axe", "Attack bonus", 2, null });
             Build(sheet);
 

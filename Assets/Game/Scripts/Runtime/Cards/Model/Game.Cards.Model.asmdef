@@ -1,0 +1,7 @@
+{
+    "name": "Game.Cards.Model",
+    "rootNamespace": "Game.Cards",
+    "references": [
+        "Game.Data"
+    ]
+}

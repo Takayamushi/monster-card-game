@@ -181,16 +181,14 @@ namespace Game.Data.Editor
 
         private void ParseEquipment(SheetData data)
         {
-            foreach (var row in Entries("Equipment", "EQP", "Name", "Cost", "Copies"))
+            foreach (var row in Entries("Equipment", "EQP", "Name", "Cost"))
             {
                 var cost = row.Whole("Cost");
-                var copies = row.Whole("Copies");
                 var effectRows = AddCard(row, typeof(WhileHeldEffect));
 
                 data.Equipment.Add(row.Entry<EquipmentCard>((asset, links) =>
                 {
                     asset.manaCost = cost;
-                    asset.copiesPerDeck = copies;
                     asset.cardEffects = Link(effectRows, links);
                 }));
             }
@@ -198,24 +196,43 @@ namespace Game.Data.Editor
 
         private void ParseAbilities(SheetData data)
         {
-            foreach (var row in Entries("Abilities", "ABL", "Name", "Cost", "Copies", "Type", "Target", "Reach"))
+            foreach (var row in Entries("Abilities", "ABL", "Name", "Cost", "Type", "Target", "Reach"))
             {
                 var cost = row.Whole("Cost");
-                var copies = row.Whole("Copies");
                 var type = row.Text("Type");
-                var target = row.Text("Target");
+                var target = Target(row);
                 var reach = row.Whole("Reach", false);
                 var effectRows = AddCard(row, typeof(OneTimeEffect));
 
                 data.Abilities.Add(row.Entry<AbilityCard>((asset, links) =>
                 {
                     asset.manaCost = cost;
-                    asset.copiesPerDeck = copies;
                     asset.abilityCategory = type;
                     asset.allowedTarget = target;
                     asset.rangeFromHero = reach;
                     asset.cardEffects = Link(effectRows, links);
                 }));
+            }
+        }
+
+        private static AllowedTarget Target(SheetRow row)
+        {
+            var targetName = row.Text("Target");
+            switch (targetName)
+            {
+                case "Any enemy": return AllowedTarget.AnyEnemy;
+                case "Hero or own monster": return AllowedTarget.HeroOrOwnMonster;
+                case "Hero": return AllowedTarget.Hero;
+                case "Any piece": return AllowedTarget.AnyPiece;
+                case "Own monster": return AllowedTarget.OwnMonster;
+                case "Enemy monster": return AllowedTarget.EnemyMonster;
+                default:
+                    if (targetName != "")
+                    {
+                        row.Problem($"unknown target '{targetName}'");
+                    }
+
+                    return default;
             }
         }
 

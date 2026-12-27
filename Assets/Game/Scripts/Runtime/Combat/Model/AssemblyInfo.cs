@@ -1,4 +1,4 @@
 using System.Runtime.CompilerServices;
 
-// Player monsters cannot be placed until cards are built, so the tests place them directly.
+// Lets the tests set up monsters and damage without playing the cards for them.
 [assembly: InternalsVisibleTo("Game.Combat.EditModeTests")]
