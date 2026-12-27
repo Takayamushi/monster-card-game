@@ -96,6 +96,22 @@ namespace Game.Combat.PlayTests
             Assert.That(boardViewSettings.playbackSpeed, Is.EqualTo(1f));
         }
 
+        /// <summary>Unity validates the UI Document when its object is selected in the editor.</summary>
+        [UnityTest]
+        public IEnumerator ValidatingTheCombatObjectKeepsTheInterface()
+        {
+            var combatView = combatSceneController.CombatView;
+            var rootVisualElement = combatView.UiDocument.rootVisualElement;
+            var elementCount = rootVisualElement.childCount;
+
+            combatView.UiDocument.SendMessage("OnValidate");
+            yield return null;
+
+            Assert.That(combatView.UiDocument.rootVisualElement, Is.SameAs(rootVisualElement));
+            Assert.That(rootVisualElement.childCount, Is.EqualTo(elementCount));
+            Assert.That(rootVisualElement.panel, Is.Not.Null);
+        }
+
         [Test]
         public void TheDemoShowsMovesAttacksAndDefeats()
         {

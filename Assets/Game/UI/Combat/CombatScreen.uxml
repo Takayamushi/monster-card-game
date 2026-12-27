@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Empty on purpose: badges, labels and buttons are added by code. A UI Document without a source asset is
+         rebuilt whenever Unity validates it, as when its object is selected, and loses everything added. -->
+</ui:UXML>
