@@ -19,7 +19,7 @@ namespace Game.Simulation
                 .OrderBy(card => random.Next())
                 .Take(database.settings.deckSizeLimit)
                 .ToList();
-            return new DeckList(cards, cards.Take(DeckRules.StartingHandSize(cards.Count, database.settings)));
+            return new DeckList(cards, cards.Take(database.settings.startingHand));
         }
     }
 }
