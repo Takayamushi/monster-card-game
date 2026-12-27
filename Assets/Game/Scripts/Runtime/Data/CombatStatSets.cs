@@ -13,40 +13,40 @@ namespace Game.Data
         public static StatSet Hero(StatSet statSet, int maximumHealth, int attackDamage, int moveDistance,
             int attackRange, int startingMana, int manaPerTurn, int maximumMana)
         {
-            var definitions = CombatStatDefinitions.Load();
+            var statReferences = StatReferences.Load();
             return Filled(statSet, "Hero stats",
-                new StatSetEntry(definitions.maximumHealth, maximumHealth),
-                new StatSetEntry(definitions.health, maximumHealth),
-                new StatSetEntry(definitions.attackDamage, attackDamage),
-                new StatSetEntry(definitions.moveDistance, moveDistance),
-                new StatSetEntry(definitions.attackRange, attackRange),
-                new StatSetEntry(definitions.blockedDamage, 0),
-                new StatSetEntry(definitions.mana, 0),
-                new StatSetEntry(definitions.startingMana, startingMana),
-                new StatSetEntry(definitions.manaPerTurn, manaPerTurn),
-                new StatSetEntry(definitions.maximumMana, maximumMana));
+                new StatSetEntry(statReferences.maximumHealth, maximumHealth),
+                new StatSetEntry(statReferences.health, maximumHealth),
+                new StatSetEntry(statReferences.attackDamage, attackDamage),
+                new StatSetEntry(statReferences.moveDistance, moveDistance),
+                new StatSetEntry(statReferences.attackRange, attackRange),
+                new StatSetEntry(statReferences.blockedDamage, 0),
+                new StatSetEntry(statReferences.mana, 0),
+                new StatSetEntry(statReferences.startingMana, startingMana),
+                new StatSetEntry(statReferences.manaPerTurn, manaPerTurn),
+                new StatSetEntry(statReferences.maximumMana, maximumMana));
         }
 
         public static StatSet Creature(StatSet statSet, int maximumHealth, int attackDamage, int moveDistance,
             int attackRange, int speed)
         {
-            var definitions = CombatStatDefinitions.Load();
+            var statReferences = StatReferences.Load();
             return Filled(statSet, "Creature stats",
-                new StatSetEntry(definitions.maximumHealth, maximumHealth),
-                new StatSetEntry(definitions.health, maximumHealth),
-                new StatSetEntry(definitions.attackDamage, attackDamage),
-                new StatSetEntry(definitions.moveDistance, moveDistance),
-                new StatSetEntry(definitions.attackRange, attackRange),
-                new StatSetEntry(definitions.blockedDamage, 0),
-                new StatSetEntry(definitions.speed, speed));
+                new StatSetEntry(statReferences.maximumHealth, maximumHealth),
+                new StatSetEntry(statReferences.health, maximumHealth),
+                new StatSetEntry(statReferences.attackDamage, attackDamage),
+                new StatSetEntry(statReferences.moveDistance, moveDistance),
+                new StatSetEntry(statReferences.attackRange, attackRange),
+                new StatSetEntry(statReferences.blockedDamage, 0),
+                new StatSetEntry(statReferences.speed, speed));
         }
 
         public static StatSet Card(StatSet statSet, int manaCost, int rangeFromHero)
         {
-            var definitions = CombatStatDefinitions.Load();
+            var statReferences = StatReferences.Load();
             return Filled(statSet, "Card stats",
-                new StatSetEntry(definitions.manaCost, manaCost),
-                new StatSetEntry(definitions.rangeFromHero, rangeFromHero));
+                new StatSetEntry(statReferences.manaCost, manaCost),
+                new StatSetEntry(statReferences.rangeFromHero, rangeFromHero));
         }
 
         /// <summary>The starting value of a stat in a set, as a whole number.</summary>

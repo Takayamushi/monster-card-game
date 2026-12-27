@@ -15,9 +15,9 @@ namespace Game.Data
         public CardEffectEntry[] cardEffects = Array.Empty<CardEffectEntry>();
 
         /// <summary>How far from the hero the card can be used. 0 for cards without such a range.</summary>
-        public int RangeFromHero => cardStatSet.StartingValueOf(CombatStatDefinitions.Load().rangeFromHero);
+        public int RangeFromHero => cardStatSet.StartingValueOf(StatReferences.Load().rangeFromHero);
 
-        public int ManaCost => cardStatSet.StartingValueOf(CombatStatDefinitions.Load().manaCost);
+        public int ManaCost => cardStatSet.StartingValueOf(StatReferences.Load().manaCost);
 
         public virtual IEnumerable<StatSet> StatSets => new[] { cardStatSet };
 

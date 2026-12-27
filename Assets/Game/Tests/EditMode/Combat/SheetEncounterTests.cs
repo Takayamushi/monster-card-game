@@ -32,7 +32,7 @@ namespace Game.Combat.Tests
                 if (isLeader)
                     Assert.AreEqual(
                         encounterDefinition.enemyHeroStatSet.StartingValueOf(
-                            CombatStatDefinitions.Load().maximumHealth),
+                            StatReferences.Load().maximumHealth),
                         encounter.FindHero(CombatSide.Enemy).Health, encounterDefinition.id);
             }
         }

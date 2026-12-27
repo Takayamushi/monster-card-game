@@ -36,7 +36,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/Data/DataDefinition.cs` | What every data asset shares |
 | `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every card shares, with its card stat set |
-| `Assets/Game/Scripts/Runtime/Data/CombatStatDefinitions.cs` | Names each stat of heroes, creatures and cards for code; its asset and the stats are in `Data/Stats` |
+| `Assets/Game/Scripts/Runtime/Data/StatReferences.cs` | Names each stat of heroes, creatures and cards for code; its asset and the stats are in `Data/Stats` |
 | `Assets/Game/Scripts/Runtime/Data/CombatStatSets.cs` | Which stats a hero, creature and card stat set has; fills and reads them |
 | `Assets/Game/Scripts/Runtime/Data/IStatSetOwner.cs` | An asset with stat sets saved inside it |
 | `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card, with the creature stat set |

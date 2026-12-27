@@ -75,16 +75,16 @@ namespace Game.Combat.Tests
         }
 
         public static void SetManaCost(CardDefinition card, int manaCost) =>
-            card.cardStatSet.SetStartingValue(CombatStatDefinitions.Load().manaCost, manaCost);
+            card.cardStatSet.SetStartingValue(StatReferences.Load().manaCost, manaCost);
 
         public static void SetAttackDamage(MonsterCard monsterCard, int attackDamage) =>
-            monsterCard.creatureStatSet.SetStartingValue(CombatStatDefinitions.Load().attackDamage, attackDamage);
+            monsterCard.creatureStatSet.SetStartingValue(StatReferences.Load().attackDamage, attackDamage);
 
         public static void SetMoveDistance(MonsterCard monsterCard, int moveDistance) =>
-            monsterCard.creatureStatSet.SetStartingValue(CombatStatDefinitions.Load().moveDistance, moveDistance);
+            monsterCard.creatureStatSet.SetStartingValue(StatReferences.Load().moveDistance, moveDistance);
 
         public static void SetAttackRange(MonsterCard monsterCard, int attackRange) =>
-            monsterCard.creatureStatSet.SetStartingValue(CombatStatDefinitions.Load().attackRange, attackRange);
+            monsterCard.creatureStatSet.SetStartingValue(StatReferences.Load().attackRange, attackRange);
 
         public static EncounterMonster At(MonsterCard monsterCard, int column, int row) =>
             new EncounterMonster { monster = monsterCard, square = Square(column, row) };

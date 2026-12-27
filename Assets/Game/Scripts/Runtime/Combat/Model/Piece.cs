@@ -24,7 +24,7 @@ namespace Game.Combat
             statCollection = new StatCollection(statSet);
         }
 
-        private protected static CombatStatDefinitions Definitions => CombatStatDefinitions.Load();
+        private protected static StatReferences StatReferences => StatReferences.Load();
 
         /// <summary>The order the piece was placed in, counted from 1. The lower number was placed first.</summary>
         public int PieceNumber { get; }
@@ -36,17 +36,17 @@ namespace Game.Combat
 
         public int Health
         {
-            get => ValueOf(Definitions.health);
-            internal set => SetBaseValue(Definitions.health, value);
+            get => ValueOf(StatReferences.health);
+            internal set => SetBaseValue(StatReferences.health, value);
         }
 
-        public int MaximumHealth => ValueOf(Definitions.maximumHealth);
-        public int AttackDamage => ValueOf(Definitions.attackDamage);
-        public int MoveDistance => ValueOf(Definitions.moveDistance);
-        public int AttackRange => ValueOf(Definitions.attackRange);
+        public int MaximumHealth => ValueOf(StatReferences.maximumHealth);
+        public int AttackDamage => ValueOf(StatReferences.attackDamage);
+        public int MoveDistance => ValueOf(StatReferences.moveDistance);
+        public int AttackRange => ValueOf(StatReferences.attackRange);
 
         /// <summary>How much less damage each hit does.</summary>
-        public int BlockedDamage => ValueOf(Definitions.blockedDamage);
+        public int BlockedDamage => ValueOf(StatReferences.blockedDamage);
 
         /// <summary>The equipment cards it holds, in the order they were played.</summary>
         public IReadOnlyList<CardInstance> Equipment => equipment.AsReadOnly();
@@ -89,11 +89,11 @@ namespace Game.Combat
         /// <summary>The stat an equipment effect adds to, or null when it changes none.</summary>
         private static StatDefinition StatRaisedBy(CardEffect cardEffect) => cardEffect switch
         {
-            HealthBonusEffect _ => Definitions.maximumHealth,
-            AttackBonusEffect _ => Definitions.attackDamage,
-            MoveBonusEffect _ => Definitions.moveDistance,
-            RangeBonusEffect _ => Definitions.attackRange,
-            BlockDamageEffect _ => Definitions.blockedDamage,
+            HealthBonusEffect _ => StatReferences.maximumHealth,
+            AttackBonusEffect _ => StatReferences.attackDamage,
+            MoveBonusEffect _ => StatReferences.moveDistance,
+            RangeBonusEffect _ => StatReferences.attackRange,
+            BlockDamageEffect _ => StatReferences.blockedDamage,
             _ => null
         };
     }

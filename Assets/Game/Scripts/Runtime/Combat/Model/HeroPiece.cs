@@ -12,23 +12,23 @@ namespace Game.Combat
         }
 
         /// <summary>What it can spend this turn. It refills each turn and what is left is lost.</summary>
-        public int Mana => ValueOf(Definitions.mana);
+        public int Mana => ValueOf(StatReferences.mana);
 
-        public int StartingMana => ValueOf(Definitions.startingMana);
-        public int ManaPerTurn => ValueOf(Definitions.manaPerTurn);
-        public int MaximumMana => ValueOf(Definitions.maximumMana);
+        public int StartingMana => ValueOf(StatReferences.startingMana);
+        public int ManaPerTurn => ValueOf(StatReferences.manaPerTurn);
+        public int MaximumMana => ValueOf(StatReferences.maximumMana);
 
         public bool CanPay(int manaCost) => manaCost <= Mana;
 
         /// <summary>Fills up for a turn, counted from 1, never above the maximum.</summary>
         internal void RefillMana(int turnNumber) =>
-            SetBaseValue(Definitions.mana, StartingMana + ManaPerTurn * (turnNumber - 1));
+            SetBaseValue(StatReferences.mana, StartingMana + ManaPerTurn * (turnNumber - 1));
 
         internal void SpendMana(int manaCost)
         {
             if (!CanPay(manaCost))
                 throw new InvalidOperationException($"{manaCost} mana cannot be paid with {Mana}.");
-            SetBaseValue(Definitions.mana, Mana - manaCost);
+            SetBaseValue(StatReferences.mana, Mana - manaCost);
         }
     }
 }

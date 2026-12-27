@@ -4,10 +4,10 @@ using UnityEngine;
 namespace Game.Data
 {
     /// <summary>Names each stat of heroes, creatures and cards for code.</summary>
-    [CreateAssetMenu(menuName = "Game/Combat stat definitions")]
-    public class CombatStatDefinitions : ScriptableObject
+    [CreateAssetMenu(menuName = "Game/Stat references")]
+    public class StatReferences : ScriptableObject
     {
-        public const string ResourceName = "CombatStatDefinitions";
+        public const string ResourceName = "StatReferences";
 
         [Header("Heroes and creatures")]
         public StatDefinition maximumHealth;
@@ -30,10 +30,10 @@ namespace Game.Data
         public StatDefinition manaCost;
         public StatDefinition rangeFromHero;
 
-        private static CombatStatDefinitions loadedDefinitions;
+        private static StatReferences loadedReferences;
 
-        public static CombatStatDefinitions Load() => loadedDefinitions != null
-            ? loadedDefinitions
-            : loadedDefinitions = Resources.Load<CombatStatDefinitions>(ResourceName);
+        public static StatReferences Load() => loadedReferences != null
+            ? loadedReferences
+            : loadedReferences = Resources.Load<StatReferences>(ResourceName);
     }
 }

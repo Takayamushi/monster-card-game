@@ -16,11 +16,11 @@ namespace Game.Data
         public int defeatsToEarnCard;
         public float balancePoints;
 
-        public int Health => CreatureValue(CombatStatDefinitions.Load().maximumHealth);
-        public int AttackDamage => CreatureValue(CombatStatDefinitions.Load().attackDamage);
-        public int MoveDistance => CreatureValue(CombatStatDefinitions.Load().moveDistance);
-        public int AttackRange => CreatureValue(CombatStatDefinitions.Load().attackRange);
-        public int Speed => CreatureValue(CombatStatDefinitions.Load().speed);
+        public int Health => CreatureValue(StatReferences.Load().maximumHealth);
+        public int AttackDamage => CreatureValue(StatReferences.Load().attackDamage);
+        public int MoveDistance => CreatureValue(StatReferences.Load().moveDistance);
+        public int AttackRange => CreatureValue(StatReferences.Load().attackRange);
+        public int Speed => CreatureValue(StatReferences.Load().speed);
 
         public override IEnumerable<StatSet> StatSets => base.StatSets.Append(creatureStatSet);
 

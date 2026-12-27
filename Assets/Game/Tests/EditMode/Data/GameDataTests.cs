@@ -90,11 +90,11 @@ namespace Game.Data.Tests
             var leader = database.encounters[1];
             Assert.AreEqual(AssetDatabase.GetAssetPath(hound), AssetDatabase.GetAssetPath(hound.creatureStatSet));
             Assert.AreEqual(AssetDatabase.GetAssetPath(leader), AssetDatabase.GetAssetPath(leader.enemyHeroStatSet));
-            Assert.AreEqual(10, leader.enemyHeroStatSet.StartingValueOf(CombatStatDefinitions.Load().health));
-            Assert.AreEqual(8, leader.enemyHeroStatSet.StartingValueOf(CombatStatDefinitions.Load().maximumMana));
+            Assert.AreEqual(10, leader.enemyHeroStatSet.StartingValueOf(StatReferences.Load().health));
+            Assert.AreEqual(8, leader.enemyHeroStatSet.StartingValueOf(StatReferences.Load().maximumMana));
             Assert.IsNull(database.encounters[0].enemyHeroStatSet);
             Assert.AreEqual(database.settings.heroHealth,
-                database.settings.playerHeroStatSet.StartingValueOf(CombatStatDefinitions.Load().maximumHealth));
+                database.settings.playerHeroStatSet.StartingValueOf(StatReferences.Load().maximumHealth));
         }
 
         [Test]

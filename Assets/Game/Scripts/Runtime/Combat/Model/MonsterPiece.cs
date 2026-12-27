@@ -22,7 +22,7 @@ namespace Game.Combat
         /// </summary>
         public CardInstance CardInPlay { get; }
 
-        public int Speed => ValueOf(Definitions.speed);
+        public int Speed => ValueOf(StatReferences.speed);
 
         /// <summary>The round it was placed in, 0 before the first. See <see cref="CanActInRound"/>.</summary>
         public int PlacedInRound { get; internal set; }

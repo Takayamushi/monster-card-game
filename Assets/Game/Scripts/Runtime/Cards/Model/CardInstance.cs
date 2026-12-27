@@ -19,10 +19,10 @@ namespace Game.Cards
         public int CardNumber { get; }
         public CardDefinition Card { get; }
 
-        public int ManaCost => (int)statCollection.GetCurrentValue(CombatStatDefinitions.Load().manaCost);
+        public int ManaCost => (int)statCollection.GetCurrentValue(StatReferences.Load().manaCost);
 
         /// <summary>How far from the hero it can be used. 0 for cards without such a range.</summary>
-        public int RangeFromHero => (int)statCollection.GetCurrentValue(CombatStatDefinitions.Load().rangeFromHero);
+        public int RangeFromHero => (int)statCollection.GetCurrentValue(StatReferences.Load().rangeFromHero);
 
         public override string ToString() => $"card {CardNumber}";
     }

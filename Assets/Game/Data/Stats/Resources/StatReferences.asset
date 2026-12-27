@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4bb8af39e61848278c1b5c0dacfa23dc, type: 3}
-  m_Name: CombatStatDefinitions
+  m_Name: StatReferences
   m_EditorClassIdentifier: 
   maximumHealth: {fileID: 11400000, guid: 417420528e684116b583e007c0b456f2, type: 2}
   health: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
