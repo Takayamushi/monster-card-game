@@ -89,10 +89,30 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/TurnOrder.cs` | The current round and turn, and which monster acts next |
 | `Assets/Game/Scripts/Runtime/Combat/Model/TurnStartedResult.cs` | A piece's turn began |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EndHeroTurnAction.cs` | Ends a hero's turn |
-| `Assets/Game/Scripts/Runtime/Combat/Model/TakeMonsterTurnAction.cs` | Lets the next monster act; monsters pass for now |
+| `Assets/Game/Scripts/Runtime/Combat/Model/TakeMonsterTurnAction.cs` | Lets the next monster act on its own behaviour |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PathFinder.cs` | Reachable squares and the shortest path |
+| `Assets/Game/Scripts/Runtime/Combat/Model/WalkMap.cs` | The squares found by walking outwards, with the path to each |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceMovement.cs` | Every walk, push and jump goes through here, so Watchful monsters notice them |
 | `Assets/Game/Scripts/Runtime/Combat/Model/MoveAction.cs` | A hero moves along the shortest path |
 | `Assets/Game/Scripts/Runtime/Combat/Model/AttackAction.cs` | A hero attacks an opponent in range |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterPlanner.cs` | Plans a monster's turn. The rules of new behaviours are added here |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterPlan.cs` | A walk, then an attack, a heal or nothing |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterActType.cs` | Attack, heal or nothing |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterGoal.cs` | Who a behaviour goes for and where it wants to stand |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterOutlook.cs` | The grid as one monster sees it: opponents, allies and where it can walk |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/TargetOrder.cs` | Ties between targets: less health, then placed first |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/BehaviourRules.cs` | Base of every behaviour's rules |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/HunterRules.cs` | Hunter |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/GuardianRules.cs` | Guardian |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/SniperRules.cs` | Sniper |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/StalkerRules.cs` | Stalker |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/SupporterRules.cs` | Supporter |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/ChosenTargetRules.cs` | Goes for the target an ability card chose |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterTurn.cs` | Plans a turn and carries it out |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterTurnPreview.cs` | What one monster will do next |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Monsters/MonsterTurnPreviews.cs` | Plays the coming monster turns on a copy; use `Encounter.PreviewMonsterTurns()` |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceAttackedResult.cs` | A piece attacked another |
+| `Assets/Game/Scripts/Runtime/Combat/Model/WatchfulHitResult.cs` | A Watchful monster hit a piece that moved next to it |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceMovedResult.cs` | A piece moved, with its path |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceDamagedResult.cs` | A piece lost health |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceDefeatedResult.cs` | A piece left the grid |
@@ -157,7 +177,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/CombatTestData.cs` | Settings, cards and fights made for the combat tests |
 | `Assets/Game/Tests/EditMode/Combat/CombatGridTests.cs` | Grid size, neighbours, distance, one piece per square |
 | `Assets/Game/Tests/EditMode/Combat/PieceTests.cs` | Stats match settings and cards |
-| `Assets/Game/Tests/EditMode/Combat/SheetEncounterTests.cs` | Every Encounter in the sheet sets up correctly |
+| `Assets/Game/Tests/EditMode/Combat/SheetEncounterTests.cs` | Every Encounter in the sheet sets up correctly and can be played |
 | `Assets/Game/Tests/EditMode/Combat/PlaceHeroTests.cs` | Where the hero may start |
 | `Assets/Game/Tests/EditMode/Combat/CopyAndReplayTests.cs` | Copies stay separate; replays match |
 | `Assets/Game/Tests/EditMode/Combat/TurnOrderTests.cs` | Turn order and what each turn allows |
@@ -169,6 +189,15 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/PlayMonsterTests.cs` | Placing monsters and the limit |
 | `Assets/Game/Tests/EditMode/Combat/PlayEquipmentTests.cs` | Bonuses, block damage and discard |
 | `Assets/Game/Tests/EditMode/Combat/PlayAbilityTests.cs` | Each ability effect and its refusals |
+| `Assets/Game/Tests/EditMode/Combat/MonsterPlanningTests.cs` | Rules all behaviours share: ties, ways around, chosen target, held |
+| `Assets/Game/Tests/EditMode/Combat/HunterTests.cs` | Hunter |
+| `Assets/Game/Tests/EditMode/Combat/GuardianTests.cs` | Guardian |
+| `Assets/Game/Tests/EditMode/Combat/SniperTests.cs` | Sniper |
+| `Assets/Game/Tests/EditMode/Combat/StalkerTests.cs` | Stalker |
+| `Assets/Game/Tests/EditMode/Combat/SupporterTests.cs` | Supporter |
+| `Assets/Game/Tests/EditMode/Combat/MonsterPreviewTests.cs` | The preview matches the real turns and changes nothing |
+| `Assets/Game/Tests/EditMode/Combat/BattleReadyTests.cs` | Acting on the turn it is placed |
+| `Assets/Game/Tests/EditMode/Combat/WatchfulTests.cs` | Hits on walks, pushes and jumps |
 | `Assets/Game/Tests/EditMode/Cards/CardTestData.cs` | Settings and cards made for the card tests |
 | `Assets/Game/Tests/EditMode/Cards/ManaPoolTests.cs` | Mana growth, refill and spending |
 | `Assets/Game/Tests/EditMode/Cards/CardPilesTests.cs` | Reshuffling and seeded order |
@@ -176,6 +205,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
+| `Assets/Tools/PRViewer/GitCheckout.cs` | Reads the checked-out branch, commit and GitHub repository from Git's files |
+| `Assets/Tools/PRViewer/PullRequest.cs` | A pull request from GitHub, and which one a branch shows |
+| `Assets/Tools/PRViewer/PullRequestToolbar.cs` | Editor toolbar button for the checked-out branch's pull request |
+| `Assets/Tools/PRViewer/Tests/PullRequestToolbarTests.cs` | Branch reading and pull request choice |
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |

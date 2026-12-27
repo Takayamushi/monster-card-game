@@ -26,7 +26,10 @@ namespace Game.Combat.Tests
 
             var actionReport = encounter.PerformAction(new AttackAction(PlayerHeroNumber(encounter), 1));
 
-            var damaged = (PieceDamagedResult)actionReport.CombatResults[0];
+            var attacked = (PieceAttackedResult)actionReport.CombatResults[0];
+            Assert.AreEqual((PlayerHeroNumber(encounter), 1),
+                (attacked.AttackerPieceNumber, attacked.TargetPieceNumber));
+            var damaged = (PieceDamagedResult)actionReport.CombatResults[1];
             Assert.AreEqual((1, 2, 3), (damaged.PieceNumber, damaged.Damage, damaged.HealthLeft));
         }
 
@@ -49,8 +52,8 @@ namespace Game.Combat.Tests
 
             var actionReport = encounter.PerformAction(new AttackAction(hero, 1));
 
-            Assert.IsInstanceOf<PieceDefeatedResult>(actionReport.CombatResults[1]);
-            Assert.AreEqual(0, ((PieceDamagedResult)actionReport.CombatResults[0]).HealthLeft);
+            Assert.IsInstanceOf<PieceDefeatedResult>(actionReport.CombatResults[2]);
+            Assert.AreEqual(0, ((PieceDamagedResult)actionReport.CombatResults[1]).HealthLeft);
             Assert.IsNull(encounter.FindPiece(1));
             Assert.IsTrue(encounter.PerformAction(new MoveAction(hero, Square(4, 2))).IsAllowed);
         }

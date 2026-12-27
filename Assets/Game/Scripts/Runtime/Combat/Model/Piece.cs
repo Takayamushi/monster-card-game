@@ -53,6 +53,7 @@ namespace Game.Combat
         /// <summary>The equipment cards it holds, in the order they were played.</summary>
         public IReadOnlyList<CardInstance> Equipment => equipment.AsReadOnly();
 
+        public int LostHealth => MaximumHealth - Health;
         public bool IsDefeated => Health <= 0;
 
         internal void Equip(CardInstance equipmentCard)

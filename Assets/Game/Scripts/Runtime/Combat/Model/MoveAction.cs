@@ -35,9 +35,8 @@ namespace Game.Combat
         {
             var piece = encounter.FindPiece(PieceNumber);
             var path = PathFinder.ShortestPath(encounter.Grid, piece, Destination);
-            encounter.Grid.Move(piece, Destination);
             encounter.TurnOrder.HasMoved = true;
-            combatResults.Add(new PieceMovedResult(PieceNumber, path));
+            PieceMovement.Walk(encounter, piece, path, combatResults);
         }
     }
 }

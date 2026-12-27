@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Game.Data;
 
@@ -13,12 +12,7 @@ namespace Game.Combat
                 : ActionRefusal.None;
 
         internal override void Apply(Encounter encounter, AbilityTargets targets, CardEffectEntry entry,
-            List<CombatResult> combatResults)
-        {
-            var target = targets.TargetPiece;
-            var healthRestored = Math.Max(0, Math.Min(entry.effectAmount, target.MaximumHealth - target.Health));
-            target.Health += healthRestored;
-            combatResults.Add(new PieceHealedResult(target.PieceNumber, healthRestored, target.Health));
-        }
+            List<CombatResult> combatResults) =>
+            encounter.HealPiece(targets.TargetPiece, entry.effectAmount, combatResults);
     }
 }

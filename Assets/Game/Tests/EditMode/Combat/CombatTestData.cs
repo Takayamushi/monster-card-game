@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Game.Cards;
 using Game.Data;
@@ -43,6 +44,33 @@ namespace Game.Combat.Tests
             monsterCard.attackDamage = attackDamage;
             monsterCard.moveDistance = 3;
             monsterCard.attackRange = 1;
+            return monsterCard;
+        }
+
+        /// <summary>A monster card that acts on its own. The cards from <see cref="Monster"/> pass their turn.</summary>
+        public static MonsterCard Behaving(MonsterBehaviour monsterBehaviour, int health = 5, int speed = 3,
+            int attackDamage = 3, int moveDistance = 3, int attackRange = 1)
+        {
+            var monsterCard = Monster(health, speed, attackDamage);
+            monsterCard.behaviour = ScriptableObject.CreateInstance<BehaviourDefinition>();
+            monsterCard.behaviour.monsterBehaviour = monsterBehaviour;
+            monsterCard.moveDistance = moveDistance;
+            monsterCard.attackRange = attackRange;
+            return monsterCard;
+        }
+
+        /// <summary>The same card, with a keyword.</summary>
+        public static MonsterCard With(MonsterKeyword monsterKeyword, MonsterCard monsterCard)
+        {
+            monsterCard.keyword = ScriptableObject.CreateInstance<KeywordDefinition>();
+            monsterCard.keyword.monsterKeyword = monsterKeyword;
+            return monsterCard;
+        }
+
+        public static MonsterCard Healer(int healAmount, int attackRange = 1)
+        {
+            var monsterCard = Behaving(MonsterBehaviour.Supporter, attackRange: attackRange);
+            monsterCard.cardEffects = new[] { Effect<HealAllyEffect>(healAmount) };
             return monsterCard;
         }
 
@@ -130,13 +158,31 @@ namespace Game.Combat.Tests
                 : encounter.PerformAction(new TakeMonsterTurnAction());
         }
 
+        /// <summary>Ends turns until this monster has had its next one, and tells what happened on it.</summary>
+        public static ActionReport PlayMonsterTurn(Encounter encounter, int pieceNumber)
+        {
+            for (var turn = 0; turn < 20 && encounter.TurnOrder.ActivePieceNumber != pieceNumber; turn++)
+                EndTurn(encounter);
+            return EndTurn(encounter);
+        }
+
+        /// <summary>What a monster would do if it acted now.</summary>
+        internal static MonsterPlan PlanOf(Encounter encounter, int pieceNumber) =>
+            MonsterPlanner.Plan(encounter, (MonsterPiece)encounter.FindPiece(pieceNumber));
+
+        /// <summary>Where a plan ends, what the monster does there and to whom.</summary>
+        internal static (Vector2Int, MonsterActType, int) Summary(MonsterPlan monsterPlan) =>
+            (monsterPlan.Path[monsterPlan.Path.Count - 1], monsterPlan.MonsterActType, monsterPlan.TargetPieceNumber);
+
         /// <summary>What a report says happened, as text, so that two reports can be compared.</summary>
-        public static string Describe(ActionReport actionReport) => string.Join("; ",
-            actionReport.CombatResults.Select(combatResult => combatResult.GetType().Name + " " + string.Join(",",
+        public static string Describe(ActionReport actionReport) => Describe(actionReport.CombatResults);
+
+        public static string Describe(IEnumerable<CombatResult> combatResults) => string.Join("; ",
+            combatResults.Select(combatResult => combatResult.GetType().Name + " " + string.Join(",",
                 combatResult.GetType().GetProperties().OrderBy(property => property.Name).Select(property =>
                 {
                     var value = property.GetValue(combatResult);
-                    return value is System.Collections.Generic.IEnumerable<Vector2Int> squares
+                    return value is IEnumerable<Vector2Int> squares
                         ? string.Join(" ", squares)
                         : value.ToString();
                 }))));

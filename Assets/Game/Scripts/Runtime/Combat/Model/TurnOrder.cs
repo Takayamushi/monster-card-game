@@ -38,7 +38,7 @@ namespace Game.Combat
         internal TurnOrder Copy() => new TurnOrder(this);
 
         /// <summary>Whether a monster has the turn now, or still gets one this round.</summary>
-        internal bool CanStillActThisRound(MonsterPiece monsterPiece) => monsterPiece.PlacedInRound < Round
+        internal bool CanStillActThisRound(MonsterPiece monsterPiece) => monsterPiece.CanActInRound(Round)
             && (monsterPiece.PieceNumber == ActivePieceNumber
                 || !monstersThatHadATurn.Contains(monsterPiece.PieceNumber));
 
@@ -101,14 +101,15 @@ namespace Game.Combat
 
         /// <summary>
         /// The fastest monster of a side that has not had a turn this round. On equal speed, the one placed first.
-        /// A monster waits for the round after it is placed.
+        /// A monster waits for the round after it is placed, unless it is Battle-Ready.
         /// </summary>
         private MonsterPiece NextMonster(Encounter encounter, CombatSide side)
         {
             MonsterPiece nextMonster = null;
             foreach (var piece in encounter.Pieces)
             {
-                if (piece is MonsterPiece monsterPiece && monsterPiece.Side == side && monsterPiece.PlacedInRound < Round
+                if (piece is MonsterPiece monsterPiece && monsterPiece.Side == side
+                    && monsterPiece.CanActInRound(Round)
                     && !monstersThatHadATurn.Contains(monsterPiece.PieceNumber)
                     && (nextMonster == null || monsterPiece.Speed > nextMonster.Speed))
                     nextMonster = monsterPiece;

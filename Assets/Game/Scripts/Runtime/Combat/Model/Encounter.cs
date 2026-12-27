@@ -129,6 +129,12 @@ namespace Game.Combat
             return targetPieceNumbers;
         }
 
+        /// <summary>
+        /// What each monster of the hero whose turn it is will do when that turn ends now, in the order they act.
+        /// Changes nothing, and never tells what the other side will do.
+        /// </summary>
+        public IReadOnlyList<MonsterTurnPreview> PreviewMonsterTurns() => MonsterTurnPreviews.Create(this);
+
         /// <summary>Why an action is not allowed now, or None. Changes nothing.</summary>
         public ActionRefusal CheckAction(CombatAction combatAction) =>
             IsOver ? ActionRefusal.EncounterOver : combatAction.Check(this);
@@ -182,6 +188,20 @@ namespace Game.Combat
             combatResults.Add(new PieceDamagedResult(target.PieceNumber, damageTaken, target.Health));
             if (target.IsDefeated)
                 DefeatPiece(target, combatResults);
+        }
+
+        internal void AttackPiece(Piece attacker, Piece target, List<CombatResult> combatResults)
+        {
+            combatResults.Add(new PieceAttackedResult(attacker.PieceNumber, target.PieceNumber));
+            DamagePiece(target, attacker.AttackDamage, combatResults);
+        }
+
+        /// <summary>Gives a piece health back, never above its maximum.</summary>
+        internal void HealPiece(Piece target, int healAmount, List<CombatResult> combatResults)
+        {
+            var healthRestored = Math.Max(0, Math.Min(healAmount, target.LostHealth));
+            target.Health += healthRestored;
+            combatResults.Add(new PieceHealedResult(target.PieceNumber, healthRestored, target.Health));
         }
 
         internal void DiscardCard(CombatSide side, CardInstance card, List<CombatResult> combatResults)
