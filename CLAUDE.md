@@ -205,6 +205,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
+| `Assets/Tools/PRViewer/GitCheckout.cs` | Reads the checked-out branch, commit and GitHub repository from Git's files |
+| `Assets/Tools/PRViewer/PullRequest.cs` | A pull request from GitHub, and which one a branch shows |
+| `Assets/Tools/PRViewer/PullRequestToolbar.cs` | Editor toolbar button for the checked-out branch's pull request |
+| `Assets/Tools/PRViewer/Tests/PullRequestToolbarTests.cs` | Branch reading and pull request choice |
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
