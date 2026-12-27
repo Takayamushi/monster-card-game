@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="DemoButton.uss" />
+    <ui:Button name="demo-button" class="demo-button">
+        <ui:VisualElement class="demo-button__face" picking-mode="Ignore">
+            <combat:DemoButtonIcon class="demo-button__icon" picking-mode="Ignore" />
+            <ui:Label text="Play demo fight" class="demo-button__text demo-button__text--play" picking-mode="Ignore" />
+            <ui:Label text="Stop" class="demo-button__text demo-button__text--stop" picking-mode="Ignore" />
+            <ui:Label text="Play again" class="demo-button__text demo-button__text--play-again" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:Button>
+</ui:UXML>

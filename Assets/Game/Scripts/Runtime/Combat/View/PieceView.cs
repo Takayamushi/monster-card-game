@@ -5,6 +5,9 @@ namespace Game.Combat.View
     /// <summary>One piece on the board.</summary>
     public class PieceView : MonoBehaviour
     {
+        private const string BaseColorProperty = "_BaseColor";
+        private const float GreyBrightness = 0.75f;
+
         public int PieceNumber { get; private set; }
         public CombatSide Side { get; private set; }
         public Vector2Int Square { get; private set; }
@@ -32,6 +35,27 @@ namespace Game.Combat.View
             pieceView.Side = piece.Side;
             pieceView.Square = piece.Square;
             return pieceView;
+        }
+
+        /// <summary>Puts the piece somewhere in the world, for playback. It can be between squares.</summary>
+        internal void MoveTo(Vector3 position) => transform.position = position;
+
+        internal void StandOn(Vector2Int square, Vector3 position)
+        {
+            Square = square;
+            MoveTo(position);
+        }
+
+        /// <summary>Takes the colour out of the piece, for a defeat. The shared materials stay as they are.</summary>
+        internal void TurnGrey()
+        {
+            var propertyBlock = new MaterialPropertyBlock();
+            foreach (var meshRenderer in GetComponentsInChildren<MeshRenderer>())
+            {
+                var grey = meshRenderer.sharedMaterial.color.grayscale * GreyBrightness;
+                propertyBlock.SetColor(BaseColorProperty, new Color(grey, grey, grey));
+                meshRenderer.SetPropertyBlock(propertyBlock);
+            }
         }
     }
 }

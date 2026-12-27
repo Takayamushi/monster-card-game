@@ -8,6 +8,25 @@
     --font-bold: url("Fonts/Inter-Bold.ttf");
     --font-size-health: 24px;
 
+    --color-panel: #22263C;
+    --color-damage: #B8323F;
+    --color-heal: #5BC489;
+    --color-text-on-light: #17192B;
+
+    --font-size-amount: 36px;
+    --font-size-defeated: 28px;
+    --font-size-effect-word: 24px;
+    --font-size-button: 24px;
+
+    --burst-size: 100px;
+    --heal-size: 76px;
+    --effect-word-height: 46px;
+    --button-width: 280px;
+    --button-height: 72px;
+    --button-margin: 26px;
+    --radius-small: 8px;
+    --radius-button: 12px;
+
     --badge-height: 38px;
     --badge-width-minimum: 56px;
     --badge-padding: 14px;
