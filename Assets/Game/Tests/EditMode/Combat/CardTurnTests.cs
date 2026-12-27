@@ -83,7 +83,7 @@ namespace Game.Combat.Tests
         public void ADeckThatBreaksTheRulesIsNotAccepted()
         {
             var monsterCard = Monster();
-            var cards = new CardDefinition[] { monsterCard, monsterCard };
+            var cards = new CardDefinition[] { monsterCard, monsterCard, Monster() };
 
             Assert.Throws<System.ArgumentException>(() =>
                 new Encounter(Wild(At(Monster(), 7, 7)), Settings(), new DeckList(cards, cards)));
@@ -100,7 +100,7 @@ namespace Game.Combat.Tests
             copy.PerformAction(new PlayEquipmentAction(hero, InHand(copy, equipmentCard), hero));
 
             var player = encounter.CardsOf(CombatSide.Player);
-            Assert.AreEqual((2, 1, 0), (player.ManaPool.Mana, player.Piles.Hand.Count,
+            Assert.AreEqual((2, 3, 0), (player.ManaPool.Mana, player.Piles.Hand.Count,
                 encounter.FindPiece(hero).Equipment.Count));
         }
 

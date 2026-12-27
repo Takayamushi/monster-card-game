@@ -27,7 +27,18 @@ namespace Game.Cards.Tests
         }
 
         [Test]
-        public void TheStartingHandIsThreeCardsFromTheDeckOrAllOfASmallerDeck()
+        public void ADeckHoldsAtLeastAFullStartingHand()
+        {
+            var cards = Enumerable.Range(0, 3).Select(_ => Card<MonsterCard>()).ToArray();
+
+            Assert.AreEqual(DeckProblem.TooFewCards,
+                DeckRules.Check(new DeckList(cards.Take(2), cards.Take(2)), Settings()));
+            Assert.AreEqual(DeckProblem.TooFewCards, DeckRules.Check(DeckList.Empty, Settings()));
+            Assert.AreEqual(DeckProblem.None, DeckRules.Check(new DeckList(cards, cards), Settings()));
+        }
+
+        [Test]
+        public void TheStartingHandIsThreeCardsFromTheDeck()
         {
             var cards = Enumerable.Range(0, 4).Select(_ => Card<MonsterCard>()).ToArray();
 
@@ -35,14 +46,15 @@ namespace Game.Cards.Tests
                 DeckRules.Check(new DeckList(cards, cards.Take(2)), Settings()));
             Assert.AreEqual(DeckProblem.StartingHandNotInDeck, DeckRules.Check(
                 new DeckList(cards, new[] { cards[0], cards[1], Card<MonsterCard>() }), Settings()));
-            Assert.AreEqual(DeckProblem.None,
-                DeckRules.Check(new DeckList(cards.Take(2), cards.Take(2)), Settings()));
         }
 
         private static DeckProblem Check(CardDefinition card, int copies)
         {
-            var cards = Enumerable.Repeat(card, copies).ToArray();
-            return DeckRules.Check(new DeckList(cards, cards), Settings());
+            // Other cards fill the deck up to a full starting hand.
+            var cards = Enumerable.Repeat(card, copies)
+                .Concat(Enumerable.Range(0, 3 - System.Math.Min(copies, 2)).Select(_ => Card<MonsterCard>()))
+                .ToArray();
+            return DeckRules.Check(new DeckList(cards, cards.Take(3)), Settings());
         }
     }
 }

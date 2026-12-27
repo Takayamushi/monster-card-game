@@ -22,12 +22,13 @@ namespace Game.Combat.View
             badge = layer.Q<BadgeShape>();
             healthLabel = layer.Q<Label>("health");
             badge.EnableInClassList(EnemyClass, pieceView.Side == CombatSide.Enemy);
-            healthLabel.text = health.ToString();
+            SetHealth(health);
             root.Add(layer);
         }
 
         public PieceView PieceView { get; }
         public string HealthText => healthLabel.text;
+        public bool IsShown => layer.parent != null;
         public bool IsPointed => badge.EndPointWidth > 0f;
         public float OutlineWidth => badge.OutlineWidth;
         public string FontName => healthLabel.resolvedStyle.unityFontDefinition.font?.name;
@@ -38,6 +39,8 @@ namespace Game.Combat.View
             badge.style.left = Length.Percent(panelShare.x * 100f);
             badge.style.top = Length.Percent(panelShare.y * 100f);
         }
+
+        internal void SetHealth(int health) => healthLabel.text = health.ToString();
 
         internal void BringToFront() => layer.BringToFront();
 

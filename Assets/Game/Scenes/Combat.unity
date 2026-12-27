@@ -282,6 +282,7 @@ GameObject:
   - component: {fileID: 1850632204}
   - component: {fileID: 1850632203}
   - component: {fileID: 1850632202}
+  - component: {fileID: 1850632206}
   m_Layer: 0
   m_Name: Combat
   m_TagString: Untagged
@@ -320,6 +321,7 @@ MonoBehaviour:
   boardCamera: {fileID: 586939815}
   uiDocument: {fileID: 1850632204}
   badgeTemplate: {fileID: 9197481963319205126, guid: 46ff9cd6416d762459a2e8f5d499c3d7, type: 3}
+  effectLabelTemplate: {fileID: 9197481963319205126, guid: a8ea80ffb5e110644839745d7166de98, type: 3}
 --- !u!114 &1850632204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334,7 +336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: dc0cf5e58176c3b4195e030475ae5fa0, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: ea720e3dd3cc4012a8155ed747f0d700, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -358,6 +360,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1850632206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850632201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca9a338db0ef6184a835fa8b5e16444e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Combat.Controller::Game.Combat.Controller.CombatDemoController
+  combatSceneController: {fileID: 1850632202}
+  demoButtonTemplate: {fileID: 9197481963319205126, guid: f298733ffff9f0a41b130d8ff0a4dbe4, type: 3}
 --- !u!1 &1959898287
 GameObject:
   m_ObjectHideFlags: 0

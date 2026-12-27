@@ -21,7 +21,11 @@ namespace Game.Combat.Editor
         private const string MaterialPath = "Assets/Game/Art/Materials/PlainShape.mat";
         private const string PanelSettingsPath = "Assets/Game/UI/Combat/CombatPanelSettings.asset";
         private const string ThemePath = "Assets/Game/UI/Combat/CombatTheme.tss";
+        private const string ScreenPath = "Assets/Game/UI/Combat/CombatScreen.uxml";
         private const string BadgePath = "Assets/Game/UI/Combat/PieceBadge.uxml";
+
+        private const string EffectLabelPath = "Assets/Game/UI/Combat/EffectLabel.uxml";
+        private const string DemoButtonPath = "Assets/Game/UI/Combat/DemoButton.uxml";
 
         [MenuItem("Game/Build combat scene")]
         public static void Build()
@@ -52,11 +56,15 @@ namespace Game.Combat.Editor
             var combatObject = new GameObject("Combat");
             var uiDocument = combatObject.AddComponent<UIDocument>();
             uiDocument.panelSettings = panelSettings;
+            uiDocument.visualTreeAsset = Load<VisualTreeAsset>(ScreenPath);
             var combatView = combatObject.AddComponent<CombatView>();
             combatView.Connect(boardViewSettings, boardCamera, uiDocument,
-                Load<VisualTreeAsset>(BadgePath));
+                Load<VisualTreeAsset>(BadgePath), Load<VisualTreeAsset>(EffectLabelPath));
             var firstLineUp = GameDatabase.Load().encounters.OrderBy(encounter => encounter.id).Last();
-            combatObject.AddComponent<CombatSceneController>().Connect(firstLineUp, combatView);
+            var combatSceneController = combatObject.AddComponent<CombatSceneController>();
+            combatSceneController.Connect(firstLineUp, combatView);
+            combatObject.AddComponent<CombatDemoController>()
+                .Connect(combatSceneController, Load<VisualTreeAsset>(DemoButtonPath));
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

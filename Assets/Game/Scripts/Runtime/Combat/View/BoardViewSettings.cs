@@ -25,6 +25,10 @@ namespace Game.Combat.View
         [Range(0f, 1f), Tooltip("Where the middle of the board appears, from the bottom of the screen to the top")]
         public float boardHeightOnScreen = 0.588f;
 
+        [Header("Playback")]
+        [Range(0.25f, 4f), Tooltip("How fast moves, attacks and defeats play. 1 is normal speed")]
+        public float playbackSpeed = 1f;
+
         [Header("Board")]
         [Tooltip("The lit material every plain shape is a coloured copy of")]
         public Material shapeMaterial;

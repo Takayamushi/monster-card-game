@@ -1,3 +1,4 @@
+using Game.Cards;
 using Game.Combat.View;
 using Game.Data;
 using UnityEngine;
@@ -18,6 +19,9 @@ namespace Game.Combat.Controller
         public Encounter Encounter { get; private set; }
         public CombatView CombatView => combatView;
 
+        /// <summary>The line-up on the board now.</summary>
+        public EncounterDefinition ShownLineUp { get; private set; }
+
         /// <summary>Set by the scene builder.</summary>
         public void Connect(EncounterDefinition firstLineUp, CombatView view)
         {
@@ -25,13 +29,14 @@ namespace Game.Combat.Controller
             combatView = view;
         }
 
-        public void StartLineUp(EncounterDefinition encounterDefinition)
+        public void StartLineUp(EncounterDefinition encounterDefinition, DeckList playerDeck = null)
         {
-            var encounter = new Encounter(encounterDefinition, GameDatabase.Load().settings);
+            var encounter = new Encounter(encounterDefinition, GameDatabase.Load().settings, playerDeck);
             var actionReport = encounter.PerformAction(new PlaceHeroAction(heroSquare));
             if (!actionReport.IsAllowed)
                 Debug.LogError($"The hero cannot start on {heroSquare}: {actionReport.ActionRefusal}.", this);
             Encounter = encounter;
+            ShownLineUp = encounterDefinition;
             combatView.Show(encounter);
         }
 

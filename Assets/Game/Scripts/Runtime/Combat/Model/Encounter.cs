@@ -278,6 +278,8 @@ namespace Game.Combat
 
         private static void CheckDeck(DeckList deckList, GameSettings settings, string parameterName)
         {
+            if (deckList == DeckList.Empty)
+                return;
             var deckProblem = DeckRules.Check(deckList, settings);
             if (deckProblem != DeckProblem.None)
                 throw new ArgumentException($"The deck is not allowed: {deckProblem}.", parameterName);
