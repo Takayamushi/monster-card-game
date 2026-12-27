@@ -25,7 +25,7 @@ namespace PRViewer
             Repository = repository;
         }
 
-        /// <summary>Returns false if the folder is not a Git checkout.</summary>
+        /// <summary>Returns false if the folder is not in a Git checkout.</summary>
         public static bool TryRead(string folder, out GitCheckout checkout)
         {
             checkout = default;
@@ -70,17 +70,23 @@ namespace PRViewer
 
         public override int GetHashCode() => (Branch, Commit, Repository).GetHashCode();
 
+        /// <summary>Looks in the folder and the ones above it, as a project can be in a subfolder of its repository.</summary>
         private static string FindGitFolder(string folder)
         {
-            string path = Path.Combine(folder, ".git");
-            if (Directory.Exists(path))
-                return path;
-            if (!File.Exists(path))
-                return null;
+            for (string current = folder; !string.IsNullOrEmpty(current); current = Path.GetDirectoryName(current))
+            {
+                string path = Path.Combine(current, ".git");
+                if (Directory.Exists(path))
+                    return path;
+                if (!File.Exists(path))
+                    continue;
 
-            // In a worktree, .git is a file that names the real folder.
-            string target = File.ReadAllText(path).Trim().Substring("gitdir:".Length).Trim();
-            return Path.Combine(folder, target);
+                // In a worktree, .git is a file that names the real folder.
+                string target = File.ReadAllText(path).Trim().Substring("gitdir:".Length).Trim();
+                return Path.Combine(current, target);
+            }
+
+            return null;
         }
 
         // Worktrees share the config of the main checkout.
