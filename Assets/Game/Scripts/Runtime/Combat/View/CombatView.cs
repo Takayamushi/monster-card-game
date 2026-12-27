@@ -45,7 +45,7 @@ namespace Game.Combat.View
             var width = encounter.Grid.Width;
             var height = encounter.Grid.Height;
             BoardView.Build(shown.transform, width, height, boardViewSettings, plainShapeBuilder);
-            boardCamera.Frame(width, height);
+            boardCamera.Apply();
 
             foreach (var piece in encounter.Pieces)
             {

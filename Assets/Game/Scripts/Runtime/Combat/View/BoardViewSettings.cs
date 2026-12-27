@@ -19,10 +19,11 @@ namespace Game.Combat.View
         [Range(5f, 80f), Tooltip("Vertical field of view, in degrees")]
         public float cameraFieldOfView = 30f;
 
-        [Header("Screen kept free around the board, as a share of the screen")]
-        [Range(0f, 0.4f)] public float marginAbove = 0.12f;
-        [Range(0f, 0.4f)] public float marginBelow = 0.2f;
-        [Range(0f, 0.4f)] public float marginAtEachSide = 0.05f;
+        [Range(10f, 120f), Tooltip("How far the camera is from the middle of the board, in metres")]
+        public float cameraDistance = 46f;
+
+        [Range(0f, 1f), Tooltip("Where the middle of the board appears, from the bottom of the screen to the top")]
+        public float boardHeightOnScreen = 0.588f;
 
         [Header("Board")]
         [Tooltip("The lit material every plain shape is a coloured copy of")]

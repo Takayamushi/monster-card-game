@@ -38,7 +38,7 @@ namespace Game.Combat.Editor
             var boardCamera = cameraObject.AddComponent<BoardCamera>();
             boardCamera.BoardViewSettings = boardViewSettings;
             // So that the Game view looks right before the scene is played.
-            boardCamera.Frame(7, 7);
+            boardCamera.Apply();
 
             var lightObject = new GameObject("Light", typeof(Light));
             var light = lightObject.GetComponent<Light>();

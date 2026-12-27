@@ -8,8 +8,6 @@ namespace Game.Combat.View
     {
         [SerializeField] private BoardViewSettings boardViewSettings;
 
-        private Vector3[] boardCorners;
-
         public BoardViewSettings BoardViewSettings
         {
             get => boardViewSettings;
@@ -18,25 +16,18 @@ namespace Game.Combat.View
 
         public Camera Camera => GetComponent<Camera>();
 
-        /// <summary>Points the camera at a board of this many squares.</summary>
-        public void Frame(int gridWidth, int gridHeight)
-        {
-            boardCorners = BoardLayout.Corners(gridWidth, gridHeight);
-            Apply();
-        }
-
+        /// <summary>Points the camera at the board.</summary>
         public void Apply()
         {
-            if (boardCorners == null || boardViewSettings == null)
+            if (boardViewSettings == null)
                 return;
 
             var viewCamera = Camera;
             viewCamera.fieldOfView = boardViewSettings.cameraFieldOfView;
             viewCamera.clearFlags = CameraClearFlags.SolidColor;
             viewCamera.backgroundColor = boardViewSettings.backgroundColor;
-            transform.SetPositionAndRotation(
-                BoardCameraFit.Position(boardCorners, boardViewSettings, viewCamera.aspect),
-                BoardCameraFit.Rotation(boardViewSettings));
+            transform.SetPositionAndRotation(BoardCameraOrbit.Position(boardViewSettings),
+                BoardCameraOrbit.Rotation(boardViewSettings));
         }
 
         private void LateUpdate() => Apply();

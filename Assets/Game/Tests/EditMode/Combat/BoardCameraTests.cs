@@ -1,11 +1,10 @@
-using System.Linq;
 using Game.Combat.View;
 using NUnit.Framework;
 using UnityEngine;
 
 namespace Game.Combat.Tests
 {
-    /// <summary>The camera keeps the board inside the margins and follows the view settings.</summary>
+    /// <summary>The camera follows the view settings, and its starting values show the whole board.</summary>
     public class BoardCameraTests
     {
         private const float Tolerance = 0.001f;
@@ -32,28 +31,46 @@ namespace Game.Combat.Tests
         [TestCase(16f / 10f)]
         [TestCase(21f / 9f)]
         [TestCase(4f / 3f)]
-        public void WholeBoardStaysInsideTheMargins(float aspectRatio)
+        public void StartingValuesShowTheWholeBoardAboveTheHand(float aspectRatio)
         {
             boardCamera.Camera.aspect = aspectRatio;
-            boardCamera.Frame(7, 7);
+            boardCamera.Apply();
 
-            var seen = BoardLayout.Corners(7, 7).Select(boardCamera.Camera.WorldToViewportPoint).ToArray();
-            var left = seen.Min(point => point.x);
-            var right = seen.Max(point => point.x);
-            var bottom = seen.Min(point => point.y);
-            var top = seen.Max(point => point.y);
-            var side = boardViewSettings.marginAtEachSide;
+            foreach (var corner in BoardLayout.Corners(7, 7))
+            {
+                var seen = boardCamera.Camera.WorldToViewportPoint(corner);
+                Assert.That(seen.x, Is.InRange(0.05f, 0.95f));
+                Assert.That(seen.y, Is.InRange(0.2f - Tolerance, 0.88f + Tolerance));
+            }
+        }
 
-            Assert.That(left, Is.GreaterThanOrEqualTo(side - Tolerance));
-            Assert.That(right, Is.LessThanOrEqualTo(1f - side + Tolerance));
-            Assert.That(bottom, Is.GreaterThanOrEqualTo(boardViewSettings.marginBelow - Tolerance));
-            Assert.That(top, Is.LessThanOrEqualTo(1f - boardViewSettings.marginAbove + Tolerance));
+        [TestCase(35f, 0f)]
+        [TestCase(55f, 30f)]
+        [TestCase(80f, -45f)]
+        public void AnglesTurnTheCameraWithoutMovingItCloser(float pitch, float yaw)
+        {
+            boardCamera.Apply();
+            var distanceBefore = boardCamera.transform.position.magnitude;
+            var middleBefore = boardCamera.Camera.WorldToViewportPoint(Vector3.zero);
 
-            // As large as it can be: it touches the margins one way or the other.
-            var fillsAcross = right - left >= 1f - side * 2f - Tolerance;
-            var fillsUpAndDown = top - bottom
-                >= 1f - boardViewSettings.marginAbove - boardViewSettings.marginBelow - Tolerance;
-            Assert.That(fillsAcross || fillsUpAndDown);
+            boardViewSettings.cameraPitch = pitch;
+            boardViewSettings.cameraYaw = yaw;
+            boardCamera.Apply();
+            var middle = boardCamera.Camera.WorldToViewportPoint(Vector3.zero);
+
+            Assert.That(boardCamera.transform.position.magnitude, Is.EqualTo(distanceBefore).Within(Tolerance));
+            Assert.That(middle.x, Is.EqualTo(middleBefore.x).Within(Tolerance));
+            Assert.That(middle.y, Is.EqualTo(middleBefore.y).Within(Tolerance));
+        }
+
+        [Test]
+        public void DistanceSetsHowFarTheCameraIs()
+        {
+            boardViewSettings.cameraDistance = 30f;
+            boardCamera.Apply();
+
+            var alongTheView = Vector3.Dot(-boardCamera.transform.position, boardCamera.transform.forward);
+            Assert.That(alongTheView, Is.EqualTo(30f).Within(Tolerance));
         }
 
         [Test]
@@ -62,7 +79,7 @@ namespace Game.Combat.Tests
             boardViewSettings.cameraPitch = 48f;
             boardViewSettings.cameraYaw = 20f;
             boardViewSettings.cameraFieldOfView = 35f;
-            boardCamera.Frame(7, 7);
+            boardCamera.Apply();
 
             Assert.That(boardCamera.transform.eulerAngles.x, Is.EqualTo(48f).Within(Tolerance));
             Assert.That(boardCamera.transform.eulerAngles.y, Is.EqualTo(340f).Within(Tolerance));
@@ -72,7 +89,7 @@ namespace Game.Combat.Tests
         [Test]
         public void TheCameraIsTurnedTowardsTheLastColumn()
         {
-            boardCamera.Frame(7, 7);
+            boardCamera.Apply();
             var viewCamera = boardCamera.Camera;
             Vector3 Seen(int column, int row) => viewCamera.WorldToViewportPoint(
                 BoardLayout.SquareCentre(new Vector2Int(column, row), 7, 7));
