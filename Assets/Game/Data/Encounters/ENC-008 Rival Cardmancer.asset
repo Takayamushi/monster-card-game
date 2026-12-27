@@ -16,10 +16,8 @@ MonoBehaviour:
   displayName: Rival Cardmancer
   encounterType: 1
   playerMonsterLimit: 3
-  monsters:
-  - monster: {fileID: 11400000, guid: f5e2ede5f92baf44596bac0d58639c4d, type: 2}
-    square: {x: 4, y: 6}
-  - monster: {fileID: 11400000, guid: 3f44e411b54129a4fa920fa487b1563b, type: 2}
-    square: {x: 6, y: 7}
+  monsters: []
   enemyHeroHealth: 20
   enemyHeroSquare: {x: 4, y: 7}
+  enemyDeck: {fileID: 11400000, guid: ef6f96fbbb66096479e9b686fdb64217, type: 2}
+  enemyAiTemplate: {fileID: 11400000, guid: 390e41762df0f5b4299c7b4195cddc2f, type: 2}
