@@ -84,6 +84,19 @@ namespace Game.Combat.PlayTests
         }
 
         [Test]
+        public void TheRuntimeMultiplierScalesTheSettingsSpeed()
+        {
+            var combatView = combatSceneController.CombatView;
+            boardViewSettings.playbackSpeed = 1f;
+            Assert.That(combatView.ActualPlaybackSpeed, Is.EqualTo(1f));
+
+            combatView.RuntimeSpeedMultiplier = 3f;
+
+            Assert.That(combatView.ActualPlaybackSpeed, Is.EqualTo(3f));
+            Assert.That(boardViewSettings.playbackSpeed, Is.EqualTo(1f));
+        }
+
+        [Test]
         public void TheDemoShowsMovesAttacksAndDefeats()
         {
             var demoFight = new DemoFight();

@@ -64,7 +64,7 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 | Defeated piece | "DEFEATED" 28 px on `#1A1D2E`; the piece turns grey and sinks |
 | Keyword trigger | The keyword 24 px in a badge shape with the side's border |
 | Buttons | 280 by 72 px, `#22263C`, border `#B0C4E0`, text 24 px bold, `#FDF4DC` focus ring |
-| Playback | One event at a time; speed is in the view settings |
+| Playback | One event at a time; speed is the view settings value times a runtime multiplier (default 1) |
 | Board edge labels | None. No letters or numbers around the board |
 | Font | Inter for everything that is read. Grenze Gotisch 600 for titles only |
 | Badge text | Health 24 px bold, name and maximum 20 px |

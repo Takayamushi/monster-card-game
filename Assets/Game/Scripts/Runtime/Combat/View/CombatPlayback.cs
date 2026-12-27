@@ -216,7 +216,7 @@ namespace Game.Combat.View
         /// <summary>Calls back every frame with how far along it is, from 0 to 1, and always ends on 1.</summary>
         private IEnumerator Tween(float seconds, Action<float> apply)
         {
-            var duration = seconds / combatView.PlaybackSpeed;
+            var duration = seconds / combatView.ActualPlaybackSpeed;
             for (var elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
             {
                 apply(elapsed / duration);

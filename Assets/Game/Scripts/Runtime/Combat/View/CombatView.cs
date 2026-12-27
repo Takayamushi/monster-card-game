@@ -16,6 +16,9 @@ namespace Game.Combat.View
         [SerializeField] private VisualTreeAsset badgeTemplate;
         [SerializeField] private VisualTreeAsset effectLabelTemplate;
 
+        [Tooltip("Multiplies the playback speed in the view settings. Changes made while playing are not kept.")]
+        [SerializeField, Range(0.25f, 4f)] private float runtimeSpeedMultiplier = 1f;
+
         private readonly List<PieceView> pieceViews = new List<PieceView>();
         private readonly List<PieceBadgeView> pieceBadgeViews = new List<PieceBadgeView>();
         private readonly List<EffectLabelView> effectLabelViews = new List<EffectLabelView>();
@@ -29,7 +32,15 @@ namespace Game.Combat.View
         public BoardCamera BoardCamera => boardCamera;
         public UIDocument UiDocument => uiDocument;
 
-        internal float PlaybackSpeed => boardViewSettings.playbackSpeed;
+        /// <summary>Multiplies the playback speed in the view settings for this run only.</summary>
+        public float RuntimeSpeedMultiplier
+        {
+            get => runtimeSpeedMultiplier;
+            set => runtimeSpeedMultiplier = Mathf.Clamp(value, 0.25f, 4f);
+        }
+
+        /// <summary>The speed the playback runs at.</summary>
+        public float ActualPlaybackSpeed => boardViewSettings.playbackSpeed * runtimeSpeedMultiplier;
 
         private Vector2Int gridSize;
 
