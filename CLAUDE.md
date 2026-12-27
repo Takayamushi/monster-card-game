@@ -12,13 +12,12 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/<Feature>/` | Game code |
 | `Assets/Game/Scripts/Editor/<Feature>/` | Editor-only tools |
-| `Assets/Game/Data/` | Scriptable Objects built from the balancing sheet. Never edit by hand |
+| `Assets/Game/Data/` | Scriptable Objects with modifiable data. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings` are edited in Unity |
 | `Assets/Game/Data/Source/` | The downloaded balancing sheet they are built from |
 | `Assets/Game/Scenes/` | Game scenes |
-| `Assets/Game/Settings/` | Settings for how things look, edited in Unity |
 | `Assets/Game/UI/<Feature>/` | UI Toolkit layouts, style sheets, fonts and panel settings |
 | `Assets/Game/Prefabs/` | Prefabs |
-| `Assets/Game/Art/Models/`, `Assets/Game/Art/Textures/` | 3D models, textures and images |
+| `Assets/Game/Art/Models/`, `Assets/Game/Art/Textures/`, `Assets/Game/Art/Materials/` | 3D models, textures, images and materials |
 | `Assets/Game/Audio/` | Music and sound effects |
 | `Assets/Game/Tests/EditMode/<Feature>/` | Tests that need no running scene |
 | `Assets/Game/Tests/PlayMode/<Feature>/` | Tests that need the game running |

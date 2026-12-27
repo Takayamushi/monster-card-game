@@ -17,8 +17,8 @@ namespace Game.Combat.Editor
     public static class CombatSceneBuilder
     {
         public const string ScenePath = "Assets/Game/Scenes/Combat.unity";
-        public const string SettingsPath = "Assets/Game/Settings/BoardViewSettings.asset";
-        private const string MaterialPath = "Assets/Game/Settings/PlainShape.mat";
+        public const string SettingsPath = "Assets/Game/Data/BoardViewSettings.asset";
+        private const string MaterialPath = "Assets/Game/Art/Materials/PlainShape.mat";
         private const string PanelSettingsPath = "Assets/Game/UI/Combat/CombatPanelSettings.asset";
         private const string ThemePath = "Assets/Game/UI/Combat/CombatTheme.tss";
         private const string BadgePath = "Assets/Game/UI/Combat/PieceBadge.uxml";
@@ -71,6 +71,7 @@ namespace Game.Combat.Editor
                 return boardViewSettings;
 
             Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath));
+            Directory.CreateDirectory(Path.GetDirectoryName(MaterialPath));
             var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
             material.SetFloat("_Smoothness", 0.1f);
             AssetDatabase.CreateAsset(material, MaterialPath);
