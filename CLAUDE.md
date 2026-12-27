@@ -288,6 +288,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Stats/Model/StatModifier.cs` | One change to a stat, with its source |
 | `Assets/SharedEngine/Stats/Model/StatModifierOperation.cs` | Add, percentage or override |
 | `Assets/SharedEngine/Stats/Model/StatChange.cs` | What a change notice says |
+| `Assets/SharedEngine/Stats/Editor/StatSetEntryDrawer.cs` | Titles each stat set entry in the Inspector with its stat's name |
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatTestData.cs` | Made-up stats for the tests |
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatOrderTests.cs` | The order of add, percentage, override, rounding and limits |
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatRemovalTests.cs` | Removing a source |
