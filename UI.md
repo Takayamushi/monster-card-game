@@ -8,6 +8,8 @@ Read this before any UI work. It covers game screens, in-game interface and edit
 2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it.
 3. **Build.** A change to layout or flow goes back to step 1. A change to looks only goes back to step 2.
 
+Every pass and its approval is recorded in the [UI and UX tracker](https://claude.ai/artifact/E5DBsggLzBL1vSJoPQastk). Update it when a pass is shown, approved or replaced.
+
 ## Technology
 
 - UI Toolkit for all in-game UI and editor windows (agreed). No uGUI and no IMGUI.
