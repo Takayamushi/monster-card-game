@@ -1,0 +1,225 @@
+using System.IO;
+using System.Linq;
+using Game.Data.Editor;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace Game.Data.Tests
+{
+    public class GameDataTests
+    {
+        private const string Folder = "Assets/GameDataTestOutput";
+        private string sheetPath;
+
+        [SetUp]
+        public void SetUp()
+        {
+            sheetPath = Path.Combine(Path.GetTempPath(), "monster-card-game-test.xlsx");
+            AssetDatabase.DeleteAsset(Folder);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            AssetDatabase.DeleteAsset(Folder);
+            File.Delete(sheetPath);
+        }
+
+        [Test]
+        public void EachEntryBecomesAnAssetWithItsValuesAndLinks()
+        {
+            Build(new SampleSheet());
+
+            var database = Database();
+            var hound = database.monsters.Single();
+            Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.health, hound.balancePoints));
+            Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.monsterBehaviour);
+            Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.monsterKeyword);
+            var blade = database.equipment.Single().cardEffects.Single();
+            Assert.IsInstanceOf<AttackBonusEffect>(blade.effect);
+            Assert.AreEqual(1, blade.effectAmount);
+            var snare = database.abilities.Single().cardEffects.Single();
+            Assert.IsInstanceOf<HoldEffect>(snare.effect);
+            Assert.AreEqual(1, snare.durationInTurns);
+            Assert.IsInstanceOf<HealAllyEffect>(hound.cardEffects.Single().effect);
+            var placed = database.encounters.Single().monsters.Single();
+            Assert.AreSame(hound, placed.monster);
+            Assert.AreEqual(new Vector2Int(4, 6), placed.square);
+            Assert.AreEqual(7, database.settings.gridWidth);
+        }
+
+        [Test]
+        public void CardsBuildTheirTextFromTheirEffects()
+        {
+            Build(new SampleSheet());
+
+            var database = Database();
+            Assert.AreEqual("+1 attack", database.equipment.Single().BuildDescription());
+            Assert.AreEqual("Holds for 1 turn within 3 squares", database.abilities.Single().BuildDescription());
+        }
+
+        [Test]
+        public void TwoCardsShareOneEffectAssetWithTheirOwnAmounts()
+        {
+            var sheet = new SampleSheet();
+            sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, 1, "EQP-002" });
+            sheet.Tabs["Card effects"].Add(new object[] { "Axe", "Attack bonus", 2, null });
+            Build(sheet);
+
+            var equipment = Database().equipment;
+            Assert.AreSame(equipment[0].cardEffects[0].effect, equipment[1].cardEffects[0].effect);
+            Assert.AreEqual((1, 2), (equipment[0].cardEffects[0].effectAmount, equipment[1].cardEffects[0].effectAmount));
+        }
+
+        [Test]
+        public void ACardListsItsEffectsInSheetOrder()
+        {
+            var sheet = new SampleSheet();
+            sheet.Tabs["Effects"].Add(new object[] { "Damage", "Deals {amount} damage", "EFF-001" });
+            sheet.Tabs["Card effects"].Add(new object[] { "Snare", "Damage", 2, null });
+            Build(sheet);
+
+            var effects = Database().abilities.Single().cardEffects;
+            CollectionAssert.AreEqual(new[] { "EFF-006", "EFF-001" }, effects.Select(entry => entry.effect.id));
+        }
+
+        [Test]
+        public void BuildingAgainUpdatesTheSameAsset()
+        {
+            var sheet = new SampleSheet();
+            Build(sheet);
+            var path = AssetDatabase.GetAssetPath(Database().monsters.Single());
+            var guid = AssetDatabase.AssetPathToGUID(path);
+
+            sheet.Set("Monsters", "Health", 9);
+            sheet.Set("Monsters", "Name", "Old Hound");
+            sheet.Tabs["Monster checks"][2][0] = "Old Hound";
+            sheet.Set("Encounters", "Monster 1", "Old Hound");
+            sheet.Set("Card effects", "Card", "Old Hound", 3);
+            Build(sheet);
+
+            var hound = Database().monsters.Single();
+            Assert.AreEqual(9, hound.health);
+            Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(hound)));
+        }
+
+        [Test]
+        public void BuildingAnUnchangedSheetChangesNothing()
+        {
+            var sheet = new SampleSheet();
+            Build(sheet);
+
+            Assert.IsEmpty(Build(sheet));
+        }
+
+        [Test]
+        public void ARemovedRowRemovesItsAsset()
+        {
+            var sheet = new SampleSheet();
+            Build(sheet);
+            var path = AssetDatabase.GetAssetPath(Database().equipment.Single());
+
+            sheet.Tabs["Equipment"].RemoveAt(1);
+            sheet.Tabs["Card effects"].RemoveAt(1);
+            Build(sheet);
+
+            Assert.IsEmpty(Database().equipment);
+            Assert.IsNull(AssetDatabase.LoadAssetAtPath<EquipmentCard>(path));
+        }
+
+        [TestCase("Monsters", "Health", "lots", "must be a number")]
+        [TestCase("Monsters", "Health", null, "is empty")]
+        [TestCase("Monsters", "Health", 0, "at least")]
+        [TestCase("Monsters", "Behaviour", "Dancer", "unknown behaviour")]
+        [TestCase("Monsters", "Keyword", "Flying", "unknown keyword")]
+        [TestCase("Monsters", "ID", null, "'ID' is empty")]
+        [TestCase("Card effects", "Effect", "Explode", "unknown effect")]
+        [TestCase("Card effects", "Card", "Spoon", "unknown card")]
+        [TestCase("Card effects", "Card", "Snare", "cannot have the effect")]
+        [TestCase("Card effects", "Card", "Snare", "has no effect on the Card effects tab")]
+        [TestCase("Card effects", "Amount", null, "'Amount' is empty")]
+        [TestCase("Card effects", "Amount", 0, "cannot be 0")]
+        [TestCase("Card effects", "Turns", 2, "takes no turns")]
+        [TestCase("Effects", "Description", "Holds for {amount}", "cannot use {amount}")]
+        [TestCase("Effects", "ID", "EFF-099", "no code yet")]
+        [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
+        [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
+        [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
+        [TestCase("Encounters", "Type", "Leader", "needs an enemy hero")]
+        public void ABadEntryIsReportedAndNothingChanges(string tab, string column, object value, string expected)
+        {
+            var sheet = new SampleSheet();
+            Build(sheet);
+            sheet.Set("Monsters", "Attack", 9);
+            sheet.Set(tab, column, value);
+
+            var error = Assert.Throws<SheetException>(() => Build(sheet));
+
+            Assert.That(error.Problems, Has.Some.Contains(expected));
+            Assert.AreEqual(3, Database().monsters.Single().attackDamage);
+        }
+
+        [Test]
+        public void AMissingTabColumnAndSettingAreReported()
+        {
+            var sheet = new SampleSheet();
+            sheet.Tabs.Remove("Keywords");
+            sheet.Tabs["Equipment"][0][1] = "Price";
+            sheet.Tabs["Settings"].RemoveAt(sheet.Tabs["Settings"].Count - 1);
+
+            var error = Assert.Throws<SheetException>(() => Build(sheet));
+
+            var text = string.Join("\n", error.Problems);
+            StringAssert.Contains("'Keywords' is missing", text);
+            StringAssert.Contains("missing column(s) Cost", text);
+            StringAssert.Contains("SET-033 is missing", text);
+        }
+
+        [Test]
+        public void CommittedAssetsMatchTheSheet()
+        {
+            var database = GameDatabase.Load();
+            Assert.IsNotNull(database, "Run Game > Rebuild game data");
+
+            var sheet = SheetParser.Parse(GameDataImport.SheetPath);
+
+            CollectionAssert.AreEqual(sheet.Effects.Select(entry => entry.Id), database.effects.Select(effect => effect.id));
+            CollectionAssert.AreEqual(sheet.Monsters.Select(entry => entry.Id), database.monsters.Select(card => card.id));
+            CollectionAssert.AreEqual(sheet.Equipment.Select(entry => entry.Id), database.equipment.Select(card => card.id));
+            CollectionAssert.AreEqual(sheet.Abilities.Select(entry => entry.Id), database.abilities.Select(card => card.id));
+            CollectionAssert.AreEqual(sheet.Encounters.Select(entry => entry.Id), database.encounters.Select(e => e.id));
+            Assert.AreEqual(sheet.Settings["SET-001"], database.settings.heroHealth);
+
+            // A rebuild into a scratch folder gives the same values as the committed assets.
+            GameDataBuilder.Build(GameDataImport.SheetPath, Folder);
+            var rebuilt = Database();
+            CollectionAssert.AreEqual(rebuilt.monsters.Select(Values), database.monsters.Select(Values));
+            CollectionAssert.AreEqual(rebuilt.equipment.Select(Values), database.equipment.Select(Values));
+            CollectionAssert.AreEqual(rebuilt.abilities.Select(Values), database.abilities.Select(Values));
+            CollectionAssert.AreEqual(rebuilt.monsters.Select(EffectIds), database.monsters.Select(EffectIds));
+            CollectionAssert.AreEqual(rebuilt.equipment.Select(EffectIds), database.equipment.Select(EffectIds));
+            CollectionAssert.AreEqual(rebuilt.abilities.Select(EffectIds), database.abilities.Select(EffectIds));
+            Assert.AreEqual(EditorJsonUtility.ToJson(rebuilt.settings), EditorJsonUtility.ToJson(database.settings));
+        }
+
+        private static string EffectIds(CardDefinition card) =>
+            string.Join(",", card.cardEffects.Select(entry => entry.effect.id));
+
+        /// <summary>An asset's values without the links, which differ between two folders.</summary>
+        private static string Values(CardDefinition card)
+        {
+            var json = EditorJsonUtility.ToJson(card);
+            return System.Text.RegularExpressions.Regex.Replace(json, "\"(behaviour|keyword|effect|m_Script)\":\\{[^}]*\\}", "");
+        }
+
+        private System.Collections.Generic.List<string> Build(SampleSheet sheet)
+        {
+            sheet.Write(sheetPath);
+            return GameDataBuilder.Build(sheetPath, Folder);
+        }
+
+        private static GameDatabase Database() =>
+            AssetDatabase.LoadAssetAtPath<GameDatabase>($"{Folder}/Resources/{GameDatabase.ResourceName}.asset");
+    }
+}
