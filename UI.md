@@ -54,7 +54,7 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 | --- | --- |
 | UI system | UI Toolkit |
 | Sides | Round base is yours, spiked base is the enemy's |
-| Camera | 55° pitch, 30° yaw (adjustable in Unity) |
+| Camera | 40° pitch, 15° yaw, distance 40 (adjustable in Unity) |
 | Combat screen layout | Turn strip on top, board in the middle, hand along the bottom, as in the T-20.1 mock-up |
 | Health badge | Under each piece, shows current health. Round is yours, pointed is the enemy's |
 | Hover or selection | Adds name and maximum health, outlines the square, fades other badges |
