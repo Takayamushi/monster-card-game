@@ -5,7 +5,7 @@ Read this before any UI work. It covers game screens, in-game interface and edit
 ## How UI work is approved
 
 1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how mouse, gamepad and touch each do every action. Takayamushi approves it.
-2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it.
+2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it. It always starts in a new thread once the UX pass is approved.
 3. **Build.** A change to layout or flow goes back to step 1. A change to looks only goes back to step 2.
 
 Every pass and its approval is recorded in the [UI and UX tracker](https://claude.ai/artifact/E5DBsggLzBL1vSJoPQastk). Update it when a pass is shown, approved or replaced.
@@ -60,15 +60,42 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 | Hover or selection | Adds name and maximum health, outlines the square, fades other badges |
 | Defeated piece | Loses its badge |
 | Board edge labels | None. No letters or numbers around the board |
-| Font | Inter |
+| Font | Inter for everything that is read. Grenze Gotisch 600 for titles only |
 | Badge text | Health 24 px bold, name and maximum 20 px |
 | Badge colours | Background `#1A1D2E`, main text `#FDF4DC`, secondary text `#C7CADF` |
 | Badge borders | Yours `#B0C4E0` round, enemy `#EE8A93` pointed |
 | Selected square | `#FDF4DC` outline; other badges fade to 35% |
 
+### Deck builder and cards
+
+The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
+
+| Parameter | Value |
+| --- | --- |
+| Title sizes | 44 px screen title, 34 px panel title |
+| Text sizes | Card name 19 px bold, preview name 26 px, buttons 18 px, Save 24 px. Nothing under 18 px |
+| Background | `#17192B` to `#242037` |
+| Panel | `#22263C` |
+| Card and button | `#2C3150` |
+| Main text and main action | `#FDF4DC` |
+| Second text | `#C7CADF` |
+| Your side | `#B0C4E0` |
+| Mana cost | `#35549E` circle |
+| Monster | Circle, band `#5A3F73`, edge `#B79AD6` |
+| Equipment | Square, band `#3D5575`, edge `#94B4DC` |
+| Ability | Triangle, band `#255E5C`, edge `#7CC6BD` |
+| Card art | The type's shape, until there is art |
+| Main action button | Filled `#FDF4DC` with dark text |
+| Other button | `#2C3150` with a `#B0C4E0` border |
+| Unavailable | Dashed border |
+| Focus or selection | `#FDF4DC` outline |
+| Chosen card | Filled `#B0C4E0` with dark text |
+| No more copies | Dashed edge and dimmed art |
+| Amber | Not used on this screen |
+
 ## Not agreed yet
 
-Only the badge values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later visual passes.
+The values below are what the approved T-20.1 mock-up showed. They are a starting point for later visual passes.
 
 | Role | Value in the mock-up |
 | --- | --- |
