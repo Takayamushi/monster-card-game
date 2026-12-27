@@ -10,8 +10,6 @@ namespace Game.Data
         public int moveDistance;
         public int attackRange;
         public int speed;
-        public int healAmount;
-        public string effectDescription;
         public int defeatsToEarnCard;
         public float balancePoints;
     }

@@ -15,11 +15,11 @@ MonoBehaviour:
   id: ABL-002
   displayName: Mend
   manaCost: 1
+  cardEffects:
+  - effect: {fileID: 11400000, guid: 29d13b819c64be84cb0904e21e00df95, type: 2}
+    effectAmount: 3
+    durationInTurns: 0
   copiesPerDeck: 2
-  effect: 1
-  effectDescription: Restores 3 health to the hero or a monster within 3 squares
   abilityCategory: Healing
   allowedTarget: Hero or own monster
-  effectAmount: 3
   rangeFromHero: 3
-  durationInTurns: 0

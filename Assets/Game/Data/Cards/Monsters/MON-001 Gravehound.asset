@@ -15,6 +15,7 @@ MonoBehaviour:
   id: MON-001
   displayName: Gravehound
   manaCost: 3
+  cardEffects: []
   behaviour: {fileID: 11400000, guid: 8137acc629078e8428279fa40c150982, type: 2}
   keyword: {fileID: 11400000, guid: 937035902ae78724198f2444b2b84a99, type: 2}
   health: 5
@@ -22,7 +23,5 @@ MonoBehaviour:
   moveDistance: 3
   attackRange: 1
   speed: 4
-  healAmount: 0
-  effectDescription: 
   defeatsToEarnCard: 3
   balancePoints: 18

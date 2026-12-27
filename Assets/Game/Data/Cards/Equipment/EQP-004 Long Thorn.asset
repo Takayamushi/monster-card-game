@@ -15,10 +15,8 @@ MonoBehaviour:
   id: EQP-004
   displayName: Long Thorn
   manaCost: 2
+  cardEffects:
+  - effect: {fileID: 11400000, guid: 6b7bb4b58438b284bbac3163cb4a747e, type: 2}
+    effectAmount: 1
+    durationInTurns: 0
   copiesPerDeck: 2
-  effectDescription: +1 range
-  healthBonus: 0
-  attackBonus: 0
-  moveBonus: 0
-  rangeBonus: 1
-  damageBlockedPerHit: 0

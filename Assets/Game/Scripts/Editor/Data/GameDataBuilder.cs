@@ -35,6 +35,7 @@ namespace Game.Data.Editor
         {
             var behaviours = BuildAll("Behaviours", data.Behaviours);
             var keywords = BuildAll("Keywords", data.Keywords);
+            var effects = BuildAll("Effects", data.Effects);
             var monsters = BuildAll("Cards/Monsters", data.Monsters);
             var equipment = BuildAll("Cards/Equipment", data.Equipment);
             var abilities = BuildAll("Cards/Abilities", data.Abilities);
@@ -54,6 +55,7 @@ namespace Game.Data.Editor
             {
                 database.behaviours = behaviours;
                 database.keywords = keywords;
+                database.effects = effects;
                 database.monsters = monsters;
                 database.equipment = equipment;
                 database.abilities = abilities;
@@ -70,8 +72,8 @@ namespace Game.Data.Editor
             CreateFolder(path);
 
             var existing = new Dictionary<string, T>();
-            var wanted = new HashSet<string>(entries.Select(entry => entry.Id));
-            foreach (var guid in AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { path }))
+            var wanted = entries.GroupBy(entry => entry.Id).ToDictionary(group => group.Key, group => group.First().AssetType);
+            foreach (var guid in AssetDatabase.FindAssets("t:ScriptableObject", new[] { path }))
             {
                 var assetPath = AssetDatabase.GUIDToAssetPath(guid);
                 var asset = AssetDatabase.LoadAssetAtPath<T>(assetPath);
@@ -80,7 +82,7 @@ namespace Game.Data.Editor
                     continue;
                 }
 
-                if (wanted.Contains(asset.id) && !existing.ContainsKey(asset.id))
+                if (wanted.TryGetValue(asset.id, out var type) && asset.GetType() == type && !existing.ContainsKey(asset.id))
                 {
                     existing.Add(asset.id, asset);
                 }
@@ -104,7 +106,7 @@ namespace Game.Data.Editor
 
                 if (!existing.TryGetValue(entry.Id, out var asset))
                 {
-                    asset = Create<T>($"{path}/{fileName}.asset", Apply);
+                    asset = Create<T>($"{path}/{fileName}.asset", entry.AssetType, Apply);
                     changes.Add($"added {entry.Id} {entry.Name}");
                 }
                 else
@@ -143,7 +145,7 @@ namespace Game.Data.Editor
             if (asset == null)
             {
                 CreateFolder(Path.GetDirectoryName(path).Replace('\\', '/'));
-                asset = Create(path, apply);
+                asset = Create(path, typeof(T), apply);
                 changes.Add($"added {label}");
             }
             else
@@ -155,9 +157,9 @@ namespace Game.Data.Editor
         }
 
         // The values are set before the file is written, so a new asset is never on disk without them.
-        private static T Create<T>(string path, System.Action<T> apply) where T : ScriptableObject
+        private static T Create<T>(string path, System.Type type, System.Action<T> apply) where T : ScriptableObject
         {
-            var asset = ScriptableObject.CreateInstance<T>();
+            var asset = (T)ScriptableObject.CreateInstance(type);
             apply(asset);
             AssetDatabase.CreateAsset(asset, path);
             return asset;

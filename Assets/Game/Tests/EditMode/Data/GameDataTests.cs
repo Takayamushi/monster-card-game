@@ -36,12 +36,52 @@ namespace Game.Data.Tests
             Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.health, hound.balancePoints));
             Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.monsterBehaviour);
             Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.monsterKeyword);
-            Assert.AreEqual(1, database.equipment.Single().attackBonus);
-            Assert.AreEqual(AbilityEffect.Hold, database.abilities.Single().effect);
+            var blade = database.equipment.Single().cardEffects.Single();
+            Assert.IsInstanceOf<AttackBonusEffect>(blade.effect);
+            Assert.AreEqual(1, blade.effectAmount);
+            var snare = database.abilities.Single().cardEffects.Single();
+            Assert.IsInstanceOf<HoldEffect>(snare.effect);
+            Assert.AreEqual(1, snare.durationInTurns);
+            Assert.IsInstanceOf<HealAllyEffect>(hound.cardEffects.Single().effect);
             var placed = database.encounters.Single().monsters.Single();
             Assert.AreSame(hound, placed.monster);
             Assert.AreEqual(new Vector2Int(4, 6), placed.square);
             Assert.AreEqual(7, database.settings.gridWidth);
+        }
+
+        [Test]
+        public void CardsBuildTheirTextFromTheirEffects()
+        {
+            Build(new SampleSheet());
+
+            var database = Database();
+            Assert.AreEqual("+1 attack", database.equipment.Single().BuildDescription());
+            Assert.AreEqual("Holds for 1 turn within 3 squares", database.abilities.Single().BuildDescription());
+        }
+
+        [Test]
+        public void TwoCardsShareOneEffectAssetWithTheirOwnAmounts()
+        {
+            var sheet = new SampleSheet();
+            sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, 1, "EQP-002" });
+            sheet.Tabs["Card effects"].Add(new object[] { "Axe", "Attack bonus", 2, null });
+            Build(sheet);
+
+            var equipment = Database().equipment;
+            Assert.AreSame(equipment[0].cardEffects[0].effect, equipment[1].cardEffects[0].effect);
+            Assert.AreEqual((1, 2), (equipment[0].cardEffects[0].effectAmount, equipment[1].cardEffects[0].effectAmount));
+        }
+
+        [Test]
+        public void ACardListsItsEffectsInSheetOrder()
+        {
+            var sheet = new SampleSheet();
+            sheet.Tabs["Effects"].Add(new object[] { "Damage", "Deals {amount} damage", "EFF-001" });
+            sheet.Tabs["Card effects"].Add(new object[] { "Snare", "Damage", 2, null });
+            Build(sheet);
+
+            var effects = Database().abilities.Single().cardEffects;
+            CollectionAssert.AreEqual(new[] { "EFF-006", "EFF-001" }, effects.Select(entry => entry.effect.id));
         }
 
         [Test]
@@ -56,6 +96,7 @@ namespace Game.Data.Tests
             sheet.Set("Monsters", "Name", "Old Hound");
             sheet.Tabs["Monster checks"][2][0] = "Old Hound";
             sheet.Set("Encounters", "Monster 1", "Old Hound");
+            sheet.Set("Card effects", "Card", "Old Hound", 3);
             Build(sheet);
 
             var hound = Database().monsters.Single();
@@ -80,6 +121,7 @@ namespace Game.Data.Tests
             var path = AssetDatabase.GetAssetPath(Database().equipment.Single());
 
             sheet.Tabs["Equipment"].RemoveAt(1);
+            sheet.Tabs["Card effects"].RemoveAt(1);
             Build(sheet);
 
             Assert.IsEmpty(Database().equipment);
@@ -92,7 +134,15 @@ namespace Game.Data.Tests
         [TestCase("Monsters", "Behaviour", "Dancer", "unknown behaviour")]
         [TestCase("Monsters", "Keyword", "Flying", "unknown keyword")]
         [TestCase("Monsters", "ID", null, "'ID' is empty")]
-        [TestCase("Abilities", "Effect code", "Explode", "unknown effect code")]
+        [TestCase("Card effects", "Effect", "Explode", "unknown effect")]
+        [TestCase("Card effects", "Card", "Spoon", "unknown card")]
+        [TestCase("Card effects", "Card", "Snare", "cannot have the effect")]
+        [TestCase("Card effects", "Card", "Snare", "has no effect on the Card effects tab")]
+        [TestCase("Card effects", "Amount", null, "'Amount' is empty")]
+        [TestCase("Card effects", "Amount", 0, "cannot be 0")]
+        [TestCase("Card effects", "Turns", 2, "takes no turns")]
+        [TestCase("Effects", "Description", "Holds for {amount}", "cannot use {amount}")]
+        [TestCase("Effects", "ID", "EFF-099", "no code yet")]
         [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
         [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
         [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
@@ -134,6 +184,7 @@ namespace Game.Data.Tests
 
             var sheet = SheetParser.Parse(GameDataImport.SheetPath);
 
+            CollectionAssert.AreEqual(sheet.Effects.Select(entry => entry.Id), database.effects.Select(effect => effect.id));
             CollectionAssert.AreEqual(sheet.Monsters.Select(entry => entry.Id), database.monsters.Select(card => card.id));
             CollectionAssert.AreEqual(sheet.Equipment.Select(entry => entry.Id), database.equipment.Select(card => card.id));
             CollectionAssert.AreEqual(sheet.Abilities.Select(entry => entry.Id), database.abilities.Select(card => card.id));
@@ -146,14 +197,20 @@ namespace Game.Data.Tests
             CollectionAssert.AreEqual(rebuilt.monsters.Select(Values), database.monsters.Select(Values));
             CollectionAssert.AreEqual(rebuilt.equipment.Select(Values), database.equipment.Select(Values));
             CollectionAssert.AreEqual(rebuilt.abilities.Select(Values), database.abilities.Select(Values));
+            CollectionAssert.AreEqual(rebuilt.monsters.Select(EffectIds), database.monsters.Select(EffectIds));
+            CollectionAssert.AreEqual(rebuilt.equipment.Select(EffectIds), database.equipment.Select(EffectIds));
+            CollectionAssert.AreEqual(rebuilt.abilities.Select(EffectIds), database.abilities.Select(EffectIds));
             Assert.AreEqual(EditorJsonUtility.ToJson(rebuilt.settings), EditorJsonUtility.ToJson(database.settings));
         }
+
+        private static string EffectIds(CardDefinition card) =>
+            string.Join(",", card.cardEffects.Select(entry => entry.effect.id));
 
         /// <summary>An asset's values without the links, which differ between two folders.</summary>
         private static string Values(CardDefinition card)
         {
             var json = EditorJsonUtility.ToJson(card);
-            return System.Text.RegularExpressions.Regex.Replace(json, "\"(behaviour|keyword|m_Script)\":\\{[^}]*\\}", "");
+            return System.Text.RegularExpressions.Regex.Replace(json, "\"(behaviour|keyword|effect|m_Script)\":\\{[^}]*\\}", "");
         }
 
         private System.Collections.Generic.List<string> Build(SampleSheet sheet)

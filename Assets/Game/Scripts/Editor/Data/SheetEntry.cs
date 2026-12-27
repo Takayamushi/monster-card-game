@@ -7,6 +7,10 @@ namespace Game.Data.Editor
     {
         public string Id;
         public string Name;
+
+        /// <summary>The class of the asset, which may be a subclass of T.</summary>
+        public Type AssetType = typeof(T);
+
         public Action<T, AssetLinks> Apply;
     }
 }

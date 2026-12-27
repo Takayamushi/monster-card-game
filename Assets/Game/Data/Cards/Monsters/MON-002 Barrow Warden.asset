@@ -15,6 +15,7 @@ MonoBehaviour:
   id: MON-002
   displayName: Barrow Warden
   manaCost: 2
+  cardEffects: []
   behaviour: {fileID: 11400000, guid: 678defc7a63d1384ba145f5d3ed28db5, type: 2}
   keyword: {fileID: 11400000, guid: 7f61deb3ba7824949a480d18fb90fd11, type: 2}
   health: 7
@@ -22,7 +23,5 @@ MonoBehaviour:
   moveDistance: 2
   attackRange: 1
   speed: 1
-  healAmount: 0
-  effectDescription: 
   defeatsToEarnCard: 2
   balancePoints: 15.5

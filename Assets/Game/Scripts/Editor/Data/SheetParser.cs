@@ -14,6 +14,9 @@ namespace Game.Data.Editor
         private readonly Dictionary<string, SortedDictionary<int, Dictionary<string, string>>> tabs;
         private readonly List<string> problems = new();
 
+        // Every card of the three card tabs, by name, so the Card effects tab can point at any of them.
+        private readonly Dictionary<string, CardInSheet> cards = new();
+
         private SheetParser(Dictionary<string, SortedDictionary<int, Dictionary<string, string>>> tabs)
         {
             this.tabs = tabs;
@@ -26,9 +29,11 @@ namespace Game.Data.Editor
             var data = new SheetData();
             var behaviours = ParseBehaviours(data);
             var keywords = ParseKeywords(data);
+            var effects = ParseEffects(data);
             var monsters = ParseMonsters(data, behaviours, keywords);
             ParseEquipment(data);
             ParseAbilities(data);
+            ParseCardEffects(effects);
             ParseSettings(data);
             ParseEncounters(data, monsters);
 
@@ -84,6 +89,47 @@ namespace Game.Data.Editor
             return ByName(rows);
         }
 
+        private Dictionary<string, EffectInSheet> ParseEffects(SheetData data)
+        {
+            var classes = typeof(CardEffect).Assembly.GetTypes()
+                .Where(type => !type.IsAbstract && typeof(CardEffect).IsAssignableFrom(type))
+                .ToDictionary(type => type.GetCustomAttribute<SheetEffectAttribute>().Id);
+            var effects = new Dictionary<string, EffectInSheet>();
+
+            foreach (var row in Entries("Effects", "EFF", "Effect", "Description"))
+            {
+                var template = row.Text("Description");
+                if (!classes.TryGetValue(row.Id, out var type))
+                {
+                    row.Problem("this effect has no code yet");
+                    continue;
+                }
+
+                var numbers = type.GetCustomAttribute<SheetEffectAttribute>();
+                foreach (Match blank in Regex.Matches(template, @"\{[^}]*\}"))
+                {
+                    var known = blank.Value switch
+                    {
+                        "{amount}" or "{bonus}" => numbers.UsesAmount,
+                        "{turns}" => numbers.UsesDuration,
+                        "{range}" => true,
+                        _ => false
+                    };
+                    if (!known)
+                    {
+                        row.Problem($"the description cannot use {blank.Value}");
+                    }
+                }
+
+                effects[row.Name] = new EffectInSheet { Id = row.Id, Type = type, Numbers = numbers };
+                var entry = row.Entry<CardEffect>((asset, _) => asset.descriptionTemplate = template);
+                entry.AssetType = type;
+                data.Effects.Add(entry);
+            }
+
+            return effects;
+        }
+
         private Dictionary<string, string> ParseMonsters(
             SheetData data, Dictionary<string, string> behaviours, Dictionary<string, string> keywords)
         {
@@ -94,7 +140,7 @@ namespace Game.Data.Editor
             }
 
             var rows = Entries("Monsters", "MON", "Name", "Behaviour", "Cost", "Health", "Attack", "Move", "Range",
-                "Speed", "Keyword", "Effect", "Effect amount", "Defeats to earn");
+                "Speed", "Keyword", "Defeats to earn");
             foreach (var row in rows)
             {
                 if (!points.TryGetValue(row.Name, out var check))
@@ -110,10 +156,9 @@ namespace Game.Data.Editor
                 var move = row.Whole("Move");
                 var range = row.Whole("Range", minimum: 1);
                 var speed = row.Whole("Speed");
-                var effectAmount = row.Whole("Effect amount", false);
-                var effectText = row.Text("Effect", false);
                 var defeats = row.Whole("Defeats to earn", minimum: 1);
                 var worth = check?.Decimal("Points") ?? 0f;
+                var effectRows = AddCard(row, typeof(MonsterAbilityEffect));
 
                 data.Monsters.Add(row.Entry<MonsterCard>((asset, links) =>
                 {
@@ -125,10 +170,9 @@ namespace Game.Data.Editor
                     asset.moveDistance = move;
                     asset.attackRange = range;
                     asset.speed = speed;
-                    asset.healAmount = effectAmount;
-                    asset.effectDescription = effectText;
                     asset.defeatsToEarnCard = defeats;
                     asset.balancePoints = worth;
+                    asset.cardEffects = Link(effectRows, links);
                 }));
             }
 
@@ -137,67 +181,131 @@ namespace Game.Data.Editor
 
         private void ParseEquipment(SheetData data)
         {
-            var rows = Entries("Equipment", "EQP", "Name", "Cost", "Copies", "Effect", "Health", "Attack", "Move",
-                "Range", "Damage blocked");
-            foreach (var row in rows)
+            foreach (var row in Entries("Equipment", "EQP", "Name", "Cost", "Copies"))
             {
                 var cost = row.Whole("Cost");
                 var copies = row.Whole("Copies");
-                var effectText = row.Text("Effect", false);
-                var health = row.Whole("Health", false, -99);
-                var attack = row.Whole("Attack", false, -99);
-                var move = row.Whole("Move", false, -99);
-                var range = row.Whole("Range", false, -99);
-                var blocked = row.Whole("Damage blocked", false);
+                var effectRows = AddCard(row, typeof(WhileHeldEffect));
 
-                data.Equipment.Add(row.Entry<EquipmentCard>((asset, _) =>
+                data.Equipment.Add(row.Entry<EquipmentCard>((asset, links) =>
                 {
                     asset.manaCost = cost;
                     asset.copiesPerDeck = copies;
-                    asset.effectDescription = effectText;
-                    asset.healthBonus = health;
-                    asset.attackBonus = attack;
-                    asset.moveBonus = move;
-                    asset.rangeBonus = range;
-                    asset.damageBlockedPerHit = blocked;
+                    asset.cardEffects = Link(effectRows, links);
                 }));
             }
         }
 
         private void ParseAbilities(SheetData data)
         {
-            // The dropdown says "Choose target"; the code says ChooseTarget.
-            var effects = Enum.GetNames(typeof(AbilityEffect)).ToDictionary(
-                name => name == nameof(AbilityEffect.ChooseTarget) ? "Choose target" : name, name => name);
-
-            var rows = Entries("Abilities", "ABL", "Name", "Cost", "Copies", "Effect", "Type", "Target", "Amount",
-                "Reach", "Lasts (turns)", "Effect code");
-            foreach (var row in rows)
+            foreach (var row in Entries("Abilities", "ABL", "Name", "Cost", "Copies", "Type", "Target", "Reach"))
             {
                 var cost = row.Whole("Cost");
                 var copies = row.Whole("Copies");
-                var effect = row.Reference("Effect code", effects, "effect code");
-                var effectText = row.Text("Effect", false);
                 var type = row.Text("Type");
                 var target = row.Text("Target");
-                var amount = row.Whole("Amount", false);
                 var reach = row.Whole("Reach", false);
-                var lasts = row.Whole("Lasts (turns)", false);
+                var effectRows = AddCard(row, typeof(OneTimeEffect));
 
-                data.Abilities.Add(row.Entry<AbilityCard>((asset, _) =>
+                data.Abilities.Add(row.Entry<AbilityCard>((asset, links) =>
                 {
                     asset.manaCost = cost;
                     asset.copiesPerDeck = copies;
-                    asset.effect = (AbilityEffect)Enum.Parse(typeof(AbilityEffect), effect);
-                    asset.effectDescription = effectText;
                     asset.abilityCategory = type;
                     asset.allowedTarget = target;
-                    asset.effectAmount = amount;
                     asset.rangeFromHero = reach;
-                    asset.durationInTurns = lasts;
+                    asset.cardEffects = Link(effectRows, links);
                 }));
             }
         }
+
+        private List<CardEffectRow> AddCard(SheetRow row, Type allowedEffect)
+        {
+            var card = new CardInSheet { Row = row, AllowedEffect = allowedEffect };
+            if (row.Name != "" && !cards.TryAdd(row.Name, card))
+            {
+                row.Problem($"another card is also called '{row.Name}'");
+            }
+
+            return card.Effects;
+        }
+
+        /// <summary>Reads the Card effects tab, whose rows give each card its effects in order.</summary>
+        private void ParseCardEffects(Dictionary<string, EffectInSheet> effects)
+        {
+            foreach (var row in Table("Card effects", "Card", "Effect", "Amount", "Turns"))
+            {
+                var cardName = row.Text("Card");
+                var effectName = row.Text("Effect");
+                if (!cards.TryGetValue(cardName, out var card))
+                {
+                    if (cardName != "")
+                    {
+                        row.Problem($"unknown card '{cardName}'");
+                    }
+
+                    continue;
+                }
+
+                if (!effects.TryGetValue(effectName, out var effect))
+                {
+                    if (effectName != "")
+                    {
+                        row.Problem($"unknown effect '{effectName}'");
+                    }
+
+                    continue;
+                }
+
+                if (!card.AllowedEffect.IsAssignableFrom(effect.Type))
+                {
+                    row.Problem($"'{cardName}' cannot have the effect '{effectName}'");
+                }
+
+                var numbers = effect.Numbers;
+                var amount = 0;
+                if (numbers.UsesAmount)
+                {
+                    amount = row.Whole("Amount", minimum: numbers.MinimumAmount);
+                    if (row.Has("Amount") && amount == 0)
+                    {
+                        row.Problem("'Amount' cannot be 0");
+                    }
+                }
+                else if (row.Has("Amount"))
+                {
+                    row.Problem($"'{effectName}' takes no amount");
+                }
+
+                var turns = 0;
+                if (numbers.UsesDuration)
+                {
+                    turns = row.Whole("Turns", minimum: 1);
+                }
+                else if (row.Has("Turns"))
+                {
+                    row.Problem($"'{effectName}' takes no turns");
+                }
+
+                card.Effects.Add(new CardEffectRow { EffectId = effect.Id, EffectAmount = amount, DurationInTurns = turns });
+            }
+
+            foreach (var card in cards.Values.Where(card => card.AllowedEffect != typeof(MonsterAbilityEffect)))
+            {
+                if (card.Effects.Count == 0)
+                {
+                    card.Row.Problem("has no effect on the Card effects tab");
+                }
+            }
+        }
+
+        private static CardEffectEntry[] Link(List<CardEffectRow> effectRows, AssetLinks links) =>
+            effectRows.Select(row => new CardEffectEntry
+            {
+                effect = links.Get<CardEffect>(row.EffectId),
+                effectAmount = row.EffectAmount,
+                durationInTurns = row.DurationInTurns
+            }).ToArray();
 
         private void ParseSettings(SheetData data)
         {

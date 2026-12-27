@@ -15,10 +15,8 @@ MonoBehaviour:
   id: EQP-001
   displayName: Bone Blade
   manaCost: 1
+  cardEffects:
+  - effect: {fileID: 11400000, guid: 01c93d9e13916c24c96e5e10c253829c, type: 2}
+    effectAmount: 1
+    durationInTurns: 0
   copiesPerDeck: 2
-  effectDescription: +1 attack
-  healthBonus: 0
-  attackBonus: 1
-  moveBonus: 0
-  rangeBonus: 0
-  damageBlockedPerHit: 0

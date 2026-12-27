@@ -15,11 +15,11 @@ MonoBehaviour:
   id: ABL-001
   displayName: Ember Bolt
   manaCost: 2
+  cardEffects:
+  - effect: {fileID: 11400000, guid: 1837740394f808340889e599a5313593, type: 2}
+    effectAmount: 3
+    durationInTurns: 0
   copiesPerDeck: 2
-  effect: 0
-  effectDescription: Deals 3 damage to a target within 3 squares of the hero
   abilityCategory: Damage
   allowedTarget: Any enemy
-  effectAmount: 3
   rangeFromHero: 3
-  durationInTurns: 0

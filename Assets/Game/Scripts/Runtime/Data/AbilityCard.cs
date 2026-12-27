@@ -4,12 +4,10 @@ namespace Game.Data
     public class AbilityCard : CardDefinition
     {
         public int copiesPerDeck;
-        public AbilityEffect effect;
-        public string effectDescription;
         public string abilityCategory;
         public string allowedTarget;
-        public int effectAmount;
         public int rangeFromHero;
-        public int durationInTurns;
+
+        public override int RangeFromHero => rangeFromHero;
     }
 }

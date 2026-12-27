@@ -15,10 +15,8 @@ MonoBehaviour:
   id: EQP-003
   displayName: Bark Shield
   manaCost: 2
+  cardEffects:
+  - effect: {fileID: 11400000, guid: 2acb43c0714e9b14fb5f2130a18c875b, type: 2}
+    effectAmount: 1
+    durationInTurns: 0
   copiesPerDeck: 2
-  effectDescription: Takes 1 less damage from each hit
-  healthBonus: 0
-  attackBonus: 0
-  moveBonus: 0
-  rangeBonus: 0
-  damageBlockedPerHit: 1

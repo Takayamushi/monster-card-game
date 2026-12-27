@@ -13,6 +13,7 @@ namespace Game.Data
         public EncounterDefinition[] encounters;
         public BehaviourDefinition[] behaviours;
         public KeywordDefinition[] keywords;
+        public CardEffect[] effects;
         public GameSettings settings;
 
         public static GameDatabase Load() => Resources.Load<GameDatabase>(ResourceName);

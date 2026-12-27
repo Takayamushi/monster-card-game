@@ -15,12 +15,11 @@ MonoBehaviour:
   id: ABL-005
   displayName: Blood Scent
   manaCost: 1
+  cardEffects:
+  - effect: {fileID: 11400000, guid: 16dc684314200834d82a985e452cadce, type: 2}
+    effectAmount: 0
+    durationInTurns: 1
   copiesPerDeck: 2
-  effect: 4
-  effectDescription: Choose the target that one of your monsters, within 3 squares
-    of the hero, attacks this turn
   abilityCategory: Steering
   allowedTarget: Own monster
-  effectAmount: 0
   rangeFromHero: 3
-  durationInTurns: 1

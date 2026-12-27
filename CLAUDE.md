@@ -35,7 +35,24 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card |
 | `Assets/Game/Scripts/Runtime/Data/EquipmentCard.cs` | An equipment card |
 | `Assets/Game/Scripts/Runtime/Data/AbilityCard.cs` | An ability card |
-| `Assets/Game/Scripts/Runtime/Data/AbilityEffect.cs` | The ability effects code knows |
+| `Assets/Game/Scripts/Runtime/Data/CardEffect.cs` | A kind of effect, shared between cards, with its text template |
+| `Assets/Game/Scripts/Runtime/Data/SheetEffectAttribute.cs` | Links an effect class to its sheet row and the numbers it takes |
+| `Assets/Game/Scripts/Runtime/Data/CardEffectEntry.cs` | One effect on a card, with its amount and turns |
+| `Assets/Game/Scripts/Runtime/Data/OneTimeEffect.cs` | Base of ability card effects |
+| `Assets/Game/Scripts/Runtime/Data/WhileHeldEffect.cs` | Base of equipment effects |
+| `Assets/Game/Scripts/Runtime/Data/MonsterAbilityEffect.cs` | Base of monster effects |
+| `Assets/Game/Scripts/Runtime/Data/DamageEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/HealEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/JumpEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/PushEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/ChooseTargetEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/HoldEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/HealthBonusEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/AttackBonusEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/MoveBonusEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/RangeBonusEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/BlockDamageEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/HealAllyEffect.cs` | One kind of effect |
 | `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight |
 | `Assets/Game/Scripts/Runtime/Data/EncounterType.cs` | Wild or Leader |
 | `Assets/Game/Scripts/Runtime/Data/EncounterMonster.cs` | A monster and its starting square |
@@ -52,6 +69,9 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/SheetException.cs` | The list of bad entries |
 | `Assets/Game/Scripts/Editor/Data/SheetData.cs` | The checked entries before they become assets |
 | `Assets/Game/Scripts/Editor/Data/SheetEntry.cs` | One checked entry |
+| `Assets/Game/Scripts/Editor/Data/EffectInSheet.cs` | An Effects row matched to its class |
+| `Assets/Game/Scripts/Editor/Data/CardInSheet.cs` | A card and the effects the sheet gives it |
+| `Assets/Game/Scripts/Editor/Data/CardEffectRow.cs` | A checked Card effects row |
 | `Assets/Game/Scripts/Editor/Data/AssetLinks.cs` | Built assets by ID, for links between them |
 | `Assets/Game/Scripts/Editor/Data/GameDataBuilder.cs` | Creates, updates and removes assets, matched by ID |
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
@@ -71,7 +91,7 @@ The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the 
 Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log
 ```
 
-Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, effect or setting also needs code.
+Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, kind of effect or setting also needs code. Cards get their effects on the Card effects tab.
 
 ## Code best practices
 

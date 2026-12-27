@@ -15,10 +15,8 @@ MonoBehaviour:
   id: EQP-002
   displayName: Wolfskin Boots
   manaCost: 1
+  cardEffects:
+  - effect: {fileID: 11400000, guid: ef5c4dce3048fe34083f10e65b59a76c, type: 2}
+    effectAmount: 1
+    durationInTurns: 0
   copiesPerDeck: 2
-  effectDescription: +1 move
-  healthBonus: 0
-  attackBonus: 0
-  moveBonus: 1
-  rangeBonus: 0
-  damageBlockedPerHit: 0
