@@ -46,9 +46,10 @@ namespace Game.Data.Tests
                 Row("Hound", "Heal ally", 2, null)),
             ["Encounters"] = Rows(
                 Row("Name", "Type", "Player monster limit", "Monster 1", "Square 1", "Monster 2", "Square 2",
-                    "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "Enemy deck", "Enemy AI", "ID"),
-                Row("Lone", "Wild", 1, "Hound", "D6", null, null, null, null, null, null, null, null, "ENC-001"),
-                Row("Rival", "Leader", 1, null, null, null, null, null, null, 10, "D2", "Raiders", "Careful", "ENC-002")),
+                    "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "Enemy deck", "Enemy AI", "ID",
+                    "Enemy hero attack", "Enemy hero move", "Enemy hero range", "Enemy hero starting mana", "Enemy hero mana per turn", "Enemy hero maximum mana"),
+                Row("Lone", "Wild", 1, "Hound", "D6", null, null, null, null, null, null, null, null, "ENC-001", null, null, null, null, null, null),
+                Row("Rival", "Leader", 1, null, null, null, null, null, null, 10, "D2", "Raiders", "Careful", "ENC-002", 2, 3, 1, 2, 1, 8)),
             ["Enemy decks"] = Rows(
                 Row("Name", "ID"),
                 Row("Raiders", "DCK-001")),

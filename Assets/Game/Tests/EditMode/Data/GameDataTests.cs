@@ -180,6 +180,7 @@ namespace Game.Data.Tests
         [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
         [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
         [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
+        [TestCase("Encounters", "Enemy hero attack", 2, "cannot have an enemy hero")]
         [TestCase("Encounters", "Monster 1", null, "has no monster")]
         [TestCase("Encounters", "Enemy deck", "Raiders", "a Wild encounter cannot have an enemy deck or AI")]
         [TestCase("Encounters", "Enemy AI", "Careful", "a Wild encounter cannot have an enemy deck or AI")]
@@ -212,6 +213,7 @@ namespace Game.Data.Tests
         [TestCase("Encounters", 2, "Monster 1", "Hound", "a Leader encounter starts without monsters")]
         [TestCase("Encounters", 2, "Enemy hero health", null, "needs an enemy hero")]
         [TestCase("Encounters", 2, "Enemy deck", null, "needs an enemy deck")]
+        [TestCase("Encounters", 2, "Enemy hero maximum mana", null, "Enemy hero maximum mana")]
         [TestCase("Encounters", 2, "Enemy deck", "Nobody", "unknown enemy deck")]
         [TestCase("Encounters", 2, "Enemy AI", null, "needs an enemy AI")]
         [TestCase("Encounters", 2, "Enemy AI", "Nobody", "unknown enemy AI")]
@@ -307,7 +309,10 @@ namespace Game.Data.Tests
 
         private static string EnemyIds(EncounterDefinition encounter) =>
             $"{(encounter.enemyDeck == null ? "" : encounter.enemyDeck.id)} "
-            + $"{(encounter.enemyAiTemplate == null ? "" : encounter.enemyAiTemplate.id)}";
+            + $"{(encounter.enemyAiTemplate == null ? "" : encounter.enemyAiTemplate.id)} "
+            + $"{encounter.enemyHeroHealth} {encounter.enemyHeroAttackDamage} {encounter.enemyHeroMoveDistance} "
+            + $"{encounter.enemyHeroAttackRange} {encounter.enemyHeroStartingMana} "
+            + $"{encounter.enemyHeroManaPerTurn} {encounter.enemyHeroMaximumMana}";
 
         private static string EffectIds(CardDefinition card) =>
             string.Join(",", card.cardEffects.Select(entry => entry.effect.id));

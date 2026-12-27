@@ -92,6 +92,12 @@ namespace Game.Combat.Tests
             var encounterDefinition = Wild(encounterMonsters);
             encounterDefinition.encounterType = EncounterType.Leader;
             encounterDefinition.enemyHeroHealth = enemyHeroHealth;
+            encounterDefinition.enemyHeroAttackDamage = 2;
+            encounterDefinition.enemyHeroMoveDistance = 3;
+            encounterDefinition.enemyHeroAttackRange = 1;
+            encounterDefinition.enemyHeroStartingMana = 2;
+            encounterDefinition.enemyHeroManaPerTurn = 1;
+            encounterDefinition.enemyHeroMaximumMana = 8;
             encounterDefinition.enemyHeroSquare = enemyHeroSquare;
             return encounterDefinition;
         }

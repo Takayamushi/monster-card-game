@@ -126,8 +126,8 @@ namespace Game.Combat
             if (piece is MonsterPiece)
                 monstersThatHadATurn.Add(piece.PieceNumber);
             combatResults.Add(new TurnStartedResult(piece.PieceNumber, Round));
-            if (piece is HeroPiece)
-                encounter.BeginHeroTurn(piece.Side, combatResults);
+            if (piece is HeroPiece hero)
+                encounter.BeginHeroTurn(hero, combatResults);
         }
     }
 }

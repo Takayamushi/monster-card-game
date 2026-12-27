@@ -18,8 +18,8 @@ namespace Game.Enemy
                 return null;
 
             var card = outlook.Hand
-                .Where(cardInHand => cardInHand.Card is MonsterCard && cardInHand.Card.manaCost <= outlook.Mana)
-                .OrderByDescending(cardInHand => cardInHand.Card.manaCost)
+                .Where(cardInHand => cardInHand.Card is MonsterCard && cardInHand.ManaCost <= outlook.Mana)
+                .OrderByDescending(cardInHand => cardInHand.ManaCost)
                 .FirstOrDefault();
             var squares = outlook.FreeSquaresForMonsters().ToList();
             return card == null || squares.Count == 0

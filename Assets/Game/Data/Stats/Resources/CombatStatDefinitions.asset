@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460abfb863144209bf702696d1c81980, type: 3}
+  m_Name: CombatStatDefinitions
+  m_EditorClassIdentifier: 
+  maximumHealth: {fileID: 11400000, guid: c6bd8d429b724d909c8e4eb8c4be5103, type: 2}
+  health: {fileID: 11400000, guid: 782f94f8f993488c99af1eb7554cd92f, type: 2}
+  attackDamage: {fileID: 11400000, guid: 6b6f99457c8f49c393f76d365c74ec87, type: 2}
+  moveDistance: {fileID: 11400000, guid: 5f85f873bed0481e8a60393250ff9c0f, type: 2}
+  attackRange: {fileID: 11400000, guid: 7316e6faffac4db7ade5cca731c17141, type: 2}
+  blockedDamage: {fileID: 11400000, guid: de71442e94c04c5ca068ce2d4eff7638, type: 2}
+  speed: {fileID: 11400000, guid: c7d7ac50dda6477598810e0f1e3311f6, type: 2}
+  mana: {fileID: 11400000, guid: db4a4ca923684fae84b919852d67f252, type: 2}
+  startingMana: {fileID: 11400000, guid: df8f8690e3684cefadceda4357919893, type: 2}
+  manaPerTurn: {fileID: 11400000, guid: 4953714f62164b86b321408202b70c8a, type: 2}
+  maximumMana: {fileID: 11400000, guid: d3f9d62747da4601b1a623ee2a6a1f4d, type: 2}
+  manaCost: {fileID: 11400000, guid: 8ef4cbd7cf6b4228bcdc081fd22174cc, type: 2}
+  rangeFromHero: {fileID: 11400000, guid: 98207c3f86254314996f4daaf657d9a1, type: 2}
+  heroStatSet: {fileID: 11400000, guid: cacd46a6515f466182c4137e6f0abad0, type: 2}
+  creatureStatSet: {fileID: 11400000, guid: 8fff22e5d33a4b81acadb7e5c0e2cfc7, type: 2}
+  cardStatSet: {fileID: 11400000, guid: e146b312d1484abe8e18c50d9888237a, type: 2}

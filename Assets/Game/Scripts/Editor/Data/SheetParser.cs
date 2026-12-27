@@ -536,6 +536,16 @@ namespace Game.Data.Editor
             _ => null
         };
 
+        private static readonly string[] EnemyHeroStatColumns =
+        {
+            "Enemy hero attack",
+            "Enemy hero move",
+            "Enemy hero range",
+            "Enemy hero starting mana",
+            "Enemy hero mana per turn",
+            "Enemy hero maximum mana"
+        };
+
         private void ParseEncounters(
             SheetData data,
             Dictionary<string, string> monsters,
@@ -545,9 +555,9 @@ namespace Game.Data.Editor
             var width = data.Settings.TryGetValue("SET-005", out var x) ? (int)x : 0;
             var height = data.Settings.TryGetValue("SET-006", out var y) ? (int)y : 0;
 
-            var rows = Entries("Encounters", "ENC", "Name", "Type", "Player monster limit", "Monster 1", "Square 1",
+            var rows = Entries("Encounters", "ENC", new[] { "Name", "Type", "Player monster limit", "Monster 1", "Square 1",
                 "Monster 2", "Square 2", "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "Enemy deck",
-                "Enemy AI");
+                "Enemy AI" }.Concat(EnemyHeroStatColumns).ToArray());
             foreach (var row in rows)
             {
                 var typeName = row.Text("Type");
@@ -590,6 +600,12 @@ namespace Game.Data.Editor
 
                 var heroHealth = 0;
                 var heroSquare = default(Vector2Int);
+                var heroAttack = 0;
+                var heroMove = 0;
+                var heroRange = 0;
+                var heroStartingMana = 0;
+                var heroManaPerTurn = 0;
+                var heroMaximumMana = 0;
                 string deck = null;
                 string aiTemplate = null;
                 if (typeName == "Leader")
@@ -615,10 +631,21 @@ namespace Game.Data.Editor
                         heroHealth = row.Whole("Enemy hero health", minimum: 1);
                         heroSquare = Square(row, "Enemy hero square", width, height, used);
                     }
+
+                    heroAttack = row.Whole("Enemy hero attack");
+                    heroMove = row.Whole("Enemy hero move");
+                    heroRange = row.Whole("Enemy hero range", minimum: 1);
+                    heroStartingMana = row.Whole("Enemy hero starting mana");
+                    heroManaPerTurn = row.Whole("Enemy hero mana per turn");
+                    heroMaximumMana = row.Whole("Enemy hero maximum mana");
                 }
                 else if (typeName == "Wild")
                 {
                     if (row.Has("Enemy hero health") || row.Has("Enemy hero square"))
+                    {
+                        row.Problem("a Wild encounter cannot have an enemy hero");
+                    }
+                    else if (EnemyHeroStatColumns.Any(row.Has))
                     {
                         row.Problem("a Wild encounter cannot have an enemy hero");
                     }
@@ -644,6 +671,12 @@ namespace Game.Data.Editor
                         square = entry.square
                     }).ToArray();
                     asset.enemyHeroHealth = heroHealth;
+                    asset.enemyHeroAttackDamage = heroAttack;
+                    asset.enemyHeroMoveDistance = heroMove;
+                    asset.enemyHeroAttackRange = heroRange;
+                    asset.enemyHeroStartingMana = heroStartingMana;
+                    asset.enemyHeroManaPerTurn = heroManaPerTurn;
+                    asset.enemyHeroMaximumMana = heroMaximumMana;
                     asset.enemyHeroSquare = heroSquare;
                     asset.enemyDeck = links.Get<EnemyDeck>(deck);
                     asset.enemyAiTemplate = links.Get<EnemyAiTemplate>(aiTemplate);

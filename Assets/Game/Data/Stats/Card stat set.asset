@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad2bf5b9604f51a511465ab7b56e56, type: 3}
+  m_Name: Card stat set
+  m_EditorClassIdentifier: 
+  statSetEntries:
+  - statDefinition: {fileID: 11400000, guid: 8ef4cbd7cf6b4228bcdc081fd22174cc, type: 2}
+    startingValue: 0
+  - statDefinition: {fileID: 11400000, guid: 98207c3f86254314996f4daaf657d9a1, type: 2}
+    startingValue: 0

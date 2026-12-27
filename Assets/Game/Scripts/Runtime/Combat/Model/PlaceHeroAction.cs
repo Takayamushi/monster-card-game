@@ -28,7 +28,8 @@ namespace Game.Combat
 
         internal override void Perform(Encounter encounter, List<CombatResult> combatResults)
         {
-            combatResults.Add(encounter.AddHero(CombatSide.Player, encounter.Settings.heroHealth, Square));
+            combatResults.Add(encounter.AddHero(CombatSide.Player,
+                HeroStartingValues.OfPlayer(encounter.Settings), Square));
             encounter.Phase = EncounterPhase.Fighting;
             encounter.TurnOrder.Start(encounter, combatResults);
         }

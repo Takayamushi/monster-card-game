@@ -12,7 +12,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/<Feature>/` | Game code |
 | `Assets/Game/Scripts/Editor/<Feature>/` | Editor-only tools |
-| `Assets/Game/Data/` | Scriptable Objects with modifiable data. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings` are edited in Unity |
+| `Assets/Game/Data/` | Scriptable Objects with modifiable data. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings`, and the stats and stat sets in `Data/Stats/`, are edited in Unity |
 | `Assets/Game/Data/Source/` | The downloaded balancing sheet they are built from |
 | `Assets/Game/Scenes/` | Game scenes |
 | `Assets/Game/UI/<Feature>/` | UI Toolkit layouts, style sheets, fonts and panel settings |
@@ -71,18 +71,19 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting |
 | `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
-| `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number |
+| `Assets/Game/Scripts/Runtime/Data/CombatStatDefinitions.cs` | The stats code knows and the hero, creature and card stat sets; loaded from `Data/Stats/` |
+| `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number, mana cost and range |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardPiles.cs` | A side's deck, hand and discard pile; drawing and reshuffling |
 | `Assets/Game/Scripts/Runtime/Cards/Model/ShuffleRandom.cs` | Seeded random order that can be copied |
-| `Assets/Game/Scripts/Runtime/Cards/Model/ManaPool.cs` | A side's mana: refill and spend |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckList.cs` | The deck of one side and its chosen starting hand |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckProblem.cs` | Why a deck is not allowed |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckRules.cs` | Deck size, copy limits by card type and the starting hand |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatSide.cs` | Player or enemy |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterPhase.cs` | Placing the hero, fighting, won or lost |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatGrid.cs` | Squares, which piece is on each, neighbours and distance |
-| `Assets/Game/Scripts/Runtime/Combat/Model/Piece.cs` | What heroes and monsters share: number, side, square, health, equipment and stats |
-| `Assets/Game/Scripts/Runtime/Combat/Model/HeroPiece.cs` | A hero, built from the settings |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Piece.cs` | What heroes and monsters share: number, side, square, stats and equipment |
+| `Assets/Game/Scripts/Runtime/Combat/Model/HeroPiece.cs` | A hero, with its mana: refill and spend |
+| `Assets/Game/Scripts/Runtime/Combat/Model/HeroStartingValues.cs` | What a hero starts with: the player's from the settings, the enemy's from the encounter |
 | `Assets/Game/Scripts/Runtime/Combat/Model/MonsterPiece.cs` | A monster, built from its card, with hold and chosen target |
 | `Assets/Game/Scripts/Runtime/Combat/Model/Encounter.cs` | A running fight with each side's cards. Checks and performs actions, deals damage, and can be copied |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatAction.cs` | Base of every action: a check, then the change |
@@ -124,7 +125,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceDefeatedResult.cs` | A piece left the grid |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterOutcome.cs` | Decides whether the fight is won, lost or going |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterEndedResult.cs` | The fight is over, and who won |
-| `Assets/Game/Scripts/Runtime/Combat/Model/SideCards.cs` | One side's card piles and mana |
+| `Assets/Game/Scripts/Runtime/Combat/Model/SideCards.cs` | One side's card piles |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayCardAction.cs` | Base of playing a card: turn, hand and mana checks |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayMonsterAction.cs` | Places a monster near the hero |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayEquipmentAction.cs` | Gives equipment to the hero or an own monster |
@@ -218,6 +219,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/CombatTestData.cs` | Settings, cards and fights made for the combat tests |
 | `Assets/Game/Tests/EditMode/Combat/CombatGridTests.cs` | Grid size, neighbours, distance, one piece per square |
 | `Assets/Game/Tests/EditMode/Combat/PieceTests.cs` | Stats match settings and cards |
+| `Assets/Game/Tests/EditMode/Combat/ManaTests.cs` | Mana growth, spending and the enemy hero's encounter values |
 | `Assets/Game/Tests/EditMode/Combat/SheetEncounterTests.cs` | Every Encounter in the sheet sets up correctly and can be played |
 | `Assets/Game/Tests/EditMode/Combat/PlaceHeroTests.cs` | Where the hero may start |
 | `Assets/Game/Tests/EditMode/Combat/CopyAndReplayTests.cs` | Copies stay separate; replays match |
@@ -240,7 +242,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/BattleReadyTests.cs` | Acting on the turn it is placed |
 | `Assets/Game/Tests/EditMode/Combat/WatchfulTests.cs` | Hits on walks, pushes and jumps |
 | `Assets/Game/Tests/EditMode/Cards/CardTestData.cs` | Settings and cards made for the card tests |
-| `Assets/Game/Tests/EditMode/Cards/ManaPoolTests.cs` | Mana growth, refill and spending |
 | `Assets/Game/Tests/EditMode/Cards/CardPilesTests.cs` | Reshuffling and seeded order |
 | `Assets/Game/Tests/EditMode/Cards/DeckRulesTests.cs` | Deck size, copy limits and starting hand |
 | `Assets/Game/Tests/EditMode/Enemy/EnemyTestData.cs` | AI templates and fights made for the enemy tests |
@@ -308,7 +309,7 @@ The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the 
 Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log
 ```
 
-Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, kind of effect, priority or setting also needs code. Cards get their effects on the Card effects tab. A Leader starts without monsters and names an enemy deck (Enemy decks and Enemy deck cards tabs) and an AI (Enemy AI tab).
+Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, kind of effect, priority or setting also needs code. Cards get their effects on the Card effects tab. A Leader starts without monsters, gives the enemy hero's health, attack, move, range and mana, and names an enemy deck (Enemy decks and Enemy deck cards tabs) and an AI (Enemy AI tab).
 
 ## Code best practices
 

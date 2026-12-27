@@ -1,5 +1,7 @@
 {
     "name": "Game.Data",
     "rootNamespace": "Game.Data",
-    "references": []
+    "references": [
+        "SharedEngine.Stats.Model"
+    ]
 }

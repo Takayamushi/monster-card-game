@@ -9,6 +9,12 @@ namespace Game.Data
         public int playerMonsterLimit;
         public EncounterMonster[] monsters;
         public int enemyHeroHealth;
+        public int enemyHeroAttackDamage;
+        public int enemyHeroMoveDistance;
+        public int enemyHeroAttackRange;
+        public int enemyHeroStartingMana;
+        public int enemyHeroManaPerTurn;
+        public int enemyHeroMaximumMana;
         public Vector2Int enemyHeroSquare;
 
         /// <summary>Only for a Leader. A Wild Encounter has no enemy hero, so no deck and no AI.</summary>

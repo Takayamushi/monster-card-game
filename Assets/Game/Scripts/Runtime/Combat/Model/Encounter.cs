@@ -48,7 +48,8 @@ namespace Game.Combat
             enemyCards = DealCards(enemyDeck);
 
             if (encounterDefinition.encounterType == EncounterType.Leader)
-                AddHero(CombatSide.Enemy, encounterDefinition.enemyHeroHealth, encounterDefinition.enemyHeroSquare);
+                AddHero(CombatSide.Enemy, HeroStartingValues.OfEnemy(encounterDefinition),
+                    encounterDefinition.enemyHeroSquare);
             foreach (var encounterMonster in encounterDefinition.monsters)
                 AddMonster(CombatSide.Enemy, encounterMonster.monster, encounterMonster.square);
         }
@@ -95,7 +96,7 @@ namespace Game.Combat
         public HeroPiece FindHero(CombatSide side) =>
             (HeroPiece)pieces.Find(piece => piece is HeroPiece && piece.Side == side);
 
-        /// <summary>The cards and mana of a side. The enemy of a Wild Encounter has none.</summary>
+        /// <summary>The cards of a side. The enemy of a Wild Encounter has none.</summary>
         public SideCards CardsOf(CombatSide side) => side == CombatSide.Player ? playerCards : enemyCards;
 
         /// <summary>How many monsters a side has on the grid.</summary>
@@ -170,8 +171,8 @@ namespace Game.Combat
         /// <summary>A separate fight in the same state. Actions on it leave this one untouched.</summary>
         public Encounter Copy() => new Encounter(this);
 
-        internal PiecePlacedResult AddHero(CombatSide side, int maximumHealth, Vector2Int square) =>
-            AddPiece(new HeroPiece(NextPieceNumber, side, maximumHealth, Settings), square);
+        internal PiecePlacedResult AddHero(CombatSide side, HeroStartingValues startingValues,
+            Vector2Int square) => AddPiece(new HeroPiece(NextPieceNumber, side, startingValues), square);
 
         internal PiecePlacedResult AddMonster(CombatSide side, MonsterCard monsterCard, Vector2Int square,
             CardInstance cardInPlay = null) =>
@@ -179,11 +180,12 @@ namespace Game.Combat
                 { PlacedInRound = TurnOrder.Round }, square);
 
         /// <summary>A hero's turn begins: the side's mana refills and it draws.</summary>
-        internal void BeginHeroTurn(CombatSide side, List<CombatResult> combatResults)
+        internal void BeginHeroTurn(HeroPiece hero, List<CombatResult> combatResults)
         {
+            var side = hero.Side;
             var sideCards = CardsOf(side);
-            sideCards.ManaPool.Refill(TurnOrder.Round, Settings);
-            combatResults.Add(new ManaChangedResult(side, sideCards.ManaPool.Mana));
+            hero.RefillMana(TurnOrder.Round);
+            combatResults.Add(new ManaChangedResult(side, hero.Mana));
             for (var draw = 0; draw < Settings.cardsDrawnPerTurn; draw++)
             {
                 var drawnCard = sideCards.Piles.Draw(shuffleRandom, out var discardPileShuffled);
@@ -289,7 +291,7 @@ namespace Game.Combat
         {
             var restOfDeck = CreateCards(deckList.Cards);
             var startingHand = deckList.StartingHand.Select(card => TakeCard(restOfDeck, card)).ToList();
-            return new SideCards(new CardPiles(startingHand, restOfDeck, shuffleRandom), new ManaPool());
+            return new SideCards(new CardPiles(startingHand, restOfDeck, shuffleRandom));
         }
 
         private PiecePlacedResult AddPiece(Piece piece, Vector2Int square)

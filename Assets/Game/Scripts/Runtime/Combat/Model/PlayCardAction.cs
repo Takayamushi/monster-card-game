@@ -28,7 +28,7 @@ namespace Game.Combat
                 return ActionRefusal.CardNotInHand;
             if (!IsRightCardType(card))
                 return ActionRefusal.WrongCardType;
-            return sideCards.ManaPool.CanPay(card.Card.manaCost)
+            return hero.CanPay(card.ManaCost)
                 ? CheckPlay(encounter, hero, card)
                 : ActionRefusal.NotEnoughMana;
         }
@@ -39,9 +39,9 @@ namespace Game.Combat
             var sideCards = encounter.CardsOf(hero.Side);
             var card = sideCards.Piles.FindInHand(CardNumber);
             sideCards.Piles.RemoveFromHand(card);
-            sideCards.ManaPool.Spend(card.Card.manaCost);
+            hero.SpendMana(card.ManaCost);
             combatResults.Add(new CardPlayedResult(hero.Side, card));
-            combatResults.Add(new ManaChangedResult(hero.Side, sideCards.ManaPool.Mana));
+            combatResults.Add(new ManaChangedResult(hero.Side, hero.Mana));
             PerformPlay(encounter, hero, card, combatResults);
         }
 

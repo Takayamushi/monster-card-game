@@ -19,7 +19,7 @@ namespace Game.Combat.Tests
             Assert.AreEqual(ActionRefusal.None, report.ActionRefusal);
             var ally = (MonsterPiece)encounter.FindPiece(3);
             Assert.AreEqual((CombatSide.Player, Square(3, 2)), (ally.Side, ally.Square));
-            Assert.AreEqual(0, encounter.CardsOf(CombatSide.Player).ManaPool.Mana);
+            Assert.AreEqual(0, encounter.FindHero(CombatSide.Player).Mana);
             // Only the two cards that fill up the starting hand are left.
             Assert.AreEqual(2, encounter.CardsOf(CombatSide.Player).Piles.Hand.Count);
             EndTurn(encounter);
@@ -47,7 +47,7 @@ namespace Game.Combat.Tests
             Assert.AreEqual(ActionRefusal.CardNotInHand,
                 encounter.CheckAction(new PlayMonsterAction(hero, 99, Square(3, 1))));
             Assert.AreEqual(3, encounter.CardsOf(CombatSide.Player).Piles.Hand.Count);
-            Assert.AreEqual(2, encounter.CardsOf(CombatSide.Player).ManaPool.Mana);
+            Assert.AreEqual(2, encounter.FindHero(CombatSide.Player).Mana);
         }
 
         [Test]

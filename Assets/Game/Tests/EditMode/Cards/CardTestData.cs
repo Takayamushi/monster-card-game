@@ -10,9 +10,6 @@ namespace Game.Cards.Tests
         public static GameSettings Settings()
         {
             var settings = ScriptableObject.CreateInstance<GameSettings>();
-            settings.startingMana = 2;
-            settings.manaPerTurn = 1;
-            settings.maximumMana = 8;
             settings.deckSizeLimit = 20;
             settings.startingHand = 3;
             settings.copiesOfEachMonster = 1;
