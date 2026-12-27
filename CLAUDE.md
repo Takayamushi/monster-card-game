@@ -23,6 +23,8 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | `Assets/Game/Tests/PlayMode/<Feature>/` | Tests that need the game running |
 | `Assets/Game/Tests/Support/` | Code shared by tests |
 
+`Assets/SharedEngine/` holds systems that several games can use, one folder per system. Nothing in it refers to this game: read [its README](Assets/SharedEngine/README.md) before adding to it.
+
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
 Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`.
