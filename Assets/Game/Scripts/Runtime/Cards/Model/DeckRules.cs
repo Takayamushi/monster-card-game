@@ -11,9 +11,11 @@ namespace Game.Cards
         {
             if (deckList.Cards.Count > settings.deckSizeLimit)
                 return DeckProblem.TooManyCards;
+            if (deckList.Cards.Count < settings.startingHand)
+                return DeckProblem.TooFewCards;
             if (deckList.Cards.GroupBy(card => card).Any(copies => copies.Count() > CopyLimit(copies.Key, settings)))
                 return DeckProblem.TooManyCopies;
-            if (deckList.StartingHand.Count != StartingHandSize(deckList.Cards.Count, settings))
+            if (deckList.StartingHand.Count != settings.startingHand)
                 return DeckProblem.StartingHandWrongSize;
             return deckList.StartingHand.GroupBy(card => card)
                 .Any(copies => copies.Count() > deckList.Cards.Count(card => card == copies.Key))
@@ -29,9 +31,5 @@ namespace Game.Cards
             AbilityCard _ => settings.copiesOfEachAbility,
             _ => throw new ArgumentException($"{card.GetType().Name} has no copy limit.")
         };
-
-        /// <summary>A deck smaller than the starting hand is all in the hand.</summary>
-        public static int StartingHandSize(int deckSize, GameSettings settings) =>
-            Math.Min(settings.startingHand, deckSize);
     }
 }

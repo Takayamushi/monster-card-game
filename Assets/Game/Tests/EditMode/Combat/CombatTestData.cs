@@ -144,12 +144,21 @@ namespace Game.Combat.Tests
         }
 
         /// <summary>
-        /// Like <see cref="Started"/>, with a deck of at most three cards, so that all of them start in hand.
+        /// Like <see cref="Started"/>, with these cards, at most three, in hand. A deck needs a full starting hand, so
+        /// monsters too dear to ever play make up the rest.
         /// </summary>
         public static Encounter StartedWithCards(EncounterDefinition encounterDefinition,
             params CardDefinition[] cards)
         {
-            var encounter = new Encounter(encounterDefinition, Settings(), new DeckList(cards, cards));
+            var startingHand = cards.ToList();
+            while (startingHand.Count < Settings().startingHand)
+            {
+                var filler = Monster();
+                filler.manaCost = 99;
+                startingHand.Add(filler);
+            }
+            var encounter = new Encounter(encounterDefinition, Settings(),
+                new DeckList(startingHand, startingHand));
             encounter.PerformAction(new PlaceHeroAction(Square(4, 1)));
             return encounter;
         }
