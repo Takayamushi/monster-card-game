@@ -12,12 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77ba64b38bac56743925e63da874fd1f, type: 3}
   m_Name: BoardViewSettings
   m_EditorClassIdentifier: Game.Combat.View::Game.Combat.View.BoardViewSettings
-  cameraPitch: 55
-  cameraYaw: 30
+  cameraPitch: 40
+  cameraYaw: 15
   cameraFieldOfView: 30
-  marginAbove: 0.12
-  marginBelow: 0.2
-  marginAtEachSide: 0.05
+  cameraDistance: 40
+  boardHeightOnScreen: 0.588
   shapeMaterial: {fileID: 2100000, guid: 54ea1b3345f42e74a8788290ed752522, type: 2}
   backgroundColor: {r: 0.11372549, g: 0.10980392, b: 0.19215687, a: 1}
   frameColor: {r: 0.21176471, g: 0.22352941, b: 0.29803923, a: 1}
