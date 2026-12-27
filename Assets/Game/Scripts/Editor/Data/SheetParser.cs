@@ -166,12 +166,9 @@ namespace Game.Data.Editor
                 {
                     asset.behaviour = links.Get<BehaviourDefinition>(behaviour);
                     asset.keyword = links.Get<KeywordDefinition>(keyword);
-                    asset.manaCost = cost;
-                    asset.health = health;
-                    asset.attackDamage = attack;
-                    asset.moveDistance = move;
-                    asset.attackRange = range;
-                    asset.speed = speed;
+                    asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, 0);
+                    asset.creatureStatSet =
+                        CombatStatSets.Creature(asset.creatureStatSet, health, attack, move, range, speed);
                     asset.defeatsToEarnCard = defeats;
                     asset.balancePoints = worth;
                     asset.cardEffects = Link(effectRows, links);
@@ -190,7 +187,7 @@ namespace Game.Data.Editor
 
                 data.Equipment.Add(row.Entry<EquipmentCard>((asset, links) =>
                 {
-                    asset.manaCost = cost;
+                    asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, 0);
                     asset.cardEffects = Link(effectRows, links);
                 }));
             }
@@ -208,10 +205,9 @@ namespace Game.Data.Editor
 
                 data.Abilities.Add(row.Entry<AbilityCard>((asset, links) =>
                 {
-                    asset.manaCost = cost;
+                    asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, reach);
                     asset.abilityCategory = type;
                     asset.allowedTarget = target;
-                    asset.rangeFromHero = reach;
                     asset.cardEffects = Link(effectRows, links);
                 }));
             }
@@ -545,9 +541,15 @@ namespace Game.Data.Editor
             var width = data.Settings.TryGetValue("SET-005", out var x) ? (int)x : 0;
             var height = data.Settings.TryGetValue("SET-006", out var y) ? (int)y : 0;
 
-            var rows = Entries("Encounters", "ENC", "Name", "Type", "Player monster limit", "Monster 1", "Square 1",
+            var enemyStatColumns = new[]
+            {
+                "Enemy hero attack", "Enemy hero move", "Enemy hero range", "Enemy hero starting mana",
+                "Enemy hero mana per turn", "Enemy hero maximum mana"
+            };
+            var rows = Entries("Encounters", "ENC", new[]
+            { "Name", "Type", "Player monster limit", "Monster 1", "Square 1",
                 "Monster 2", "Square 2", "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "Enemy deck",
-                "Enemy AI");
+                "Enemy AI" }.Concat(enemyStatColumns).ToArray());
             foreach (var row in rows)
             {
                 var typeName = row.Text("Type");
@@ -589,6 +591,7 @@ namespace Game.Data.Editor
                 }
 
                 var heroHealth = 0;
+                var heroStats = new int[enemyStatColumns.Length];
                 var heroSquare = default(Vector2Int);
                 string deck = null;
                 string aiTemplate = null;
@@ -615,10 +618,12 @@ namespace Game.Data.Editor
                         heroHealth = row.Whole("Enemy hero health", minimum: 1);
                         heroSquare = Square(row, "Enemy hero square", width, height, used);
                     }
+
+                    heroStats = enemyStatColumns.Select(column => row.Whole(column)).ToArray();
                 }
                 else if (typeName == "Wild")
                 {
-                    if (row.Has("Enemy hero health") || row.Has("Enemy hero square"))
+                    if (row.Has("Enemy hero health") || row.Has("Enemy hero square") || enemyStatColumns.Any(row.Has))
                     {
                         row.Problem("a Wild encounter cannot have an enemy hero");
                     }
@@ -643,7 +648,10 @@ namespace Game.Data.Editor
                         monster = links.Get<MonsterCard>(entry.monster),
                         square = entry.square
                     }).ToArray();
-                    asset.enemyHeroHealth = heroHealth;
+                    asset.enemyHeroStatSet = type == EncounterType.Leader
+                        ? CombatStatSets.Hero(asset.enemyHeroStatSet, heroHealth, heroStats[0], heroStats[1],
+                            heroStats[2], heroStats[3], heroStats[4], heroStats[5])
+                        : null;
                     asset.enemyHeroSquare = heroSquare;
                     asset.enemyDeck = links.Get<EnemyDeck>(deck);
                     asset.enemyAiTemplate = links.Get<EnemyAiTemplate>(aiTemplate);

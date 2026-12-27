@@ -45,12 +45,17 @@ namespace Game.Data.Editor
 
             var settings = Write<GameSettings>($"{root}/GameSettings.asset", "settings", settings =>
             {
-                foreach (var field in typeof(GameSettings).GetFields())
+                foreach (var field in typeof(GameSettings).GetFields()
+                             .Where(field => field.GetCustomAttribute<SheetSettingAttribute>() != null))
                 {
                     var id = field.GetCustomAttribute<SheetSettingAttribute>().Id;
                     var value = data.Settings[id];
                     field.SetValue(settings, field.FieldType == typeof(int) ? (object)(int)value : value);
                 }
+
+                settings.playerHeroStatSet = CombatStatSets.Hero(settings.playerHeroStatSet, settings.heroHealth,
+                    settings.heroAttackDamage, settings.heroMoveDistance, settings.heroAttackRange,
+                    settings.startingMana, settings.manaPerTurn, settings.maximumMana);
             });
 
             Write<GameDatabase>($"{root}/Resources/{GameDatabase.ResourceName}.asset", "database", database =>
@@ -77,7 +82,8 @@ namespace Game.Data.Editor
 
             var existing = new Dictionary<string, T>();
             var wanted = entries.GroupBy(entry => entry.Id).ToDictionary(group => group.Key, group => group.First().AssetType);
-            foreach (var guid in AssetDatabase.FindAssets("t:ScriptableObject", new[] { path }))
+            // A file with stat sets inside it can be found more than once.
+            foreach (var guid in AssetDatabase.FindAssets("t:ScriptableObject", new[] { path }).Distinct())
             {
                 var assetPath = AssetDatabase.GUIDToAssetPath(guid);
                 var asset = AssetDatabase.LoadAssetAtPath<T>(assetPath);
@@ -132,9 +138,10 @@ namespace Game.Data.Editor
 
         private void Update(Object asset, string label, System.Action apply)
         {
-            var before = EditorJsonUtility.ToJson(asset);
+            var before = Snapshot(asset);
             apply();
-            if (EditorJsonUtility.ToJson(asset) != before)
+            StatSetAssets.Save(asset);
+            if (Snapshot(asset) != before)
             {
                 EditorUtility.SetDirty(asset);
                 // Saved at once: creating later assets can reload this one and drop unsaved values.
@@ -142,6 +149,10 @@ namespace Game.Data.Editor
                 changes.Add($"updated {label}");
             }
         }
+
+        /// <summary>An asset's values, with those of the stat sets inside it.</summary>
+        private static string Snapshot(Object asset) => string.Join("\n",
+            StatSetAssets.With(asset).Select(EditorJsonUtility.ToJson));
 
         private T Write<T>(string path, string label, System.Action<T> apply) where T : ScriptableObject
         {
@@ -166,6 +177,8 @@ namespace Game.Data.Editor
             var asset = (T)ScriptableObject.CreateInstance(type);
             apply(asset);
             AssetDatabase.CreateAsset(asset, path);
+            StatSetAssets.Save(asset);
+            AssetDatabase.SaveAssetIfDirty(asset);
             return asset;
         }
 

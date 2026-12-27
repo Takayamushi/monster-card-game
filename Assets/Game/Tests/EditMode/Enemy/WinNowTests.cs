@@ -54,7 +54,7 @@ namespace Game.Enemy.Tests
         public void CardsItCannotPayForDoNotCount()
         {
             var bolt = Ability(AllowedTarget.AnyEnemy, 3, Effect<DamageEffect>(3));
-            bolt.manaCost = 3;
+            SetManaCost(bolt, 3);
             var encounter = FightAgainstLeader(5, Square(4, 4), bolt);
 
             PlayTurn(encounter);

@@ -35,7 +35,7 @@ namespace Game.Combat.Tests
             encounter.PerformAction(new AttackAction(PlayerHeroNumber(encounter), 1));
 
             Assert.AreEqual(3, encounter.FindPiece(1).Health);
-            Assert.AreEqual(5, monsterCard.health);
+            Assert.AreEqual(5, monsterCard.Health);
         }
     }
 }

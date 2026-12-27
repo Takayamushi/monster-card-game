@@ -18,8 +18,8 @@ namespace Game.Enemy
                 return null;
 
             var card = outlook.Hand
-                .Where(cardInHand => cardInHand.Card is MonsterCard && cardInHand.Card.manaCost <= outlook.Mana)
-                .OrderByDescending(cardInHand => cardInHand.Card.manaCost)
+                .Where(cardInHand => cardInHand.Card is MonsterCard && cardInHand.ManaCost <= outlook.Mana)
+                .OrderByDescending(cardInHand => cardInHand.ManaCost)
                 .FirstOrDefault();
             var squares = outlook.FreeSquaresForMonsters().ToList();
             return card == null || squares.Count == 0
@@ -34,7 +34,7 @@ namespace Game.Enemy
         /// </summary>
         private static Vector2Int ChooseSquare(HeroOutlook outlook, MonsterCard monsterCard, List<Vector2Int> squares)
         {
-            if (monsterCard.attackRange > 1)
+            if (monsterCard.AttackRange > 1)
                 return squares.OrderByDescending(square => DistanceToNearestOpponent(outlook, square)).First();
             return outlook.OpposingHero == null
                 ? squares.OrderBy(square => DistanceToNearestOpponent(outlook, square)).First()

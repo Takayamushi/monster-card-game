@@ -1,5 +1,38 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8740570086438421108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad2bf5b9604f51a511465ab7b56e56, type: 3}
+  m_Name: Hero stats
+  m_EditorClassIdentifier: SharedEngine.Stats.Model::SharedEngine.Stats.StatSet
+  statSetEntries:
+  - statDefinition: {fileID: 11400000, guid: 417420528e684116b583e007c0b456f2, type: 2}
+    startingValue: 20
+  - statDefinition: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
+    startingValue: 20
+  - statDefinition: {fileID: 11400000, guid: 50c5a7e271c84e6ca54336cf7e66a66a, type: 2}
+    startingValue: 2
+  - statDefinition: {fileID: 11400000, guid: 182200cc50c047eaac8163b6e1ef8f85, type: 2}
+    startingValue: 3
+  - statDefinition: {fileID: 11400000, guid: 6f8c4516003c4726b5d9543aa581904a, type: 2}
+    startingValue: 1
+  - statDefinition: {fileID: 11400000, guid: 0fa242921f254b0ab3e7e5a0ccc1adf4, type: 2}
+    startingValue: 0
+  - statDefinition: {fileID: 11400000, guid: c750328f2b70496daf8756c3050402ad, type: 2}
+    startingValue: 0
+  - statDefinition: {fileID: 11400000, guid: 157bb52deb1e4a888e54ac75c3f8c981, type: 2}
+    startingValue: 2
+  - statDefinition: {fileID: 11400000, guid: bdb8713e1df846d495398d371855241a, type: 2}
+    startingValue: 1
+  - statDefinition: {fileID: 11400000, guid: 0740615cba78441098a9cfeb1ebbe8d0, type: 2}
+    startingValue: 8
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17,7 +50,7 @@ MonoBehaviour:
   encounterType: 1
   playerMonsterLimit: 3
   monsters: []
-  enemyHeroHealth: 20
+  enemyHeroStatSet: {fileID: -8740570086438421108}
   enemyHeroSquare: {x: 4, y: 7}
   enemyDeck: {fileID: 11400000, guid: ef6f96fbbb66096479e9b686fdb64217, type: 2}
   enemyAiTemplate: {fileID: 11400000, guid: 390e41762df0f5b4299c7b4195cddc2f, type: 2}

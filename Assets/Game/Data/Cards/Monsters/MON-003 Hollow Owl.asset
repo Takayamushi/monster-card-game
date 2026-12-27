@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6976624426961660930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad2bf5b9604f51a511465ab7b56e56, type: 3}
+  m_Name: Creature stats
+  m_EditorClassIdentifier: SharedEngine.Stats.Model::SharedEngine.Stats.StatSet
+  statSetEntries:
+  - statDefinition: {fileID: 11400000, guid: 417420528e684116b583e007c0b456f2, type: 2}
+    startingValue: 4
+  - statDefinition: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
+    startingValue: 4
+  - statDefinition: {fileID: 11400000, guid: 50c5a7e271c84e6ca54336cf7e66a66a, type: 2}
+    startingValue: 3
+  - statDefinition: {fileID: 11400000, guid: 182200cc50c047eaac8163b6e1ef8f85, type: 2}
+    startingValue: 2
+  - statDefinition: {fileID: 11400000, guid: 6f8c4516003c4726b5d9543aa581904a, type: 2}
+    startingValue: 3
+  - statDefinition: {fileID: 11400000, guid: 0fa242921f254b0ab3e7e5a0ccc1adf4, type: 2}
+    startingValue: 0
+  - statDefinition: {fileID: 11400000, guid: 5be088657ca24574a318deeee9ca5da7, type: 2}
+    startingValue: 3
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14,14 +41,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.MonsterCard
   id: MON-003
   displayName: Hollow Owl
-  manaCost: 3
+  cardStatSet: {fileID: 205412389147702954}
   cardEffects: []
   behaviour: {fileID: 11400000, guid: 03279da596b66334baf9f57bb4ef1415, type: 2}
   keyword: {fileID: 0}
-  health: 4
-  attackDamage: 3
-  moveDistance: 2
-  attackRange: 3
-  speed: 3
+  creatureStatSet: {fileID: -6976624426961660930}
   defeatsToEarnCard: 3
   balancePoints: 17.5
+--- !u!114 &205412389147702954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad2bf5b9604f51a511465ab7b56e56, type: 3}
+  m_Name: Card stats
+  m_EditorClassIdentifier: SharedEngine.Stats.Model::SharedEngine.Stats.StatSet
+  statSetEntries:
+  - statDefinition: {fileID: 11400000, guid: d886220c52a24aad8c4da7ebba92519b, type: 2}
+    startingValue: 3
+  - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
+    startingValue: 0

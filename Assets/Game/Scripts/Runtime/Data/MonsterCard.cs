@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
+using SharedEngine.Stats;
+
 namespace Game.Data
 {
     /// <summary>A monster card.</summary>
@@ -5,12 +9,22 @@ namespace Game.Data
     {
         public BehaviourDefinition behaviour;
         public KeywordDefinition keyword;
-        public int health;
-        public int attackDamage;
-        public int moveDistance;
-        public int attackRange;
-        public int speed;
+
+        /// <summary>The stats of the creature it summons.</summary>
+        public StatSet creatureStatSet;
+
         public int defeatsToEarnCard;
         public float balancePoints;
+
+        public int Health => CreatureValue(StatReferences.Load().maximumHealth);
+        public int AttackDamage => CreatureValue(StatReferences.Load().attackDamage);
+        public int MoveDistance => CreatureValue(StatReferences.Load().moveDistance);
+        public int AttackRange => CreatureValue(StatReferences.Load().attackRange);
+        public int Speed => CreatureValue(StatReferences.Load().speed);
+
+        public override IEnumerable<StatSet> StatSets => base.StatSets.Append(creatureStatSet);
+
+        private int CreatureValue(StatDefinition statDefinition) =>
+            creatureStatSet.StartingValueOf(statDefinition);
     }
 }

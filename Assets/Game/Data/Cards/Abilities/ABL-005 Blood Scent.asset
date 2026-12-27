@@ -1,5 +1,22 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2359065499100790208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad2bf5b9604f51a511465ab7b56e56, type: 3}
+  m_Name: Card stats
+  m_EditorClassIdentifier: SharedEngine.Stats.Model::SharedEngine.Stats.StatSet
+  statSetEntries:
+  - statDefinition: {fileID: 11400000, guid: d886220c52a24aad8c4da7ebba92519b, type: 2}
+    startingValue: 1
+  - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
+    startingValue: 3
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14,11 +31,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.AbilityCard
   id: ABL-005
   displayName: Blood Scent
-  manaCost: 1
+  cardStatSet: {fileID: -2359065499100790208}
   cardEffects:
   - effect: {fileID: 11400000, guid: 16dc684314200834d82a985e452cadce, type: 2}
     effectAmount: 0
     durationInTurns: 1
   abilityCategory: Steering
   allowedTarget: 4
-  rangeFromHero: 3

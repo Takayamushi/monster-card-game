@@ -2,7 +2,8 @@
     "name": "Game.Data.Editor",
     "rootNamespace": "Game.Data.Editor",
     "references": [
-        "Game.Data"
+        "Game.Data",
+        "SharedEngine.Stats.Model"
     ],
     "includePlatforms": [
         "Editor"

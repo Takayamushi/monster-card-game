@@ -33,7 +33,7 @@ namespace Game.Data.Tests
 
             var database = Database();
             var hound = database.monsters.Single();
-            Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.health, hound.balancePoints));
+            Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.Health, hound.balancePoints));
             Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.monsterBehaviour);
             Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.monsterKeyword);
             var blade = database.equipment.Single().cardEffects.Single();
@@ -78,6 +78,23 @@ namespace Game.Data.Tests
             Assert.IsEmpty(leader.monsters);
             Assert.AreSame(deck, leader.enemyDeck);
             Assert.AreSame(aiTemplate, leader.enemyAiTemplate);
+        }
+
+        [Test]
+        public void StatSetsHoldTheValuesOfTheSheetInsideTheirAsset()
+        {
+            Build(new SampleSheet());
+
+            var database = Database();
+            var hound = database.monsters.Single();
+            var leader = database.encounters[1];
+            Assert.AreEqual(AssetDatabase.GetAssetPath(hound), AssetDatabase.GetAssetPath(hound.creatureStatSet));
+            Assert.AreEqual(AssetDatabase.GetAssetPath(leader), AssetDatabase.GetAssetPath(leader.enemyHeroStatSet));
+            Assert.AreEqual(10, leader.enemyHeroStatSet.StartingValueOf(StatReferences.Load().health));
+            Assert.AreEqual(8, leader.enemyHeroStatSet.StartingValueOf(StatReferences.Load().maximumMana));
+            Assert.IsNull(database.encounters[0].enemyHeroStatSet);
+            Assert.AreEqual(database.settings.heroHealth,
+                database.settings.playerHeroStatSet.StartingValueOf(StatReferences.Load().maximumHealth));
         }
 
         [Test]
@@ -132,7 +149,7 @@ namespace Game.Data.Tests
             Build(sheet);
 
             var hound = Database().monsters.Single();
-            Assert.AreEqual(9, hound.health);
+            Assert.AreEqual(9, hound.Health);
             Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(hound)));
         }
 
@@ -180,6 +197,7 @@ namespace Game.Data.Tests
         [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
         [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
         [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
+        [TestCase("Encounters", "Enemy hero attack", 2, "cannot have an enemy hero")]
         [TestCase("Encounters", "Monster 1", null, "has no monster")]
         [TestCase("Encounters", "Enemy deck", "Raiders", "a Wild encounter cannot have an enemy deck or AI")]
         [TestCase("Encounters", "Enemy AI", "Careful", "a Wild encounter cannot have an enemy deck or AI")]
@@ -202,7 +220,7 @@ namespace Game.Data.Tests
             var error = Assert.Throws<SheetException>(() => Build(sheet));
 
             Assert.That(error.Problems, Has.Some.Contains(expected));
-            Assert.AreEqual(3, Database().monsters.Single().attackDamage);
+            Assert.AreEqual(3, Database().monsters.Single().AttackDamage);
         }
 
         [TestCase("Enemy deck cards", 2, "Card", "Hound", "is listed twice")]
@@ -212,6 +230,7 @@ namespace Game.Data.Tests
         [TestCase("Encounters", 2, "Monster 1", "Hound", "a Leader encounter starts without monsters")]
         [TestCase("Encounters", 2, "Enemy hero health", null, "needs an enemy hero")]
         [TestCase("Encounters", 2, "Enemy deck", null, "needs an enemy deck")]
+        [TestCase("Encounters", 2, "Enemy hero maximum mana", null, "'Enemy hero maximum mana' is empty")]
         [TestCase("Encounters", 2, "Enemy deck", "Nobody", "unknown enemy deck")]
         [TestCase("Encounters", 2, "Enemy AI", null, "needs an enemy AI")]
         [TestCase("Encounters", 2, "Enemy AI", "Nobody", "unknown enemy AI")]
@@ -292,7 +311,12 @@ namespace Game.Data.Tests
             CollectionAssert.AreEqual(rebuilt.monsters.Select(EffectIds), database.monsters.Select(EffectIds));
             CollectionAssert.AreEqual(rebuilt.equipment.Select(EffectIds), database.equipment.Select(EffectIds));
             CollectionAssert.AreEqual(rebuilt.abilities.Select(EffectIds), database.abilities.Select(EffectIds));
-            Assert.AreEqual(EditorJsonUtility.ToJson(rebuilt.settings), EditorJsonUtility.ToJson(database.settings));
+            Assert.AreEqual(WithoutLinks(rebuilt.settings), WithoutLinks(database.settings));
+            CollectionAssert.AreEqual(rebuilt.monsters.Select(Stats), database.monsters.Select(Stats));
+            CollectionAssert.AreEqual(rebuilt.equipment.Select(Stats), database.equipment.Select(Stats));
+            CollectionAssert.AreEqual(rebuilt.abilities.Select(Stats), database.abilities.Select(Stats));
+            CollectionAssert.AreEqual(rebuilt.encounters.Select(Stats), database.encounters.Select(Stats));
+            Assert.AreEqual(Stats(rebuilt.settings), Stats(database.settings));
             CollectionAssert.AreEqual(rebuilt.enemyDecks.Select(DeckCards), database.enemyDecks.Select(DeckCards));
             CollectionAssert.AreEqual(
                 rebuilt.enemyAiTemplates.Select(Decisions), database.enemyAiTemplates.Select(Decisions));
@@ -309,15 +333,19 @@ namespace Game.Data.Tests
             $"{(encounter.enemyDeck == null ? "" : encounter.enemyDeck.id)} "
             + $"{(encounter.enemyAiTemplate == null ? "" : encounter.enemyAiTemplate.id)}";
 
+        private static string Stats(IStatSetOwner owner) => string.Join("; ", owner.StatSets
+            .Where(statSet => statSet != null).Select(statSet => string.Join(",",
+                statSet.statSetEntries.Select(entry => $"{entry.statDefinition.name} {entry.startingValue}"))));
+
         private static string EffectIds(CardDefinition card) =>
             string.Join(",", card.cardEffects.Select(entry => entry.effect.id));
 
         /// <summary>An asset's values without the links, which differ between two folders.</summary>
-        private static string Values(CardDefinition card)
-        {
-            var json = EditorJsonUtility.ToJson(card);
-            return System.Text.RegularExpressions.Regex.Replace(json, "\"(behaviour|keyword|effect|m_Script)\":\\{[^}]*\\}", "");
-        }
+        private static string Values(CardDefinition card) => WithoutLinks(card);
+
+        private static string WithoutLinks(Object asset) => System.Text.RegularExpressions.Regex.Replace(
+            EditorJsonUtility.ToJson(asset),
+            "\"(behaviour|keyword|effect|m_Script|cardStatSet|creatureStatSet|playerHeroStatSet)\":\\{[^}]*\\}", "");
 
         private System.Collections.Generic.List<string> Build(SampleSheet sheet)
         {

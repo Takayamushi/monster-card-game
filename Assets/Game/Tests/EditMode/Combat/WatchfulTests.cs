@@ -160,7 +160,7 @@ namespace Game.Combat.Tests
         private static MonsterCard Watchful(int attackDamage = 3, int attackRange = 1)
         {
             var monsterCard = With(MonsterKeyword.Watchful, Monster(attackDamage: attackDamage));
-            monsterCard.attackRange = attackRange;
+            SetAttackRange(monsterCard, attackRange);
             return monsterCard;
         }
 

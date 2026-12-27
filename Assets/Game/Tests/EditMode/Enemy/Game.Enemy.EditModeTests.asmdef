@@ -6,6 +6,7 @@
         "UnityEditor.TestRunner",
         "Game.Tests.Support",
         "Game.Data",
+        "SharedEngine.Stats.Model",
         "Game.Cards.Model",
         "Game.Combat.Model",
         "Game.Combat.EditModeTests",

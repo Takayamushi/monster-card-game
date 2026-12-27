@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca38b2d06c6a47119d5db8875c1f272f, type: 3}
   m_Name: GameSettings
   m_EditorClassIdentifier: Game.Data::Game.Data.GameSettings
+  playerHeroStatSet: {fileID: 4256994462443658179}
   heroHealth: 20
   heroAttackDamage: 2
   heroMoveDistance: 3
@@ -21,12 +22,16 @@ MonoBehaviour:
   monsterPlacementDistanceFromHero: 2
   monstersOnGridAtFirst: 1
   monstersOnGridAtEnd: 3
+  heroStartRows: 2
   startingMana: 2
   manaPerTurn: 1
   maximumMana: 8
   deckSizeLimit: 20
   startingHand: 3
   cardsDrawnPerTurn: 1
+  copiesOfEachMonster: 1
+  copiesOfEachEquipment: 2
+  copiesOfEachAbility: 2
   balancePointsPerHealth: 1
   balancePointsPerAttack: 2
   balancePointsPerMove: 1
@@ -34,7 +39,6 @@ MonoBehaviour:
   balancePointsPerSpeed: 0.5
   balancePointsPerEffectAmount: 1
   allowedBalancePointsDifference: 0.15
-  heroStartRows: 2
   teamSizeAtStart: 5
   teamSizeAtEnd: 7
   fightsInZone: 8
@@ -44,6 +48,36 @@ MonoBehaviour:
   simulatedEncountersPerChange: 1000
   goodPlacementAdvantage: 20
   dominantStrategyWinRate: 0.9
-  copiesOfEachMonster: 1
-  copiesOfEachEquipment: 2
-  copiesOfEachAbility: 2
+--- !u!114 &4256994462443658179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad2bf5b9604f51a511465ab7b56e56, type: 3}
+  m_Name: Hero stats
+  m_EditorClassIdentifier: SharedEngine.Stats.Model::SharedEngine.Stats.StatSet
+  statSetEntries:
+  - statDefinition: {fileID: 11400000, guid: 417420528e684116b583e007c0b456f2, type: 2}
+    startingValue: 20
+  - statDefinition: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
+    startingValue: 20
+  - statDefinition: {fileID: 11400000, guid: 50c5a7e271c84e6ca54336cf7e66a66a, type: 2}
+    startingValue: 2
+  - statDefinition: {fileID: 11400000, guid: 182200cc50c047eaac8163b6e1ef8f85, type: 2}
+    startingValue: 3
+  - statDefinition: {fileID: 11400000, guid: 6f8c4516003c4726b5d9543aa581904a, type: 2}
+    startingValue: 1
+  - statDefinition: {fileID: 11400000, guid: 0fa242921f254b0ab3e7e5a0ccc1adf4, type: 2}
+    startingValue: 0
+  - statDefinition: {fileID: 11400000, guid: c750328f2b70496daf8756c3050402ad, type: 2}
+    startingValue: 0
+  - statDefinition: {fileID: 11400000, guid: 157bb52deb1e4a888e54ac75c3f8c981, type: 2}
+    startingValue: 2
+  - statDefinition: {fileID: 11400000, guid: bdb8713e1df846d495398d371855241a, type: 2}
+    startingValue: 1
+  - statDefinition: {fileID: 11400000, guid: 0740615cba78441098a9cfeb1ebbe8d0, type: 2}
+    startingValue: 8

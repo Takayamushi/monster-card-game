@@ -8,8 +8,7 @@ namespace Game.Combat.Tests
         [Test]
         public void AnAttackWorksAtTheEdgeOfTheRangeAndNotOneSquareFurther()
         {
-            var settings = Settings();
-            settings.heroAttackRange = 2;
+            var settings = Settings(heroAttackRange: 2);
             var encounter = new Encounter(Wild(At(Monster(), 5, 2), At(Monster(), 6, 2)), settings);
             encounter.PerformAction(new PlaceHeroAction(Square(4, 1)));
             var hero = PlayerHeroNumber(encounter);

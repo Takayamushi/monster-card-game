@@ -38,8 +38,8 @@ namespace Game.Combat
         private protected override ActionRefusal CheckPlay(Encounter encounter, HeroPiece hero, CardInstance card)
         {
             var abilityCard = (AbilityCard)card.Card;
-            var targets = FindTargets(encounter, hero, abilityCard);
-            var targetRefusal = CheckTarget(targets, abilityCard);
+            var targets = FindTargets(encounter, hero, card);
+            var targetRefusal = CheckTarget(targets, abilityCard, card.RangeFromHero);
             if (targetRefusal != ActionRefusal.None)
                 return targetRefusal;
 
@@ -57,7 +57,7 @@ namespace Game.Combat
             List<CombatResult> combatResults)
         {
             var abilityCard = (AbilityCard)card.Card;
-            var targets = FindTargets(encounter, hero, abilityCard);
+            var targets = FindTargets(encounter, hero, card);
             encounter.DiscardCard(hero.Side, card, combatResults);
             foreach (var entry in abilityCard.cardEffects)
             {
@@ -68,11 +68,12 @@ namespace Game.Combat
             }
         }
 
-        private AbilityTargets FindTargets(Encounter encounter, HeroPiece hero, AbilityCard abilityCard) =>
-            new AbilityTargets(hero, abilityCard.rangeFromHero, encounter.FindPiece(TargetPieceNumber), TargetSquare,
+        private AbilityTargets FindTargets(Encounter encounter, HeroPiece hero, CardInstance card) =>
+            new AbilityTargets(hero, card.RangeFromHero, encounter.FindPiece(TargetPieceNumber), TargetSquare,
                 encounter.FindPiece(ChosenTargetPieceNumber));
 
-        private static ActionRefusal CheckTarget(AbilityTargets targets, AbilityCard abilityCard)
+        private static ActionRefusal CheckTarget(AbilityTargets targets, AbilityCard abilityCard,
+            int rangeFromHero)
         {
             var target = targets.TargetPiece;
             if (target == null)
@@ -91,7 +92,7 @@ namespace Game.Combat
             };
             if (!isAllowed)
                 return ActionRefusal.TargetNotAllowed;
-            return CombatGrid.Distance(targets.Hero.Square, target.Square) > abilityCard.rangeFromHero
+            return CombatGrid.Distance(targets.Hero.Square, target.Square) > rangeFromHero
                 ? ActionRefusal.TargetOutOfRange
                 : ActionRefusal.None;
         }
