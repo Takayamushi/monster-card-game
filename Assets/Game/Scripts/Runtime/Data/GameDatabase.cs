@@ -11,6 +11,8 @@ namespace Game.Data
         public EquipmentCard[] equipment;
         public AbilityCard[] abilities;
         public EncounterDefinition[] encounters;
+        public EnemyDeck[] enemyDecks;
+        public EnemyAiTemplate[] enemyAiTemplates;
         public BehaviourDefinition[] behaviours;
         public KeywordDefinition[] keywords;
         public CardEffect[] effects;

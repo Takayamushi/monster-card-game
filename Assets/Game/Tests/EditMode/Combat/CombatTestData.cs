@@ -96,6 +96,18 @@ namespace Game.Combat.Tests
             return encounterDefinition;
         }
 
+        /// <summary>A Leader alone on D7, with one copy of each of these cards.</summary>
+        public static EncounterDefinition LeaderWithDeck(CardDefinition[] startingHand, CardDefinition[] otherCards)
+        {
+            var encounterDefinition = Leader(HeroHealth, Square(4, 7));
+            encounterDefinition.enemyDeck = ScriptableObject.CreateInstance<EnemyDeck>();
+            encounterDefinition.enemyDeck.cards = startingHand
+                .Select(card => new EnemyDeckCard { card = card, copiesInDeck = 1, copiesInStartingHand = 1 })
+                .Concat(otherCards.Select(card => new EnemyDeckCard { card = card, copiesInDeck = 1 }))
+                .ToArray();
+            return encounterDefinition;
+        }
+
         /// <summary>A fight with the player's hero placed, so it is the hero's turn in round 1.</summary>
         public static Encounter Started(EncounterDefinition encounterDefinition, int column = 4, int row = 1)
         {

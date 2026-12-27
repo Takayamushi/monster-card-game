@@ -33,6 +33,21 @@ namespace Game.Combat
             return path;
         }
 
+        /// <summary>The square in the fewest steps from where the target is at most this far away.</summary>
+        internal bool TryFindSquareNear(Vector2Int targetSquare, int distanceToReach, out Vector2Int nearSquare)
+        {
+            foreach (var square in squares)
+            {
+                if (CombatGrid.Distance(square, targetSquare) > distanceToReach)
+                    continue;
+                nearSquare = square;
+                return true;
+            }
+
+            nearSquare = default;
+            return false;
+        }
+
         internal void Add(Vector2Int square, Vector2Int previousSquare)
         {
             squares.Add(square);

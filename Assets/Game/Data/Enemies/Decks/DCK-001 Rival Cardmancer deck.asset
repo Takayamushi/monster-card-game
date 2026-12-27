@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5cb187f35db4d99a186ec66da761d17, type: 3}
+  m_Name: DCK-001 Rival Cardmancer deck
+  m_EditorClassIdentifier: Game.Data::Game.Data.EnemyDeck
+  id: DCK-001
+  displayName: Rival Cardmancer deck
+  cards:
+  - card: {fileID: 11400000, guid: f5e2ede5f92baf44596bac0d58639c4d, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 1
+  - card: {fileID: 11400000, guid: 3f44e411b54129a4fa920fa487b1563b, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: cf4175f843093d94ab0f102b81d821e4, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 1
+  - card: {fileID: 11400000, guid: 090c9de2b6ddb574599b12ff1c138270, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: 65d9da568066313478f1c2d96b9e20df, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: f9aaee6af3bd1464f8bb36931bb0a103, type: 2}
+    copiesInDeck: 2
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: d228ce4c5cfc6b74fa83d37638eb8fd2, type: 2}
+    copiesInDeck: 2
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: a4570a0f9239e4c45a037028dc8aeae9, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: cc101b7275b932f448ce505de69db476, type: 2}
+    copiesInDeck: 2
+    copiesInStartingHand: 1
+  - card: {fileID: 11400000, guid: 1455213c3b0003f4389ad52685c6bb4c, type: 2}
+    copiesInDeck: 2
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: b8fd515cb3a0c0b41be6912d4ebbdff0, type: 2}
+    copiesInDeck: 2
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: a0631a628d0346c4d90b96d42691db8f, type: 2}
+    copiesInDeck: 2
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: 673f2607f6496f94589b1cf07c0b02bb, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 0
+  - card: {fileID: 11400000, guid: 8b3ebc1a190484747916eef1bec1a01c, type: 2}
+    copiesInDeck: 1
+    copiesInStartingHand: 0

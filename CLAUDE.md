@@ -54,9 +54,13 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/RangeBonusEffect.cs` | One kind of effect |
 | `Assets/Game/Scripts/Runtime/Data/BlockDamageEffect.cs` | One kind of effect |
 | `Assets/Game/Scripts/Runtime/Data/HealAllyEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight |
+| `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight. A Leader names its enemy deck and AI |
 | `Assets/Game/Scripts/Runtime/Data/EncounterType.cs` | Wild or Leader |
 | `Assets/Game/Scripts/Runtime/Data/EncounterMonster.cs` | A monster and its starting square |
+| `Assets/Game/Scripts/Runtime/Data/EnemyDeck.cs` | The preset deck of an enemy hero |
+| `Assets/Game/Scripts/Runtime/Data/EnemyDeckCard.cs` | A card in an enemy deck, with its copies and how many start in hand |
+| `Assets/Game/Scripts/Runtime/Data/EnemyAiTemplate.cs` | How an enemy hero decides: its priorities in order, and the round it stops being careful |
+| `Assets/Game/Scripts/Runtime/Data/HeroPriorityType.cs` | The priorities code knows |
 | `Assets/Game/Scripts/Runtime/Data/BehaviourDefinition.cs` | A monster behaviour asset |
 | `Assets/Game/Scripts/Runtime/Data/MonsterBehaviour.cs` | The behaviours code knows |
 | `Assets/Game/Scripts/Runtime/Data/KeywordDefinition.cs` | A monster keyword asset |
@@ -69,7 +73,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardPiles.cs` | A side's deck, hand and discard pile; drawing and reshuffling |
 | `Assets/Game/Scripts/Runtime/Cards/Model/ShuffleRandom.cs` | Seeded random order that can be copied |
 | `Assets/Game/Scripts/Runtime/Cards/Model/ManaPool.cs` | A side's mana: refill and spend |
-| `Assets/Game/Scripts/Runtime/Cards/Model/DeckList.cs` | A built deck and its chosen starting hand |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckList.cs` | The deck of one side and its chosen starting hand |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckProblem.cs` | Why a deck is not allowed |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckRules.cs` | Deck size, copy limits by card type and the starting hand |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatSide.cs` | Player or enemy |
@@ -143,7 +147,30 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/PiecePushedResult.cs` | A piece was pushed, with its path |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceHeldResult.cs` | A monster was held |
 | `Assets/Game/Scripts/Runtime/Combat/Model/TargetChosenResult.cs` | A monster was given a target |
-| `Assets/Game/Scripts/Runtime/Combat/Model/AssemblyInfo.cs` | Lets the combat tests place monsters directly |
+| `Assets/Game/Scripts/Runtime/Combat/Model/AssemblyInfo.cs` | Lets the combat and enemy tests place monsters directly |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/HeroPlanner.cs` | The way in: `ChooseNextAction(encounter, enemyAiTemplate)` gives a hero's next action, for either side |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/HeroOutlook.cs` | What a hero may know: the grid, its own hand and mana. Tries actions on a copy; never gives out the fight itself |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/DangerEstimate.cs` | How much damage pieces could do to a square next round |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/AssemblyInfo.cs` | Lets the enemy tests see the rules |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/HeroPriority.cs` | Base of every priority: an action, or nothing |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/HeroPriorities.cs` | The rules of each priority; new priorities are added here |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/WinNowPriority.cs` | Defeats the opposing hero this turn, with cards if needed |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/StayAlivePriority.cs` | Only in danger: attack, walk away, play a card or jump |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/PlaceMonsterPriority.cs` | Which monster to place, and where |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/PlayCardPriority.cs` | Plays the first useful card |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/AttackPriority.cs` | Which piece to attack, and from where |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/AttackOption.cs` | One attack it could make, and the grid after it |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/WalkCloserPriority.cs` | Goes for the nearest opponent |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardUse.cs` | Base of the rules per effect: when a card is useful, and on what |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardUses.cs` | The rule of each effect, in the order cards are played; new effects are added here |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardPlays.cs` | Every allowed way to play a card |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/DamageCardUse.cs` | Damage |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/ChooseTargetCardUse.cs` | Choose target |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/HoldCardUse.cs` | Hold |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/HealCardUse.cs` | Heal |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/FightingEquipmentUse.cs` | Attack, move and range bonuses |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/ProtectingEquipmentUse.cs` | Health bonus and block damage |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/EscapeCardUse.cs` | Push and jump: kept until the hero is in danger |
 | `Assets/Game/Scripts/Runtime/Combat/View/BoardViewSettings.cs` | How the board looks: camera angle, distance and colours |
 | `Assets/Game/Scripts/Runtime/Combat/View/BoardLayout.cs` | Where each square is in the world |
 | `Assets/Game/Scripts/Runtime/Combat/View/BoardView.cs` | Draws the squares and frame |
@@ -179,6 +206,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/EffectInSheet.cs` | An Effects row matched to its class |
 | `Assets/Game/Scripts/Editor/Data/CardInSheet.cs` | A card and the effects the sheet gives it |
 | `Assets/Game/Scripts/Editor/Data/CardEffectRow.cs` | A checked Card effects row |
+| `Assets/Game/Scripts/Editor/Data/DeckInSheet.cs` | An enemy deck and the cards the sheet gives it |
+| `Assets/Game/Scripts/Editor/Data/DeckCardRow.cs` | A checked Enemy deck cards row |
 | `Assets/Game/Scripts/Editor/Data/AssetLinks.cs` | Built assets by ID, for links between them |
 | `Assets/Game/Scripts/Editor/Data/GameDataBuilder.cs` | Creates, updates and removes assets, matched by ID |
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
@@ -212,6 +241,15 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Cards/ManaPoolTests.cs` | Mana growth, refill and spending |
 | `Assets/Game/Tests/EditMode/Cards/CardPilesTests.cs` | Reshuffling and seeded order |
 | `Assets/Game/Tests/EditMode/Cards/DeckRulesTests.cs` | Deck size, copy limits and starting hand |
+| `Assets/Game/Tests/EditMode/Enemy/EnemyTestData.cs` | AI templates and fights made for the enemy tests |
+| `Assets/Game/Tests/EditMode/Enemy/WinNowTests.cs` | Wins when it can, with and without cards |
+| `Assets/Game/Tests/EditMode/Enemy/StayAliveTests.cs` | Backs off only in danger, and each card that helps |
+| `Assets/Game/Tests/EditMode/Enemy/AttackAndWalkTests.cs` | Targets, squares, Watchful hits and ways around pieces |
+| `Assets/Game/Tests/EditMode/Enemy/PlaceMonsterTests.cs` | Which monster, which square and the limit |
+| `Assets/Game/Tests/EditMode/Enemy/PlayCardTests.cs` | When each card is played or kept; every effect has a rule |
+| `Assets/Game/Tests/EditMode/Enemy/EnemyAiTemplateTests.cs` | Another order or a missing priority changes the hero |
+| `Assets/Game/Tests/EditMode/Enemy/FairPlayTests.cs` | Your cards change nothing; the same fight gives the same actions |
+| `Assets/Game/Tests/EditMode/Enemy/RivalFullFightTests.cs` | The rival in the sheet plays whole fights against itself |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
@@ -235,7 +273,7 @@ The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the 
 Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log
 ```
 
-Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, kind of effect or setting also needs code. Cards get their effects on the Card effects tab.
+Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, kind of effect, priority or setting also needs code. Cards get their effects on the Card effects tab. A Leader starts without monsters and names an enemy deck (Enemy decks and Enemy deck cards tabs) and an AI (Enemy AI tab).
 
 ## Code best practices
 
