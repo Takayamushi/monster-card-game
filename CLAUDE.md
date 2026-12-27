@@ -159,12 +159,13 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
+| `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
 
 ## Balancing sheet
 
-The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the source of every card, encounter and setting. To bring a change into the game, export the sheet as .xlsx (Claude Docs `read` with `{"export":{"format":"xlsx"}}`, or the download button) and save it as `Assets/Game/Data/Source/balancing_sheet.xlsx`. Unity rebuilds the assets when it sees the file, or use Game > Rebuild game data. With the editor closed:
+The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the source of every card, encounter and setting. To bring a change into the game, export the sheet as .xlsx (Claude Docs `read` with `{"export":{"format":"xlsx"}}`, or the download button) and save it as `Assets/Game/Data/Source/balancing_sheet.xlsx`. Unity rebuilds the assets when it sees the file, or use Game > Rebuild game data. With the editor closed, double-click `Tools/update-game-data.cmd` (add `-Test` from a terminal to run the data tests too), or run:
 
 ```
 Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log
