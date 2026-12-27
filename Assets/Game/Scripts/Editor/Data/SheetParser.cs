@@ -35,7 +35,9 @@ namespace Game.Data.Editor
             ParseAbilities(data);
             ParseCardEffects(effects);
             ParseSettings(data);
-            ParseEncounters(data, monsters);
+            var decks = ParseEnemyDecks(data);
+            var aiTemplates = ParseEnemyAiTemplates(data);
+            ParseEncounters(data, monsters, decks, aiTemplates);
 
             if (problems.Count > 0)
             {
@@ -347,47 +349,263 @@ namespace Game.Data.Editor
             }
         }
 
-        private void ParseEncounters(SheetData data, Dictionary<string, string> monsters)
+        private Dictionary<string, string> ParseEnemyDecks(SheetData data)
+        {
+            var rows = Entries("Enemy decks", "DCK", "Name");
+            var decks = new Dictionary<string, DeckInSheet>();
+            foreach (var row in rows)
+            {
+                decks[row.Name] = new DeckInSheet { Row = row };
+            }
+
+            var hasUnknownDeck = ParseEnemyDeckCards(data, decks);
+            foreach (var row in rows)
+            {
+                var deck = decks[row.Name];
+
+                // A row without a known deck may belong to this one, so its totals would mislead.
+                if (!hasUnknownDeck && !deck.HasBadCardRow)
+                {
+                    CheckDeckSize(data, deck);
+                }
+
+                var deckCards = deck.Cards;
+                data.EnemyDecks.Add(row.Entry<EnemyDeck>((asset, links) =>
+                {
+                    asset.cards = deckCards.Select(entry => new EnemyDeckCard
+                    {
+                        card = links.Get<CardDefinition>(entry.CardId),
+                        copiesInDeck = entry.CopiesInDeck,
+                        copiesInStartingHand = entry.CopiesInStartingHand
+                    }).ToArray();
+                }));
+            }
+
+            return ByName(rows);
+        }
+
+        /// <summary>Reads the Enemy deck cards tab. Returns whether a row names no known deck.</summary>
+        private bool ParseEnemyDeckCards(SheetData data, Dictionary<string, DeckInSheet> decks)
+        {
+            var hasUnknownDeck = false;
+            foreach (var row in Table("Enemy deck cards", "Deck", "Card", "Copies", "In starting hand"))
+            {
+                var deckName = row.Text("Deck");
+                var cardName = row.Text("Card");
+                if (!decks.TryGetValue(deckName, out var deck))
+                {
+                    if (deckName != "")
+                    {
+                        row.Problem($"unknown deck '{deckName}'");
+                    }
+
+                    hasUnknownDeck = true;
+                }
+
+                if (!cards.TryGetValue(cardName, out var card) && cardName != "")
+                {
+                    row.Problem($"unknown card '{cardName}'");
+                }
+
+                var problemsBefore = problems.Count;
+                var copiesInDeck = row.Whole("Copies", minimum: 1);
+                var copiesAreValid = problems.Count == problemsBefore;
+                var copiesInStartingHand = row.Whole("In starting hand", false);
+                if (copiesAreValid && copiesInStartingHand > copiesInDeck)
+                {
+                    row.Problem($"'In starting hand' is {copiesInStartingHand}, more than 'Copies' ({copiesInDeck})");
+                }
+
+                var isBadRow = card == null || problems.Count > problemsBefore;
+                if (deck == null)
+                {
+                    continue;
+                }
+
+                if (card != null && deck.Cards.Any(entry => entry.CardId == card.Row.Id))
+                {
+                    row.Problem($"'{cardName}' is listed twice for '{deckName}'");
+                    isBadRow = true;
+                }
+
+                if (isBadRow)
+                {
+                    deck.HasBadCardRow = true;
+                    continue;
+                }
+
+                var copyLimit = CopyLimit(data, card);
+                if (copiesInDeck > copyLimit)
+                {
+                    row.Problem($"'{cardName}' has {copiesInDeck} copies, at most {copyLimit}");
+                }
+
+                deck.Cards.Add(new DeckCardRow
+                {
+                    CardId = card.Row.Id,
+                    CopiesInDeck = copiesInDeck,
+                    CopiesInStartingHand = copiesInStartingHand
+                });
+            }
+
+            return hasUnknownDeck;
+        }
+
+        /// <summary>The most copies a deck may have of this card. Null when the setting is missing.</summary>
+        private static int? CopyLimit(SheetData data, CardInSheet card)
+        {
+            if (card.AllowedEffect == typeof(MonsterAbilityEffect))
+            {
+                return Setting(data, "SET-033");
+            }
+
+            return Setting(data, card.AllowedEffect == typeof(WhileHeldEffect) ? "SET-034" : "SET-035");
+        }
+
+        private static void CheckDeckSize(SheetData data, DeckInSheet deck)
+        {
+            var cardCount = deck.Cards.Sum(entry => entry.CopiesInDeck);
+            var deckSizeLimit = Setting(data, "SET-013");
+            if (cardCount > deckSizeLimit)
+            {
+                deck.Row.Problem($"has {cardCount} cards, at most {deckSizeLimit}");
+            }
+
+            var cardsInStartingHand = deck.Cards.Sum(entry => entry.CopiesInStartingHand);
+            var startingHand = Setting(data, "SET-014");
+            if (startingHand != null && cardsInStartingHand != startingHand)
+            {
+                deck.Row.Problem($"the starting hand has {cardsInStartingHand} cards, not {startingHand}");
+            }
+        }
+
+        /// <summary>A whole-number setting. Null when it is missing, which is already reported.</summary>
+        private static int? Setting(SheetData data, string id) =>
+            data.Settings.TryGetValue(id, out var value) ? (int)value : null;
+
+        private Dictionary<string, string> ParseEnemyAiTemplates(SheetData data)
+        {
+            var priorityColumns = Enumerable.Range(1, 6).Select(number => $"Priority {number}").ToArray();
+            var columns = priorityColumns.Prepend("Name").Append("Stops protecting itself from round").ToArray();
+            var rows = Entries("Enemy AI", "EAI", columns);
+            foreach (var row in rows)
+            {
+                var priorities = new List<HeroPriorityType>();
+                foreach (var column in priorityColumns.Where(row.Has))
+                {
+                    var priorityName = row.Text(column);
+                    var priority = Priority(priorityName);
+                    if (priority == null)
+                    {
+                        row.Problem($"unknown priority '{priorityName}'");
+                    }
+                    else if (priorities.Contains(priority.Value))
+                    {
+                        row.Problem($"priority '{priorityName}' is listed twice");
+                    }
+                    else
+                    {
+                        priorities.Add(priority.Value);
+                    }
+                }
+
+                if (!priorityColumns.Any(row.Has))
+                {
+                    row.Problem("needs at least one priority");
+                }
+
+                var round = row.Whole("Stops protecting itself from round", minimum: 1);
+                data.EnemyAiTemplates.Add(row.Entry<EnemyAiTemplate>((asset, _) =>
+                {
+                    asset.heroPriorities = priorities.ToArray();
+                    asset.stopsProtectingItselfFromRound = round;
+                }));
+            }
+
+            return ByName(rows);
+        }
+
+        private static HeroPriorityType? Priority(string priorityName) => priorityName switch
+        {
+            "Win now" => HeroPriorityType.WinNow,
+            "Stay alive" => HeroPriorityType.StayAlive,
+            "Place a monster" => HeroPriorityType.PlaceMonster,
+            "Play a card" => HeroPriorityType.PlayCard,
+            "Attack" => HeroPriorityType.Attack,
+            "Walk closer" => HeroPriorityType.WalkCloser,
+            _ => null
+        };
+
+        private void ParseEncounters(
+            SheetData data,
+            Dictionary<string, string> monsters,
+            Dictionary<string, string> decks,
+            Dictionary<string, string> aiTemplates)
         {
             var width = data.Settings.TryGetValue("SET-005", out var x) ? (int)x : 0;
             var height = data.Settings.TryGetValue("SET-006", out var y) ? (int)y : 0;
 
             var rows = Entries("Encounters", "ENC", "Name", "Type", "Player monster limit", "Monster 1", "Square 1",
-                "Monster 2", "Square 2", "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square");
+                "Monster 2", "Square 2", "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "Enemy deck",
+                "Enemy AI");
             foreach (var row in rows)
             {
-                var used = new HashSet<Vector2Int>();
-                var placed = new List<(string monster, Vector2Int square)>();
-                var named = 0;
-                for (var slot = 1; slot <= 3; slot++)
-                {
-                    var hasMonster = row.Has($"Monster {slot}");
-                    var hasSquare = row.Has($"Square {slot}");
-                    if (hasMonster != hasSquare)
-                    {
-                        row.Problem($"monster {slot} or its square is missing");
-                    }
-
-                    var square = hasSquare ? Square(row, $"Square {slot}", width, height, used) : default;
-                    var monster = row.Reference($"Monster {slot}", monsters, "monster", false);
-                    named += hasMonster ? 1 : 0;
-                    if (monster != null)
-                    {
-                        placed.Add((monster, square));
-                    }
-                }
-
-                if (named == 0)
-                {
-                    row.Problem("has no monster");
-                }
-
                 var typeName = row.Text("Type");
                 var type = typeName == "Leader" ? EncounterType.Leader : EncounterType.Wild;
-                var heroHealth = 0;
-                var heroSquare = default(Vector2Int);
+                var used = new HashSet<Vector2Int>();
+                var placed = new List<(string monster, Vector2Int square)>();
                 if (typeName == "Leader")
                 {
+                    if (Enumerable.Range(1, 3).Any(slot => row.Has($"Monster {slot}") || row.Has($"Square {slot}")))
+                    {
+                        row.Problem("a Leader encounter starts without monsters");
+                    }
+                }
+                else
+                {
+                    var named = 0;
+                    for (var slot = 1; slot <= 3; slot++)
+                    {
+                        var hasMonster = row.Has($"Monster {slot}");
+                        var hasSquare = row.Has($"Square {slot}");
+                        if (hasMonster != hasSquare)
+                        {
+                            row.Problem($"monster {slot} or its square is missing");
+                        }
+
+                        var square = hasSquare ? Square(row, $"Square {slot}", width, height, used) : default;
+                        var monster = row.Reference($"Monster {slot}", monsters, "monster", false);
+                        named += hasMonster ? 1 : 0;
+                        if (monster != null)
+                        {
+                            placed.Add((monster, square));
+                        }
+                    }
+
+                    if (named == 0)
+                    {
+                        row.Problem("has no monster");
+                    }
+                }
+
+                var heroHealth = 0;
+                var heroSquare = default(Vector2Int);
+                string deck = null;
+                string aiTemplate = null;
+                if (typeName == "Leader")
+                {
+                    if (!row.Has("Enemy deck"))
+                    {
+                        row.Problem("a Leader encounter needs an enemy deck");
+                    }
+
+                    if (!row.Has("Enemy AI"))
+                    {
+                        row.Problem("a Leader encounter needs an enemy AI");
+                    }
+
+                    deck = row.Reference("Enemy deck", decks, "enemy deck", false);
+                    aiTemplate = row.Reference("Enemy AI", aiTemplates, "enemy AI", false);
                     if (!row.Has("Enemy hero health") || !row.Has("Enemy hero square"))
                     {
                         row.Problem("a Leader encounter needs an enemy hero health and square");
@@ -403,6 +621,11 @@ namespace Game.Data.Editor
                     if (row.Has("Enemy hero health") || row.Has("Enemy hero square"))
                     {
                         row.Problem("a Wild encounter cannot have an enemy hero");
+                    }
+
+                    if (row.Has("Enemy deck") || row.Has("Enemy AI"))
+                    {
+                        row.Problem("a Wild encounter cannot have an enemy deck or AI");
                     }
                 }
                 else if (typeName != "")
@@ -422,6 +645,8 @@ namespace Game.Data.Editor
                     }).ToArray();
                     asset.enemyHeroHealth = heroHealth;
                     asset.enemyHeroSquare = heroSquare;
+                    asset.enemyDeck = links.Get<EnemyDeck>(deck);
+                    asset.enemyAiTemplate = links.Get<EnemyAiTemplate>(aiTemplate);
                 }));
             }
         }

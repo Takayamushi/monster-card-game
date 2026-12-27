@@ -5,7 +5,7 @@ using Game.Data;
 
 namespace Game.Cards
 {
-    /// <summary>The deck a player built, and which of its cards they start with in hand.</summary>
+    /// <summary>The deck of one side, and which of its cards it starts with in hand.</summary>
     public class DeckList
     {
         public static readonly DeckList Empty =
@@ -16,6 +16,11 @@ namespace Game.Cards
             Cards = cards.ToList().AsReadOnly();
             StartingHand = startingHand.ToList().AsReadOnly();
         }
+
+        /// <summary>The preset deck of an enemy hero.</summary>
+        public static DeckList Of(EnemyDeck enemyDeck) => new DeckList(
+            enemyDeck.cards.SelectMany(entry => Enumerable.Repeat(entry.card, entry.copiesInDeck)),
+            enemyDeck.cards.SelectMany(entry => Enumerable.Repeat(entry.card, entry.copiesInStartingHand)));
 
         /// <summary>Every card in the deck, the starting hand included.</summary>
         public IReadOnlyList<CardDefinition> Cards { get; }

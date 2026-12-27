@@ -11,6 +11,8 @@ namespace Game.Data.Editor
         public readonly List<SheetEntry<MonsterCard>> Monsters = new();
         public readonly List<SheetEntry<EquipmentCard>> Equipment = new();
         public readonly List<SheetEntry<AbilityCard>> Abilities = new();
+        public readonly List<SheetEntry<EnemyDeck>> EnemyDecks = new();
+        public readonly List<SheetEntry<EnemyAiTemplate>> EnemyAiTemplates = new();
         public readonly List<SheetEntry<EncounterDefinition>> Encounters = new();
         public readonly Dictionary<string, float> Settings = new();
     }

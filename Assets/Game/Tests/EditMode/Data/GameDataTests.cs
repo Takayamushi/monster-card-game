@@ -43,10 +43,41 @@ namespace Game.Data.Tests
             Assert.IsInstanceOf<HoldEffect>(snare.effect);
             Assert.AreEqual(1, snare.durationInTurns);
             Assert.IsInstanceOf<HealAllyEffect>(hound.cardEffects.Single().effect);
-            var placed = database.encounters.Single().monsters.Single();
+            var placed = database.encounters[0].monsters.Single();
             Assert.AreSame(hound, placed.monster);
             Assert.AreEqual(new Vector2Int(4, 6), placed.square);
             Assert.AreEqual(7, database.settings.gridWidth);
+        }
+
+        [Test]
+        public void EnemyDecksAndAiTemplatesAreBuiltAndLinkedToTheirEncounter()
+        {
+            Build(new SampleSheet());
+
+            var database = Database();
+            var deck = database.enemyDecks.Single();
+            Assert.AreEqual(("DCK-001", "Raiders"), (deck.id, deck.displayName));
+            CollectionAssert.AreEqual(
+                new CardDefinition[] { database.monsters[0], database.equipment[0], database.abilities[0] },
+                deck.cards.Select(entry => entry.card));
+            CollectionAssert.AreEqual(
+                new[] { (1, 1), (1, 1), (1, 1) },
+                deck.cards.Select(entry => (entry.copiesInDeck, entry.copiesInStartingHand)));
+
+            var aiTemplate = database.enemyAiTemplates.Single();
+            Assert.AreEqual(("EAI-001", "Careful"), (aiTemplate.id, aiTemplate.displayName));
+            CollectionAssert.AreEqual(
+                new[] { HeroPriorityType.WinNow, HeroPriorityType.Attack }, aiTemplate.heroPriorities);
+            Assert.AreEqual(20, aiTemplate.stopsProtectingItselfFromRound);
+
+            var wild = database.encounters[0];
+            Assert.IsNull(wild.enemyDeck);
+            Assert.IsNull(wild.enemyAiTemplate);
+            var leader = database.encounters[1];
+            Assert.AreEqual(EncounterType.Leader, leader.encounterType);
+            Assert.IsEmpty(leader.monsters);
+            Assert.AreSame(deck, leader.enemyDeck);
+            Assert.AreSame(aiTemplate, leader.enemyAiTemplate);
         }
 
         [Test]
@@ -97,6 +128,7 @@ namespace Game.Data.Tests
             sheet.Tabs["Monster checks"][2][0] = "Old Hound";
             sheet.Set("Encounters", "Monster 1", "Old Hound");
             sheet.Set("Card effects", "Card", "Old Hound", 3);
+            sheet.Set("Enemy deck cards", "Card", "Old Hound");
             Build(sheet);
 
             var hound = Database().monsters.Single();
@@ -122,6 +154,8 @@ namespace Game.Data.Tests
 
             sheet.Tabs["Equipment"].RemoveAt(1);
             sheet.Tabs["Card effects"].RemoveAt(1);
+            sheet.Tabs["Enemy deck cards"].RemoveAt(2);
+            sheet.SetSetting("SET-014", 2);
             Build(sheet);
 
             Assert.IsEmpty(Database().equipment);
@@ -146,7 +180,18 @@ namespace Game.Data.Tests
         [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
         [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
         [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
-        [TestCase("Encounters", "Type", "Leader", "needs an enemy hero")]
+        [TestCase("Encounters", "Monster 1", null, "has no monster")]
+        [TestCase("Encounters", "Enemy deck", "Raiders", "a Wild encounter cannot have an enemy deck or AI")]
+        [TestCase("Encounters", "Enemy AI", "Careful", "a Wild encounter cannot have an enemy deck or AI")]
+        [TestCase("Enemy deck cards", "Deck", "Nobody", "unknown deck")]
+        [TestCase("Enemy deck cards", "Card", "Spoon", "unknown card")]
+        [TestCase("Enemy deck cards", "Copies", 0, "'Copies' must be at least 1")]
+        [TestCase("Enemy deck cards", "In starting hand", 2, "more than 'Copies'")]
+        [TestCase("Enemy deck cards", "In starting hand", null, "the starting hand has 2 cards, not 3")]
+        [TestCase("Enemy AI", "Priority 1", "Dance", "unknown priority")]
+        [TestCase("Enemy AI", "Priority 2", "Win now", "is listed twice")]
+        [TestCase("Enemy AI", "Stops protecting itself from round", 0, "at least 1")]
+        [TestCase("Enemy AI", "Stops protecting itself from round", 1.5, "whole number")]
         public void ABadEntryIsReportedAndNothingChanges(string tab, string column, object value, string expected)
         {
             var sheet = new SampleSheet();
@@ -158,6 +203,50 @@ namespace Game.Data.Tests
 
             Assert.That(error.Problems, Has.Some.Contains(expected));
             Assert.AreEqual(3, Database().monsters.Single().attackDamage);
+        }
+
+        [TestCase("Enemy deck cards", 2, "Card", "Hound", "is listed twice")]
+        [TestCase("Enemy deck cards", 1, "Copies", 2, "'Hound' has 2 copies, at most 1")]
+        [TestCase("Enemy deck cards", 2, "Copies", 2, "'Blade' has 2 copies, at most 1")]
+        [TestCase("Enemy deck cards", 3, "Copies", 2, "'Snare' has 2 copies, at most 1")]
+        [TestCase("Encounters", 2, "Monster 1", "Hound", "a Leader encounter starts without monsters")]
+        [TestCase("Encounters", 2, "Enemy hero health", null, "needs an enemy hero")]
+        [TestCase("Encounters", 2, "Enemy deck", null, "needs an enemy deck")]
+        [TestCase("Encounters", 2, "Enemy deck", "Nobody", "unknown enemy deck")]
+        [TestCase("Encounters", 2, "Enemy AI", null, "needs an enemy AI")]
+        [TestCase("Encounters", 2, "Enemy AI", "Nobody", "unknown enemy AI")]
+        public void ABadEntryFurtherDownIsReported(string tab, int row, string column, object value, string expected)
+        {
+            var sheet = new SampleSheet();
+            sheet.Set(tab, column, value, row);
+
+            var error = Assert.Throws<SheetException>(() => Build(sheet));
+
+            Assert.That(error.Problems, Has.Count.EqualTo(1));
+            Assert.That(error.Problems, Has.Some.Contains(expected));
+        }
+
+        [Test]
+        public void ADeckAboveTheSizeLimitIsReported()
+        {
+            var sheet = new SampleSheet();
+            sheet.SetSetting("SET-013", 2);
+
+            var error = Assert.Throws<SheetException>(() => Build(sheet));
+
+            Assert.That(error.Problems, Has.Some.Contains("has 3 cards, at most 2"));
+        }
+
+        [Test]
+        public void AnAiTemplateWithoutPrioritiesIsReported()
+        {
+            var sheet = new SampleSheet();
+            sheet.Set("Enemy AI", "Priority 1", null);
+            sheet.Set("Enemy AI", "Priority 3", null);
+
+            var error = Assert.Throws<SheetException>(() => Build(sheet));
+
+            Assert.That(error.Problems, Has.Some.Contains("needs at least one priority"));
         }
 
         [Test]
@@ -189,6 +278,9 @@ namespace Game.Data.Tests
             CollectionAssert.AreEqual(sheet.Equipment.Select(entry => entry.Id), database.equipment.Select(card => card.id));
             CollectionAssert.AreEqual(sheet.Abilities.Select(entry => entry.Id), database.abilities.Select(card => card.id));
             CollectionAssert.AreEqual(sheet.Encounters.Select(entry => entry.Id), database.encounters.Select(e => e.id));
+            CollectionAssert.AreEqual(sheet.EnemyDecks.Select(entry => entry.Id), database.enemyDecks.Select(d => d.id));
+            CollectionAssert.AreEqual(
+                sheet.EnemyAiTemplates.Select(entry => entry.Id), database.enemyAiTemplates.Select(a => a.id));
             Assert.AreEqual(sheet.Settings["SET-001"], database.settings.heroHealth);
 
             // A rebuild into a scratch folder gives the same values as the committed assets.
@@ -201,7 +293,21 @@ namespace Game.Data.Tests
             CollectionAssert.AreEqual(rebuilt.equipment.Select(EffectIds), database.equipment.Select(EffectIds));
             CollectionAssert.AreEqual(rebuilt.abilities.Select(EffectIds), database.abilities.Select(EffectIds));
             Assert.AreEqual(EditorJsonUtility.ToJson(rebuilt.settings), EditorJsonUtility.ToJson(database.settings));
+            CollectionAssert.AreEqual(rebuilt.enemyDecks.Select(DeckCards), database.enemyDecks.Select(DeckCards));
+            CollectionAssert.AreEqual(
+                rebuilt.enemyAiTemplates.Select(Decisions), database.enemyAiTemplates.Select(Decisions));
+            CollectionAssert.AreEqual(rebuilt.encounters.Select(EnemyIds), database.encounters.Select(EnemyIds));
         }
+
+        private static string DeckCards(EnemyDeck deck) => string.Join(",",
+            deck.cards.Select(entry => $"{entry.card.id} {entry.copiesInDeck} {entry.copiesInStartingHand}"));
+
+        private static string Decisions(EnemyAiTemplate aiTemplate) =>
+            $"{string.Join(",", aiTemplate.heroPriorities)} {aiTemplate.stopsProtectingItselfFromRound}";
+
+        private static string EnemyIds(EncounterDefinition encounter) =>
+            $"{(encounter.enemyDeck == null ? "" : encounter.enemyDeck.id)} "
+            + $"{(encounter.enemyAiTemplate == null ? "" : encounter.enemyAiTemplate.id)}";
 
         private static string EffectIds(CardDefinition card) =>
             string.Join(",", card.cardEffects.Select(entry => entry.effect.id));

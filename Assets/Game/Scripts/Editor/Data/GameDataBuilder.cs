@@ -39,6 +39,8 @@ namespace Game.Data.Editor
             var monsters = BuildAll("Cards/Monsters", data.Monsters);
             var equipment = BuildAll("Cards/Equipment", data.Equipment);
             var abilities = BuildAll("Cards/Abilities", data.Abilities);
+            var enemyDecks = BuildAll("Enemies/Decks", data.EnemyDecks);
+            var enemyAiTemplates = BuildAll("Enemies/AI", data.EnemyAiTemplates);
             var encounters = BuildAll("Encounters", data.Encounters);
 
             var settings = Write<GameSettings>($"{root}/GameSettings.asset", "settings", settings =>
@@ -60,6 +62,8 @@ namespace Game.Data.Editor
                 database.equipment = equipment;
                 database.abilities = abilities;
                 database.encounters = encounters;
+                database.enemyDecks = enemyDecks;
+                database.enemyAiTemplates = enemyAiTemplates;
                 database.settings = settings;
             });
 
