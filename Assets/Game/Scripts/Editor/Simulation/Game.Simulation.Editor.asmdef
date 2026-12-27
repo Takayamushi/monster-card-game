@@ -1,0 +1,11 @@
+{
+    "name": "Game.Simulation.Editor",
+    "rootNamespace": "Game.Simulation.Editor",
+    "references": [
+        "Game.Data",
+        "Game.Simulation.Model"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}
