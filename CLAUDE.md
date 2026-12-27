@@ -163,6 +163,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
 
+## UI
+
+Read [UI.md](UI.md) before any UI work. All in-game UI and editor windows use UI Toolkit. Every UI change needs an approved UX pass, then an approved visual pass, before it is built. Settings for how things look are adjusted in Unity; the balancing sheet holds gameplay and balance numbers.
+
 ## Balancing sheet
 
 The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the source of every card, encounter and setting. To bring a change into the game, export the sheet as .xlsx (Claude Docs `read` with `{"export":{"format":"xlsx"}}`, or the download button) and save it as `Assets/Game/Data/Source/balancing_sheet.xlsx`. Unity rebuilds the assets when it sees the file, or use Game > Rebuild game data. With the editor closed, double-click `Tools/update-game-data.cmd` (add `-Test` from a terminal to run the data tests too), or run:
