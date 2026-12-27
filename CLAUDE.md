@@ -63,6 +63,33 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting |
 | `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CombatSide.cs` | Player or enemy |
+| `Assets/Game/Scripts/Runtime/Combat/Model/EncounterPhase.cs` | Placing the hero, fighting, won or lost |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CombatGrid.cs` | Squares, which piece is on each, neighbours and distance |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Piece.cs` | What heroes and monsters share: number, side, square, health and stats |
+| `Assets/Game/Scripts/Runtime/Combat/Model/HeroPiece.cs` | A hero, built from the settings |
+| `Assets/Game/Scripts/Runtime/Combat/Model/MonsterPiece.cs` | A monster, built from its card |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Encounter.cs` | A running fight. Checks and performs actions, and can be copied |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CombatAction.cs` | Base of every action: a check, then the change |
+| `Assets/Game/Scripts/Runtime/Combat/Model/ActionRefusal.cs` | The reasons an action can be refused |
+| `Assets/Game/Scripts/Runtime/Combat/Model/ActionReport.cs` | The answer to an action: the refusal, or the list of results |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CombatResult.cs` | Base of everything that can happen in a fight |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlaceHeroAction.cs` | Puts the player's hero on a starting square |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PiecePlacedResult.cs` | A piece entered the grid |
+| `Assets/Game/Scripts/Runtime/Combat/Model/TurnStep.cs` | The four steps of a round |
+| `Assets/Game/Scripts/Runtime/Combat/Model/TurnOrder.cs` | The current round and turn, and which monster acts next |
+| `Assets/Game/Scripts/Runtime/Combat/Model/TurnStartedResult.cs` | A piece's turn began |
+| `Assets/Game/Scripts/Runtime/Combat/Model/EndHeroTurnAction.cs` | Ends a hero's turn |
+| `Assets/Game/Scripts/Runtime/Combat/Model/TakeMonsterTurnAction.cs` | Lets the next monster act; monsters pass for now |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PathFinder.cs` | Reachable squares and the shortest path |
+| `Assets/Game/Scripts/Runtime/Combat/Model/MoveAction.cs` | A hero moves along the shortest path |
+| `Assets/Game/Scripts/Runtime/Combat/Model/AttackAction.cs` | A hero attacks an opponent in range |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceMovedResult.cs` | A piece moved, with its path |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceDamagedResult.cs` | A piece lost health |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceDefeatedResult.cs` | A piece left the grid |
+| `Assets/Game/Scripts/Runtime/Combat/Model/EncounterOutcome.cs` | Decides whether the fight is won, lost or going |
+| `Assets/Game/Scripts/Runtime/Combat/Model/EncounterEndedResult.cs` | The fight is over, and who won |
+| `Assets/Game/Scripts/Runtime/Combat/Model/AssemblyInfo.cs` | Lets the combat tests place monsters directly |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
 | `Assets/Game/Scripts/Editor/Data/SheetRow.cs` | One row of a tab and its problems |
@@ -77,6 +104,17 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
 | `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Building assets, bad entries, committed assets match the sheet |
 | `Assets/Game/Tests/EditMode/Data/SampleSheet.cs` | A small sheet the tests write and change |
+| `Assets/Game/Tests/EditMode/Combat/CombatTestData.cs` | Settings, cards and fights made for the combat tests |
+| `Assets/Game/Tests/EditMode/Combat/CombatGridTests.cs` | Grid size, neighbours, distance, one piece per square |
+| `Assets/Game/Tests/EditMode/Combat/PieceTests.cs` | Stats match settings and cards |
+| `Assets/Game/Tests/EditMode/Combat/SheetEncounterTests.cs` | Every Encounter in the sheet sets up correctly |
+| `Assets/Game/Tests/EditMode/Combat/PlaceHeroTests.cs` | Where the hero may start |
+| `Assets/Game/Tests/EditMode/Combat/CopyAndReplayTests.cs` | Copies stay separate; replays match |
+| `Assets/Game/Tests/EditMode/Combat/TurnOrderTests.cs` | Turn order and what each turn allows |
+| `Assets/Game/Tests/EditMode/Combat/MovementTests.cs` | Paths, blocking and reach |
+| `Assets/Game/Tests/EditMode/Combat/AttackTests.cs` | Range, damage and defeat |
+| `Assets/Game/Tests/EditMode/Combat/EncounterEndingTests.cs` | Winning and losing |
+| `Assets/Game/Tests/EditMode/Combat/FullFightTests.cs` | Whole fights by actions alone |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
@@ -95,7 +133,9 @@ Commit the sheet file and the assets together. Nothing changes if any entry is b
 
 ## Code best practices
 
-One type per file, named after it. Names say what they hold (`monsterKeyword`, not `kind`; `copiesPerDeck`, not `copies`). The `code-best-practices` skill has the full list.
+Code follows Model/View/Controller. A feature keeps them in `Model/`, `View/` and `Controller/` folders, each with its own assembly. The model holds the data and rules and never references the view or controller.
+
+One type per file, named after it. Names say what they hold (`monsterKeyword`, not `kind`; `copiesPerDeck`, not `copies`). The `coding-best-practices` skill has the full list.
 
 ## Tests
 
