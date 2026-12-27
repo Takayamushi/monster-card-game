@@ -23,7 +23,7 @@ namespace Game.Combat.Controller
                 .Take(gameDatabase.settings.deckSizeLimit)
                 .ToList();
             PlayerDeck = new DeckList(cards,
-                cards.Take(DeckRules.StartingHandSize(cards.Count, gameDatabase.settings)));
+                cards.Take(gameDatabase.settings.startingHand));
         }
 
         public DeckList PlayerDeck { get; }
