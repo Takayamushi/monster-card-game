@@ -1,0 +1,12 @@
+{
+    "name": "Game.Combat.Editor",
+    "rootNamespace": "Game.Combat.Editor",
+    "references": [
+        "Game.Data",
+        "Game.Combat.View",
+        "Game.Combat.Controller"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

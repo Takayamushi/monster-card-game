@@ -1,0 +1,8 @@
+{
+    "name": "Game.Combat.View",
+    "rootNamespace": "Game.Combat.View",
+    "references": [
+        "Game.Data",
+        "Game.Combat.Model"
+    ]
+}

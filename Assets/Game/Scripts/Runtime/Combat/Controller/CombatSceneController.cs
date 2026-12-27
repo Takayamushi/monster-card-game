@@ -1,0 +1,40 @@
+using Game.Combat.View;
+using Game.Data;
+using UnityEngine;
+
+namespace Game.Combat.Controller
+{
+    /// <summary>Starts the chosen line-up, places the hero and shows the fight.</summary>
+    public class CombatSceneController : MonoBehaviour
+    {
+        [SerializeField, Tooltip("The fight shown when the scene starts")]
+        private EncounterDefinition lineUp;
+
+        [SerializeField, Tooltip("Column and row, counted from 1. Row 1 is the player's side")]
+        private Vector2Int heroSquare = new Vector2Int(4, 1);
+
+        [SerializeField] private CombatView combatView;
+
+        public Encounter Encounter { get; private set; }
+        public CombatView CombatView => combatView;
+
+        /// <summary>Set by the scene builder.</summary>
+        public void Connect(EncounterDefinition firstLineUp, CombatView view)
+        {
+            lineUp = firstLineUp;
+            combatView = view;
+        }
+
+        public void StartLineUp(EncounterDefinition encounterDefinition)
+        {
+            var encounter = new Encounter(encounterDefinition, GameDatabase.Load().settings);
+            var actionReport = encounter.PerformAction(new PlaceHeroAction(heroSquare));
+            if (!actionReport.IsAllowed)
+                Debug.LogError($"The hero cannot start on {heroSquare}: {actionReport.ActionRefusal}.", this);
+            Encounter = encounter;
+            combatView.Show(encounter);
+        }
+
+        private void Start() => StartLineUp(lineUp);
+    }
+}
