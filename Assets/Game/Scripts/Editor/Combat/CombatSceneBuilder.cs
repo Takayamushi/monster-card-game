@@ -21,6 +21,7 @@ namespace Game.Combat.Editor
         private const string MaterialPath = "Assets/Game/Art/Materials/PlainShape.mat";
         private const string PanelSettingsPath = "Assets/Game/UI/Combat/CombatPanelSettings.asset";
         private const string ThemePath = "Assets/Game/UI/Combat/CombatTheme.tss";
+        private const string ScreenPath = "Assets/Game/UI/Combat/CombatScreen.uxml";
         private const string BadgePath = "Assets/Game/UI/Combat/PieceBadge.uxml";
 
         private const string EffectLabelPath = "Assets/Game/UI/Combat/EffectLabel.uxml";
@@ -55,6 +56,7 @@ namespace Game.Combat.Editor
             var combatObject = new GameObject("Combat");
             var uiDocument = combatObject.AddComponent<UIDocument>();
             uiDocument.panelSettings = panelSettings;
+            uiDocument.visualTreeAsset = Load<VisualTreeAsset>(ScreenPath);
             var combatView = combatObject.AddComponent<CombatView>();
             combatView.Connect(boardViewSettings, boardCamera, uiDocument,
                 Load<VisualTreeAsset>(BadgePath), Load<VisualTreeAsset>(EffectLabelPath));
