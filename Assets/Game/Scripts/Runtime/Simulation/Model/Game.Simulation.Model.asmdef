@@ -1,0 +1,10 @@
+{
+    "name": "Game.Simulation.Model",
+    "rootNamespace": "Game.Simulation",
+    "references": [
+        "Game.Data",
+        "Game.Cards.Model",
+        "Game.Combat.Model",
+        "Game.Enemy.Model"
+    ]
+}

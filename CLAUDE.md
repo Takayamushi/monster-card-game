@@ -240,6 +240,19 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Enemy/EnemyAiTemplateTests.cs` | Another order or a missing priority changes the hero |
 | `Assets/Game/Tests/EditMode/Enemy/FairPlayTests.cs` | Your cards change nothing; the same fight gives the same actions |
 | `Assets/Game/Tests/EditMode/Enemy/RivalFullFightTests.cs` | The rival in the sheet plays whole fights against itself |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestPlan.cs` | How many fights each part of a session plays |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/FightSetup.cs` | What decides how one simulated fight goes |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/FightOutcome.cs` | How one simulated fight went |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/FightSimulator.cs` | Plays a fight without a scene, the planner deciding for both heroes |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/RandomMonsterPlacement.cs` | Puts a monster on a random allowed square |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/RandomDeck.cs` | A seeded random deck within the copy limits |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestVariant.cs` | A way of thinking tried against the standard one |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestVariants.cs` | The variants of every session |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestResult.cs` | The numbers of one session |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestSession.cs` | The fixed, seeded fights of a session and their totals |
+| `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestJson.cs` | Writes a result as the dashboard's file |
+| `Assets/Game/Scripts/Editor/Simulation/PlaytestRunner.cs` | Runs a session and saves it in `Playtests/`; Game menu |
+| `Assets/Game/Tests/EditMode/Simulation/PlaytestSessionTests.cs` | Same seeds same results, totals, stopping, the file |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
@@ -254,6 +267,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 ## UI
 
 Read [UI.md](UI.md) before any UI work. All in-game UI and editor windows use UI Toolkit. Every UI change needs an approved UX pass, then an approved visual pass, before it is built. Settings for how things look are adjusted in Unity; the balancing sheet holds gameplay and balance numbers.
+
+## Playtests
+
+Read [PLAYTEST.md](PLAYTEST.md) before running a playtest session or adding one to the dashboard.
 
 ## Balancing sheet
 
