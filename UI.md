@@ -1,0 +1,80 @@
+# UI guide
+
+Read this before any UI work. It covers game screens, in-game interface and editor windows. Update it in the same change that agrees or alters a parameter.
+
+## How UI work is approved
+
+1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how mouse, gamepad and touch each do every action. Takayamushi approves it.
+2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it.
+3. **Build.** A change to layout or flow goes back to step 1. A change to looks only goes back to step 2.
+
+## Technology
+
+- UI Toolkit for all in-game UI and editor windows (agreed). No uGUI and no IMGUI.
+- Layout in UXML, looks in USS. No inline styles and no looks set from C#.
+- Colours, sizes and spacing are USS variables in one shared theme file. A style sheet never repeats a raw value.
+- Class names follow BEM: `block__element--modifier`.
+- One UXML and USS pair per component, so it can be reused.
+- Runtime panels scale with screen size from a 1920 by 1080 reference. All sizes below are in pixels at that size.
+- UI only reads the fight and sends requests. It holds no rules (Model/View/Controller).
+- Settings for how things look are adjusted in Unity, not in the balancing sheet (agreed).
+
+## Good practice
+
+### Readability
+
+- Text is at least 18 px. Treat this as the floor, not the usual size ([XAG 101](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101), PC).
+- Text can grow to 200% without cutting off or overlapping (same source, and the design document asks for adjustable card text).
+- Contrast is at least 4.5:1 for normal text and important shapes, and 3:1 for text of 36 px or more and inactive items ([XAG 102](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102)).
+- Sans-serif for anything that has to be read. A gothic display font is for titles only.
+- Never show information by colour alone. Add a shape, icon or label.
+
+### Layout
+
+- The board comes first. UI never covers a square or a piece in the resting view.
+- Keep what is checked often (turn, mana, health) in fixed places.
+- Anchor to screen edges and let flex layout adapt. Check 16:9, 16:10, 21:9 and 4:3.
+- Show detail on hover or selection, not all at once.
+
+### Input and feedback
+
+- Every action works with mouse, gamepad and touch.
+- Nothing needs hover: selection shows the same information.
+- With a gamepad or keyboard, something is always focused and the focus is clearly visible.
+- Touch targets are at least 48 px, with space between them (starting value).
+- Every input gets a visible response at once. An unavailable action looks unavailable and says why.
+- No time limits (design document).
+- Text is kept out of code so it can be translated, with room for longer languages.
+
+## Agreed parameters
+
+| Parameter | Value |
+| --- | --- |
+| UI system | UI Toolkit |
+| Sides | Round base is yours, spiked base is the enemy's |
+| Camera | 55° pitch, 30° yaw (adjustable in Unity) |
+| Combat screen layout | Turn strip on top, board in the middle, hand along the bottom, as in the T-20.1 mock-up |
+| Piece information | Health badge on each piece, name on hover or selection |
+
+## Not agreed yet
+
+No font, text size or colour palette has been agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for the first visual pass.
+
+| Role | Value in the mock-up |
+| --- | --- |
+| Background | `#17192B` to `#242037` |
+| Panel | `#22263C` |
+| Badge background | `#1A1D2E` |
+| Board squares | `#525669` and `#606476` |
+| Main text | `#FDF4DC` |
+| Secondary text | `#C7CADF` |
+| Your side | `#B0C4E0` |
+| Enemy side | `#C45C68` (4:1 on the badge, too low for small text) |
+| Active turn | `#E8B25C` with dark text |
+| Move highlight | `#5D7592` |
+| Font | A plain sans-serif |
+
+Open points for the visual pass:
+
+- Some mock-up text, such as piece names, is smaller than 18 px.
+- The art style guide proposes amber for checkpoints and safe places only, but the mock-up uses it for the active turn.
