@@ -10,9 +10,6 @@ namespace Game.Cards.Tests
         public static GameSettings Settings()
         {
             var settings = ScriptableObject.CreateInstance<GameSettings>();
-            settings.startingMana = 2;
-            settings.manaPerTurn = 1;
-            settings.maximumMana = 8;
             settings.deckSizeLimit = 20;
             settings.startingHand = 3;
             settings.copiesOfEachMonster = 1;
@@ -21,8 +18,12 @@ namespace Game.Cards.Tests
             return settings;
         }
 
-        public static CardDefinition Card<TCard>() where TCard : CardDefinition =>
-            ScriptableObject.CreateInstance<TCard>();
+        public static CardDefinition Card<TCard>() where TCard : CardDefinition
+        {
+            var card = ScriptableObject.CreateInstance<TCard>();
+            card.cardStatSet = CombatStatSets.Card(null, 0, 0);
+            return card;
+        }
 
         public static CardInstance[] Instances(int count) => Enumerable.Range(1, count)
             .Select(cardNumber => new CardInstance(cardNumber, Card<MonsterCard>())).ToArray();

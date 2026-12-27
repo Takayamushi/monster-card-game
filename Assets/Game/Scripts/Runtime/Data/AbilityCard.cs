@@ -5,8 +5,5 @@ namespace Game.Data
     {
         public string abilityCategory;
         public AllowedTarget allowedTarget;
-        public int rangeFromHero;
-
-        public override int RangeFromHero => rangeFromHero;
     }
 }

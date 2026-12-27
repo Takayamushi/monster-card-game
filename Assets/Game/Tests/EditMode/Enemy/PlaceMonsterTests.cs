@@ -31,7 +31,7 @@ namespace Game.Enemy.Tests
         public void ShortRangeGoesClosestToTheHeroAndLongRangeFurthestFromEveryone()
         {
             var archer = Monster();
-            archer.attackRange = 3;
+            SetAttackRange(archer, 3);
             var close = FightAgainstLeader(20, Square(4, 7), Monster());
             var far = FightAgainstLeader(20, Square(7, 1), archer);
 
@@ -52,7 +52,7 @@ namespace Game.Enemy.Tests
         private static MonsterCard Costing(int manaCost)
         {
             var monsterCard = Monster();
-            monsterCard.manaCost = manaCost;
+            SetManaCost(monsterCard, manaCost);
             return monsterCard;
         }
     }

@@ -13,6 +13,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | `Assets/Game/Scripts/Runtime/<Feature>/` | Game code |
 | `Assets/Game/Scripts/Editor/<Feature>/` | Editor-only tools |
 | `Assets/Game/Data/` | Scriptable Objects with modifiable data. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings` are edited in Unity |
+| `Assets/Game/Data/Stats/` | Stat definitions, made by hand. Stat sets are inside the card, encounter and settings assets, filled by the import |
 | `Assets/Game/Data/Source/` | The downloaded balancing sheet they are built from |
 | `Assets/Game/Scenes/` | Game scenes |
 | `Assets/Game/UI/<Feature>/` | UI Toolkit layouts, style sheets, fonts and panel settings |
@@ -34,8 +35,11 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | Script | Role |
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/Data/DataDefinition.cs` | What every data asset shares |
-| `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every card shares |
-| `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card |
+| `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every card shares, with its card stat set |
+| `Assets/Game/Scripts/Runtime/Data/CombatStatDefinitions.cs` | Names each stat of heroes, creatures and cards for code; its asset and the stats are in `Data/Stats` |
+| `Assets/Game/Scripts/Runtime/Data/CombatStatSets.cs` | Which stats a hero, creature and card stat set has; fills and reads them |
+| `Assets/Game/Scripts/Runtime/Data/IStatSetOwner.cs` | An asset with stat sets saved inside it |
+| `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card, with the creature stat set |
 | `Assets/Game/Scripts/Runtime/Data/EquipmentCard.cs` | An equipment card |
 | `Assets/Game/Scripts/Runtime/Data/AbilityCard.cs` | An ability card |
 | `Assets/Game/Scripts/Runtime/Data/CardEffect.cs` | A kind of effect, shared between cards, with its text template |
@@ -56,7 +60,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/RangeBonusEffect.cs` | One kind of effect |
 | `Assets/Game/Scripts/Runtime/Data/BlockDamageEffect.cs` | One kind of effect |
 | `Assets/Game/Scripts/Runtime/Data/HealAllyEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight. A Leader names its enemy deck and AI |
+| `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight. A Leader has the enemy hero's stat set and names its enemy deck and AI |
 | `Assets/Game/Scripts/Runtime/Data/EncounterType.cs` | Wild or Leader |
 | `Assets/Game/Scripts/Runtime/Data/EncounterMonster.cs` | A monster and its starting square |
 | `Assets/Game/Scripts/Runtime/Data/EnemyDeck.cs` | The preset deck of an enemy hero |
@@ -68,22 +72,21 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/KeywordDefinition.cs` | A monster keyword asset |
 | `Assets/Game/Scripts/Runtime/Data/MonsterKeyword.cs` | The keywords code knows |
 | `Assets/Game/Scripts/Runtime/Data/AllowedTarget.cs` | Which pieces an ability card can be used on |
-| `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting |
+| `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting, and the player hero's stat set |
 | `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
-| `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number |
+| `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number and stats |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardPiles.cs` | A side's deck, hand and discard pile; drawing and reshuffling |
 | `Assets/Game/Scripts/Runtime/Cards/Model/ShuffleRandom.cs` | Seeded random order that can be copied |
-| `Assets/Game/Scripts/Runtime/Cards/Model/ManaPool.cs` | A side's mana: refill and spend |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckList.cs` | The deck of one side and its chosen starting hand |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckProblem.cs` | Why a deck is not allowed |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckRules.cs` | Deck size, copy limits by card type and the starting hand |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatSide.cs` | Player or enemy |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterPhase.cs` | Placing the hero, fighting, won or lost |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatGrid.cs` | Squares, which piece is on each, neighbours and distance |
-| `Assets/Game/Scripts/Runtime/Combat/Model/Piece.cs` | What heroes and monsters share: number, side, square, health, equipment and stats |
-| `Assets/Game/Scripts/Runtime/Combat/Model/HeroPiece.cs` | A hero, built from the settings |
-| `Assets/Game/Scripts/Runtime/Combat/Model/MonsterPiece.cs` | A monster, built from its card, with hold and chosen target |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Piece.cs` | What heroes and monsters share: number, side, square, equipment and stats from a stat set |
+| `Assets/Game/Scripts/Runtime/Combat/Model/HeroPiece.cs` | A hero, built from its stat set; holds mana |
+| `Assets/Game/Scripts/Runtime/Combat/Model/MonsterPiece.cs` | A monster, built from its card's creature stat set, with hold and chosen target |
 | `Assets/Game/Scripts/Runtime/Combat/Model/Encounter.cs` | A running fight with each side's cards. Checks and performs actions, deals damage, and can be copied |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatAction.cs` | Base of every action: a check, then the change |
 | `Assets/Game/Scripts/Runtime/Combat/Model/ActionRefusal.cs` | The reasons an action can be refused |
@@ -124,7 +127,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceDefeatedResult.cs` | A piece left the grid |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterOutcome.cs` | Decides whether the fight is won, lost or going |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterEndedResult.cs` | The fight is over, and who won |
-| `Assets/Game/Scripts/Runtime/Combat/Model/SideCards.cs` | One side's card piles and mana |
+| `Assets/Game/Scripts/Runtime/Combat/Model/SideCards.cs` | One side's card piles |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayCardAction.cs` | Base of playing a card: turn, hand and mana checks |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayMonsterAction.cs` | Places a monster near the hero |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayEquipmentAction.cs` | Gives equipment to the hero or an own monster |
@@ -212,6 +215,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/DeckCardRow.cs` | A checked Enemy deck cards row |
 | `Assets/Game/Scripts/Editor/Data/AssetLinks.cs` | Built assets by ID, for links between them |
 | `Assets/Game/Scripts/Editor/Data/GameDataBuilder.cs` | Creates, updates and removes assets, matched by ID |
+| `Assets/Game/Scripts/Editor/Data/StatSetAssets.cs` | Keeps each asset's stat sets inside its file |
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
 | `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Building assets, bad entries, committed assets match the sheet |
 | `Assets/Game/Tests/EditMode/Data/SampleSheet.cs` | A small sheet the tests write and change |
@@ -226,6 +230,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/AttackTests.cs` | Range, damage and defeat |
 | `Assets/Game/Tests/EditMode/Combat/EncounterEndingTests.cs` | Winning and losing |
 | `Assets/Game/Tests/EditMode/Combat/FullFightTests.cs` | Whole fights by actions alone |
+| `Assets/Game/Tests/EditMode/Combat/ManaTests.cs` | Mana growth, refill and spending |
 | `Assets/Game/Tests/EditMode/Combat/CardTurnTests.cs` | Mana and draws each turn, the enemy deck, copies and seeds |
 | `Assets/Game/Tests/EditMode/Combat/PlayMonsterTests.cs` | Placing monsters and the limit |
 | `Assets/Game/Tests/EditMode/Combat/PlayEquipmentTests.cs` | Bonuses, block damage and discard |
@@ -240,7 +245,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/BattleReadyTests.cs` | Acting on the turn it is placed |
 | `Assets/Game/Tests/EditMode/Combat/WatchfulTests.cs` | Hits on walks, pushes and jumps |
 | `Assets/Game/Tests/EditMode/Cards/CardTestData.cs` | Settings and cards made for the card tests |
-| `Assets/Game/Tests/EditMode/Cards/ManaPoolTests.cs` | Mana growth, refill and spending |
 | `Assets/Game/Tests/EditMode/Cards/CardPilesTests.cs` | Reshuffling and seeded order |
 | `Assets/Game/Tests/EditMode/Cards/DeckRulesTests.cs` | Deck size, copy limits and starting hand |
 | `Assets/Game/Tests/EditMode/Enemy/EnemyTestData.cs` | AI templates and fights made for the enemy tests |

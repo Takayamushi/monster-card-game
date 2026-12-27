@@ -31,7 +31,7 @@ namespace Game.Enemy
             foreach (var card in outlook.Hand.Where(IsUseful))
             {
                 cardSets.AddRange(cardSets
-                    .Where(cards => cards.Sum(other => other.Card.manaCost) + card.Card.manaCost <= outlook.Mana)
+                    .Where(cards => cards.Sum(other => other.ManaCost) + card.ManaCost <= outlook.Mana)
                     .Select(cards => cards.Append(card).ToList())
                     .ToList());
             }

@@ -17,10 +17,10 @@ namespace Game.Combat.Tests
             encounter.PerformAction(new PlaceHeroAction(Square(4, 1)));
             var player = encounter.CardsOf(CombatSide.Player);
 
-            Assert.AreEqual((2, 4), (player.ManaPool.Mana, player.Piles.Hand.Count));
+            Assert.AreEqual((2, 4), (encounter.FindHero(CombatSide.Player).Mana, player.Piles.Hand.Count));
             EndTurn(encounter);
             EndTurn(encounter);
-            Assert.AreEqual((3, 5), (player.ManaPool.Mana, player.Piles.Hand.Count));
+            Assert.AreEqual((3, 5), (encounter.FindHero(CombatSide.Player).Mana, player.Piles.Hand.Count));
         }
 
         [Test]
@@ -45,7 +45,7 @@ namespace Game.Combat.Tests
         public void ALeaderStartsAloneAndCanSummonInItsFirstTurn()
         {
             var monsterCard = Monster();
-            monsterCard.manaCost = 2;
+            SetManaCost(monsterCard, 2);
             var encounter = Started(LeaderWithDeck(
                 new CardDefinition[] { monsterCard, Monster(), Monster() }, new CardDefinition[0]));
             Assert.AreEqual(0, encounter.CountMonsters(CombatSide.Enemy));
@@ -100,7 +100,7 @@ namespace Game.Combat.Tests
             copy.PerformAction(new PlayEquipmentAction(hero, InHand(copy, equipmentCard), hero));
 
             var player = encounter.CardsOf(CombatSide.Player);
-            Assert.AreEqual((2, 3, 0), (player.ManaPool.Mana, player.Piles.Hand.Count,
+            Assert.AreEqual((2, 3, 0), (encounter.FindHero(CombatSide.Player).Mana, player.Piles.Hand.Count,
                 encounter.FindPiece(hero).Equipment.Count));
         }
 

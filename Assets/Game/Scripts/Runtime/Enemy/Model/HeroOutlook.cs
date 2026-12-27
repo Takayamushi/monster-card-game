@@ -45,7 +45,7 @@ namespace Game.Enemy
         /// <summary>The card held longest first.</summary>
         internal IReadOnlyList<CardInstance> Hand => encounter.CardsOf(Hero.Side).Piles.Hand;
 
-        internal int Mana => encounter.CardsOf(Hero.Side).ManaPool.Mana;
+        internal int Mana => Hero.Mana;
         internal bool HasMoved => encounter.TurnOrder.HasMoved;
         internal bool HasAttacked => encounter.TurnOrder.HasAttacked;
         internal bool HasRoomForMonster => encounter.CountMonsters(Hero.Side) < encounter.MonsterLimit;

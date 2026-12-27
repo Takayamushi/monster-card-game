@@ -13,13 +13,13 @@ namespace Game.Combat.Tests
 
         public static Vector2Int Square(int column, int row) => new Vector2Int(column, row);
 
-        public static GameSettings Settings()
+        public static GameSettings Settings(int heroHealth = HeroHealth, int heroAttackRange = 1)
         {
             var settings = ScriptableObject.CreateInstance<GameSettings>();
-            settings.heroHealth = HeroHealth;
+            settings.heroHealth = heroHealth;
             settings.heroAttackDamage = 2;
             settings.heroMoveDistance = 3;
-            settings.heroAttackRange = 1;
+            settings.heroAttackRange = heroAttackRange;
             settings.gridWidth = 7;
             settings.gridHeight = 7;
             settings.heroStartRows = 2;
@@ -33,17 +33,17 @@ namespace Game.Combat.Tests
             settings.copiesOfEachMonster = 1;
             settings.copiesOfEachEquipment = 2;
             settings.copiesOfEachAbility = 2;
+            settings.playerHeroStatSet = CombatStatSets.Hero(null, settings.heroHealth, settings.heroAttackDamage,
+                settings.heroMoveDistance, settings.heroAttackRange, settings.startingMana, settings.manaPerTurn,
+                settings.maximumMana);
             return settings;
         }
 
         public static MonsterCard Monster(int health = 5, int speed = 3, int attackDamage = 3)
         {
             var monsterCard = ScriptableObject.CreateInstance<MonsterCard>();
-            monsterCard.health = health;
-            monsterCard.speed = speed;
-            monsterCard.attackDamage = attackDamage;
-            monsterCard.moveDistance = 3;
-            monsterCard.attackRange = 1;
+            monsterCard.cardStatSet = CombatStatSets.Card(null, 0, 0);
+            monsterCard.creatureStatSet = CombatStatSets.Creature(null, health, attackDamage, 3, 1, speed);
             return monsterCard;
         }
 
@@ -54,8 +54,8 @@ namespace Game.Combat.Tests
             var monsterCard = Monster(health, speed, attackDamage);
             monsterCard.behaviour = ScriptableObject.CreateInstance<BehaviourDefinition>();
             monsterCard.behaviour.monsterBehaviour = monsterBehaviour;
-            monsterCard.moveDistance = moveDistance;
-            monsterCard.attackRange = attackRange;
+            SetMoveDistance(monsterCard, moveDistance);
+            SetAttackRange(monsterCard, attackRange);
             return monsterCard;
         }
 
@@ -74,6 +74,18 @@ namespace Game.Combat.Tests
             return monsterCard;
         }
 
+        public static void SetManaCost(CardDefinition card, int manaCost) =>
+            card.cardStatSet.SetStartingValue(CombatStatDefinitions.Load().manaCost, manaCost);
+
+        public static void SetAttackDamage(MonsterCard monsterCard, int attackDamage) =>
+            monsterCard.creatureStatSet.SetStartingValue(CombatStatDefinitions.Load().attackDamage, attackDamage);
+
+        public static void SetMoveDistance(MonsterCard monsterCard, int moveDistance) =>
+            monsterCard.creatureStatSet.SetStartingValue(CombatStatDefinitions.Load().moveDistance, moveDistance);
+
+        public static void SetAttackRange(MonsterCard monsterCard, int attackRange) =>
+            monsterCard.creatureStatSet.SetStartingValue(CombatStatDefinitions.Load().attackRange, attackRange);
+
         public static EncounterMonster At(MonsterCard monsterCard, int column, int row) =>
             new EncounterMonster { monster = monsterCard, square = Square(column, row) };
 
@@ -91,7 +103,7 @@ namespace Game.Combat.Tests
         {
             var encounterDefinition = Wild(encounterMonsters);
             encounterDefinition.encounterType = EncounterType.Leader;
-            encounterDefinition.enemyHeroHealth = enemyHeroHealth;
+            encounterDefinition.enemyHeroStatSet = CombatStatSets.Hero(null, enemyHeroHealth, 2, 3, 1, 2, 1, 8);
             encounterDefinition.enemyHeroSquare = enemyHeroSquare;
             return encounterDefinition;
         }
@@ -127,7 +139,7 @@ namespace Game.Combat.Tests
         public static EquipmentCard Equipment(params CardEffectEntry[] cardEffects)
         {
             var equipmentCard = ScriptableObject.CreateInstance<EquipmentCard>();
-            equipmentCard.manaCost = 1;
+            equipmentCard.cardStatSet = CombatStatSets.Card(null, 1, 0);
             equipmentCard.cardEffects = cardEffects;
             return equipmentCard;
         }
@@ -136,9 +148,8 @@ namespace Game.Combat.Tests
             params CardEffectEntry[] cardEffects)
         {
             var abilityCard = ScriptableObject.CreateInstance<AbilityCard>();
-            abilityCard.manaCost = 1;
+            abilityCard.cardStatSet = CombatStatSets.Card(null, 1, rangeFromHero);
             abilityCard.allowedTarget = allowedTarget;
-            abilityCard.rangeFromHero = rangeFromHero;
             abilityCard.cardEffects = cardEffects;
             return abilityCard;
         }
@@ -154,7 +165,7 @@ namespace Game.Combat.Tests
             while (startingHand.Count < Settings().startingHand)
             {
                 var filler = Monster();
-                filler.manaCost = 99;
+                SetManaCost(filler, 99);
                 startingHand.Add(filler);
             }
             var encounter = new Encounter(encounterDefinition, Settings(),

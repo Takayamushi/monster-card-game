@@ -8,12 +8,10 @@ namespace Game.Combat
     public class MonsterPiece : Piece
     {
         internal MonsterPiece(int pieceNumber, CombatSide side, MonsterCard monsterCard, CardInstance cardInPlay)
-            : base(pieceNumber, side, monsterCard.health, monsterCard.attackDamage, monsterCard.moveDistance,
-                monsterCard.attackRange)
+            : base(pieceNumber, side, monsterCard.creatureStatSet)
         {
             MonsterCard = monsterCard;
             CardInPlay = cardInPlay;
-            Speed = monsterCard.speed;
         }
 
         /// <summary>Only read. The fight changes the piece, never the card.</summary>
@@ -24,7 +22,7 @@ namespace Game.Combat
         /// </summary>
         public CardInstance CardInPlay { get; }
 
-        public int Speed { get; internal set; }
+        public int Speed => ValueOf(Definitions.speed);
 
         /// <summary>The round it was placed in, 0 before the first. See <see cref="CanActInRound"/>.</summary>
         public int PlacedInRound { get; internal set; }

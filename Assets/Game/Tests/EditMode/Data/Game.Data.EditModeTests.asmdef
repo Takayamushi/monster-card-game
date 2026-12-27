@@ -5,6 +5,7 @@
         "UnityEngine.TestRunner",
         "Game.Tests.Support",
         "Game.Data",
+        "SharedEngine.Stats.Model",
         "Game.Data.Editor",
         "UnityEditor.TestRunner"
     ],

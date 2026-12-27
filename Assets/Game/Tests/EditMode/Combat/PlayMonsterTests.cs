@@ -9,7 +9,7 @@ namespace Game.Combat.Tests
         public void AMonsterIsPlacedNearTheHeroForItsManaAndWaitsForTheNextRound()
         {
             var monsterCard = Monster(speed: 9);
-            monsterCard.manaCost = 2;
+            SetManaCost(monsterCard, 2);
             var encounter = StartedWithCards(Wild(At(Monster(speed: 1), 7, 7)), monsterCard);
             var hero = PlayerHeroNumber(encounter);
 
@@ -19,7 +19,7 @@ namespace Game.Combat.Tests
             Assert.AreEqual(ActionRefusal.None, report.ActionRefusal);
             var ally = (MonsterPiece)encounter.FindPiece(3);
             Assert.AreEqual((CombatSide.Player, Square(3, 2)), (ally.Side, ally.Square));
-            Assert.AreEqual(0, encounter.CardsOf(CombatSide.Player).ManaPool.Mana);
+            Assert.AreEqual(0, encounter.FindHero(CombatSide.Player).Mana);
             // Only the two cards that fill up the starting hand are left.
             Assert.AreEqual(2, encounter.CardsOf(CombatSide.Player).Piles.Hand.Count);
             EndTurn(encounter);
@@ -31,7 +31,7 @@ namespace Game.Combat.Tests
         {
             var monsterCard = Monster();
             var dearCard = Monster();
-            dearCard.manaCost = 3;
+            SetManaCost(dearCard, 3);
             var encounter = StartedWithCards(Wild(At(Monster(), 4, 2)), monsterCard, dearCard);
             var hero = PlayerHeroNumber(encounter);
             var cardNumber = InHand(encounter, monsterCard);
@@ -47,7 +47,7 @@ namespace Game.Combat.Tests
             Assert.AreEqual(ActionRefusal.CardNotInHand,
                 encounter.CheckAction(new PlayMonsterAction(hero, 99, Square(3, 1))));
             Assert.AreEqual(3, encounter.CardsOf(CombatSide.Player).Piles.Hand.Count);
-            Assert.AreEqual(2, encounter.CardsOf(CombatSide.Player).ManaPool.Mana);
+            Assert.AreEqual(2, encounter.FindHero(CombatSide.Player).Mana);
         }
 
         [Test]
@@ -67,7 +67,7 @@ namespace Game.Combat.Tests
         public void ADefeatedMonstersCardGoesToTheDiscardPile()
         {
             var monsterCard = Monster(health: 1);
-            monsterCard.manaCost = 1;
+            SetManaCost(monsterCard, 1);
             var encounterDefinition = Wild(At(Monster(), 7, 7));
             var encounter = StartedWithCards(encounterDefinition, monsterCard);
             encounter.PerformAction(new PlayMonsterAction(PlayerHeroNumber(encounter),

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using SharedEngine.Stats;
 using UnityEngine;
 
 namespace Game.Data
@@ -5,8 +7,15 @@ namespace Game.Data
     /// <summary>
     /// The Settings tab. A new setting needs a field here, under the header that matches its Group in the sheet.
     /// </summary>
-    public class GameSettings : ScriptableObject
+    public class GameSettings : ScriptableObject, IStatSetOwner
     {
+        /// <summary>
+        /// The player hero's stats, filled by the data import from the settings until heroes gain levels.
+        /// </summary>
+        public StatSet playerHeroStatSet;
+
+        public IEnumerable<StatSet> StatSets => new[] { playerHeroStatSet };
+
         [Header("Hero")]
         [SheetSetting("SET-001")] public int heroHealth;
         [SheetSetting("SET-002")] public int heroAttackDamage;

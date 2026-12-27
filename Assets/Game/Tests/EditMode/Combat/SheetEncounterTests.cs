@@ -30,7 +30,9 @@ namespace Game.Combat.Tests
                     encounter.Pieces.OfType<MonsterPiece>().Select(piece => piece.MonsterCard), encounterDefinition.id);
                 Assert.IsTrue(encounter.Pieces.All(piece => piece.Side == CombatSide.Enemy), encounterDefinition.id);
                 if (isLeader)
-                    Assert.AreEqual(encounterDefinition.enemyHeroHealth,
+                    Assert.AreEqual(
+                        encounterDefinition.enemyHeroStatSet.StartingValueOf(
+                            CombatStatDefinitions.Load().maximumHealth),
                         encounter.FindHero(CombatSide.Enemy).Health, encounterDefinition.id);
             }
         }

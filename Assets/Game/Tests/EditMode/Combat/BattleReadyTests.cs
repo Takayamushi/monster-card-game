@@ -14,7 +14,7 @@ namespace Game.Combat.Tests
             var other = Behaving(MonsterBehaviour.Hunter, speed: 9);
             var encounter = StartedWithCards(Wild(At(Monster(health: 9), 4, 5)), battleReady, other);
             var hero = PlayerHeroNumber(encounter);
-            encounter.CardsOf(CombatSide.Player).ManaPool.Refill(9, encounter.Settings);
+            encounter.FindHero(CombatSide.Player).RefillMana(9);
             Play(encounter, new PlayMonsterAction(hero, InHand(encounter, battleReady), Square(4, 2)));
             Play(encounter, new PlayMonsterAction(hero, InHand(encounter, other), Square(3, 2)));
 

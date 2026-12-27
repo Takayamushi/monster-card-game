@@ -112,7 +112,7 @@ namespace Game.Enemy.Tests
 
         private static MonsterCard WithMove(MonsterCard monsterCard, int moveDistance)
         {
-            monsterCard.moveDistance = moveDistance;
+            SetMoveDistance(monsterCard, moveDistance);
             return monsterCard;
         }
 

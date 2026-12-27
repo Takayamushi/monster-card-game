@@ -43,8 +43,8 @@ namespace Game.Enemy.Tests
             var encounter = FightAgainstLeader(20, Square(4, 3));
             // Its reach covers D2 and E3, not C3.
             var archer = Monster(attackDamage: 5);
-            archer.moveDistance = 0;
-            archer.attackRange = 2;
+            SetMoveDistance(archer, 0);
+            SetAttackRange(archer, 2);
             Add(encounter, CombatSide.Enemy, archer, 5, 1);
 
             Assert.AreEqual(Square(3, 3),
@@ -56,7 +56,7 @@ namespace Game.Enemy.Tests
         {
             var encounter = FightAgainstLeader(20, Square(4, 7));
             var archer = Monster(health: 9, attackDamage: 5);
-            archer.moveDistance = 0;
+            SetMoveDistance(archer, 0);
             Add(encounter, CombatSide.Enemy, archer, 4, 4);
             Hero(encounter).Health = 5;
 
@@ -69,7 +69,7 @@ namespace Game.Enemy.Tests
         {
             var encounter = FightAgainstLeader(20, Square(7, 7));
             var watcher = With(MonsterKeyword.Watchful, Monster(health: 9, attackDamage: 5));
-            watcher.moveDistance = 0;
+            SetMoveDistance(watcher, 0);
             Add(encounter, CombatSide.Enemy, watcher, 4, 3);
             Hero(encounter).Health = 5;
             var reckless = Template(HeroPriorityType.Attack, HeroPriorityType.WalkCloser);

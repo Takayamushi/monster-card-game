@@ -36,8 +36,7 @@ namespace Game.Combat.Tests
         [Test]
         public void TheEncounterIsLostWhenThePlayersHeroIsDefeated()
         {
-            var settings = Settings();
-            settings.heroHealth = 2;
+            var settings = Settings(heroHealth: 2);
             var encounter = new Encounter(Leader(20, Square(4, 2), At(Monster(), 1, 7)), settings);
             encounter.PerformAction(new PlaceHeroAction(Square(4, 1)));
             var hero = PlayerHeroNumber(encounter);
