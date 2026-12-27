@@ -18,6 +18,12 @@ MonoBehaviour:
   playerMonsterLimit: 3
   monsters: []
   enemyHeroHealth: 20
+  enemyHeroAttackDamage: 2
+  enemyHeroMoveDistance: 3
+  enemyHeroAttackRange: 1
+  enemyHeroStartingMana: 2
+  enemyHeroManaPerTurn: 1
+  enemyHeroMaximumMana: 8
   enemyHeroSquare: {x: 4, y: 7}
   enemyDeck: {fileID: 11400000, guid: ef6f96fbbb66096479e9b686fdb64217, type: 2}
   enemyAiTemplate: {fileID: 11400000, guid: 390e41762df0f5b4299c7b4195cddc2f, type: 2}
