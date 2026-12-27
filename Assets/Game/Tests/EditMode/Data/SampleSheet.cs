@@ -46,8 +46,21 @@ namespace Game.Data.Tests
                 Row("Hound", "Heal ally", 2, null)),
             ["Encounters"] = Rows(
                 Row("Name", "Type", "Player monster limit", "Monster 1", "Square 1", "Monster 2", "Square 2",
-                    "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "ID"),
-                Row("Lone", "Wild", 1, "Hound", "D6", null, null, null, null, null, null, "ENC-001")),
+                    "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "Enemy deck", "Enemy AI", "ID"),
+                Row("Lone", "Wild", 1, "Hound", "D6", null, null, null, null, null, null, null, null, "ENC-001"),
+                Row("Rival", "Leader", 1, null, null, null, null, null, null, 10, "D2", "Raiders", "Careful", "ENC-002")),
+            ["Enemy decks"] = Rows(
+                Row("Name", "ID"),
+                Row("Raiders", "DCK-001")),
+            ["Enemy deck cards"] = Rows(
+                Row("Deck", "Card", "Copies", "In starting hand"),
+                Row("Raiders", "Hound", 1, 1),
+                Row("Raiders", "Blade", 1, 1),
+                Row("Raiders", "Snare", 1, 1)),
+            ["Enemy AI"] = Rows(
+                Row("Name", "Priority 1", "Priority 2", "Priority 3", "Priority 4", "Priority 5", "Priority 6",
+                    "Stops protecting itself from round", "ID"),
+                Row("Careful", "Win now", null, "Attack", null, null, null, 20, "EAI-001")),
             ["Settings"] = SettingRows()
         };
 
@@ -56,6 +69,8 @@ namespace Game.Data.Tests
             var index = System.Array.IndexOf(Tabs[tab][0], column);
             Tabs[tab][row][index] = value;
         }
+
+        public void SetSetting(string id, object value) => Tabs["Settings"].Single(row => id.Equals(row[2]))[1] = value;
 
         public void Write(string path)
         {
@@ -111,7 +126,13 @@ namespace Game.Data.Tests
             foreach (var field in typeof(GameSettings).GetFields())
             {
                 var id = field.GetCustomAttribute<SheetSettingAttribute>().Id;
-                var value = id == "SET-005" || id == "SET-006" ? 7 : 1;
+                var value = id switch
+                {
+                    "SET-005" or "SET-006" => 7,
+                    "SET-013" => 20,
+                    "SET-014" => 3,
+                    _ => 1
+                };
                 rows.Add(Row(field.Name, value, id));
             }
 

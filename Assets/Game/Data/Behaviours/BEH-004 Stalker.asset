@@ -16,4 +16,4 @@ MonoBehaviour:
   displayName: Stalker
   monsterBehaviour: 3
   description: Goes for the opposing hero, or the strongest monster if there is no
-    hero. Strongest means the most Points on the Monster checks tab
+    hero

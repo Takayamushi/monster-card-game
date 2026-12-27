@@ -10,5 +10,11 @@ namespace Game.Data
         public EncounterMonster[] monsters;
         public int enemyHeroHealth;
         public Vector2Int enemyHeroSquare;
+
+        /// <summary>Only for a Leader. A Wild Encounter has no enemy hero, so no deck and no AI.</summary>
+        public EnemyDeck enemyDeck;
+
+        /// <summary>How the enemy hero of a Leader decides.</summary>
+        public EnemyAiTemplate enemyAiTemplate;
     }
 }

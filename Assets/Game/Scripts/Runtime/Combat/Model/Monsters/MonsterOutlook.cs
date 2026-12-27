@@ -48,7 +48,7 @@ namespace Game.Combat
         /// </summary>
         internal Vector2Int Approach(Piece target, int distanceToReach)
         {
-            if (TryFindSquareNear(target, distanceToReach, out var destination))
+            if (walkOverSeveralTurns.TryFindSquareNear(target.Square, distanceToReach, out var destination))
             {
                 var path = walkOverSeveralTurns.PathTo(destination);
                 return path[Mathf.Min(stepsThisTurn, path.Count - 1)];
@@ -59,22 +59,8 @@ namespace Game.Combat
 
         /// <summary>A piece it has no way to counts as further than every piece it has a way to.</summary>
         private int StepsToReach(Piece target, int distanceToReach) =>
-            TryFindSquareNear(target, distanceToReach, out var destination)
+            walkOverSeveralTurns.TryFindSquareNear(target.Square, distanceToReach, out var destination)
                 ? walkOverSeveralTurns.StepsTo(destination)
                 : walkOverSeveralTurns.Squares.Count + CombatGrid.Distance(Monster.Square, target.Square);
-
-        private bool TryFindSquareNear(Piece target, int distanceToReach, out Vector2Int nearSquare)
-        {
-            foreach (var square in walkOverSeveralTurns.Squares)
-            {
-                if (CombatGrid.Distance(square, target.Square) > distanceToReach)
-                    continue;
-                nearSquare = square;
-                return true;
-            }
-
-            nearSquare = default;
-            return false;
-        }
     }
 }

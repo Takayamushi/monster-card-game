@@ -24,17 +24,49 @@ namespace Game.Combat.Tests
         }
 
         [Test]
-        public void TheEnemyHeroStartsItsMonstersFromTheSameDeck()
+        public void TheEnemyHeroHasItsOwnDeckAndStartsWithItsChosenHand()
         {
-            var fielded = Monster();
-            var cards = new CardDefinition[] { fielded, Monster(), Monster(), Monster(), Monster() };
-            var encounter = new Encounter(Leader(20, Square(4, 7), At(fielded, 1, 7)), Settings(),
-                new DeckList(cards, cards.Take(3)));
+            var chosen = new CardDefinition[] { Monster(), Monster(), Ability(AllowedTarget.AnyEnemy, 3) };
+            var others = new CardDefinition[] { Monster(), Monster() };
+            var playerCards = Enumerable.Range(0, 5).Select(_ => (CardDefinition)Monster()).ToArray();
 
-            var enemy = encounter.CardsOf(CombatSide.Enemy).Piles;
-            Assert.AreEqual((3, 1), (enemy.Hand.Count, enemy.Deck.Count));
-            Assert.IsFalse(enemy.Hand.Concat(enemy.Deck).Any(card => card.Card == fielded));
-            Assert.AreSame(fielded, ((MonsterPiece)encounter.FindPiece(2)).CardInPlay.Card);
+            for (var randomSeed = 0; randomSeed < 5; randomSeed++)
+            {
+                var encounter = new Encounter(LeaderWithDeck(chosen, others), Settings(),
+                    new DeckList(playerCards, playerCards.Take(3)), randomSeed);
+                var enemy = encounter.CardsOf(CombatSide.Enemy).Piles;
+
+                CollectionAssert.AreEqual(chosen, enemy.Hand.Select(card => card.Card));
+                CollectionAssert.AreEquivalent(others, enemy.Deck.Select(card => card.Card));
+            }
+        }
+
+        [Test]
+        public void ALeaderStartsAloneAndCanSummonInItsFirstTurn()
+        {
+            var monsterCard = Monster();
+            monsterCard.manaCost = 2;
+            var encounter = Started(LeaderWithDeck(
+                new CardDefinition[] { monsterCard, Monster(), Monster() }, new CardDefinition[0]));
+            Assert.AreEqual(0, encounter.CountMonsters(CombatSide.Enemy));
+
+            EndTurn(encounter);
+            var enemyHero = encounter.FindHero(CombatSide.Enemy);
+            var card = encounter.CardsOf(CombatSide.Enemy).Piles.Hand.First(inHand => inHand.Card == monsterCard);
+
+            Assert.IsTrue(encounter.PerformAction(
+                new PlayMonsterAction(enemyHero.PieceNumber, card.CardNumber, Square(4, 6))).IsAllowed);
+            Assert.AreEqual(1, encounter.CountMonsters(CombatSide.Enemy));
+        }
+
+        [Test]
+        public void AnEnemyDeckThatBreaksTheRulesIsNotAccepted()
+        {
+            var monsterCard = Monster();
+            var twoCopies = LeaderWithDeck(new CardDefinition[] { monsterCard, monsterCard, Monster() },
+                new CardDefinition[0]);
+
+            Assert.Throws<System.ArgumentException>(() => new Encounter(twoCopies, Settings()));
         }
 
         [Test]

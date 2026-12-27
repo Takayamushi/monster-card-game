@@ -25,15 +25,17 @@ namespace Game.Combat
 
         /// <summary>
         /// Starts a fight with the enemy pieces on their squares and the player's hero still to place. The enemy hero
-        /// of a Leader Encounter uses the same deck as the player. Without a deck, neither side has cards.
+        /// of a Leader Encounter has its own deck. A side without a deck has no cards.
         /// </summary>
         public Encounter(EncounterDefinition encounterDefinition, GameSettings settings, DeckList playerDeck = null,
             int randomSeed = 0)
         {
             playerDeck = playerDeck ?? DeckList.Empty;
-            var deckProblem = DeckRules.Check(playerDeck, settings);
-            if (deckProblem != DeckProblem.None)
-                throw new ArgumentException($"The deck is not allowed: {deckProblem}.", nameof(playerDeck));
+            var enemyDeck = encounterDefinition.enemyDeck == null
+                ? DeckList.Empty
+                : DeckList.Of(encounterDefinition.enemyDeck);
+            CheckDeck(playerDeck, settings, nameof(playerDeck));
+            CheckDeck(enemyDeck, settings, nameof(encounterDefinition));
 
             Settings = settings;
             EncounterType = encounterDefinition.encounterType;
@@ -42,17 +44,13 @@ namespace Game.Combat
             Phase = EncounterPhase.PlacingHero;
             MonsterLimit = encounterDefinition.playerMonsterLimit;
             shuffleRandom = new ShuffleRandom(randomSeed);
-            playerCards = DealPlayerCards(playerDeck);
-            var enemyDeck = encounterDefinition.encounterType == EncounterType.Leader
-                ? CreateCards(playerDeck.Cards)
-                : new List<CardInstance>();
+            playerCards = DealCards(playerDeck);
+            enemyCards = DealCards(enemyDeck);
 
             if (encounterDefinition.encounterType == EncounterType.Leader)
                 AddHero(CombatSide.Enemy, encounterDefinition.enemyHeroHealth, encounterDefinition.enemyHeroSquare);
             foreach (var encounterMonster in encounterDefinition.monsters)
-                AddMonster(CombatSide.Enemy, encounterMonster.monster, encounterMonster.square,
-                    TakeCard(enemyDeck, encounterMonster.monster));
-            enemyCards = DealEnemyCards(enemyDeck);
+                AddMonster(CombatSide.Enemy, encounterMonster.monster, encounterMonster.square);
         }
 
         private Encounter(Encounter original)
@@ -127,6 +125,24 @@ namespace Game.Combat
             }
 
             return targetPieceNumbers;
+        }
+
+        /// <summary>
+        /// The shortest walk that brings a piece within its attack range of another, however many turns it takes. Both
+        /// ends are included, so it is one square long when the target is in range already. Null when pieces block
+        /// every way.
+        /// </summary>
+        public IReadOnlyList<Vector2Int> FindPathIntoRange(int pieceNumber, int targetPieceNumber)
+        {
+            var piece = FindPiece(pieceNumber);
+            var target = FindPiece(targetPieceNumber);
+            if (piece == null || target == null)
+                return null;
+
+            var walkMap = PathFinder.Explore(Grid, piece.Square, int.MaxValue);
+            return walkMap.TryFindSquareNear(target.Square, piece.AttackRange, out var nearSquare)
+                ? walkMap.PathTo(nearSquare)
+                : null;
         }
 
         /// <summary>
@@ -260,20 +276,18 @@ namespace Game.Combat
             return taken;
         }
 
-        private SideCards DealPlayerCards(DeckList playerDeck)
+        private static void CheckDeck(DeckList deckList, GameSettings settings, string parameterName)
         {
-            var restOfDeck = CreateCards(playerDeck.Cards);
-            var startingHand = playerDeck.StartingHand.Select(card => TakeCard(restOfDeck, card)).ToList();
-            return new SideCards(new CardPiles(startingHand, restOfDeck, shuffleRandom), new ManaPool());
+            var deckProblem = DeckRules.Check(deckList, settings);
+            if (deckProblem != DeckProblem.None)
+                throw new ArgumentException($"The deck is not allowed: {deckProblem}.", parameterName);
         }
 
-        /// <summary>The enemy's starting hand is chosen at random.</summary>
-        private SideCards DealEnemyCards(List<CardInstance> enemyDeck)
+        private SideCards DealCards(DeckList deckList)
         {
-            shuffleRandom.Shuffle(enemyDeck);
-            var startingHand = enemyDeck.Take(DeckRules.StartingHandSize(enemyDeck.Count, Settings)).ToList();
-            return new SideCards(new CardPiles(startingHand, enemyDeck.Skip(startingHand.Count), shuffleRandom),
-                new ManaPool());
+            var restOfDeck = CreateCards(deckList.Cards);
+            var startingHand = deckList.StartingHand.Select(card => TakeCard(restOfDeck, card)).ToList();
+            return new SideCards(new CardPiles(startingHand, restOfDeck, shuffleRandom), new ManaPool());
         }
 
         private PiecePlacedResult AddPiece(Piece piece, Vector2Int square)

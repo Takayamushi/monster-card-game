@@ -36,16 +36,33 @@ namespace Game.Combat.Tests
         }
 
         [Test]
-        public void EveryEncounterInTheSheetPlaysAndItsMonstersReachTheHero()
+        public void EveryWildEncounterInTheSheetPlaysAndItsMonstersReachTheHero()
         {
-            var database = GameDatabase.Load();
-            foreach (var encounterDefinition in database.encounters)
+            // A leader starts without monsters. Its fights are in the tests of the Enemy feature.
+            var wildEncounters = GameDatabase.Load().encounters
+                .Where(encounterDefinition => encounterDefinition.encounterType == EncounterType.Wild);
+            foreach (var encounterDefinition in wildEncounters)
             {
                 var encounter = CombatTestData.Started(encounterDefinition);
                 for (var turn = 0; turn < 200 && !encounter.IsOver; turn++)
                     Assert.IsTrue(CombatTestData.EndTurn(encounter).IsAllowed, encounterDefinition.id);
 
                 Assert.AreEqual(EncounterPhase.Lost, encounter.Phase, encounterDefinition.id);
+            }
+        }
+
+        [Test]
+        public void EveryLeaderInTheSheetStartsAloneWithItsOwnFullHand()
+        {
+            var database = GameDatabase.Load();
+            foreach (var leader in database.encounters.Where(entry => entry.encounterType == EncounterType.Leader))
+            {
+                var encounter = new Encounter(leader, database.settings);
+
+                Assert.AreEqual(0, encounter.CountMonsters(CombatSide.Enemy), leader.id);
+                Assert.AreEqual(database.settings.startingHand,
+                    encounter.CardsOf(CombatSide.Enemy).Piles.Hand.Count, leader.id);
+                Assert.IsNotNull(leader.enemyAiTemplate, leader.id);
             }
         }
 

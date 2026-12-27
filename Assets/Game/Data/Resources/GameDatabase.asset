@@ -39,6 +39,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e1c207e64d297154f920b60dd296952c, type: 2}
   - {fileID: 11400000, guid: 85a2fca9ccd0d0844beb3824c3ac425c, type: 2}
   - {fileID: 11400000, guid: 8952bbf499f8b9e4b90b42675385bd2a, type: 2}
+  enemyDecks:
+  - {fileID: 11400000, guid: ef6f96fbbb66096479e9b686fdb64217, type: 2}
+  enemyAiTemplates:
+  - {fileID: 11400000, guid: 390e41762df0f5b4299c7b4195cddc2f, type: 2}
   behaviours:
   - {fileID: 11400000, guid: 8137acc629078e8428279fa40c150982, type: 2}
   - {fileID: 11400000, guid: 678defc7a63d1384ba145f5d3ed28db5, type: 2}
