@@ -27,8 +27,8 @@ namespace Game.Combat
             // An earlier effect of the same card can leave nowhere to go.
             if (path == null)
                 return;
-            encounter.Grid.Move(targets.TargetPiece, path[path.Count - 1]);
-            combatResults.Add(new PiecePushedResult(targets.TargetPiece.PieceNumber, path));
+            PieceMovement.Land(encounter, targets.TargetPiece, path[path.Count - 1],
+                new PiecePushedResult(targets.TargetPiece.PieceNumber, path), combatResults);
         }
 
         /// <summary>The squares from the target to where it stops. Null when it cannot move.</summary>

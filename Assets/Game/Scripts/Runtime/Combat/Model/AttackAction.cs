@@ -38,7 +38,7 @@ namespace Game.Combat
             var attacker = encounter.FindPiece(AttackerPieceNumber);
             var target = encounter.FindPiece(TargetPieceNumber);
             encounter.TurnOrder.HasAttacked = true;
-            encounter.DamagePiece(target, attacker.AttackDamage, combatResults);
+            encounter.AttackPiece(attacker, target, combatResults);
         }
     }
 }

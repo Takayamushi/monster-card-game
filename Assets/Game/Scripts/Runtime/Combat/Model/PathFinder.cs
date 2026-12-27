@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Game.Combat
@@ -10,12 +11,8 @@ namespace Game.Combat
     public static class PathFinder
     {
         /// <summary>The squares the piece can stop on with one move, nearest first.</summary>
-        public static IReadOnlyList<Vector2Int> ReachableSquares(CombatGrid grid, Piece piece)
-        {
-            var reachableSquares = new List<Vector2Int>();
-            Walk(grid, piece, reachableSquares);
-            return reachableSquares;
-        }
+        public static IReadOnlyList<Vector2Int> ReachableSquares(CombatGrid grid, Piece piece) =>
+            Explore(grid, piece.Square, piece.MoveDistance).Squares.Skip(1).ToList();
 
         /// <summary>
         /// The squares from where the piece stands to the destination, both included. Null when the piece cannot
@@ -23,42 +20,33 @@ namespace Game.Combat
         /// </summary>
         public static IReadOnlyList<Vector2Int> ShortestPath(CombatGrid grid, Piece piece, Vector2Int destination)
         {
-            var previousSquares = Walk(grid, piece, new List<Vector2Int>());
-            if (destination == piece.Square || !previousSquares.ContainsKey(destination))
-                return null;
-
-            var path = new List<Vector2Int> { destination };
-            while (path[path.Count - 1] != piece.Square)
-                path.Add(previousSquares[path[path.Count - 1]]);
-            path.Reverse();
-            return path;
+            var walkMap = Explore(grid, piece.Square, piece.MoveDistance);
+            return destination == piece.Square || !walkMap.Contains(destination) ? null : walkMap.PathTo(destination);
         }
 
-        /// <summary>Walks outwards one step at a time. Returns, for each square found, the square before it.</summary>
-        private static Dictionary<Vector2Int, Vector2Int> Walk(CombatGrid grid, Piece piece,
-            List<Vector2Int> reachableSquares)
+        /// <summary>Walks outwards from a square, one step at a time, for at most this many steps.</summary>
+        internal static WalkMap Explore(CombatGrid grid, Vector2Int startSquare, int maximumSteps)
         {
-            var previousSquares = new Dictionary<Vector2Int, Vector2Int> { { piece.Square, piece.Square } };
-            var edge = new List<Vector2Int> { piece.Square };
-            for (var step = 0; step < piece.MoveDistance && edge.Count > 0; step++)
+            var walkMap = new WalkMap(startSquare);
+            var edge = new List<Vector2Int> { startSquare };
+            for (var step = 0; step < maximumSteps && edge.Count > 0; step++)
             {
                 var nextEdge = new List<Vector2Int>();
                 foreach (var square in edge)
                 {
                     foreach (var neighbour in grid.Neighbours(square))
                     {
-                        if (!grid.IsFree(neighbour) || previousSquares.ContainsKey(neighbour))
+                        if (!grid.IsFree(neighbour) || walkMap.Contains(neighbour))
                             continue;
-                        previousSquares.Add(neighbour, square);
+                        walkMap.Add(neighbour, square);
                         nextEdge.Add(neighbour);
-                        reachableSquares.Add(neighbour);
                     }
                 }
 
                 edge = nextEdge;
             }
 
-            return previousSquares;
+            return walkMap;
         }
     }
 }

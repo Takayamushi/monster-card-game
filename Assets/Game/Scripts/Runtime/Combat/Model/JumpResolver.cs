@@ -19,8 +19,8 @@ namespace Game.Combat
             List<CombatResult> combatResults)
         {
             var from = targets.Hero.Square;
-            encounter.Grid.Move(targets.Hero, targets.TargetSquare);
-            combatResults.Add(new PieceJumpedResult(targets.Hero.PieceNumber, from, targets.TargetSquare));
+            PieceMovement.Land(encounter, targets.Hero, targets.TargetSquare,
+                new PieceJumpedResult(targets.Hero.PieceNumber, from, targets.TargetSquare), combatResults);
         }
     }
 }

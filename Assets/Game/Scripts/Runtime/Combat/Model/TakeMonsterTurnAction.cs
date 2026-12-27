@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Game.Combat
 {
-    /// <summary>Lets the monster whose turn it is act. Monsters pass until their behaviours are built.</summary>
+    /// <summary>Lets the monster whose turn it is act on its own behaviour.</summary>
     public class TakeMonsterTurnAction : CombatAction
     {
         internal override ActionRefusal Check(Encounter encounter)
@@ -14,7 +14,12 @@ namespace Game.Combat
                 : ActionRefusal.NoMonsterTurn;
         }
 
-        internal override void Perform(Encounter encounter, List<CombatResult> combatResults) =>
-            encounter.TurnOrder.Advance(encounter, combatResults);
+        internal override void Perform(Encounter encounter, List<CombatResult> combatResults)
+        {
+            var monster = (MonsterPiece)encounter.FindPiece(encounter.TurnOrder.ActivePieceNumber);
+            MonsterTurn.Perform(encounter, monster, combatResults);
+            if (!encounter.IsOver)
+                encounter.TurnOrder.Advance(encounter, combatResults);
+        }
     }
 }

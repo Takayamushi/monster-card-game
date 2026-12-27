@@ -34,5 +34,26 @@ namespace Game.Combat.Tests
                         encounter.FindHero(CombatSide.Enemy).Health, encounterDefinition.id);
             }
         }
+
+        [Test]
+        public void EveryEncounterInTheSheetPlaysAndItsMonstersReachTheHero()
+        {
+            var database = GameDatabase.Load();
+            foreach (var encounterDefinition in database.encounters)
+            {
+                var encounter = CombatTestData.Started(encounterDefinition);
+                for (var turn = 0; turn < 200 && !encounter.IsOver; turn++)
+                    Assert.IsTrue(CombatTestData.EndTurn(encounter).IsAllowed, encounterDefinition.id);
+
+                Assert.AreEqual(EncounterPhase.Lost, encounter.Phase, encounterDefinition.id);
+            }
+        }
+
+        [Test]
+        public void EveryBehaviourHasRules()
+        {
+            foreach (MonsterBehaviour monsterBehaviour in System.Enum.GetValues(typeof(MonsterBehaviour)))
+                Assert.IsTrue(MonsterPlanner.HasRulesFor(monsterBehaviour), monsterBehaviour.ToString());
+        }
     }
 }
