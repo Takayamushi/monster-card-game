@@ -63,7 +63,7 @@ namespace Game.Data.Tests
         public void TwoCardsShareOneEffectAssetWithTheirOwnAmounts()
         {
             var sheet = new SampleSheet();
-            sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, 1, "EQP-002" });
+            sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, "EQP-002" });
             sheet.Tabs["Card effects"].Add(new object[] { "Axe", "Attack bonus", 2, null });
             Build(sheet);
 
@@ -166,7 +166,7 @@ namespace Game.Data.Tests
             var sheet = new SampleSheet();
             sheet.Tabs.Remove("Keywords");
             sheet.Tabs["Equipment"][0][1] = "Price";
-            sheet.Tabs["Settings"].RemoveAt(sheet.Tabs["Settings"].Count - 1);
+            sheet.Tabs["Settings"].RemoveAll(row => "SET-033".Equals(row[2]));
 
             var error = Assert.Throws<SheetException>(() => Build(sheet));
 

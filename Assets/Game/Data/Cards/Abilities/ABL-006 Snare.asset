@@ -19,7 +19,6 @@ MonoBehaviour:
   - effect: {fileID: 11400000, guid: c6589d80fe9b77f40bbf1ac8727cd78a, type: 2}
     effectAmount: 0
     durationInTurns: 1
-  copiesPerDeck: 2
   abilityCategory: Control
-  allowedTarget: Enemy monster
+  allowedTarget: 5
   rangeFromHero: 3

@@ -1,3 +1,4 @@
+using Game.Cards;
 using Game.Data;
 
 namespace Game.Combat
@@ -5,24 +6,49 @@ namespace Game.Combat
     /// <summary>A monster, built from its card.</summary>
     public class MonsterPiece : Piece
     {
-        internal MonsterPiece(int pieceNumber, CombatSide side, MonsterCard monsterCard)
+        internal MonsterPiece(int pieceNumber, CombatSide side, MonsterCard monsterCard, CardInstance cardInPlay)
             : base(pieceNumber, side, monsterCard.health, monsterCard.attackDamage, monsterCard.moveDistance,
                 monsterCard.attackRange)
         {
             MonsterCard = monsterCard;
+            CardInPlay = cardInPlay;
             Speed = monsterCard.speed;
         }
 
         /// <summary>Only read. The fight changes the piece, never the card.</summary>
         public MonsterCard MonsterCard { get; }
 
+        /// <summary>
+        /// The card that goes to the discard pile when the monster is defeated. Null when it did not come from a deck.
+        /// </summary>
+        public CardInstance CardInPlay { get; }
+
         public int Speed { get; internal set; }
 
         /// <summary>The round it was placed in, 0 before the first. It takes turns from the round after.</summary>
         public int PlacedInRound { get; internal set; }
+
+        /// <summary>How many more of its own turns it cannot move on.</summary>
+        public int TurnsHeld { get; internal set; }
+
+        /// <summary>The opponent it was told to attack, or 0 when it chooses for itself.</summary>
+        public int ChosenTargetPieceNumber { get; internal set; }
+
+        /// <summary>How many more of its own turns the chosen target lasts.</summary>
+        public int TurnsWithChosenTarget { get; internal set; }
+
         public BehaviourDefinition Behaviour => MonsterCard.behaviour;
 
         /// <summary>Null for a monster without a keyword.</summary>
         public KeywordDefinition Keyword => MonsterCard.keyword;
+
+        /// <summary>Counts down what lasts a number of its turns. Called when its turn ends.</summary>
+        internal void EndOwnTurn()
+        {
+            if (TurnsHeld > 0)
+                TurnsHeld--;
+            if (TurnsWithChosenTarget > 0 && --TurnsWithChosenTarget == 0)
+                ChosenTargetPieceNumber = 0;
+        }
     }
 }

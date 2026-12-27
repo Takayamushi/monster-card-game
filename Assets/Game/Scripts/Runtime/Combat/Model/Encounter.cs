@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Game.Cards;
 using Game.Data;
 using UnityEngine;
 
@@ -14,21 +16,43 @@ namespace Game.Combat
         /// <summary>Pieces on the grid. New pieces have the highest number, so the list stays in number order.</summary>
         private readonly List<Piece> pieces = new List<Piece>();
 
-        private int lastPieceNumber;
+        private readonly ShuffleRandom shuffleRandom;
+        private readonly SideCards playerCards;
+        private readonly SideCards enemyCards;
 
-        /// <summary>Starts a fight with the enemy pieces on their squares and the player's hero still to place.</summary>
-        public Encounter(EncounterDefinition encounterDefinition, GameSettings settings)
+        private int lastPieceNumber;
+        private int lastCardNumber;
+
+        /// <summary>
+        /// Starts a fight with the enemy pieces on their squares and the player's hero still to place. The enemy hero
+        /// of a Leader Encounter uses the same deck as the player. Without a deck, neither side has cards.
+        /// </summary>
+        public Encounter(EncounterDefinition encounterDefinition, GameSettings settings, DeckList playerDeck = null,
+            int randomSeed = 0)
         {
+            playerDeck = playerDeck ?? DeckList.Empty;
+            var deckProblem = DeckRules.Check(playerDeck, settings);
+            if (deckProblem != DeckProblem.None)
+                throw new ArgumentException($"The deck is not allowed: {deckProblem}.", nameof(playerDeck));
+
             Settings = settings;
             EncounterType = encounterDefinition.encounterType;
             TurnOrder = new TurnOrder();
             Grid = new CombatGrid(settings.gridWidth, settings.gridHeight);
             Phase = EncounterPhase.PlacingHero;
+            MonsterLimit = encounterDefinition.playerMonsterLimit;
+            shuffleRandom = new ShuffleRandom(randomSeed);
+            playerCards = DealPlayerCards(playerDeck);
+            var enemyDeck = encounterDefinition.encounterType == EncounterType.Leader
+                ? CreateCards(playerDeck.Cards)
+                : new List<CardInstance>();
 
             if (encounterDefinition.encounterType == EncounterType.Leader)
                 AddHero(CombatSide.Enemy, encounterDefinition.enemyHeroHealth, encounterDefinition.enemyHeroSquare);
             foreach (var encounterMonster in encounterDefinition.monsters)
-                AddMonster(CombatSide.Enemy, encounterMonster.monster, encounterMonster.square);
+                AddMonster(CombatSide.Enemy, encounterMonster.monster, encounterMonster.square,
+                    TakeCard(enemyDeck, encounterMonster.monster));
+            enemyCards = DealEnemyCards(enemyDeck);
         }
 
         private Encounter(Encounter original)
@@ -38,6 +62,11 @@ namespace Game.Combat
             TurnOrder = original.TurnOrder.Copy();
             Grid = new CombatGrid(original.Grid.Width, original.Grid.Height);
             Phase = original.Phase;
+            MonsterLimit = original.MonsterLimit;
+            shuffleRandom = original.shuffleRandom.Copy();
+            playerCards = original.playerCards.Copy();
+            enemyCards = original.enemyCards.Copy();
+            lastCardNumber = original.lastCardNumber;
             foreach (var piece in original.pieces)
                 AddPiece(piece.Copy(), piece.Square);
             lastPieceNumber = original.lastPieceNumber;
@@ -47,6 +76,10 @@ namespace Game.Combat
         public GameSettings Settings { get; }
 
         public EncounterType EncounterType { get; }
+
+        /// <summary>The most monsters each side can have on the grid.</summary>
+        public int MonsterLimit { get; }
+
         public CombatGrid Grid { get; }
         public TurnOrder TurnOrder { get; }
         public EncounterPhase Phase { get; internal set; }
@@ -63,6 +96,13 @@ namespace Game.Combat
         /// <summary>The hero of a side, or null when it has none on the grid.</summary>
         public HeroPiece FindHero(CombatSide side) =>
             (HeroPiece)pieces.Find(piece => piece is HeroPiece && piece.Side == side);
+
+        /// <summary>The cards and mana of a side. The enemy of a Wild Encounter has none.</summary>
+        public SideCards CardsOf(CombatSide side) => side == CombatSide.Player ? playerCards : enemyCards;
+
+        /// <summary>How many monsters a side has on the grid.</summary>
+        public int CountMonsters(CombatSide side) =>
+            pieces.Count(piece => piece is MonsterPiece && piece.Side == side);
 
         /// <summary>The squares a piece could stop on if it moved from where it stands.</summary>
         public IReadOnlyList<Vector2Int> FindReachableSquares(int pieceNumber)
@@ -111,8 +151,44 @@ namespace Game.Combat
         internal PiecePlacedResult AddHero(CombatSide side, int maximumHealth, Vector2Int square) =>
             AddPiece(new HeroPiece(NextPieceNumber, side, maximumHealth, Settings), square);
 
-        internal PiecePlacedResult AddMonster(CombatSide side, MonsterCard monsterCard, Vector2Int square) =>
-            AddPiece(new MonsterPiece(NextPieceNumber, side, monsterCard) { PlacedInRound = TurnOrder.Round }, square);
+        internal PiecePlacedResult AddMonster(CombatSide side, MonsterCard monsterCard, Vector2Int square,
+            CardInstance cardInPlay = null) =>
+            AddPiece(new MonsterPiece(NextPieceNumber, side, monsterCard, cardInPlay)
+                { PlacedInRound = TurnOrder.Round }, square);
+
+        /// <summary>A hero's turn begins: the side's mana refills and it draws.</summary>
+        internal void BeginHeroTurn(CombatSide side, List<CombatResult> combatResults)
+        {
+            var sideCards = CardsOf(side);
+            sideCards.ManaPool.Refill(TurnOrder.Round, Settings);
+            combatResults.Add(new ManaChangedResult(side, sideCards.ManaPool.Mana));
+            for (var draw = 0; draw < Settings.cardsDrawnPerTurn; draw++)
+            {
+                var drawnCard = sideCards.Piles.Draw(shuffleRandom, out var discardPileShuffled);
+                if (discardPileShuffled)
+                    combatResults.Add(new DiscardPileShuffledResult(side));
+                if (drawnCard != null)
+                    combatResults.Add(new CardDrawnResult(side, drawnCard));
+            }
+        }
+
+        /// <summary>
+        /// One hit on a piece. Block damage lowers it, but never below 1. A defeated piece leaves the grid.
+        /// </summary>
+        internal void DamagePiece(Piece target, int damage, List<CombatResult> combatResults)
+        {
+            var damageTaken = damage > 0 ? Math.Max(1, damage - target.BlockedDamage) : 0;
+            target.Health = Math.Max(0, target.Health - damageTaken);
+            combatResults.Add(new PieceDamagedResult(target.PieceNumber, damageTaken, target.Health));
+            if (target.IsDefeated)
+                DefeatPiece(target, combatResults);
+        }
+
+        internal void DiscardCard(CombatSide side, CardInstance card, List<CombatResult> combatResults)
+        {
+            CardsOf(side).Piles.Discard(card);
+            combatResults.Add(new CardDiscardedResult(side, card));
+        }
 
         /// <summary>Why a hero cannot be commanded now, or None.</summary>
         internal ActionRefusal CheckHeroTurn(int pieceNumber)
@@ -131,6 +207,10 @@ namespace Game.Combat
         internal void DefeatPiece(Piece piece, List<CombatResult> combatResults)
         {
             RemovePiece(piece);
+            foreach (var equipmentCard in piece.Equipment)
+                DiscardCard(piece.Side, equipmentCard, combatResults);
+            if (piece is MonsterPiece monsterPiece && monsterPiece.CardInPlay != null)
+                DiscardCard(piece.Side, monsterPiece.CardInPlay, combatResults);
             combatResults.Add(new PieceDefeatedResult(piece.PieceNumber, piece.Side, piece.Square));
 
             Phase = EncounterOutcome.Decide(this);
@@ -146,6 +226,34 @@ namespace Game.Combat
         {
             Grid.Remove(piece);
             pieces.Remove(piece);
+        }
+
+        private List<CardInstance> CreateCards(IEnumerable<CardDefinition> cards) =>
+            cards.Select(card => new CardInstance(++lastCardNumber, card)).ToList();
+
+        /// <summary>Takes one copy of a card out of a list. Null when the list has none.</summary>
+        private static CardInstance TakeCard(List<CardInstance> cards, CardDefinition card)
+        {
+            var taken = cards.Find(cardInstance => cardInstance.Card == card);
+            if (taken != null)
+                cards.Remove(taken);
+            return taken;
+        }
+
+        private SideCards DealPlayerCards(DeckList playerDeck)
+        {
+            var restOfDeck = CreateCards(playerDeck.Cards);
+            var startingHand = playerDeck.StartingHand.Select(card => TakeCard(restOfDeck, card)).ToList();
+            return new SideCards(new CardPiles(startingHand, restOfDeck, shuffleRandom), new ManaPool());
+        }
+
+        /// <summary>The enemy's starting hand is chosen at random.</summary>
+        private SideCards DealEnemyCards(List<CardInstance> enemyDeck)
+        {
+            shuffleRandom.Shuffle(enemyDeck);
+            var startingHand = enemyDeck.Take(DeckRules.StartingHandSize(enemyDeck.Count, Settings)).ToList();
+            return new SideCards(new CardPiles(startingHand, enemyDeck.Skip(startingHand.Count), shuffleRandom),
+                new ManaPool());
         }
 
         private PiecePlacedResult AddPiece(Piece piece, Vector2Int square)

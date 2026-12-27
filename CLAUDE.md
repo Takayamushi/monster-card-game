@@ -60,16 +60,24 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/MonsterBehaviour.cs` | The behaviours code knows |
 | `Assets/Game/Scripts/Runtime/Data/KeywordDefinition.cs` | A monster keyword asset |
 | `Assets/Game/Scripts/Runtime/Data/MonsterKeyword.cs` | The keywords code knows |
+| `Assets/Game/Scripts/Runtime/Data/AllowedTarget.cs` | Which pieces an ability card can be used on |
 | `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting |
 | `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
+| `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number |
+| `Assets/Game/Scripts/Runtime/Cards/Model/CardPiles.cs` | A side's deck, hand and discard pile; drawing and reshuffling |
+| `Assets/Game/Scripts/Runtime/Cards/Model/ShuffleRandom.cs` | Seeded random order that can be copied |
+| `Assets/Game/Scripts/Runtime/Cards/Model/ManaPool.cs` | A side's mana: refill and spend |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckList.cs` | A built deck and its chosen starting hand |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckProblem.cs` | Why a deck is not allowed |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckRules.cs` | Deck size, copy limits by card type and the starting hand |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatSide.cs` | Player or enemy |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterPhase.cs` | Placing the hero, fighting, won or lost |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatGrid.cs` | Squares, which piece is on each, neighbours and distance |
-| `Assets/Game/Scripts/Runtime/Combat/Model/Piece.cs` | What heroes and monsters share: number, side, square, health and stats |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Piece.cs` | What heroes and monsters share: number, side, square, health, equipment and stats |
 | `Assets/Game/Scripts/Runtime/Combat/Model/HeroPiece.cs` | A hero, built from the settings |
-| `Assets/Game/Scripts/Runtime/Combat/Model/MonsterPiece.cs` | A monster, built from its card |
-| `Assets/Game/Scripts/Runtime/Combat/Model/Encounter.cs` | A running fight. Checks and performs actions, and can be copied |
+| `Assets/Game/Scripts/Runtime/Combat/Model/MonsterPiece.cs` | A monster, built from its card, with hold and chosen target |
+| `Assets/Game/Scripts/Runtime/Combat/Model/Encounter.cs` | A running fight with each side's cards. Checks and performs actions, deals damage, and can be copied |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatAction.cs` | Base of every action: a check, then the change |
 | `Assets/Game/Scripts/Runtime/Combat/Model/ActionRefusal.cs` | The reasons an action can be refused |
 | `Assets/Game/Scripts/Runtime/Combat/Model/ActionReport.cs` | The answer to an action: the refusal, or the list of results |
@@ -89,6 +97,31 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceDefeatedResult.cs` | A piece left the grid |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterOutcome.cs` | Decides whether the fight is won, lost or going |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterEndedResult.cs` | The fight is over, and who won |
+| `Assets/Game/Scripts/Runtime/Combat/Model/SideCards.cs` | One side's card piles and mana |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayCardAction.cs` | Base of playing a card: turn, hand and mana checks |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayMonsterAction.cs` | Places a monster near the hero |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayEquipmentAction.cs` | Gives equipment to the hero or an own monster |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayAbilityAction.cs` | Checks the target, then runs the card's effects in order |
+| `Assets/Game/Scripts/Runtime/Combat/Model/AbilityTargets.cs` | What an ability card is being used on |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardEffectResolver.cs` | Base of what a one-time effect does on the grid |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardEffectResolvers.cs` | The resolver of each effect; new effects are added here |
+| `Assets/Game/Scripts/Runtime/Combat/Model/DamageResolver.cs` | Damage |
+| `Assets/Game/Scripts/Runtime/Combat/Model/HealResolver.cs` | Heal |
+| `Assets/Game/Scripts/Runtime/Combat/Model/JumpResolver.cs` | The hero jumps |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PushResolver.cs` | Push, zig-zag off the line, through pieces |
+| `Assets/Game/Scripts/Runtime/Combat/Model/ChooseTargetResolver.cs` | Tells a monster which opponent to attack |
+| `Assets/Game/Scripts/Runtime/Combat/Model/HoldResolver.cs` | Stops a monster moving |
+| `Assets/Game/Scripts/Runtime/Combat/Model/ManaChangedResult.cs` | Mana was refilled or spent |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardDrawnResult.cs` | A card was drawn |
+| `Assets/Game/Scripts/Runtime/Combat/Model/DiscardPileShuffledResult.cs` | The discard pile became the deck |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardPlayedResult.cs` | A card left a hand |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardDiscardedResult.cs` | A card went to the discard pile |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardEquippedResult.cs` | A piece got equipment |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceHealedResult.cs` | A piece got health back |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceJumpedResult.cs` | A piece jumped |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PiecePushedResult.cs` | A piece was pushed, with its path |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceHeldResult.cs` | A monster was held |
+| `Assets/Game/Scripts/Runtime/Combat/Model/TargetChosenResult.cs` | A monster was given a target |
 | `Assets/Game/Scripts/Runtime/Combat/Model/AssemblyInfo.cs` | Lets the combat tests place monsters directly |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
@@ -115,15 +148,24 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/AttackTests.cs` | Range, damage and defeat |
 | `Assets/Game/Tests/EditMode/Combat/EncounterEndingTests.cs` | Winning and losing |
 | `Assets/Game/Tests/EditMode/Combat/FullFightTests.cs` | Whole fights by actions alone |
+| `Assets/Game/Tests/EditMode/Combat/CardTurnTests.cs` | Mana and draws each turn, the enemy deck, copies and seeds |
+| `Assets/Game/Tests/EditMode/Combat/PlayMonsterTests.cs` | Placing monsters and the limit |
+| `Assets/Game/Tests/EditMode/Combat/PlayEquipmentTests.cs` | Bonuses, block damage and discard |
+| `Assets/Game/Tests/EditMode/Combat/PlayAbilityTests.cs` | Each ability effect and its refusals |
+| `Assets/Game/Tests/EditMode/Cards/CardTestData.cs` | Settings and cards made for the card tests |
+| `Assets/Game/Tests/EditMode/Cards/ManaPoolTests.cs` | Mana growth, refill and spending |
+| `Assets/Game/Tests/EditMode/Cards/CardPilesTests.cs` | Reshuffling and seeded order |
+| `Assets/Game/Tests/EditMode/Cards/DeckRulesTests.cs` | Deck size, copy limits and starting hand |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
+| `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
 
 ## Balancing sheet
 
-The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the source of every card, encounter and setting. To bring a change into the game, export the sheet as .xlsx (Claude Docs `read` with `{"export":{"format":"xlsx"}}`, or the download button) and save it as `Assets/Game/Data/Source/balancing_sheet.xlsx`. Unity rebuilds the assets when it sees the file, or use Game > Rebuild game data. With the editor closed:
+The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the source of every card, encounter and setting. To bring a change into the game, export the sheet as .xlsx (Claude Docs `read` with `{"export":{"format":"xlsx"}}`, or the download button) and save it as `Assets/Game/Data/Source/balancing_sheet.xlsx`. Unity rebuilds the assets when it sees the file, or use Game > Rebuild game data. With the editor closed, double-click `Tools/update-game-data.cmd` (add `-Test` from a terminal to run the data tests too), or run:
 
 ```
 Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log

@@ -19,7 +19,6 @@ MonoBehaviour:
   - effect: {fileID: 11400000, guid: 74229fcf61bf3e84da2725e385f2ed0a, type: 2}
     effectAmount: 0
     durationInTurns: 0
-  copiesPerDeck: 2
   abilityCategory: Movement
-  allowedTarget: Hero
+  allowedTarget: 2
   rangeFromHero: 3

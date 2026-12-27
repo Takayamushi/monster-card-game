@@ -2,6 +2,7 @@
     "name": "Game.Combat.Model",
     "rootNamespace": "Game.Combat",
     "references": [
-        "Game.Data"
+        "Game.Data",
+        "Game.Cards.Model"
     ]
 }

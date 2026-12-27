@@ -18,6 +18,16 @@ namespace Game.Combat
         AlreadyMoved,
         AlreadyAttacked,
         TargetOnOwnSide,
-        TargetOutOfRange
+        TargetOutOfRange,
+        CardNotInHand,
+        WrongCardType,
+        NotEnoughMana,
+        TooFarFromHero,
+        MonsterLimitReached,
+        TargetNotAllowed,
+        ChosenTargetNotAllowed,
+        TargetAtFullHealth,
+        TargetCannotBePushed,
+        MonsterCannotActThisTurn
     }
 }

@@ -37,17 +37,25 @@ namespace Game.Combat
 
         internal TurnOrder Copy() => new TurnOrder(this);
 
+        /// <summary>Whether a monster has the turn now, or still gets one this round.</summary>
+        internal bool CanStillActThisRound(MonsterPiece monsterPiece) => monsterPiece.PlacedInRound < Round
+            && (monsterPiece.PieceNumber == ActivePieceNumber
+                || !monstersThatHadATurn.Contains(monsterPiece.PieceNumber));
+
         /// <summary>Starts round 1 with the player's hero.</summary>
         internal void Start(Encounter encounter, List<CombatResult> combatResults)
         {
             Round = 1;
             TurnStep = TurnStep.PlayerHero;
-            StartTurn(encounter.FindHero(CombatSide.Player), combatResults);
+            StartTurn(encounter, encounter.FindHero(CombatSide.Player), combatResults);
         }
 
         /// <summary>Ends the current turn and starts the next one, skipping steps that have nobody to act.</summary>
         internal void Advance(Encounter encounter, List<CombatResult> combatResults)
         {
+            if (encounter.FindPiece(ActivePieceNumber) is MonsterPiece finishedMonster)
+                finishedMonster.EndOwnTurn();
+
             while (true)
             {
                 Piece nextPiece = TurnStep switch
@@ -69,7 +77,7 @@ namespace Game.Combat
 
                 if (nextPiece == null)
                     continue;
-                StartTurn(nextPiece, combatResults);
+                StartTurn(encounter, nextPiece, combatResults);
                 return;
             }
         }
@@ -109,7 +117,7 @@ namespace Game.Combat
             return nextMonster;
         }
 
-        private void StartTurn(Piece piece, List<CombatResult> combatResults)
+        private void StartTurn(Encounter encounter, Piece piece, List<CombatResult> combatResults)
         {
             ActivePieceNumber = piece.PieceNumber;
             HasMoved = false;
@@ -117,6 +125,8 @@ namespace Game.Combat
             if (piece is MonsterPiece)
                 monstersThatHadATurn.Add(piece.PieceNumber);
             combatResults.Add(new TurnStartedResult(piece.PieceNumber, Round));
+            if (piece is HeroPiece)
+                encounter.BeginHeroTurn(piece.Side, combatResults);
         }
     }
 }
