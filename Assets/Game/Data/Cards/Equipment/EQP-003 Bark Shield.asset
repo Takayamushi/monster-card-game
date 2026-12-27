@@ -14,9 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.EquipmentCard
   id: EQP-003
   displayName: Bark Shield
-  manaCost: 2
+  cardStatSet: {fileID: 7637519115038481888}
   cardEffects:
   - effect: {fileID: 11400000, guid: 2acb43c0714e9b14fb5f2130a18c875b, type: 2}
     effectAmount: 1
     durationInTurns: 0
-  copiesPerDeck: 2
+--- !u!114 &7637519115038481888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad2bf5b9604f51a511465ab7b56e56, type: 3}
+  m_Name: Card stats
+  m_EditorClassIdentifier: SharedEngine.Stats.Model::SharedEngine.Stats.StatSet
+  statSetEntries:
+  - statDefinition: {fileID: 11400000, guid: d886220c52a24aad8c4da7ebba92519b, type: 2}
+    startingValue: 2
+  - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
+    startingValue: 0
