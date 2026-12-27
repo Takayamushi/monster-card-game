@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77ba64b38bac56743925e63da874fd1f, type: 3}
+  m_Name: BoardViewSettings
+  m_EditorClassIdentifier: Game.Combat.View::Game.Combat.View.BoardViewSettings
+  cameraPitch: 55
+  cameraYaw: 30
+  cameraFieldOfView: 30
+  marginAbove: 0.12
+  marginBelow: 0.2
+  marginAtEachSide: 0.05
+  shapeMaterial: {fileID: 2100000, guid: 54ea1b3345f42e74a8788290ed752522, type: 2}
+  backgroundColor: {r: 0.11372549, g: 0.10980392, b: 0.19215687, a: 1}
+  frameColor: {r: 0.21176471, g: 0.22352941, b: 0.29803923, a: 1}
+  darkSquareColor: {r: 0.32156864, g: 0.3372549, b: 0.4117647, a: 1}
+  lightSquareColor: {r: 0.3764706, g: 0.39215687, b: 0.4627451, a: 1}
+  playerBaseColor: {r: 0.6901961, g: 0.76862746, b: 0.8784314, a: 1}
+  enemyBaseColor: {r: 0.76862746, g: 0.36078432, b: 0.40784314, a: 1}
+  playerHeroColor: {r: 0.41960785, g: 0.33333334, b: 0.5254902, a: 1}
+  enemyHeroColor: {r: 0.44705883, g: 0.18431373, b: 0.23921569, a: 1}

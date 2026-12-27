@@ -11,6 +11,7 @@
     --badge-height: 38px;
     --badge-width-minimum: 56px;
     --badge-padding: 14px;
-    --badge-border: 2px;
-    --badge-point: 15px;
+    /* No unit on the next two: BadgeShape reads them as plain numbers. */
+    --badge-border: 2;
+    --badge-point: 15;
 }

@@ -27,6 +27,9 @@ namespace Game.Combat.View
         private float borderWidth;
         private float pointWidth;
 
+        public float OutlineWidth => borderWidth;
+        public float EndPointWidth => pointWidth;
+
         public BadgeShape()
         {
             generateVisualContent += Paint;

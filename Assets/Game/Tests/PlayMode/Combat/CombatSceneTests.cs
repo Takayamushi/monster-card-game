@@ -56,6 +56,8 @@ namespace Game.Combat.PlayTests
                     Assert.That(pieceView.transform.Find(baseName), Is.Not.Null, lineUp.id);
                     Assert.That(badge.HealthText, Is.EqualTo(piece.Health.ToString()), lineUp.id);
                     Assert.That(badge.IsPointed, Is.EqualTo(piece.Side == CombatSide.Enemy), lineUp.id);
+                    Assert.That(badge.OutlineWidth, Is.GreaterThan(0f), lineUp.id);
+                    Assert.That(badge.FontName, Is.EqualTo("Inter-Bold"), lineUp.id);
                 }
             }
         }

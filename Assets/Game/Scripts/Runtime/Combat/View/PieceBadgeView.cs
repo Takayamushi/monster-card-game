@@ -28,7 +28,9 @@ namespace Game.Combat.View
 
         public PieceView PieceView { get; }
         public string HealthText => healthLabel.text;
-        public bool IsPointed => badge.ClassListContains(EnemyClass);
+        public bool IsPointed => badge.EndPointWidth > 0f;
+        public float OutlineWidth => badge.OutlineWidth;
+        public string FontName => healthLabel.resolvedStyle.unityFontDefinition.font?.name;
 
         /// <summary>Moves the badge to a point given as a share of the panel, from its top left corner.</summary>
         internal void MoveTo(Vector2 panelShare)
