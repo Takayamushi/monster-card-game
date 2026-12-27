@@ -1,0 +1,105 @@
+@import url("Theme.uss");
+
+.effect-label-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.effect-label {
+    position: absolute;
+    translate: -50% -50%;
+    justify-content: center;
+    align-items: center;
+}
+
+.effect-label__burst,
+.effect-label__circle,
+.effect-label__amount,
+.effect-label__defeated,
+.effect-label__watchful {
+    display: none;
+}
+
+.effect-label--damage,
+.effect-label--heal {
+    width: var(--burst-size);
+    height: var(--burst-size);
+}
+
+.effect-label--damage .effect-label__burst {
+    display: flex;
+    position: absolute;
+    width: var(--burst-size);
+    height: var(--burst-size);
+    --burst-fill-color: var(--color-damage);
+    --burst-border-color: var(--color-text);
+    --burst-border-width: 3;
+}
+
+.effect-label--heal .effect-label__circle {
+    display: flex;
+    position: absolute;
+    width: var(--heal-size);
+    height: var(--heal-size);
+    border-radius: 50%;
+    border-width: 3px;
+    border-color: var(--color-text);
+    background-color: var(--color-heal);
+}
+
+.effect-label--damage .effect-label__amount,
+.effect-label--heal .effect-label__amount {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-amount);
+    -unity-font-definition: var(--font-bold);
+}
+
+.effect-label--heal .effect-label__amount {
+    color: var(--color-text-on-light);
+}
+
+.effect-label--defeated .effect-label__defeated {
+    display: flex;
+    margin: 0;
+    height: var(--effect-word-height);
+    padding: 0 20px;
+    border-radius: var(--radius-small);
+    border-width: 2px;
+    border-color: var(--color-text);
+    background-color: var(--color-badge-background);
+    color: var(--color-text);
+    font-size: var(--font-size-defeated);
+    -unity-font-definition: var(--font-bold);
+    -unity-text-align: middle-center;
+}
+
+.effect-label--watchful .effect-label__watchful {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: var(--effect-word-height);
+    padding: 0 32px;
+    --badge-fill-color: var(--color-badge-background);
+    --badge-border-color: var(--color-player-border);
+    --badge-border-width: var(--badge-border);
+    --badge-point-width: 0;
+}
+
+.effect-label--watchful.effect-label--enemy .effect-label__watchful {
+    --badge-border-color: var(--color-enemy-border);
+    --badge-point-width: var(--badge-point);
+}
+
+.effect-label__word {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-effect-word);
+    -unity-font-definition: var(--font-bold);
+}

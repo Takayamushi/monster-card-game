@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="EffectLabel.uss" />
+    <ui:VisualElement name="effect-label" class="effect-label" picking-mode="Ignore">
+        <combat:BurstShape class="effect-label__burst" picking-mode="Ignore" />
+        <ui:VisualElement class="effect-label__circle" picking-mode="Ignore" />
+        <ui:Label name="amount" class="effect-label__amount" picking-mode="Ignore" />
+        <ui:Label text="DEFEATED" class="effect-label__defeated" picking-mode="Ignore" />
+        <combat:BadgeShape class="effect-label__watchful" picking-mode="Ignore">
+            <ui:Label text="Watchful" class="effect-label__word" picking-mode="Ignore" />
+        </combat:BadgeShape>
+    </ui:VisualElement>
+</ui:UXML>

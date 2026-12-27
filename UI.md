@@ -59,6 +59,12 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 | Health badge | Under each piece, shows current health. Round is yours, pointed is the enemy's |
 | Hover or selection | Adds name and maximum health, outlines the square, fades other badges |
 | Defeated piece | Loses its badge |
+| Damage | White `#FDF4DC` number 36 px on a red `#B8323F` eight point burst, 100 px |
+| Heal | `+` number 36 px, `#17192B` on a green `#5BC489` circle, 76 px |
+| Defeated piece | "DEFEATED" 28 px on `#1A1D2E`; the piece turns grey and sinks |
+| Keyword trigger | The keyword 24 px in a badge shape with the side's border |
+| Buttons | 280 by 72 px, `#22263C`, border `#B0C4E0`, text 24 px bold, `#FDF4DC` focus ring |
+| Playback | One event at a time; speed is in the view settings |
 | Board edge labels | None. No letters or numbers around the board |
 | Font | Inter |
 | Badge text | Health 24 px bold, name and maximum 20 px |
@@ -68,7 +74,7 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 
 ## Not agreed yet
 
-Only the badge values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later visual passes.
+Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later visual passes.
 
 | Role | Value in the mock-up |
 | --- | --- |

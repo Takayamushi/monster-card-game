@@ -154,11 +154,21 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/PieceView.cs` | One piece on the board |
 | `Assets/Game/Scripts/Runtime/Combat/View/BadgeShape.cs` | Paints a round or pointed badge outline |
 | `Assets/Game/Scripts/Runtime/Combat/View/PieceBadgeView.cs` | The health badge under a piece |
-| `Assets/Game/Scripts/Runtime/Combat/View/CombatView.cs` | Creates the board and pieces from the running fight |
+| `Assets/Game/Scripts/Runtime/Combat/View/CombatView.cs` | Creates the board and pieces from the running fight, and places badges and labels |
+| `Assets/Game/Scripts/Runtime/Combat/View/CombatPlayback.cs` | Animates the results of an action, one at a time |
+| `Assets/Game/Scripts/Runtime/Combat/View/EffectLabelKind.cs` | Damage, heal, defeated or Watchful |
+| `Assets/Game/Scripts/Runtime/Combat/View/EffectLabelView.cs` | A number or word over a piece |
+| `Assets/Game/Scripts/Runtime/Combat/View/BurstShape.cs` | Paints the burst behind a damage number |
+| `Assets/Game/Scripts/Runtime/Combat/View/DemoButtonState.cs` | Play, stop or play again |
+| `Assets/Game/Scripts/Runtime/Combat/View/DemoButtonIcon.cs` | Paints the demo button's icon |
+| `Assets/Game/Scripts/Runtime/Combat/View/DemoButtonView.cs` | The demo button |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the chosen line-up and places the hero |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatDemoController.cs` | Plays and stops the demo fight from its button |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/DemoFight.cs` | Picks the hero's actions in the demo fight |
 | `Assets/Game/Scripts/Editor/Combat/CombatSceneBuilder.cs` | Creates the Combat scene and its assets; Game menu |
 | `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera angle, distance and view settings |
 | `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
+| `Assets/Game/Tests/PlayMode/Combat/CombatDemoTests.cs` | The demo fight on every line-up; screen matches the fight; Stop |
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
