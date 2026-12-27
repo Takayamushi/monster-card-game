@@ -166,7 +166,7 @@ namespace Game.Data.Tests
             var sheet = new SampleSheet();
             sheet.Tabs.Remove("Keywords");
             sheet.Tabs["Equipment"][0][1] = "Price";
-            sheet.Tabs["Settings"].RemoveAt(sheet.Tabs["Settings"].Count - 1);
+            sheet.Tabs["Settings"].RemoveAll(row => "SET-033".Equals(row[2]));
 
             var error = Assert.Throws<SheetException>(() => Build(sheet));
 

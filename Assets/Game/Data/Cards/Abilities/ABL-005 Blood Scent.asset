@@ -19,7 +19,6 @@ MonoBehaviour:
   - effect: {fileID: 11400000, guid: 16dc684314200834d82a985e452cadce, type: 2}
     effectAmount: 0
     durationInTurns: 1
-  copiesPerDeck: 2
   abilityCategory: Steering
-  allowedTarget: Own monster
+  allowedTarget: 4
   rangeFromHero: 3

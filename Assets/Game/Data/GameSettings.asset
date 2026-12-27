@@ -45,3 +45,5 @@ MonoBehaviour:
   goodPlacementAdvantage: 20
   dominantStrategyWinRate: 0.9
   copiesOfEachMonster: 1
+  copiesOfEachEquipment: 2
+  copiesOfEachAbility: 2
