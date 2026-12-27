@@ -33,7 +33,7 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 
 ### Layout
 
-- The board comes first. UI never covers a square or a piece in the resting view.
+- The board comes first. UI never covers a square or a piece in the resting view. The one exception is a health badge, which may cover part of a neighbouring piece.
 - Keep what is checked often (turn, mana, health) in fixed places.
 - Anchor to screen edges and let flex layout adapt. Check 16:9, 16:10, 21:9 and 4:3.
 - Show detail on hover or selection, not all at once.
@@ -56,7 +56,10 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 | Sides | Round base is yours, spiked base is the enemy's |
 | Camera | 55° pitch, 30° yaw (adjustable in Unity) |
 | Combat screen layout | Turn strip on top, board in the middle, hand along the bottom, as in the T-20.1 mock-up |
-| Piece information | Health badge on each piece, name on hover or selection |
+| Health badge | Under each piece, shows current health. Round is yours, pointed is the enemy's |
+| Hover or selection | Adds name and maximum health, outlines the square, fades other badges |
+| Defeated piece | Loses its badge |
+| Board edge labels | None. No letters or numbers around the board |
 
 ## Not agreed yet
 
