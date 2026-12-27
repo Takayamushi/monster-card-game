@@ -15,5 +15,5 @@ MonoBehaviour:
   id: BEH-005
   displayName: Supporter
   monsterBehaviour: 4
-  description: Follows the most wounded ally and heals or strengthens it. When no
-    ally is hurt, it uses its default attack
+  description: Follows the most wounded ally and heals or strengthens it. When it
+    has no support to give, it attacks

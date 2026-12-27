@@ -15,5 +15,5 @@ MonoBehaviour:
   id: KEY-001
   displayName: Battle-Ready
   monsterKeyword: 0
-  description: The monster can attack on the turn it is played. Others wait until
-    the next round.
+  description: The monster can move and attack on the turn it is played. Others wait
+    until the next round.
