@@ -5,6 +5,7 @@ namespace Game.Cards
     {
         None,
         TooManyCards,
+        TooFewCards,
         TooManyCopies,
         StartingHandWrongSize,
         StartingHandNotInDeck

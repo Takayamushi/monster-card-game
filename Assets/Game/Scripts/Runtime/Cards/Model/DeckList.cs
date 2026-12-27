@@ -8,6 +8,7 @@ namespace Game.Cards
     /// <summary>The deck of one side, and which of its cards it starts with in hand.</summary>
     public class DeckList
     {
+        /// <summary>No deck: a side with no cards. The deck rules are not for it.</summary>
         public static readonly DeckList Empty =
             new DeckList(Array.Empty<CardDefinition>(), Array.Empty<CardDefinition>());
 
