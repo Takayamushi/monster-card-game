@@ -1,8 +1,7 @@
 using System.IO;
-using EldritchShop.EditorTools;
 using NUnit.Framework;
 
-namespace EldritchShop.Tests
+namespace PRViewer.Tests
 {
     [Category("EditorTools")]
     public sealed class PullRequestToolbarTests

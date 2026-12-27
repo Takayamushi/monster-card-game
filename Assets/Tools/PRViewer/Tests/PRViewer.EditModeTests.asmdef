@@ -3,7 +3,6 @@
     "rootNamespace": "",
     "references": [
         "UnityEngine.TestRunner",
-        "Game.Tests.Support",
         "PRViewer.Editor",
         "UnityEditor.TestRunner"
     ],

@@ -1,6 +1,6 @@
 {
     "name": "PRViewer.Editor",
-    "rootNamespace": "",
+    "rootNamespace": "PRViewer",
     "references": [],
     "includePlatforms": [
         "Editor"
