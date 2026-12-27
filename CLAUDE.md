@@ -275,6 +275,22 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
+| `Assets/SharedEngine/Stats/Model/StatDefinition.cs` | A kind of number, with its limits and rounding |
+| `Assets/SharedEngine/Stats/Model/StatRounding.cs` | Keep decimals, down, nearest or up |
+| `Assets/SharedEngine/Stats/Model/StatSet.cs` | The stats an owner has |
+| `Assets/SharedEngine/Stats/Model/StatSetEntry.cs` | One stat in a set, with its starting value |
+| `Assets/SharedEngine/Stats/Model/StatCollection.cs` | The stats of one owner: base and current values, modifiers, limits, copies and change notices |
+| `Assets/SharedEngine/Stats/Model/StatValue.cs` | The base and current value of one stat |
+| `Assets/SharedEngine/Stats/Model/StatModifier.cs` | One change to a stat, with its source |
+| `Assets/SharedEngine/Stats/Model/StatModifierOperation.cs` | Add, percentage or override |
+| `Assets/SharedEngine/Stats/Model/StatChange.cs` | What a change notice says |
+| `Assets/SharedEngine/Stats/Tests/EditMode/StatTestData.cs` | Made-up stats for the tests |
+| `Assets/SharedEngine/Stats/Tests/EditMode/StatOrderTests.cs` | The order of add, percentage, override, rounding and limits |
+| `Assets/SharedEngine/Stats/Tests/EditMode/StatRemovalTests.cs` | Removing a source |
+| `Assets/SharedEngine/Stats/Tests/EditMode/StatLimitTests.cs` | Fixed limits and a limit set by another stat |
+| `Assets/SharedEngine/Stats/Tests/EditMode/StatCopyTests.cs` | Copies stay separate |
+| `Assets/SharedEngine/Stats/Tests/EditMode/StatNoticeTests.cs` | One notice per real change, none from copies |
+| `Assets/SharedEngine/Stats/Tests/EditMode/StatMistakeTests.cs` | Missing, repeated and circular stats are reported |
 
 ## UI
 
@@ -302,9 +318,9 @@ One type per file, named after it. Names say what they hold (`monsterKeyword`, n
 
 ## Tests
 
-Each feature has its own test assembly, named `Game.<Feature>.EditModeTests` or `Game.<Feature>.PlayModeTests`.
+Each feature has its own test assembly, named `Game.<Feature>.EditModeTests` or `Game.<Feature>.PlayModeTests`. Each shared system has its own too, such as `SharedEngine.Stats.EditModeTests`.
 
-- A new test assembly references `Game.Tests.Support`, which mutes the game.
+- A new game test assembly references `Game.Tests.Support`, which mutes the game. SharedEngine tests make no sound and never reference it.
 - `Assets/Tools/PRViewer` is shared between projects: keep game names and references out of it. Its tests make no sound and are in `PRViewer.EditModeTests`.
 - Game code must not raise `AudioListener.volume` on its own during a test.
 - Run only the assemblies for the features a change touches. Run everything only when asked.
