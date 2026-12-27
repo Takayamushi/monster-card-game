@@ -1,8 +1,7 @@
 using System.IO;
-using EldritchShop.EditorTools;
 using NUnit.Framework;
 
-namespace EldritchShop.Tests
+namespace PRViewer.Tests
 {
     [Category("EditorTools")]
     public sealed class PullRequestToolbarTests
@@ -57,6 +56,18 @@ namespace EldritchShop.Tests
             Assert.That(GitCheckout.TryRead(Path.Combine(folder, "verify"), out GitCheckout checkout), Is.True);
             Assert.That(checkout.Branch, Is.EqualTo("prices"));
             Assert.That(checkout.Repository, Is.EqualTo("owner/game"));
+        }
+
+        [Test]
+        public void ItReadsAProjectInASubfolderOfItsRepository()
+        {
+            Write(".git/HEAD", "ref: refs/heads/enemies\n");
+            Write(".git/config", Config);
+            string project = Path.Combine(folder, "games", "project");
+            Directory.CreateDirectory(project);
+
+            Assert.That(GitCheckout.TryRead(project, out GitCheckout checkout), Is.True);
+            Assert.That(checkout.Branch, Is.EqualTo("enemies"));
         }
 
         [Test]

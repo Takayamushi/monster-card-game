@@ -1,0 +1,8 @@
+{
+    "name": "PRViewer.Editor",
+    "rootNamespace": "PRViewer",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

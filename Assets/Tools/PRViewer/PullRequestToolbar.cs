@@ -5,7 +5,7 @@ using UnityEditor.Toolbars;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace EldritchShop.EditorTools
+namespace PRViewer
 {
     /// <summary>
     /// Shows next to the play button which pull request is checked out. A click opens it on GitHub.
@@ -14,9 +14,9 @@ namespace EldritchShop.EditorTools
     [InitializeOnLoad]
     public static class PullRequestToolbar
     {
-        public const string ElementPath = "Eldritch Shop/Pull Request";
+        public const string ElementPath = "Tools/Pull Request";
 
-        private const string StateKey = "EldritchShop.PullRequestToolbar";
+        private const string StateKey = "PRViewer.PullRequestToolbar";
         private const double SecondsBetweenChecks = 2;
         // GitHub answers 60 requests an hour without an account.
         private const double SecondsBeforeAskingAgain = 300;

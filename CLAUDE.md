@@ -238,6 +238,7 @@ One type per file, named after it. Names say what they hold (`monsterKeyword`, n
 Each feature has its own test assembly, named `Game.<Feature>.EditModeTests` or `Game.<Feature>.PlayModeTests`.
 
 - A new test assembly references `Game.Tests.Support`, which mutes the game.
+- `Assets/Tools/PRViewer` is shared between projects: keep game names and references out of it. Its tests make no sound and are in `PRViewer.EditModeTests`.
 - Game code must not raise `AudioListener.volume` on its own during a test.
 - Run only the assemblies for the features a change touches. Run everything only when asked.
 
