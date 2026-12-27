@@ -60,24 +60,25 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 | Hover or selection | Adds name and maximum health, outlines the square, fades other badges |
 | Defeated piece | Loses its badge |
 | Board edge labels | None. No letters or numbers around the board |
+| Font | Inter |
+| Badge text | Health 24 px bold, name and maximum 20 px |
+| Badge colours | Background `#1A1D2E`, main text `#FDF4DC`, secondary text `#C7CADF` |
+| Badge borders | Yours `#B0C4E0` round, enemy `#EE8A93` pointed |
+| Selected square | `#FDF4DC` outline; other badges fade to 35% |
 
 ## Not agreed yet
 
-No font, text size or colour palette has been agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for the first visual pass.
+Only the badge values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later visual passes.
 
 | Role | Value in the mock-up |
 | --- | --- |
 | Background | `#17192B` to `#242037` |
 | Panel | `#22263C` |
-| Badge background | `#1A1D2E` |
 | Board squares | `#525669` and `#606476` |
-| Main text | `#FDF4DC` |
-| Secondary text | `#C7CADF` |
 | Your side | `#B0C4E0` |
-| Enemy side | `#C45C68` (4:1 on the badge, too low for small text) |
+| Enemy side | `#C45C68` (4:1 on the badge, too low for small text; badge borders use `#EE8A93`) |
 | Active turn | `#E8B25C` with dark text |
 | Move highlight | `#5D7592` |
-| Font | A plain sans-serif |
 
 Open points for the visual pass:
 
