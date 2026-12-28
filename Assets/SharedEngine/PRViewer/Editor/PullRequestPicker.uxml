@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+    <Style src="PullRequestPicker.uss" />
+    <ui:VisualElement class="picker__header">
+        <ui:Label text="Open pull requests" class="picker__heading" />
+        <ui:Button name="refresh" text="Refresh" />
+    </ui:VisualElement>
+    <ui:Label name="message" class="picker__message" />
+    <ui:Button name="retry" text="Try Again" class="picker__retry" />
+    <ui:ScrollView name="rows" class="picker__rows" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+</ui:UXML>

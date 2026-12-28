@@ -1,0 +1,77 @@
+/* Colours come from Unity's own variables, so the list follows the editor's theme. */
+.picker {
+    --picker-space: 8px;
+    --picker-tick-width: 24px;
+
+    flex-grow: 1;
+}
+
+.picker__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--picker-space);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--unity-colors-default-border);
+}
+
+.picker__heading {
+    -unity-font-style: bold;
+}
+
+.picker__message {
+    padding: var(--picker-space);
+    white-space: normal;
+}
+
+.picker__retry {
+    align-self: flex-end;
+    margin-right: var(--picker-space);
+}
+
+.picker__rows {
+    flex-grow: 1;
+}
+
+.picker__row {
+    flex-direction: row;
+    flex-shrink: 0;
+    margin: 0;
+    padding: var(--picker-space);
+    border-radius: 0;
+    border-width: 0 0 1px 0;
+    border-color: var(--unity-colors-default-border);
+    background-color: transparent;
+    -unity-text-align: middle-left;
+}
+
+.picker__row:enabled:hover,
+.picker__row:focus {
+    background-color: var(--unity-colors-highlight-background-hover);
+}
+
+.picker__tick {
+    width: var(--picker-tick-width);
+    flex-shrink: 0;
+}
+
+.picker__texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.picker__row-title,
+.picker__row-details {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.picker__row-details {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.picker__hidden {
+    display: none;
+}
