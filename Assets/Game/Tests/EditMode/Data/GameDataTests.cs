@@ -139,7 +139,9 @@ namespace Game.Data.Tests
             Build(sheet);
 
             var snare = Database().abilities.Single();
-            CollectionAssert.AreEqual(new[] { "Hold", "Damage" }, snare.cardAbilities.Select(ability => ability.name));
+            CollectionAssert.AreEqual(new[] { "ABL-001-A1 Hold", "ABL-001-A2 Damage" },
+                snare.cardAbilities.Select(ability => ability.name));
+            Assert.AreEqual("ABL-001-A2-E1 Damage", snare.cardAbilities[1].abilityEffects.Single().name);
             Assert.AreEqual(("Health", -2f), Change(snare.cardAbilities[1].abilityEffects.Single()));
         }
 

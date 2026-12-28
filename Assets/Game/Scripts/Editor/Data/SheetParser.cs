@@ -298,9 +298,10 @@ namespace Game.Data.Editor
                         CombatStatSets.Creature(asset.creatureStatSet, health, attack, move, range, speed);
                     asset.defeatsToEarnCard = defeats;
                     asset.balancePoints = worth;
-                    asset.cardAbilities = CardAbilityAssets.Summon(asset.cardAbilities, links);
+                    asset.cardAbilities = CardAbilityAssets.Summon(asset.cardAbilities, asset.id, links);
                     asset.creatureAbilities =
-                        CardAbilityAssets.OnePerRow(asset.creatureAbilities, effectRows, 0, links);
+                        CardAbilityAssets.OnePerRow(
+                            asset.creatureAbilities, effectRows, 0, asset.id, asset.cardAbilities.Length + 1, links);
                 }));
             }
 
@@ -317,7 +318,7 @@ namespace Game.Data.Editor
                 data.Equipment.Add(row.Entry<EquipmentCard>((asset, links) =>
                 {
                     asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, 0);
-                    asset.cardAbilities = CardAbilityAssets.Equip(asset.cardAbilities, effectRows, links);
+                    asset.cardAbilities = CardAbilityAssets.Equip(asset.cardAbilities, effectRows, asset.id, links);
                 }));
             }
         }
@@ -338,7 +339,8 @@ namespace Game.Data.Editor
                     asset.abilityCategory = type;
                     asset.allowedTarget = target;
                     asset.cardAbilities =
-                        CardAbilityAssets.OnePerRow(asset.cardAbilities, effectRows, reach, links);
+                        CardAbilityAssets.OnePerRow(
+                            asset.cardAbilities, effectRows, reach, asset.id, 1, links);
                 }));
             }
         }
