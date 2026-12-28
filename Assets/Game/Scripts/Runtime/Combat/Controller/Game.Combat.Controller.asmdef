@@ -3,6 +3,7 @@
     "rootNamespace": "Game.Combat.Controller",
     "references": [
         "Game.Data",
+        "SharedEngine.Abilities.Model",
         "Game.Cards.Model",
         "Game.Combat.Model",
         "Game.Combat.View"

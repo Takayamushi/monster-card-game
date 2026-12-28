@@ -42,9 +42,11 @@ MonoBehaviour:
   id: MON-004
   displayName: Pale Lurker
   cardStatSet: {fileID: 4408039989593515785}
-  cardEffects: []
+  cardAbilities:
+  - {fileID: 7518927631203585555}
   behaviour: {fileID: 11400000, guid: fec622088b86c134690a4a744e83d726, type: 2}
   keyword: {fileID: 0}
+  creatureAbilities: []
   creatureStatSet: {fileID: -1048786724997951745}
   defeatsToEarnCard: 3
   balancePoints: 19.5
@@ -65,3 +67,22 @@ MonoBehaviour:
     startingValue: 4
   - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
     startingValue: 0
+--- !u!114 &7518927631203585555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: MON-004-A1 Summon creature
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 30bdeaf7b1315244cb1e784409520e49, type: 2}
+  abilityEffects: []
+  abilityCosts: []
+  cooldownDuration: 0
+  description: 
+  effectAmount: 0
+  durationInTurns: 0

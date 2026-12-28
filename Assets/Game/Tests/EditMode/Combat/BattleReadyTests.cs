@@ -29,7 +29,7 @@ namespace Game.Combat.Tests
         [Test]
         public void ItCanBeGivenATargetOnTheTurnItIsPlacedAndOthersCannot()
         {
-            var bloodScent = Ability(AllowedTarget.OwnMonster, 3, Effect<ChooseTargetEffect>(durationInTurns: 1));
+            var bloodScent = Ability(AllowedTarget.OwnMonster, 3, ChooseTarget(1));
             var encounter = StartedWithCards(Wild(At(Monster(), 4, 5)), bloodScent);
             var hero = PlayerHeroNumber(encounter);
             encounter.AddMonster(CombatSide.Player, With(MonsterKeyword.BattleReady, Monster()), Square(4, 2));

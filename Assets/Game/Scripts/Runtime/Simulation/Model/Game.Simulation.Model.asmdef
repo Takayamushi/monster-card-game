@@ -3,6 +3,7 @@
     "rootNamespace": "Game.Simulation",
     "references": [
         "Game.Data",
+        "SharedEngine.Abilities.Model",
         "Game.Cards.Model",
         "Game.Combat.Model",
         "Game.Enemy.Model"

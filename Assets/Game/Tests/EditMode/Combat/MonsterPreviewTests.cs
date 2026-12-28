@@ -92,7 +92,7 @@ namespace Game.Combat.Tests
             var monsterCard = Behaving((MonsterBehaviour)random.Next(5), 4 + random.Next(6), 1 + random.Next(5),
                 1 + random.Next(4), 1 + random.Next(4), 1 + random.Next(3));
             if (monsterCard.behaviour.monsterBehaviour == MonsterBehaviour.Supporter)
-                monsterCard.cardEffects = new[] { Effect<HealAllyEffect>(2) };
+                monsterCard.creatureAbilities = new[] { Heal(2) };
             var keywordRoll = random.Next(4);
             return keywordRoll < 2 ? With((MonsterKeyword)keywordRoll, monsterCard) : monsterCard;
         }

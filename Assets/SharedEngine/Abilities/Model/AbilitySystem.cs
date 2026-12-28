@@ -77,21 +77,31 @@ namespace SharedEngine.Abilities
             modifier.statDefinition != null && StatCollection.HasStat(modifier.statDefinition));
 
         /// <summary>Every amount is multiplied by the multiplier, for amounts only known during play.</summary>
-        public void ApplyEffect(AbilityEffect abilityEffect, object source, float amountMultiplier = 1)
+        public void ApplyEffect(AbilityEffect abilityEffect, object source, float amountMultiplier = 1) =>
+            ApplyEffect(abilityEffect, source, modifier => modifier.amount * amountMultiplier);
+
+        /// <summary>
+        /// The game gives each modifier's amount, for one that depends on who the effect lands on. It is asked once
+        /// per modifier, before anything changes.
+        /// </summary>
+        public void ApplyEffect(AbilityEffect abilityEffect, object source,
+            Func<AbilityEffectModifier, float> amountOf)
         {
             if (abilityEffect == null) throw new ArgumentNullException(nameof(abilityEffect));
             if (source == null) throw new ArgumentNullException(nameof(source));
+            if (amountOf == null) throw new ArgumentNullException(nameof(amountOf));
             abilityEffect.CheckForMistakes();
             foreach (AbilityEffectModifier modifier in abilityEffect.modifiers)
                 if (!StatCollection.HasStat(modifier.statDefinition))
                     throw new ArgumentException($"The effect '{abilityEffect.name}' changes the stat " +
                                                 $"'{modifier.statDefinition.name}', which the owner lacks.");
 
+            AbilityEffectModifier[] appliedModifiers = abilityEffect.modifiers.Select(modifier =>
+                new AbilityEffectModifier(modifier.statDefinition, modifier.operation, amountOf(modifier))).ToArray();
+
             if (abilityEffect.durationType == AbilityEffectDurationType.Instant)
             {
-                StatBaseValueChanges.Apply(StatCollection, abilityEffect.modifiers.Select(modifier =>
-                    new AbilityEffectModifier(modifier.statDefinition, modifier.operation,
-                        modifier.amount * amountMultiplier)));
+                StatBaseValueChanges.Apply(StatCollection, appliedModifiers);
                 return;
             }
 
@@ -100,8 +110,8 @@ namespace SharedEngine.Abilities
                 : float.PositiveInfinity;
             var activeEffect = new ActiveAbilityEffect(abilityEffect, source, remainingDuration);
             activeEffects.Add(activeEffect);
-            StatCollection.AddModifiers(abilityEffect.modifiers.Select(modifier =>
-                new StatModifier(modifier.statDefinition, modifier.operation, modifier.amount * amountMultiplier,
+            StatCollection.AddModifiers(appliedModifiers.Select(modifier =>
+                new StatModifier(modifier.statDefinition, modifier.operation, modifier.amount,
                     activeEffect.ModifierSource)).ToArray());
             EffectStarted?.Invoke(activeEffect);
         }

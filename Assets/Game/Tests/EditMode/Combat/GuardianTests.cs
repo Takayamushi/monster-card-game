@@ -51,7 +51,7 @@ namespace Game.Combat.Tests
         {
             var encounter = Started(Leader(20, Square(1, 7), At(Behaving(MonsterBehaviour.Guardian), 7, 7)));
             var ally = encounter.AddMonster(CombatSide.Player, Monster(), Square(7, 6)).PieceNumber;
-            ((MonsterPiece)encounter.FindPiece(2)).TurnsHeld = 1;
+            HoldStill(encounter.FindPiece(2));
 
             Assert.AreEqual((Square(7, 7), MonsterActType.Attack, ally), Summary(PlanOf(encounter, 2)));
         }

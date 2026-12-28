@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Combat;
@@ -12,11 +11,11 @@ namespace Game.Enemy
     /// </summary>
     internal class StayAlivePriority : HeroPriority
     {
-        /// <summary>The effects that can lower the danger, in the order they are tried.</summary>
-        private static readonly Type[] ProtectingEffects =
+        /// <summary>What can lower the danger, in the order it is tried.</summary>
+        private static readonly AbilityPurpose[] ProtectingPurposes =
         {
-            typeof(DamageEffect), typeof(HealEffect), typeof(HealthBonusEffect), typeof(BlockDamageEffect),
-            typeof(HoldEffect), typeof(PushEffect)
+            AbilityPurpose.Damage, AbilityPurpose.Heal, AbilityPurpose.HealthBonus, AbilityPurpose.BlockDamage,
+            AbilityPurpose.Hold, AbilityPurpose.Push
         };
 
         internal override CombatAction ChooseAction(HeroOutlook outlook)
@@ -25,7 +24,7 @@ namespace Game.Enemy
                 return null;
             return AttackThatEndsDanger(outlook)
                 ?? WalkToSafety(outlook)
-                ?? ProtectingEffects.Select(effectType => CardThatHelps(outlook, effectType))
+                ?? ProtectingPurposes.Select(abilityPurpose => CardThatHelps(outlook, abilityPurpose))
                     .FirstOrDefault(combatAction => combatAction != null)
                 ?? JumpToSafety(outlook);
         }
@@ -45,22 +44,24 @@ namespace Game.Enemy
             .FirstOrDefault();
 
         /// <summary>The card and target that leave the hero the most health after the damage it can expect.</summary>
-        private static CombatAction CardThatHelps(HeroOutlook outlook, Type effectType) => PlaysWith(outlook, effectType)
+        private static CombatAction CardThatHelps(HeroOutlook outlook, AbilityPurpose abilityPurpose) =>
+            PlaysWith(outlook, abilityPurpose)
             .Select(play => (play, after: outlook.After(play)))
             .Where(option => option.after?.Hero != null && HealthLeft(option.after) > HealthLeft(outlook))
             .OrderByDescending(option => HealthLeft(option.after))
             .Select(option => option.play)
             .FirstOrDefault();
 
-        private static CombatAction JumpToSafety(HeroOutlook outlook) => PlaysWith(outlook, typeof(JumpEffect))
+        private static CombatAction JumpToSafety(HeroOutlook outlook) => PlaysWith(outlook, AbilityPurpose.Jump)
             .Select(play => (play, after: outlook.After(play)))
             .Where(option => IsSafe(option.after))
             .OrderBy(option => option.after.DamageInReach)
             .Select(option => option.play)
             .FirstOrDefault();
 
-        private static IEnumerable<CombatAction> PlaysWith(HeroOutlook outlook, Type effectType) => outlook.Hand
-            .Where(card => CardUses.MainEffectOf(card)?.effect.GetType() == effectType)
+        private static IEnumerable<CombatAction> PlaysWith(HeroOutlook outlook, AbilityPurpose abilityPurpose) =>
+            outlook.Hand
+            .Where(card => AbilityPurposes.MainOf(card.Card)?.AbilityPurpose == abilityPurpose)
             .SelectMany(card => CardPlays.Of(outlook, card));
 
         private static bool IsSafe(HeroOutlook after) => after?.Hero != null && !after.IsInDanger;

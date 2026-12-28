@@ -42,12 +42,33 @@ MonoBehaviour:
   id: MON-001
   displayName: Gravehound
   cardStatSet: {fileID: 8071723752792736710}
-  cardEffects: []
+  cardAbilities:
+  - {fileID: 7521022806648839879}
   behaviour: {fileID: 11400000, guid: 8137acc629078e8428279fa40c150982, type: 2}
   keyword: {fileID: 11400000, guid: 937035902ae78724198f2444b2b84a99, type: 2}
+  creatureAbilities: []
   creatureStatSet: {fileID: -6520326370675229577}
   defeatsToEarnCard: 3
   balancePoints: 18
+--- !u!114 &7521022806648839879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: MON-001-A1 Summon creature
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 30bdeaf7b1315244cb1e784409520e49, type: 2}
+  abilityEffects: []
+  abilityCosts: []
+  cooldownDuration: 0
+  description: 
+  effectAmount: 0
+  durationInTurns: 0
 --- !u!114 &8071723752792736710
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -42,12 +42,33 @@ MonoBehaviour:
   id: MON-003
   displayName: Hollow Owl
   cardStatSet: {fileID: 205412389147702954}
-  cardEffects: []
+  cardAbilities:
+  - {fileID: 57683142381320737}
   behaviour: {fileID: 11400000, guid: 03279da596b66334baf9f57bb4ef1415, type: 2}
   keyword: {fileID: 0}
+  creatureAbilities: []
   creatureStatSet: {fileID: -6976624426961660930}
   defeatsToEarnCard: 3
   balancePoints: 17.5
+--- !u!114 &57683142381320737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: MON-003-A1 Summon creature
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 30bdeaf7b1315244cb1e784409520e49, type: 2}
+  abilityEffects: []
+  abilityCosts: []
+  cooldownDuration: 0
+  description: 
+  effectAmount: 0
+  durationInTurns: 0
 --- !u!114 &205412389147702954
 MonoBehaviour:
   m_ObjectHideFlags: 0

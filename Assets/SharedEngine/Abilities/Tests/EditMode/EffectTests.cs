@@ -21,6 +21,16 @@ namespace SharedEngine.Abilities.Tests
         }
 
         [Test]
+        public void TheGameCanGiveTheAmountOfEachModifier()
+        {
+            TestOwner owner = testData.Owner();
+
+            owner.AbilitySystem.ApplyEffect(testData.Damage(3), "wand", modifier => modifier.amount + 1);
+
+            Assert.AreEqual(8, owner.Current(testData.Health));
+        }
+
+        [Test]
         public void ATimedEffectEndsWhenItsTimeIsUp()
         {
             TestOwner owner = testData.Owner();

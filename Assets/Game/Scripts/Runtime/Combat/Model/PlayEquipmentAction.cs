@@ -17,23 +17,16 @@ namespace Game.Combat
 
         private protected override bool IsRightCardType(CardInstance card) => card.Card is EquipmentCard;
 
-        private protected override ActionRefusal CheckPlay(Encounter encounter, HeroPiece hero, CardInstance card)
-        {
-            var target = encounter.FindPiece(TargetPieceNumber);
-            if (target == null)
-                return ActionRefusal.PieceNotOnGrid;
-            return target.Side == hero.Side ? ActionRefusal.None : ActionRefusal.TargetNotAllowed;
-        }
+        private protected override ActionRefusal CheckPlay(Encounter encounter, HeroPiece hero, CardInstance card) =>
+            CheckAbilities(CreateContext(encounter, hero, card, null));
 
         private protected override void PerformPlay(Encounter encounter, HeroPiece hero, CardInstance card,
-            List<CombatResult> combatResults)
-        {
-            var target = encounter.FindPiece(TargetPieceNumber);
-            target.Equip(card);
-            combatResults.Add(new CardEquippedResult(TargetPieceNumber, card));
-            // A card that lowers health can defeat its holder.
-            if (target.IsDefeated)
-                encounter.DefeatPiece(target, combatResults);
-        }
+            List<CombatResult> combatResults) =>
+            RunAbilities(CreateContext(encounter, hero, card, combatResults));
+
+        private CombatAbilityContext CreateContext(Encounter encounter, HeroPiece hero, CardInstance card,
+            List<CombatResult> combatResults) =>
+            new CombatAbilityContext(encounter, hero, card, encounter.FindPiece(TargetPieceNumber), default, null,
+                combatResults);
     }
 }

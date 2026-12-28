@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Game.Cards;
 
 namespace Game.Combat
@@ -43,6 +44,41 @@ namespace Game.Combat
             combatResults.Add(new CardPlayedResult(hero.Side, card));
             combatResults.Add(new ManaChangedResult(hero.Side, hero.Mana));
             PerformPlay(encounter, hero, card, combatResults);
+        }
+
+        /// <summary>Checks every ability of the card before any of them runs. Changes nothing.</summary>
+        private protected static ActionRefusal CheckAbilities(CombatAbilityContext context)
+        {
+            foreach (var cardAbility in context.Card.Card.cardAbilities)
+            {
+                var abilityRefusal = ((CombatAbilityScript)cardAbility.abilityScript).CheckUse(cardAbility, context);
+                if (abilityRefusal != ActionRefusal.None)
+                    return abilityRefusal;
+            }
+
+            return ActionRefusal.None;
+        }
+
+        /// <summary>
+        /// Gives the card's abilities to the hero, activates them in order, then takes them away. Mana is paid by the
+        /// card, so the abilities cost nothing of their own.
+        /// </summary>
+        private protected static void RunAbilities(CombatAbilityContext context)
+        {
+            var abilitySystem = context.User.AbilityOwner.AbilitySystem;
+            var abilities = context.Card.Card.cardAbilities
+                .Select(cardAbility => abilitySystem.AddAbility(cardAbility, context.Card))
+                .ToList();
+            foreach (var ability in abilities)
+            {
+                // The rest are lost with the main target, or when the fight is over.
+                if (context.Encounter.IsOver || context.TargetPiece?.IsDefeated == true)
+                    break;
+                // One that can no longer be used, such as a push with nowhere left to go, does nothing.
+                abilitySystem.Activate(ability, context);
+            }
+
+            abilitySystem.RemoveAbilitiesFrom(context.Card);
         }
 
         private protected abstract bool IsRightCardType(CardInstance card);

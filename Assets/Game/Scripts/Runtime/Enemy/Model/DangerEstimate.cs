@@ -21,12 +21,8 @@ namespace Game.Enemy
         internal static int DamageOfOneHit(int damage, Piece target) =>
             damage > 0 ? Math.Max(1, damage - target.BlockedDamage) : 0;
 
-        /// <summary>Whether a piece could walk and then hit this square. A held one hits from where it stands.</summary>
-        internal static bool CanReach(Piece attacker, Vector2Int square)
-        {
-            var isHeld = attacker is MonsterPiece monsterPiece && monsterPiece.TurnsHeld > 0;
-            return CombatGrid.Distance(attacker.Square, square)
-                <= attacker.AttackRange + (isHeld ? 0 : attacker.MoveDistance);
-        }
+        /// <summary>Whether a piece could walk and then hit this square. A held one has no move distance.</summary>
+        internal static bool CanReach(Piece attacker, Vector2Int square) =>
+            CombatGrid.Distance(attacker.Square, square) <= attacker.AttackRange + attacker.MoveDistance;
     }
 }

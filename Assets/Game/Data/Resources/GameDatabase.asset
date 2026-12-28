@@ -52,17 +52,11 @@ MonoBehaviour:
   keywords:
   - {fileID: 11400000, guid: 937035902ae78724198f2444b2b84a99, type: 2}
   - {fileID: 11400000, guid: 7f61deb3ba7824949a480d18fb90fd11, type: 2}
-  effects:
-  - {fileID: 11400000, guid: 1837740394f808340889e599a5313593, type: 2}
-  - {fileID: 11400000, guid: 29d13b819c64be84cb0904e21e00df95, type: 2}
-  - {fileID: 11400000, guid: 74229fcf61bf3e84da2725e385f2ed0a, type: 2}
-  - {fileID: 11400000, guid: 0dfeb200b9f878544bdf22f8fc5f0a5e, type: 2}
-  - {fileID: 11400000, guid: 16dc684314200834d82a985e452cadce, type: 2}
-  - {fileID: 11400000, guid: c6589d80fe9b77f40bbf1ac8727cd78a, type: 2}
-  - {fileID: 11400000, guid: 8d8ece2c17d2fa4499c5fa969b528714, type: 2}
-  - {fileID: 11400000, guid: 01c93d9e13916c24c96e5e10c253829c, type: 2}
-  - {fileID: 11400000, guid: ef5c4dce3048fe34083f10e65b59a76c, type: 2}
-  - {fileID: 11400000, guid: 6b7bb4b58438b284bbac3163cb4a747e, type: 2}
-  - {fileID: 11400000, guid: 2acb43c0714e9b14fb5f2130a18c875b, type: 2}
-  - {fileID: 11400000, guid: dc2c4a27ae5ba6647837bc4628cc7023, type: 2}
+  abilityScripts:
+  - {fileID: 11400000, guid: 727595b601b526b499faca7474399eef, type: 2}
+  - {fileID: 11400000, guid: 19e19859082d7b54aa16557a1071dbc4, type: 2}
+  - {fileID: 11400000, guid: a2bc76a35c75e3c489ec77b8a708b992, type: 2}
+  - {fileID: 11400000, guid: 9301507430da6264f96f1e5282c8d965, type: 2}
+  - {fileID: 11400000, guid: 8b069b8a8b3acd14d83d882b3e13e693, type: 2}
+  - {fileID: 11400000, guid: 30bdeaf7b1315244cb1e784409520e49, type: 2}
   settings: {fileID: 11400000, guid: a7b0d615a77360c4cb1569f8a481e5bb, type: 2}

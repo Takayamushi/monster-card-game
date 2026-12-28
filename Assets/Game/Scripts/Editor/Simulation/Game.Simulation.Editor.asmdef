@@ -3,6 +3,7 @@
     "rootNamespace": "Game.Simulation.Editor",
     "references": [
         "Game.Data",
+        "SharedEngine.Abilities.Model",
         "Game.Simulation.Model"
     ],
     "includePlatforms": [

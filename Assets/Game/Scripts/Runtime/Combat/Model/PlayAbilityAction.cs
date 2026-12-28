@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.Combat
 {
     /// <summary>
-    /// Plays an ability card. It goes to the discard pile, then its effects happen in order. Reach is counted from the
+    /// Plays an ability card. It goes to the discard pile, then its abilities run in order. Reach is counted from the
     /// hero.
     /// </summary>
     public class PlayAbilityAction : PlayCardAction
@@ -37,54 +37,36 @@ namespace Game.Combat
 
         private protected override ActionRefusal CheckPlay(Encounter encounter, HeroPiece hero, CardInstance card)
         {
-            var abilityCard = (AbilityCard)card.Card;
-            var targets = FindTargets(encounter, hero, card);
-            var targetRefusal = CheckTarget(targets, abilityCard, card.RangeFromHero);
-            if (targetRefusal != ActionRefusal.None)
-                return targetRefusal;
-
-            foreach (var entry in abilityCard.cardEffects)
-            {
-                var effectRefusal = CardEffectResolvers.For(entry.effect).Check(encounter, targets, entry);
-                if (effectRefusal != ActionRefusal.None)
-                    return effectRefusal;
-            }
-
-            return ActionRefusal.None;
+            var context = CreateContext(encounter, hero, card, null);
+            var targetRefusal = CheckTarget(context, (AbilityCard)card.Card);
+            return targetRefusal != ActionRefusal.None ? targetRefusal : CheckAbilities(context);
         }
 
         private protected override void PerformPlay(Encounter encounter, HeroPiece hero, CardInstance card,
             List<CombatResult> combatResults)
         {
-            var abilityCard = (AbilityCard)card.Card;
-            var targets = FindTargets(encounter, hero, card);
+            var context = CreateContext(encounter, hero, card, combatResults);
             encounter.DiscardCard(hero.Side, card, combatResults);
-            foreach (var entry in abilityCard.cardEffects)
-            {
-                // The rest of the effects are lost with their target, or when the fight is over.
-                if (encounter.IsOver || targets.TargetPiece.IsDefeated)
-                    return;
-                CardEffectResolvers.For(entry.effect).Apply(encounter, targets, entry, combatResults);
-            }
+            RunAbilities(context);
         }
 
-        private AbilityTargets FindTargets(Encounter encounter, HeroPiece hero, CardInstance card) =>
-            new AbilityTargets(hero, card.RangeFromHero, encounter.FindPiece(TargetPieceNumber), TargetSquare,
-                encounter.FindPiece(ChosenTargetPieceNumber));
+        private CombatAbilityContext CreateContext(Encounter encounter, HeroPiece hero, CardInstance card,
+            List<CombatResult> combatResults) =>
+            new CombatAbilityContext(encounter, hero, card, encounter.FindPiece(TargetPieceNumber), TargetSquare,
+                encounter.FindPiece(ChosenTargetPieceNumber), combatResults);
 
-        private static ActionRefusal CheckTarget(AbilityTargets targets, AbilityCard abilityCard,
-            int rangeFromHero)
+        private static ActionRefusal CheckTarget(CombatAbilityContext context, AbilityCard abilityCard)
         {
-            var target = targets.TargetPiece;
+            var target = context.TargetPiece;
             if (target == null)
                 return ActionRefusal.PieceNotOnGrid;
 
-            var isOwn = target.Side == targets.Hero.Side;
+            var isOwn = target.Side == context.User.Side;
             var isAllowed = abilityCard.allowedTarget switch
             {
                 AllowedTarget.AnyEnemy => !isOwn,
                 AllowedTarget.HeroOrOwnMonster => isOwn,
-                AllowedTarget.Hero => target == targets.Hero,
+                AllowedTarget.Hero => target == context.User,
                 AllowedTarget.AnyPiece => true,
                 AllowedTarget.OwnMonster => isOwn && target is MonsterPiece,
                 AllowedTarget.EnemyMonster => !isOwn && target is MonsterPiece,
@@ -92,7 +74,7 @@ namespace Game.Combat
             };
             if (!isAllowed)
                 return ActionRefusal.TargetNotAllowed;
-            return CombatGrid.Distance(targets.Hero.Square, target.Square) > rangeFromHero
+            return CombatGrid.Distance(context.User.Square, target.Square) > context.Card.RangeFromHero
                 ? ActionRefusal.TargetOutOfRange
                 : ActionRefusal.None;
         }

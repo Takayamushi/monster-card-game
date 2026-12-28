@@ -15,7 +15,7 @@ namespace Game.Data
         public EnemyAiTemplate[] enemyAiTemplates;
         public BehaviourDefinition[] behaviours;
         public KeywordDefinition[] keywords;
-        public CardEffect[] effects;
+        public CardAbilityScript[] abilityScripts;
         public GameSettings settings;
 
         public static GameDatabase Load() => Resources.Load<GameDatabase>(ResourceName);

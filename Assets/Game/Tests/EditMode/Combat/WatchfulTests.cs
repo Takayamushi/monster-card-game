@@ -76,7 +76,7 @@ namespace Game.Combat.Tests
         [Test]
         public void APushOrAJumpIsHitOnlyWhereItLands()
         {
-            var jump = Ability(AllowedTarget.Hero, 4, Effect<JumpEffect>());
+            var jump = Ability(AllowedTarget.Hero, 4, Jump());
             var encounter = StartedWithCards(Wild(At(Watchful(), 3, 2), At(Watchful(), 5, 5)), jump);
             var hero = PlayerHeroNumber(encounter);
 
@@ -89,12 +89,12 @@ namespace Game.Combat.Tests
         [Test]
         public void APushedMonsterIsHitWhereItLandsAndAHeldWatchfulMonsterStillHits()
         {
-            var push = Ability(AllowedTarget.AnyEnemy, 2, Effect<PushEffect>(2));
+            var push = Ability(AllowedTarget.AnyEnemy, 2, Push(2));
             var encounter = StartedWithCards(Wild(At(Monster(), 4, 2)), push);
             var hero = PlayerHeroNumber(encounter);
             var watcher = encounter.AddMonster(CombatSide.Player, Watchful(), Square(3, 4)).PieceNumber;
             var passed = encounter.AddMonster(CombatSide.Player, Watchful(), Square(5, 3)).PieceNumber;
-            ((MonsterPiece)encounter.FindPiece(watcher)).TurnsHeld = 1;
+            HoldStill(encounter.FindPiece(watcher));
 
             var results = encounter.PerformAction(
                 new PlayAbilityAction(hero, InHand(encounter, push), 1)).CombatResults;
@@ -120,7 +120,7 @@ namespace Game.Combat.Tests
         [Test]
         public void BlockDamageLowersTheHit()
         {
-            var shield = Equipment(Effect<BlockDamageEffect>(1));
+            var shield = Equipment(BlockDamage(1));
             var encounter = StartedWithCards(Wild(At(Watchful(), 3, 2)), shield);
             var hero = PlayerHeroNumber(encounter);
             encounter.PerformAction(new PlayEquipmentAction(hero, InHand(encounter, shield), hero));

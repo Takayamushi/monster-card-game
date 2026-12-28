@@ -92,7 +92,7 @@ namespace Game.Combat.Tests
         [Test]
         public void CardsPlayedOnACopyLeaveTheRealFightAsItWas()
         {
-            var equipmentCard = Equipment(Effect<AttackBonusEffect>(1));
+            var equipmentCard = Equipment(AttackBonus(1));
             var encounter = StartedWithCards(Wild(At(Monster(), 7, 7)), equipmentCard);
             var hero = PlayerHeroNumber(encounter);
 

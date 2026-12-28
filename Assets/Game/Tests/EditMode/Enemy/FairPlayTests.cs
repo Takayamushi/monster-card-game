@@ -18,7 +18,7 @@ namespace Game.Enemy.Tests
             var harmless = new CardDefinition[]
                 { Equipment(), Equipment(), Equipment(), Equipment(), Equipment(), Equipment() };
             var dangerous = Enumerable.Range(0, 6).Select(_ => (CardDefinition)Ability(AllowedTarget.AnyEnemy, 9,
-                Effect<DamageEffect>(20))).ToArray();
+                Damage(20))).ToArray();
 
             Assert.AreEqual(FirstRivalTurns(database, harmless), FirstRivalTurns(database, dangerous));
         }

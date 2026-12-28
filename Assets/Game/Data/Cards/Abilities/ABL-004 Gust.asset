@@ -15,12 +15,30 @@ MonoBehaviour:
   id: ABL-004
   displayName: Gust
   cardStatSet: {fileID: 8217319238231121067}
-  cardEffects:
-  - effect: {fileID: 11400000, guid: 0dfeb200b9f878544bdf22f8fc5f0a5e, type: 2}
-    effectAmount: 2
-    durationInTurns: 0
+  cardAbilities:
+  - {fileID: 2693090631480103187}
   abilityCategory: Movement
   allowedTarget: 3
+--- !u!114 &2693090631480103187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: ABL-004-A1 Push
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 8b069b8a8b3acd14d83d882b3e13e693, type: 2}
+  abilityEffects: []
+  abilityCosts: []
+  cooldownDuration: 0
+  description: Pushes a piece 2 squares away from the hero, through other pieces.
+    It must be within 3 squares
+  effectAmount: 2
+  durationInTurns: 0
 --- !u!114 &8217319238231121067
 MonoBehaviour:
   m_ObjectHideFlags: 0

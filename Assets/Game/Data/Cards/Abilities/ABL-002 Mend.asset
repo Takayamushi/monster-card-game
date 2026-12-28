@@ -17,6 +17,24 @@ MonoBehaviour:
     startingValue: 1
   - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
     startingValue: 3
+--- !u!114 &-4395127359916293529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d200403ee7094daabdbf45d16c0fbacb, type: 3}
+  m_Name: ABL-002-A1-E1 Heal
+  m_EditorClassIdentifier: SharedEngine.Abilities.Model::SharedEngine.Abilities.AbilityEffect
+  durationType: 0
+  duration: 0
+  modifiers:
+  - statDefinition: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
+    operation: 0
+    amount: 3
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32,9 +50,27 @@ MonoBehaviour:
   id: ABL-002
   displayName: Mend
   cardStatSet: {fileID: -8874225998416525420}
-  cardEffects:
-  - effect: {fileID: 11400000, guid: 29d13b819c64be84cb0904e21e00df95, type: 2}
-    effectAmount: 3
-    durationInTurns: 0
+  cardAbilities:
+  - {fileID: 3662348962179110869}
   abilityCategory: Healing
   allowedTarget: 1
+--- !u!114 &3662348962179110869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: ABL-002-A1 Heal
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 727595b601b526b499faca7474399eef, type: 2}
+  abilityEffects:
+  - {fileID: -4395127359916293529}
+  abilityCosts: []
+  cooldownDuration: 0
+  description: Restores 3 health to the hero or a monster within 3 squares
+  effectAmount: 0
+  durationInTurns: 0

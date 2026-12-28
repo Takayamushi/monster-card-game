@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Game.Cards;
 using Game.Data;
+using SharedEngine.Abilities;
 using SharedEngine.Stats;
 using UnityEngine;
 
@@ -12,17 +13,19 @@ namespace Game.Combat
     /// </summary>
     public abstract class Piece
     {
-        /// <summary>Not readonly, so that a copy of the piece can get its own.</summary>
-        private StatCollection statCollection;
-
         private List<CardInstance> equipment = new List<CardInstance>();
 
         protected Piece(int pieceNumber, CombatSide side, StatSet statSet)
         {
             PieceNumber = pieceNumber;
             Side = side;
-            statCollection = new StatCollection(statSet);
+            AbilityOwner = new PieceAbilityOwner(statSet);
         }
+
+        /// <summary>Its abilities, running effects and stats.</summary>
+        internal PieceAbilityOwner AbilityOwner { get; private set; }
+
+        private protected AbilitySystem AbilitySystem => AbilityOwner.AbilitySystem;
 
         private protected static StatReferences StatReferences => StatReferences.Load();
 
@@ -54,47 +57,37 @@ namespace Game.Combat
         public int LostHealth => MaximumHealth - Health;
         public bool IsDefeated => Health <= 0;
 
-        /// <summary>Health gained or lost with the maximum is gained or lost from the current health too.</summary>
-        internal void Equip(CardInstance equipmentCard)
+        /// <summary>
+        /// Holds an equipment card, with its effects until it is removed. Health gained or lost with the maximum is
+        /// gained or lost from the current health too.
+        /// </summary>
+        internal void Equip(CardInstance equipmentCard, IEnumerable<AbilityEffect> abilityEffects)
         {
             var maximumHealthBefore = MaximumHealth;
             var healthBefore = Health;
             equipment.Add(equipmentCard);
-            foreach (var entry in equipmentCard.Card.cardEffects)
-            {
-                var statDefinition = StatRaisedBy(entry.effect);
-                if (statDefinition != null)
-                    statCollection.AddModifier(new StatModifier(statDefinition, StatModifierOperation.Add,
-                        entry.effectAmount, equipmentCard));
-            }
+            foreach (var abilityEffect in abilityEffects)
+                AbilitySystem.ApplyEffect(abilityEffect, equipmentCard);
 
             Health = healthBefore + MaximumHealth - maximumHealthBefore;
         }
+
+        /// <summary>Counts down what lasts a number of its turns. Called when its turn ends.</summary>
+        internal virtual void EndOwnTurn() => AbilitySystem.AdvanceTime(1);
 
         /// <summary>A separate piece with the same values, for a copy of the fight.</summary>
         internal Piece Copy()
         {
             var copy = (Piece)MemberwiseClone();
-            copy.statCollection = statCollection.Copy();
+            copy.AbilityOwner = AbilityOwner.Copy();
             copy.equipment = new List<CardInstance>(equipment);
             return copy;
         }
 
         private protected int ValueOf(StatDefinition statDefinition) =>
-            (int)statCollection.GetCurrentValue(statDefinition);
+            (int)AbilitySystem.StatCollection.GetCurrentValue(statDefinition);
 
         private protected void SetBaseValue(StatDefinition statDefinition, int baseValue) =>
-            statCollection.SetBaseValue(statDefinition, baseValue);
-
-        /// <summary>The stat an equipment effect adds to, or null when it changes none.</summary>
-        private static StatDefinition StatRaisedBy(CardEffect cardEffect) => cardEffect switch
-        {
-            HealthBonusEffect _ => StatReferences.maximumHealth,
-            AttackBonusEffect _ => StatReferences.attackDamage,
-            MoveBonusEffect _ => StatReferences.moveDistance,
-            RangeBonusEffect _ => StatReferences.attackRange,
-            BlockDamageEffect _ => StatReferences.blockedDamage,
-            _ => null
-        };
+            AbilitySystem.StatCollection.SetBaseValue(statDefinition, baseValue);
     }
 }

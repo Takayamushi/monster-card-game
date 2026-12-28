@@ -12,7 +12,7 @@ namespace Game.Enemy
         internal override CombatAction ChooseAction(HeroOutlook outlook, CardInstance card) => outlook.OwnMonsters
             .OrderByDescending(monster => monster.LostHealth)
             .Prepend<Piece>(outlook.Hero)
-            .Where(piece => piece.LostHealth >= CardUses.MainEffectOf(card).effectAmount)
+            .Where(piece => piece.LostHealth >= AbilityPurposes.MainOf(card.Card).Value.Amount)
             .Select(piece => new PlayAbilityAction(outlook.Hero.PieceNumber, card.CardNumber, piece.PieceNumber))
             .FirstOrDefault(outlook.IsAllowed);
     }

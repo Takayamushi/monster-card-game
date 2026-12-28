@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Game.Combat
 {
@@ -18,8 +19,19 @@ namespace Game.Combat
             if (monsterPlan.MonsterActType == MonsterActType.Attack)
                 encounter.AttackPiece(monster, target, combatResults);
             else if (monsterPlan.MonsterActType == MonsterActType.Heal)
-                encounter.HealPiece(target, monster.HealAmount, combatResults);
+                Heal(encounter, monster, target, combatResults);
             return monsterPlan;
+        }
+
+        private static void Heal(Encounter encounter, MonsterPiece monster, Piece target,
+            List<CombatResult> combatResults)
+        {
+            var abilitySystem = monster.AbilityOwner.AbilitySystem;
+            var abilityContext = new CombatAbilityContext(encounter, monster, null, target, default, null,
+                combatResults);
+            foreach (var ability in abilitySystem.Abilities.Where(ability =>
+                         ability.AbilityDefinition.abilityEffects.Any(CombatAbilityEffects.Heals)).ToList())
+                abilitySystem.Activate(ability, abilityContext);
         }
     }
 }

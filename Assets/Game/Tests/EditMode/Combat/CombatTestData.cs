@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Game.Cards;
 using Game.Data;
+using SharedEngine.Abilities;
+using SharedEngine.Stats;
 using UnityEngine;
 
 namespace Game.Combat.Tests
@@ -44,6 +46,7 @@ namespace Game.Combat.Tests
             var monsterCard = ScriptableObject.CreateInstance<MonsterCard>();
             monsterCard.cardStatSet = CombatStatSets.Card(null, 0, 0);
             monsterCard.creatureStatSet = CombatStatSets.Creature(null, health, attackDamage, 3, 1, speed);
+            monsterCard.cardAbilities = new[] { CardAbility<SummonCreatureScript>() };
             return monsterCard;
         }
 
@@ -70,7 +73,7 @@ namespace Game.Combat.Tests
         public static MonsterCard Healer(int healAmount, int attackRange = 1)
         {
             var monsterCard = Behaving(MonsterBehaviour.Supporter, attackRange: attackRange);
-            monsterCard.cardEffects = new[] { Effect<HealAllyEffect>(healAmount) };
+            monsterCard.creatureAbilities = new[] { Heal(healAmount) };
             return monsterCard;
         }
 
@@ -128,30 +131,100 @@ namespace Game.Combat.Tests
             return encounter;
         }
 
-        public static CardEffectEntry Effect<TEffect>(int effectAmount = 0, int durationInTurns = 0)
-            where TEffect : CardEffect => new CardEffectEntry
-        {
-            effect = ScriptableObject.CreateInstance<TEffect>(),
-            effectAmount = effectAmount,
-            durationInTurns = durationInTurns
-        };
+        public static CardAbilityDefinition Damage(int damage) =>
+            ChangeStats(Instant(StatReferences.Load().health, -damage));
 
-        public static EquipmentCard Equipment(params CardEffectEntry[] cardEffects)
+        public static CardAbilityDefinition Heal(int healAmount) =>
+            ChangeStats(Instant(StatReferences.Load().health, healAmount));
+
+        public static CardAbilityDefinition Hold(int durationInTurns) => ChangeStats(HoldEffect(durationInTurns));
+
+        public static CardAbilityDefinition Push(int pushDistance) => CardAbility<PushScript>(pushDistance);
+
+        public static CardAbilityDefinition Jump() => CardAbility<JumpScript>();
+
+        public static CardAbilityDefinition ChooseTarget(int durationInTurns) =>
+            CardAbility<ChooseTargetScript>(durationInTurns: durationInTurns);
+
+        public static CardAbilityDefinition HealthBonus(int bonus) =>
+            Bonus(StatReferences.Load().maximumHealth, bonus);
+
+        public static CardAbilityDefinition AttackBonus(int bonus) => Bonus(StatReferences.Load().attackDamage, bonus);
+
+        public static CardAbilityDefinition MoveBonus(int bonus) => Bonus(StatReferences.Load().moveDistance, bonus);
+
+        public static CardAbilityDefinition RangeBonus(int bonus) => Bonus(StatReferences.Load().attackRange, bonus);
+
+        public static CardAbilityDefinition BlockDamage(int bonus) => Bonus(StatReferences.Load().blockedDamage, bonus);
+
+        /// <summary>Holds a monster as a card would.</summary>
+        public static void HoldStill(Piece piece, int durationInTurns = 1) =>
+            piece.AbilityOwner.AbilitySystem.ApplyEffect(HoldEffect(durationInTurns), piece);
+
+        /// <summary>All bonuses become effects of the card's one ability.</summary>
+        public static EquipmentCard Equipment(params CardAbilityDefinition[] bonuses)
         {
             var equipmentCard = ScriptableObject.CreateInstance<EquipmentCard>();
             equipmentCard.cardStatSet = CombatStatSets.Card(null, 1, 0);
-            equipmentCard.cardEffects = cardEffects;
+            var equipItem = CardAbility<EquipItemScript>();
+            equipItem.abilityEffects = bonuses.SelectMany(bonus => bonus.abilityEffects).ToArray();
+            equipmentCard.cardAbilities = new[] { equipItem };
             return equipmentCard;
         }
 
         public static AbilityCard Ability(AllowedTarget allowedTarget, int rangeFromHero,
-            params CardEffectEntry[] cardEffects)
+            params CardAbilityDefinition[] cardAbilities)
         {
             var abilityCard = ScriptableObject.CreateInstance<AbilityCard>();
             abilityCard.cardStatSet = CombatStatSets.Card(null, 1, rangeFromHero);
             abilityCard.allowedTarget = allowedTarget;
-            abilityCard.cardEffects = cardEffects;
+            abilityCard.cardAbilities = cardAbilities;
             return abilityCard;
+        }
+
+        private static CardAbilityDefinition CardAbility<TScript>(int effectAmount = 0, int durationInTurns = 0)
+            where TScript : CardAbilityScript
+        {
+            var cardAbility = ScriptableObject.CreateInstance<CardAbilityDefinition>();
+            cardAbility.name = typeof(TScript).Name;
+            cardAbility.abilityScript = ScriptableObject.CreateInstance<TScript>();
+            cardAbility.effectAmount = effectAmount;
+            cardAbility.durationInTurns = durationInTurns;
+            return cardAbility;
+        }
+
+        private static CardAbilityDefinition ChangeStats(AbilityEffect abilityEffect)
+        {
+            var cardAbility = CardAbility<ChangeStatsScript>();
+            cardAbility.abilityEffects = new[] { abilityEffect };
+            return cardAbility;
+        }
+
+        private static CardAbilityDefinition Bonus(StatDefinition statDefinition, int bonus)
+        {
+            var cardAbility = CardAbility<EquipItemScript>();
+            cardAbility.abilityEffects = new[]
+            {
+                Effect(AbilityEffectDurationType.UntilRemoved, statDefinition, StatModifierOperation.Add, bonus)
+            };
+            return cardAbility;
+        }
+
+        private static AbilityEffect Instant(StatDefinition statDefinition, int amount) =>
+            Effect(AbilityEffectDurationType.Instant, statDefinition, StatModifierOperation.Add, amount);
+
+        private static AbilityEffect HoldEffect(int durationInTurns) => Effect(AbilityEffectDurationType.Timed,
+            StatReferences.Load().moveDistance, StatModifierOperation.Override, 0, durationInTurns);
+
+        private static AbilityEffect Effect(AbilityEffectDurationType durationType, StatDefinition statDefinition,
+            StatModifierOperation operation, int amount, int durationInTurns = 0)
+        {
+            var abilityEffect = ScriptableObject.CreateInstance<AbilityEffect>();
+            abilityEffect.name = statDefinition.name;
+            abilityEffect.durationType = durationType;
+            abilityEffect.duration = durationInTurns;
+            abilityEffect.modifiers = new[] { new AbilityEffectModifier(statDefinition, operation, amount) };
+            return abilityEffect;
         }
 
         /// <summary>

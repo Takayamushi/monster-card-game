@@ -36,7 +36,7 @@ namespace Game.Combat.Tests
         {
             var encounter = Started(Wild(At(Behaving(MonsterBehaviour.Stalker), 4, 4)));
             var ally = encounter.AddMonster(CombatSide.Player, Monster(), Square(4, 5)).PieceNumber;
-            ((MonsterPiece)encounter.FindPiece(1)).TurnsHeld = 1;
+            HoldStill(encounter.FindPiece(1));
 
             Assert.AreEqual((Square(4, 4), MonsterActType.Attack, ally), Summary(PlanOf(encounter, 1)));
         }
