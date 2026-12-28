@@ -105,7 +105,6 @@ Shown only for the selected monster of yours, only on your hero's turn, and hidd
 | Named states | 20 px on `#1A1D2E` in a dashed box: Held, Next round, Stays, Watchful, Defeated, You win |
 | Order | When the selected monster acts: "1st", "2nd", 20 px on `#1A1D2E` with a `#B0C4E0` border |
 | Plan panel | Right side, 336 px wide, 100 px from the top. `#22263C` with a `#B0C4E0` border; title 34 px, steps 24 px, reason 20 px `#C7CADF` |
-| Ghost | The selected monster on its end square, in solid grey |
 
 ### Deck builder and cards
 

@@ -218,7 +218,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPlanDescription.cs` | The selected monster's plan in words |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewText.cs` | Every word of the preview |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewView.cs` | Draws the selected monster's arrows, amounts, names and plan panel over the board |
-| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewGroundView.cs` | Draws the selected monster's walk, end square and ghost on the board |
+| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewGroundView.cs` | Draws the selected monster's walk and end square on the board |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewArrowShape.cs` | Paints a solid or dotted arrow |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewMarkShape.cs` | Paints a dashed burst, circle or box |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/MonsterPreviewController.cs` | Redraws the preview after each action and selection, and hides it while turns play |

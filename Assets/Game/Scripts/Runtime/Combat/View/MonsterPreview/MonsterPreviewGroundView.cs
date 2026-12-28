@@ -5,8 +5,8 @@ using UnityEngine.Rendering;
 namespace Game.Combat.View
 {
     /// <summary>
-    /// The marks that lie on the board, so that pieces stand in front of them: walk lines with a dot per square, a
-    /// dashed ring on the end square, and the monster's ghost there.
+    /// The marks that lie on the board, so that pieces stand in front of them: walk lines with a dot per square and a
+    /// dashed ring on the end square.
     /// </summary>
     public class MonsterPreviewGroundView
     {
@@ -33,17 +33,13 @@ namespace Game.Combat.View
             plainShapeBuilder = new PlainShapeBuilder(boardViewSettings);
         }
 
-        internal void Show(Transform parent, MonsterPreviewPicture picture, Encounter encounter)
+        internal void Show(Transform parent, MonsterPreviewPicture picture)
         {
             Clear();
             shown = new GameObject("Monster preview");
             shown.transform.SetParent(parent, false);
             foreach (var walkMark in picture.WalkMarks)
-            {
                 AddWalk(walkMark);
-                if (walkMark.Arrives && walkMark.Path.Count > 1)
-                    AddGhost(walkMark, (MonsterPiece)encounter.FindPiece(walkMark.PieceNumber));
-            }
 
             foreach (var meshRenderer in shown.GetComponentsInChildren<MeshRenderer>())
             {
@@ -103,15 +99,6 @@ namespace Game.Combat.View
                     outlineColor, OutlineHeight);
                 AddStrip(middle - along, middle + along, RingWidth, lineColor, LineHeight);
             }
-        }
-
-        private void AddGhost(MonsterWalkMark walkMark, MonsterPiece monster)
-        {
-            var ghost = new GameObject("Ghost");
-            ghost.transform.SetParent(shown.transform, false);
-            ghost.transform.position = Centre(walkMark.Path[walkMark.Path.Count - 1]);
-            plainShapeBuilder.BuildMonster(ghost.transform, monster.MonsterCard.id);
-            PieceView.TurnGrey(ghost);
         }
 
         private void AddStrip(Vector3 from, Vector3 to, float width, Color color, float height)

@@ -56,7 +56,7 @@ namespace Game.Combat.View
             gridSize = new Vector2Int(encounter.Grid.Width, encounter.Grid.Height);
             Picture = MonsterPreviewReader.Read(encounter, selectedPieceNumber);
             groundView = new MonsterPreviewGroundView(combatView.BoardCamera.BoardViewSettings, gridSize);
-            groundView.Show(transform, Picture, encounter);
+            groundView.Show(transform, Picture);
 
             foreach (var arrowMark in Picture.ArrowMarks)
                 AddArrow(arrowMark);
@@ -145,7 +145,7 @@ namespace Game.Combat.View
             if (walkMark.Path.Count == 1)
                 Place(order, () => PanelPoint(BaseEdge(end)) + new Vector2(-OrderSideOffset, 0f));
             else
-                // The ghost stands in the ring, so the number goes below it.
+                // Below the middle, so that the ring on the end square stays clear.
                 Place(order, () => PanelPoint(BaseEdge(end)) + new Vector2(0f, OrderBelowOffset));
         }
 
