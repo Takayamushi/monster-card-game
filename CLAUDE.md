@@ -117,6 +117,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayMonsterAction.cs` | Places a monster near the hero |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayEquipmentAction.cs` | Gives equipment to the hero or an own monster |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayAbilityAction.cs` | Checks the target, then runs the card's abilities in order |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardPlayCheck.cs` | Whether a card can be played on anything; use `Encounter.CheckCard()` |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceAbilityOwner.cs` | Holds a piece's ability system, inside the Combat model only |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/CombatAbilityScript.cs` | Base of the scripts on the grid: the reason for a refusal, then the change |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/CombatAbilityContext.cs` | One use of an ability: the fight, who uses it, the card and the target |
@@ -180,16 +181,35 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/EffectLabelKind.cs` | Damage, heal, defeated or Watchful |
 | `Assets/Game/Scripts/Runtime/Combat/View/EffectLabelView.cs` | A number or word over a piece |
 | `Assets/Game/Scripts/Runtime/Combat/View/BurstShape.cs` | Paints the burst behind a damage number |
-| `Assets/Game/Scripts/Runtime/Combat/View/DemoButtonState.cs` | Play, stop or play again |
-| `Assets/Game/Scripts/Runtime/Combat/View/DemoButtonIcon.cs` | Paints the demo button's icon |
-| `Assets/Game/Scripts/Runtime/Combat/View/DemoButtonView.cs` | The demo button |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the chosen line-up and places the hero |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatDemoController.cs` | Plays and stops the demo fight from its button |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/DemoFight.cs` | Picks the hero's actions in the demo fight |
+| `Assets/Game/Scripts/Runtime/Combat/View/CombatHudView.cs` | The interface over the board: its parts, and the pointer on the board |
+| `Assets/Game/Scripts/Runtime/Combat/View/HandView.cs` | The hand: cards, scrolling and swiping |
+| `Assets/Game/Scripts/Runtime/Combat/View/HandCardView.cs` | One card in hand |
+| `Assets/Game/Scripts/Runtime/Combat/View/HandCardState.cs` | A card and whether it can be played |
+| `Assets/Game/Scripts/Runtime/Combat/View/HandLayout.cs` | Where the cards of the hand go |
+| `Assets/Game/Scripts/Runtime/Combat/View/DetailsPanelView.cs` | Everything about the open card or piece |
+| `Assets/Game/Scripts/Runtime/Combat/View/HeroPanelView.cs` | Your health, mana, move and attack |
+| `Assets/Game/Scripts/Runtime/Combat/View/HeroPanelState.cs` | What that panel shows |
+| `Assets/Game/Scripts/Runtime/Combat/View/TurnPanelView.cs` | Deck and discard counts and the End turn button |
+| `Assets/Game/Scripts/Runtime/Combat/View/TurnStripView.cs` | The steps of a round and its number |
+| `Assets/Game/Scripts/Runtime/Combat/View/PieceName.cs` | What a piece is called on screen |
+| `Assets/Game/Scripts/Runtime/Combat/View/CardTypeLook.cs` | Name, shape and colours of each card type |
+| `Assets/Game/Scripts/Runtime/Combat/View/CardIcon.cs` | Paints card type shapes, the heart and swords |
+| `Assets/Game/Scripts/Runtime/Combat/View/CardIconShape.cs` | Those shapes |
+| `Assets/Game/Scripts/Runtime/Combat/View/OutlineShape.cs` | Paints dashed and glowing outlines |
+| `Assets/Game/Scripts/Runtime/Combat/View/ManaPip.cs` | Paints one mana pip |
+| `Assets/Game/Scripts/Runtime/Combat/View/ManaPipState.cs` | Available, would spend, spent or later |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the chosen line-up with a deck and places the hero |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatHudController.cs` | Keeps the interface in step with the fight, opens what is selected and ends the turn |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatTurnLoop.cs` | The next action nobody has to choose: monsters and the enemy hero |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSelection.cs` | The one card or piece that is open |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatKeys.cs` | Keys and gamepad buttons |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CardReason.cs` | The line that says why a card cannot be played |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/PrototypeDeck.cs` | The player's deck until the deck builder exists |
 | `Assets/Game/Scripts/Editor/Combat/CombatSceneBuilder.cs` | Creates the Combat scene and its assets; Game menu |
 | `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera angle, distance and view settings |
 | `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
-| `Assets/Game/Tests/PlayMode/Combat/CombatDemoTests.cs` | The demo fight on every line-up; screen matches the fight; Stop |
+| `Assets/Game/Tests/PlayMode/Combat/CombatHudTests.cs` | The interface, selection and ending turns on every line-up |
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
@@ -226,6 +246,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/PlayMonsterTests.cs` | Placing monsters and the limit |
 | `Assets/Game/Tests/EditMode/Combat/PlayEquipmentTests.cs` | Bonuses, block damage and discard |
 | `Assets/Game/Tests/EditMode/Combat/PlayAbilityTests.cs` | Each ability script and its refusals, and cards with several abilities |
+| `Assets/Game/Tests/EditMode/Combat/CardPlayCheckTests.cs` | Whether a card can be played, and why not |
+| `Assets/Game/Tests/EditMode/Combat/HandLayoutTests.cs` | Where the cards of the hand go |
 | `Assets/Game/Tests/EditMode/Combat/TwoPieceScript.cs` | A made-up splash for those tests |
 | `Assets/Game/Tests/EditMode/Combat/MonsterPlanningTests.cs` | Rules all behaviours share: ties, ways around, chosen target, held |
 | `Assets/Game/Tests/EditMode/Combat/HunterTests.cs` | Hunter |
@@ -330,7 +352,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 
 ## UI
 
-Read [UI.md](UI.md) before any UI work. All in-game UI and editor windows use UI Toolkit. Every UI change needs an approved UX pass, then an approved visual pass, before it is built. Settings for how things look are adjusted in Unity; the balancing sheet holds gameplay and balance numbers.
+Read [UI.md](UI.md) before any UI work. All in-game UI and editor windows use UI Toolkit. Every UI change needs an approved UX pass before it is built. Settings for how things look are adjusted in Unity; the balancing sheet holds gameplay and balance numbers.
 
 ## Playtests
 

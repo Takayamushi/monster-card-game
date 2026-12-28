@@ -18,14 +18,39 @@
     --font-size-effect-word: 24px;
     --font-size-button: 24px;
 
+    --color-screen: #17192B;
+    --color-card: #2C3150;
+    --color-text-second: #C7CADF;
+    --color-mana-cost: #35549E;
+    --color-type-monster: #5A3F73;
+    --color-type-monster-edge: #B79AD6;
+    --color-type-equipment: #3D5575;
+    --color-type-equipment-edge: #94B4DC;
+    --color-type-ability: #255E5C;
+    --color-type-ability-edge: #7CC6BD;
+    --color-glow: rgba(253, 244, 220, 0.6);
+
+    --font-size-text: 18px;
+    --font-size-value: 24px;
+    --font-size-panel-value: 30px;
+    --font-size-details-name: 26px;
+
+    --screen-margin: 24px;
+    --radius-panel: 12px;
+    --radius-tiny: 6px;
+    --card-width: 176px;
+    --card-height: 206px;
+    --card-rise: -14px;
+    --cost-size: 36px;
+    --side-panel-width: 300px;
+    --details-width: 380px;
+
     --burst-size: 100px;
     --heal-size: 76px;
     --effect-word-height: 46px;
-    --button-width: 280px;
-    --button-height: 72px;
-    --button-margin: 26px;
+    --button-height: 84px;
     --radius-small: 8px;
-    --radius-button: 12px;
+    --radius-button: 10px;
 
     --badge-height: 38px;
     --badge-width-minimum: 56px;

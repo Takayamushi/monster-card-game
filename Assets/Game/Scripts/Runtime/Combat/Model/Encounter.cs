@@ -156,6 +156,10 @@ namespace Game.Combat
         public ActionRefusal CheckAction(CombatAction combatAction) =>
             IsOver ? ActionRefusal.EncounterOver : combatAction.Check(this);
 
+        /// <summary>Whether a hero could play a card from hand on anything now, or why not. Changes nothing.</summary>
+        public ActionRefusal CheckCard(int heroPieceNumber, int cardNumber) =>
+            CardPlayCheck.Check(this, heroPieceNumber, cardNumber);
+
         /// <summary>Checks an action and performs it when it is allowed. A refused action changes nothing.</summary>
         public ActionReport PerformAction(CombatAction combatAction)
         {

@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="TurnPanel.uss" />
+    <ui:VisualElement name="turn-panel" class="turn-panel">
+        <ui:VisualElement class="turn-panel__counts">
+            <ui:VisualElement class="turn-panel__count">
+                <ui:Label text="Deck" class="turn-panel__count-name" />
+                <ui:Label name="deck-count" />
+            </ui:VisualElement>
+            <ui:VisualElement class="turn-panel__count turn-panel__count--second">
+                <ui:Label text="Discard" class="turn-panel__count-name" />
+                <ui:Label name="discard-count" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="end-turn" class="turn-panel__button">
+            <ui:Label picking-mode="Ignore" />
+            <combat:OutlineShape class="turn-panel__button-outline" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

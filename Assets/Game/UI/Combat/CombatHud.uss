@@ -1,0 +1,21 @@
+@import url("Theme.uss");
+
+.combat-hud-layer,
+.combat-hud__layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.combat-hud-layer {
+    color: var(--color-text);
+    font-size: var(--font-size-text);
+    -unity-font-definition: var(--font-bold);
+}
+
+.combat-hud-layer Label {
+    margin: 0;
+    padding: 0;
+}

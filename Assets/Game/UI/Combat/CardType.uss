@@ -1,0 +1,26 @@
+@import url("Theme.uss");
+
+/* The colours of each card type, for its shape and the background of its art. */
+.card-type--monster .card-type__icon {
+    --icon-color: var(--color-type-monster-edge);
+}
+
+.card-type--monster .card-type__art {
+    background-color: var(--color-type-monster);
+}
+
+.card-type--equipment .card-type__icon {
+    --icon-color: var(--color-type-equipment-edge);
+}
+
+.card-type--equipment .card-type__art {
+    background-color: var(--color-type-equipment);
+}
+
+.card-type--ability .card-type__icon {
+    --icon-color: var(--color-type-ability-edge);
+}
+
+.card-type--ability .card-type__art {
+    background-color: var(--color-type-ability);
+}

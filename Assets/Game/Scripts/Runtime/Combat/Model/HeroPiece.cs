@@ -18,6 +18,10 @@ namespace Game.Combat
         public int ManaPerTurn => ValueOf(StatReferences.manaPerTurn);
         public int MaximumMana => ValueOf(StatReferences.maximumMana);
 
+        /// <summary>The mana a turn, counted from 1, fills up to.</summary>
+        public int ManaOfTurn(int turnNumber) =>
+            Math.Min(MaximumMana, StartingMana + ManaPerTurn * Math.Max(0, turnNumber - 1));
+
         public bool CanPay(int manaCost) => manaCost <= Mana;
 
         /// <summary>Fills up for a turn, counted from 1, never above the maximum.</summary>

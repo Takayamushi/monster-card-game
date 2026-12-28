@@ -1,0 +1,239 @@
+@import url("Theme.uss");
+@import url("CardType.uss");
+
+.details {
+    position: absolute;
+    left: var(--screen-margin);
+    top: var(--screen-margin);
+    width: var(--details-width);
+}
+
+.details__panel {
+    min-height: 560px;
+    padding: 12px;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-card);
+}
+
+.details__head {
+    flex-direction: row;
+    align-items: center;
+    min-height: 42px;
+}
+
+.details__cost {
+    width: var(--cost-size);
+    height: var(--cost-size);
+    margin-right: 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    background-color: var(--color-mana-cost);
+    font-size: 20px;
+}
+
+.details__cost-outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.details__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    white-space: normal;
+    font-size: var(--font-size-details-name);
+}
+
+.details__side {
+    padding: 3px 12px;
+    border-width: 2px;
+    border-radius: 16px;
+    border-color: var(--color-player-border);
+}
+
+.details__side--enemy {
+    border-radius: 0;
+    border-color: var(--color-enemy-border);
+}
+
+.details__art {
+    height: 210px;
+    flex-shrink: 0;
+    margin-top: 10px;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-tiny);
+    background-color: var(--color-screen);
+}
+
+.details__art-icon {
+    width: 64px;
+    height: 64px;
+    --icon-color: var(--color-text-second);
+}
+
+.details__kind {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.details__kind-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+}
+
+.details__kind-text {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.details__rules {
+    flex-grow: 1;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: var(--radius-tiny);
+    background-color: var(--color-screen);
+}
+
+.details__rule {
+    margin-bottom: 8px;
+}
+
+.details__rule-name,
+.details__rule-text {
+    white-space: normal;
+}
+
+.details__rule-text {
+    color: var(--color-text-second);
+}
+
+.details__stats {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+.details__stat {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+    margin: 0 2px;
+    padding: 4px 0;
+    border-width: 1px;
+    border-radius: var(--radius-tiny);
+    border-color: var(--color-text-second);
+}
+
+.details__stat-value {
+    font-size: var(--font-size-value);
+}
+
+.details__stat-name {
+    color: var(--color-text-second);
+}
+
+.details__holding {
+    margin-top: 10px;
+}
+
+.details__holding-title,
+.details__nothing {
+    color: var(--color-text-second);
+}
+
+.details__held {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: var(--radius-tiny);
+    background-color: var(--color-screen);
+}
+
+.details__held-text {
+    flex-shrink: 1;
+    margin-left: 10px;
+    white-space: normal;
+    -unity-text-align: middle-right;
+}
+
+.details__outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-color: var(--color-player-border);
+    --outline-width: 3;
+    --outline-radius: 12;
+}
+
+.details__panel--playable .details__outline {
+    --outline-color: var(--color-text);
+    --outline-width: 4;
+    --outline-glow-color: var(--color-glow);
+    --outline-glow-width: 12;
+}
+
+.details__panel--unplayable .details__outline {
+    --outline-color: var(--color-text-second);
+    --outline-dash: 8;
+}
+
+.details__panel--lacks-mana .details__cost {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.details__panel--lacks-mana .details__cost-outline {
+    --outline-color: var(--color-text-second);
+    --outline-width: 2;
+    --outline-radius: 18;
+    --outline-dash: 5;
+}
+
+.details__reason {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-panel);
+}
+
+.details__reason-text {
+    white-space: normal;
+}
+
+.details__reason-outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-color: var(--color-text-second);
+    --outline-width: 2;
+    --outline-radius: 12;
+    --outline-dash: 7;
+}
+
+/* A hero or monster on the grid has smaller art, to make room for what it holds. */
+.details__panel--piece .details__art {
+    height: 110px;
+}
+
+.details--small-art .details__art {
+    height: 140px;
+}
+
+.details--no-art .details__art {
+    display: none;
+}
+
+.details__panel .details__hidden,
+.details.details__hidden,
+.details .details__hidden {
+    display: none;
+}

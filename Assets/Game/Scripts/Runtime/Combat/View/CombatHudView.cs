@@ -1,0 +1,63 @@
+using System;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Game.Combat.View
+{
+    /// <summary>
+    /// The interface over the board: its parts, and the pointer on the board behind them. Points on the board are given
+    /// as a share of the panel from its top left corner.
+    /// </summary>
+    public class CombatHudView
+    {
+        private const string LayerClass = "combat-hud-layer";
+
+        public CombatHudView(VisualElement root, VisualTreeAsset hudTemplate, VisualTreeAsset handCardTemplate)
+        {
+            var layer = hudTemplate.Instantiate();
+            layer.AddToClassList(LayerClass);
+            layer.pickingMode = PickingMode.Ignore;
+            root.Add(layer);
+
+            HandView = new HandView(layer, handCardTemplate);
+            HeroPanelView = new HeroPanelView(layer);
+            TurnPanelView = new TurnPanelView(layer);
+            TurnStripView = new TurnStripView(layer);
+            DetailsPanelView = new DetailsPanelView(layer);
+
+            var board = layer.Q("board-pointer");
+            board.RegisterCallback<PointerMoveEvent>(pointer =>
+            {
+                if (pointer.pointerType == UnityEngine.UIElements.PointerType.mouse)
+                    BoardPointed?.Invoke(Share(board, pointer.position));
+            });
+            board.RegisterCallback<PointerLeaveEvent>(pointer => BoardLeft?.Invoke());
+            board.RegisterCallback<PointerDownEvent>(pointer =>
+            {
+                if (pointer.button == 1)
+                    Dismissed?.Invoke();
+                else
+                    BoardPressed?.Invoke(Share(board, pointer.position));
+            });
+        }
+
+        public HandView HandView { get; }
+        public HeroPanelView HeroPanelView { get; }
+        public TurnPanelView TurnPanelView { get; }
+        public TurnStripView TurnStripView { get; }
+        public DetailsPanelView DetailsPanelView { get; }
+
+        public event Action<Vector2> BoardPointed;
+        public event Action BoardLeft;
+        public event Action<Vector2> BoardPressed;
+
+        /// <summary>A right click, which closes what is open.</summary>
+        public event Action Dismissed;
+
+        private static Vector2 Share(VisualElement board, Vector2 panelPosition)
+        {
+            var local = board.WorldToLocal(panelPosition);
+            return new Vector2(local.x / board.layout.width, local.y / board.layout.height);
+        }
+    }
+}

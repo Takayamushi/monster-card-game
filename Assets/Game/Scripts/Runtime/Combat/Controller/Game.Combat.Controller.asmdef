@@ -6,6 +6,8 @@
         "SharedEngine.Abilities.Model",
         "Game.Cards.Model",
         "Game.Combat.Model",
-        "Game.Combat.View"
+        "Game.Combat.View",
+        "Game.Enemy.Model",
+        "Unity.InputSystem"
     ]
 }

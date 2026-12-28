@@ -1,0 +1,51 @@
+@import url("Theme.uss");
+
+.turn-strip__layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+}
+
+.turn-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--screen-margin);
+    flex-direction: row;
+    justify-content: center;
+}
+
+.turn-strip__step {
+    flex-direction: row;
+    align-items: center;
+    height: 48px;
+    margin: 0 4px;
+    padding: 0 14px;
+    color: var(--color-text-second);
+    border-width: 2px;
+    border-radius: var(--radius-small);
+    border-color: var(--color-card);
+    background-color: var(--color-panel);
+}
+
+.turn-strip__name {
+    margin-left: 8px;
+}
+
+.turn-strip__step--current {
+    color: var(--color-text-on-light);
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+}
+
+.turn-strip__round {
+    position: absolute;
+    right: var(--screen-margin);
+    top: 32px;
+    font-size: var(--font-size-value);
+}
+
+.turn-strip__hidden {
+    display: none;
+}

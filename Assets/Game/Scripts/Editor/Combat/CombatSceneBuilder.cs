@@ -25,7 +25,8 @@ namespace Game.Combat.Editor
         private const string BadgePath = "Assets/Game/UI/Combat/PieceBadge.uxml";
 
         private const string EffectLabelPath = "Assets/Game/UI/Combat/EffectLabel.uxml";
-        private const string DemoButtonPath = "Assets/Game/UI/Combat/DemoButton.uxml";
+        private const string HudPath = "Assets/Game/UI/Combat/CombatHud.uxml";
+        private const string HandCardPath = "Assets/Game/UI/Combat/HandCard.uxml";
 
         [MenuItem("Game/Build combat scene")]
         public static void Build()
@@ -63,8 +64,8 @@ namespace Game.Combat.Editor
             var firstLineUp = GameDatabase.Load().encounters.OrderBy(encounter => encounter.id).Last();
             var combatSceneController = combatObject.AddComponent<CombatSceneController>();
             combatSceneController.Connect(firstLineUp, combatView);
-            combatObject.AddComponent<CombatDemoController>()
-                .Connect(combatSceneController, Load<VisualTreeAsset>(DemoButtonPath));
+            combatObject.AddComponent<CombatHudController>().Connect(combatSceneController,
+                Load<VisualTreeAsset>(HudPath), Load<VisualTreeAsset>(HandCardPath));
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

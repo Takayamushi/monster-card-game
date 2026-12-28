@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="HeroPanel.uss" />
+    <ui:VisualElement name="hero-panel" class="hero-panel">
+        <ui:VisualElement class="hero-panel__row">
+            <ui:VisualElement class="hero-panel__title">
+                <combat:CardIcon shape="Heart" class="hero-panel__heart" />
+                <ui:Label text="Health" />
+            </ui:VisualElement>
+            <ui:Label name="hero-health" class="hero-panel__value" />
+        </ui:VisualElement>
+        <ui:VisualElement class="hero-panel__bar">
+            <ui:VisualElement name="hero-health-fill" class="hero-panel__fill" />
+        </ui:VisualElement>
+        <ui:VisualElement class="hero-panel__row">
+            <ui:Label text="Mana" class="hero-panel__title" />
+            <ui:Label name="hero-mana" class="hero-panel__value" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hero-pips" class="hero-panel__pips" />
+        <ui:VisualElement class="hero-panel__row">
+            <ui:VisualElement name="move-chip" class="hero-panel__chip">
+                <ui:Label />
+                <combat:OutlineShape class="hero-panel__chip-outline" />
+            </ui:VisualElement>
+            <ui:VisualElement name="attack-chip" class="hero-panel__chip">
+                <ui:Label />
+                <combat:OutlineShape class="hero-panel__chip-outline" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

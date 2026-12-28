@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="TurnStrip.uss" />
+    <ui:VisualElement name="turn-strip" class="turn-strip__layer" picking-mode="Ignore">
+        <ui:VisualElement class="turn-strip" picking-mode="Ignore">
+            <ui:VisualElement name="player-hero" class="turn-strip__step">
+                <ui:Label name="number" />
+                <ui:Label text="Your Cardmancer" class="turn-strip__name" />
+            </ui:VisualElement>
+            <ui:VisualElement name="player-monsters" class="turn-strip__step">
+                <ui:Label name="number" />
+                <ui:Label text="Your monsters" class="turn-strip__name" />
+            </ui:VisualElement>
+            <ui:VisualElement name="enemy-hero" class="turn-strip__step">
+                <ui:Label name="number" />
+                <ui:Label text="Enemy Cardmancer" class="turn-strip__name" />
+            </ui:VisualElement>
+            <ui:VisualElement name="enemy-monsters" class="turn-strip__step">
+                <ui:Label name="number" />
+                <ui:Label text="Enemy monsters" class="turn-strip__name" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="round" class="turn-strip__round" />
+    </ui:VisualElement>
+</ui:UXML>
