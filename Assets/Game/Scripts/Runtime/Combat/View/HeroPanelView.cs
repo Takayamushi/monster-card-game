@@ -35,7 +35,7 @@ namespace Game.Combat.View
         public string ManaText => manaLabel.text;
         public IReadOnlyList<ManaPip> ManaPips => manaPips;
 
-        internal void Show(HeroPanelState heroPanelState)
+        public void Show(HeroPanelState heroPanelState)
         {
             healthLabel.text = $"{heroPanelState.health} / {heroPanelState.maximumHealth}";
             healthFill.style.width = Length.Percent(heroPanelState.maximumHealth == 0

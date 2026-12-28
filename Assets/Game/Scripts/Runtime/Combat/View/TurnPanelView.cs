@@ -31,7 +31,7 @@ namespace Game.Combat.View
         public string DeckText => deckLabel.text;
         public string DiscardText => discardLabel.text;
 
-        internal void Show(int deckCount, int discardCount, string buttonText, bool isButtonOn)
+        public void Show(int deckCount, int discardCount, string buttonText, bool isButtonOn)
         {
             deckLabel.text = deckCount.ToString();
             discardLabel.text = discardCount.ToString();
@@ -39,7 +39,7 @@ namespace Game.Combat.View
             button.EnableInClassList(OffClass, !isButtonOn);
         }
 
-        internal void Press()
+        public void Press()
         {
             if (IsButtonOn)
                 Pressed?.Invoke();

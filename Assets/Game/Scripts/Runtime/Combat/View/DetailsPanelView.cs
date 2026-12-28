@@ -55,10 +55,10 @@ namespace Game.Combat.View
         /// <summary>Empty when there is no line under the panel.</summary>
         public string ReasonText => reason.ClassListContains(HiddenClass) ? "" : reasonLabel.text;
 
-        internal void Hide() => details.AddToClassList(HiddenClass);
+        public void Hide() => details.AddToClassList(HiddenClass);
 
         /// <summary>A card from hand, with why it cannot be played when mana is not the reason.</summary>
-        internal void ShowCard(HandCardState handCardState, string unplayableReason)
+        public void ShowCard(HandCardState handCardState, string unplayableReason)
         {
             var card = handCardState.Card.Card;
             Open(card.displayName, card);
@@ -90,7 +90,7 @@ namespace Game.Combat.View
         }
 
         /// <summary>A piece on the grid, with what it holds.</summary>
-        internal void ShowPiece(Piece piece)
+        public void ShowPiece(Piece piece)
         {
             var monsterPiece = piece as MonsterPiece;
             Open(PieceName.Of(piece), monsterPiece?.MonsterCard);
