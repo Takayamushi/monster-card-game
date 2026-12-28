@@ -51,6 +51,31 @@ namespace SharedEngine.PRViewer
             }
         }
 
+        /// <summary>
+        /// The branch that a clone of origin starts on, such as "main". Empty if Git has not noted it.
+        /// </summary>
+        public static string ReadDefaultBranch(string folder)
+        {
+            const string prefix = "ref: refs/remotes/origin/";
+            try
+            {
+                string gitFolder = FindGitFolder(folder);
+                if (gitFolder == null)
+                    return "";
+
+                string path = Path.Combine(FindSharedFolder(gitFolder), "refs", "remotes", "origin", "HEAD");
+                if (!File.Exists(path))
+                    return "";
+
+                string head = File.ReadAllText(path).Trim();
+                return head.StartsWith(prefix, StringComparison.Ordinal) ? head.Substring(prefix.Length) : "";
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            {
+                return "";
+            }
+        }
+
         /// <summary>Finds the GitHub repository of the remote called origin in the text of a Git config file.</summary>
         public static string FindRepository(string config)
         {

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Toolbars;
@@ -9,6 +10,7 @@ namespace SharedEngine.PRViewer
 {
     /// <summary>
     /// Shows next to the play button which pull request is checked out. A click opens it on GitHub.
+    /// The arrow beside it lists the open pull requests, to switch to one.
     /// Unity hides new toolbar elements: right-click the toolbar once to turn it on.
     /// </summary>
     [InitializeOnLoad]
@@ -44,13 +46,25 @@ namespace SharedEngine.PRViewer
         private static bool HasAnswer => state.askedFor == Address(checkout) && state.askedFor != "";
 
         [MainToolbarElement(ElementPath, defaultDockPosition = MainToolbarDockPosition.Middle)]
-        public static MainToolbarElement Create()
+        public static IEnumerable<MainToolbarElement> Create()
         {
-            return new MainToolbarButton(new MainToolbarContent(Label(), Tooltip()), OpenOnGitHub)
+            yield return new MainToolbarButton(new MainToolbarContent(Label(), Tooltip()), OpenOnGitHub)
             {
                 populateContextMenu = menu => menu.AppendAction("Check GitHub Again", _ => Ask())
             };
+
+            bool onGitHub = !string.IsNullOrEmpty(checkout.Repository);
+            string tooltip = onGitHub
+                ? "Switch to an open pull request."
+                : "This project has no GitHub repository to list pull requests from.";
+            // The dropdown draws its own arrow, so it needs no text.
+            yield return new MainToolbarDropdown(new MainToolbarContent("", tooltip), ShowPicker)
+            {
+                enabled = onGitHub
+            };
         }
+
+        private static void ShowPicker(Rect button) => UnityEditor.PopupWindow.Show(button, new PullRequestPicker());
 
         private static string Label()
         {

@@ -109,6 +109,39 @@ namespace SharedEngine.PRViewer.Tests
             Assert.That(PullRequest.Pick("[]"), Is.Null);
         }
 
+        [Test]
+        public void ItReadsTheDefaultBranch()
+        {
+            Write(".git/HEAD", "ref: refs/heads/enemies\n");
+            Write(".git/refs/remotes/origin/HEAD", "ref: refs/remotes/origin/main\n");
+
+            Assert.That(GitCheckout.ReadDefaultBranch(folder), Is.EqualTo("main"));
+        }
+
+        [Test]
+        public void ItReadsTheBranchAndTheDraftFlagOfEachListedPullRequest()
+        {
+            PullRequest[] open = PullRequest.ReadList(
+                "[{\"number\":7,\"draft\":true," +
+                "\"head\":{\"ref\":\"decks\",\"repo\":{\"full_name\":\"owner/game\"}}," +
+                "\"base\":{\"ref\":\"main\",\"repo\":{\"full_name\":\"owner/game\"}}}]");
+
+            Assert.That(open[0].Branch, Is.EqualTo("decks"));
+            Assert.That(open[0].draft, Is.True);
+            Assert.That(open[0].IsFromFork, Is.False);
+        }
+
+        [TestCase("{\"full_name\":\"someone/game\"}")]
+        [TestCase("null")]
+        public void APullRequestFromAForkOrADeletedRepositoryIsMarked(string headRepository)
+        {
+            PullRequest[] open = PullRequest.ReadList(
+                "[{\"number\":8,\"head\":{\"ref\":\"typo\",\"repo\":" + headRepository + "}," +
+                "\"base\":{\"ref\":\"main\",\"repo\":{\"full_name\":\"owner/game\"}}}]");
+
+            Assert.That(open[0].IsFromFork, Is.True);
+        }
+
         private void Write(string path, string text)
         {
             string fullPath = Path.Combine(folder, path);
