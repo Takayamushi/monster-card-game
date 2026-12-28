@@ -1,0 +1,43 @@
+@import url("../Combat/Theme.uss");
+
+/* Room round an entry for the outline that marks the picked one. */
+.encounter-entry__ring {
+    margin-bottom: 4px;
+    padding: 3px;
+    border-width: 3px;
+    border-radius: 15px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.encounter-entry__ring--picked {
+    border-color: var(--color-text);
+}
+
+.encounter-entry {
+    min-height: 96px;
+    padding: 0 18px;
+    justify-content: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-card);
+    background-color: var(--color-panel);
+}
+
+.encounter-entry__name {
+    font-size: var(--font-size-value);
+}
+
+.encounter-entry__summary {
+    margin-top: 4px;
+    color: var(--color-text-second);
+}
+
+.encounter-entry__ring--picked .encounter-entry {
+    border-color: var(--color-player-border);
+    background-color: var(--color-player-border);
+}
+
+.encounter-entry__ring--picked .encounter-entry__name,
+.encounter-entry__ring--picked .encounter-entry__summary {
+    color: var(--color-text-on-light);
+}

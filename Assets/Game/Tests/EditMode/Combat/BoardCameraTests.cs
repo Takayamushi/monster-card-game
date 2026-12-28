@@ -44,6 +44,23 @@ namespace Game.Combat.Tests
             }
         }
 
+        [TestCase(16f / 9f)]
+        [TestCase(16f / 10f)]
+        [TestCase(21f / 9f)]
+        [TestCase(4f / 3f)]
+        public void FittingKeepsTheWholeBoardBetweenTheTwoEdges(float aspectRatio)
+        {
+            boardCamera.Camera.aspect = aspectRatio;
+
+            boardCamera.FitBetween(0.22f, 0.73f, 7, 7);
+
+            foreach (var corner in BoardLayout.Corners(7, 7))
+            {
+                var seen = boardCamera.Camera.WorldToViewportPoint(corner);
+                Assert.That(seen.x, Is.InRange(0.22f - Tolerance, 0.73f + Tolerance));
+            }
+        }
+
         [TestCase(35f, 0f)]
         [TestCase(55f, 30f)]
         [TestCase(80f, -45f)]

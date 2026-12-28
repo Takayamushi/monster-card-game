@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="EncounterPicker.uss" />
+    <ui:VisualElement name="list-panel" class="encounter-picker__list-panel">
+        <ui:Label text="Choose an Encounter" class="encounter-picker__title" />
+        <ui:ScrollView name="encounters" class="encounter-picker__list" horizontal-scroller-visibility="Hidden" />
+    </ui:VisualElement>
+    <ui:VisualElement name="details-panel" class="encounter-picker__details-panel">
+        <ui:ScrollView name="details" class="encounter-picker__details" horizontal-scroller-visibility="Hidden">
+            <ui:Label name="name" class="encounter-picker__name" />
+            <ui:Label name="kind" class="encounter-picker__second encounter-picker__kind" />
+            <ui:Label name="goal" class="encounter-picker__second" />
+            <ui:Label name="enemies-title" class="encounter-picker__heading" />
+            <ui:VisualElement name="enemies" />
+        </ui:ScrollView>
+        <ui:VisualElement class="encounter-picker__footer">
+            <ui:Label text="Monster limit" class="encounter-picker__footer-heading" />
+            <ui:Label name="limit-note" class="encounter-picker__second" />
+            <ui:VisualElement class="encounter-picker__limits">
+                <ui:VisualElement name="limit-usual" class="encounter-picker__limit encounter-picker__limit--usual">
+                    <ui:Label picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="limit-fewest" class="encounter-picker__limit">
+                    <ui:Label picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="limit-most" class="encounter-picker__limit encounter-picker__limit--last">
+                    <ui:Label picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="start" class="encounter-picker__start">
+                <ui:Label text="Start" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

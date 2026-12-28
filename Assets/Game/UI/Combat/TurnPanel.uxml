@@ -16,4 +16,18 @@
             <combat:OutlineShape class="turn-panel__button-outline" />
         </ui:VisualElement>
     </ui:VisualElement>
+    <!-- In its place once a fight that can be gone back from is over. -->
+    <ui:VisualElement name="turn-result" class="turn-result turn-panel--hidden">
+        <ui:Label name="result-title" class="turn-result__title" />
+        <ui:VisualElement name="play-again-ring" class="turn-result__ring">
+            <ui:VisualElement name="play-again" class="turn-result__button turn-result__button--other">
+                <ui:Label text="Play again" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="leave-ring" class="turn-result__ring">
+            <ui:VisualElement name="to-encounters" class="turn-result__button">
+                <ui:Label text="Encounters" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>

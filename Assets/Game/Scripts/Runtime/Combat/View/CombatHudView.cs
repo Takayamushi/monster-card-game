@@ -12,9 +12,11 @@ namespace Game.Combat.View
     {
         private const string LayerClass = "combat-hud-layer";
 
+        private readonly VisualElement layer;
+
         public CombatHudView(VisualElement root, VisualTreeAsset hudTemplate, VisualTreeAsset handCardTemplate)
         {
-            var layer = hudTemplate.Instantiate();
+            layer = hudTemplate.Instantiate();
             layer.AddToClassList(LayerClass);
             layer.pickingMode = PickingMode.Ignore;
             root.Add(layer);
@@ -24,6 +26,7 @@ namespace Game.Combat.View
             TurnPanelView = new TurnPanelView(layer);
             TurnStripView = new TurnStripView(layer);
             DetailsPanelView = new DetailsPanelView(layer);
+            LeaveFightView = new LeaveFightView(layer);
 
             var board = layer.Q("board-pointer");
             board.RegisterCallback<PointerMoveEvent>(pointer =>
@@ -46,6 +49,7 @@ namespace Game.Combat.View
         public TurnPanelView TurnPanelView { get; }
         public TurnStripView TurnStripView { get; }
         public DetailsPanelView DetailsPanelView { get; }
+        public LeaveFightView LeaveFightView { get; }
 
         public event Action<Vector2> BoardPointed;
         public event Action BoardLeft;
@@ -53,6 +57,13 @@ namespace Game.Combat.View
 
         /// <summary>A right click, which closes what is open.</summary>
         public event Action Dismissed;
+
+        /// <summary>Asks about leaving, over everything else on the screen.</summary>
+        public void ShowLeaveQuestion()
+        {
+            layer.BringToFront();
+            LeaveFightView.Ask();
+        }
 
         private static Vector2 Share(VisualElement board, Vector2 panelPosition)
         {

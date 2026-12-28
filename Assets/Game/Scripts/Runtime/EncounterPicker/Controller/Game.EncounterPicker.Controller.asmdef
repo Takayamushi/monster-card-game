@@ -1,0 +1,15 @@
+{
+    "name": "Game.EncounterPicker.Controller",
+    "rootNamespace": "Game.EncounterPicker.Controller",
+    "references": [
+        "Game.Data",
+        "SharedEngine.Abilities.Model",
+        "Game.Cards.Model",
+        "Game.Combat.Model",
+        "Game.Combat.View",
+        "Game.Combat.Controller",
+        "Game.EncounterPicker.Model",
+        "Game.EncounterPicker.View",
+        "Unity.InputSystem"
+    ]
+}

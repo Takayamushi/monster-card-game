@@ -133,6 +133,24 @@ The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
 | No more copies | Dashed edge and dimmed art |
 | Amber | Not used on this screen |
 
+### Encounter picker and leaving a fight
+
+Its own scene, approved 2026-12-28. Sizes are at 1920 by 1080; colours are those of the deck builder.
+
+| Parameter | Value |
+| --- | --- |
+| Name on screen | "Encounter", never "line-up" |
+| List | Left, 380 px wide. Entries at least 96 px high: name 24 px, type and monster count 20 px. Drag or wheel when it does not fit |
+| Details | Right, 480 px wide: name 34 px, goal, enemies with health and attack, then the monster limit and Start |
+| Board | The real board between the two panels; the camera steps back when it does not fit |
+| Monster limit | "Usual: N", the fewest and the most, 56 px high. The chosen one is filled `#B0C4E0` with a check mark |
+| Start | 84 px high, the main action button |
+| Picked entry | Filled `#B0C4E0` with dark text and a `#FDF4DC` outline around it |
+| Encounters button | In a fight started from the picker: 200 by 48 px, 160 px from the right edge |
+| Leaving question | 720 px panel over a dimmed screen. Keep fighting is focused first |
+| Result | In place of deck, discard and End turn: "You won" or "You lost" 34 px, Play again, and Encounters focused first |
+| Keys | Back is Backspace or View, confirm is Enter or A; in the picker Q and E or LB and RB also change the limit |
+
 ## Not agreed yet
 
 Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.

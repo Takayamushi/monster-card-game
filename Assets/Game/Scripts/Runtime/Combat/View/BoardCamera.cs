@@ -8,6 +8,10 @@ namespace Game.Combat.View
     {
         [SerializeField] private BoardViewSettings boardViewSettings;
 
+        private Vector3[] fittedCorners;
+        private float fittedLeftShare;
+        private float fittedRightShare;
+
         public BoardViewSettings BoardViewSettings
         {
             get => boardViewSettings;
@@ -15,6 +19,18 @@ namespace Game.Combat.View
         }
 
         public Camera Camera => GetComponent<Camera>();
+
+        /// <summary>
+        /// Keeps the board between two shares of the screen width, stepping back from the set distance when it does
+        /// not fit there.
+        /// </summary>
+        public void FitBetween(float leftShare, float rightShare, int gridWidth, int gridHeight)
+        {
+            fittedLeftShare = leftShare;
+            fittedRightShare = rightShare;
+            fittedCorners = BoardLayout.Corners(gridWidth, gridHeight);
+            Apply();
+        }
 
         /// <summary>Points the camera at the board.</summary>
         public void Apply()
@@ -26,8 +42,11 @@ namespace Game.Combat.View
             viewCamera.fieldOfView = boardViewSettings.cameraFieldOfView;
             viewCamera.clearFlags = CameraClearFlags.SolidColor;
             viewCamera.backgroundColor = boardViewSettings.backgroundColor;
-            transform.SetPositionAndRotation(BoardCameraOrbit.Position(boardViewSettings),
-                BoardCameraOrbit.Rotation(boardViewSettings));
+            var position = fittedCorners == null
+                ? BoardCameraOrbit.Position(boardViewSettings)
+                : BoardCameraOrbit.FittedPosition(boardViewSettings, viewCamera.aspect, fittedLeftShare,
+                    fittedRightShare, fittedCorners);
+            transform.SetPositionAndRotation(position, BoardCameraOrbit.Rotation(boardViewSettings));
         }
 
         private void LateUpdate() => Apply();

@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="EncounterEntry.uss" />
+    <ui:VisualElement name="entry-ring" class="encounter-entry__ring">
+        <ui:VisualElement name="entry" class="encounter-entry">
+            <ui:Label name="entry-name" class="encounter-entry__name" picking-mode="Ignore" />
+            <ui:Label name="entry-summary" class="encounter-entry__summary" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

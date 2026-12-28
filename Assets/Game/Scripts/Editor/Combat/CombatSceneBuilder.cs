@@ -120,13 +120,16 @@ namespace Game.Combat.Editor
             return asset;
         }
 
-        /// <summary>The Combat scene goes first. Entries for scenes that no longer exist are dropped.</summary>
+        /// <summary>
+        /// A listed Combat scene keeps its place; a new one goes first. Entries for scenes that no longer exist are
+        /// dropped.
+        /// </summary>
         private static void AddToBuildSettings()
         {
-            var otherScenes = EditorBuildSettings.scenes.Where(entry =>
-                entry.path != ScenePath && File.Exists(entry.path));
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }
-                .Concat(otherScenes).ToArray();
+            var scenes = EditorBuildSettings.scenes.Where(entry => File.Exists(entry.path)).ToList();
+            if (scenes.All(entry => entry.path != ScenePath))
+                scenes.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
         }
     }
 }

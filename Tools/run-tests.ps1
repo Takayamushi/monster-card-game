@@ -51,6 +51,7 @@ function Get-ChangedAssembly([string]$path, $assemblies) {
     if ($owner) {
         # These editor tools have no tests of their own.
         if ($owner.Name -eq 'Game.Combat.Editor') { return 'Game.Combat.View' }
+        if ($owner.Name -eq 'Game.EncounterPicker.Editor') { return 'Game.EncounterPicker.View' }
         if ($owner.Name -eq 'Game.Simulation.Editor') { return 'Game.Simulation.Model' }
         return $owner.Name
     }

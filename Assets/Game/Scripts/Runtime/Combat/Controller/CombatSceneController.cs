@@ -3,6 +3,7 @@ using Game.Cards;
 using Game.Combat.View;
 using Game.Data;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.Combat.Controller
 {
@@ -17,11 +18,18 @@ namespace Game.Combat.Controller
 
         [SerializeField] private CombatView combatView;
 
+        private DeckList requestedDeck;
+        private int? requestedMonsterLimit;
+        private string returnScene;
+
         public Encounter Encounter { get; private set; }
         public CombatView CombatView => combatView;
 
         /// <summary>The line-up on the board now.</summary>
         public EncounterDefinition ShownLineUp { get; private set; }
+
+        /// <summary>Whether the fight was asked for by a scene that can be gone back to.</summary>
+        public bool CanGoBack => !string.IsNullOrEmpty(returnScene);
 
         /// <summary>A line-up was put on the board.</summary>
         public event Action LineUpStarted;
@@ -33,11 +41,14 @@ namespace Game.Combat.Controller
             combatView = view;
         }
 
-        public void StartLineUp(EncounterDefinition encounterDefinition, DeckList playerDeck = null)
+        public void StartLineUp(EncounterDefinition encounterDefinition, DeckList playerDeck = null,
+            int? monsterLimit = null)
         {
+            requestedDeck = playerDeck;
+            requestedMonsterLimit = monsterLimit;
             var gameDatabase = GameDatabase.Load();
             var encounter = new Encounter(encounterDefinition, gameDatabase.settings,
-                playerDeck ?? PrototypeDeck.Create(gameDatabase));
+                playerDeck ?? PrototypeDeck.Create(gameDatabase), monsterLimit: monsterLimit);
             var actionReport = encounter.PerformAction(new PlaceHeroAction(heroSquare));
             if (!actionReport.IsAllowed)
                 Debug.LogError($"The hero cannot start on {heroSquare}: {actionReport.ActionRefusal}.", this);
@@ -47,6 +58,28 @@ namespace Game.Combat.Controller
             LineUpStarted?.Invoke();
         }
 
-        private void Start() => StartLineUp(lineUp);
+        /// <summary>Starts the shown line-up from its beginning, with the same deck and monster limit.</summary>
+        public void Restart() => StartLineUp(ShownLineUp, requestedDeck, requestedMonsterLimit);
+
+        /// <summary>Leaves the fight for the scene that asked for it. Does nothing when none did.</summary>
+        public void GoBack()
+        {
+            if (CanGoBack)
+                SceneManager.LoadScene(returnScene);
+        }
+
+        /// <summary>Starts the requested fight, or the one set in the Inspector when none was requested.</summary>
+        private void Start()
+        {
+            var fightRequest = FightRequest.Take();
+            if (fightRequest == null)
+            {
+                StartLineUp(lineUp);
+                return;
+            }
+
+            returnScene = fightRequest.ReturnScene;
+            StartLineUp(fightRequest.EncounterDefinition, fightRequest.PlayerDeck, fightRequest.MonsterLimit);
+        }
     }
 }

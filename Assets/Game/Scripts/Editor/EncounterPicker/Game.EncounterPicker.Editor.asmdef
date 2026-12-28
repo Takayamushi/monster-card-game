@@ -1,0 +1,15 @@
+{
+    "name": "Game.EncounterPicker.Editor",
+    "rootNamespace": "Game.EncounterPicker.Editor",
+    "references": [
+        "Game.Data",
+        "SharedEngine.Abilities.Model",
+        "Game.Combat.View",
+        "Game.Combat.Editor",
+        "Game.EncounterPicker.View",
+        "Game.EncounterPicker.Controller"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}
