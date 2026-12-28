@@ -1,0 +1,7 @@
+{
+    "name": "SharedEngine.Abilities.Model",
+    "rootNamespace": "SharedEngine.Abilities",
+    "references": [
+        "SharedEngine.Stats.Model"
+    ]
+}

@@ -297,6 +297,31 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatCopyTests.cs` | Copies stay separate |
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatNoticeTests.cs` | One notice per real change, none from copies |
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatMistakeTests.cs` | Missing, repeated and circular stats are reported |
+| `Assets/SharedEngine/Abilities/Model/IAbilitySystemOwner.cs` | Anything that owns abilities and has effects put on it |
+| `Assets/SharedEngine/Abilities/Model/AbilitySystem.cs` | One owner's abilities and running effects: activation, costs, cooldowns, time and copies |
+| `Assets/SharedEngine/Abilities/Model/Ability.cs` | One ability of one owner, with its source and remaining cooldown |
+| `Assets/SharedEngine/Abilities/Model/ActiveAbilityEffect.cs` | A Timed or UntilRemoved effect now on an owner |
+| `Assets/SharedEngine/Abilities/Model/AbilityContext.cs` | One use of an ability: its owner and targets |
+| `Assets/SharedEngine/Abilities/Model/AbilityDefinition.cs` | An ability asset: script, effects, costs and cooldown |
+| `Assets/SharedEngine/Abilities/Model/AbilityScript.cs` | Base of what an ability does |
+| `Assets/SharedEngine/Abilities/Model/ApplyEffectsScript.cs` | Applies every effect to every target |
+| `Assets/SharedEngine/Abilities/Model/AbilityEffect.cs` | An effect asset: stat changes and how long they last |
+| `Assets/SharedEngine/Abilities/Model/AbilityEffectModifier.cs` | One stat change in an effect |
+| `Assets/SharedEngine/Abilities/Model/AbilityEffectDurationType.cs` | Instant, Timed or UntilRemoved |
+| `Assets/SharedEngine/Abilities/Model/AbilityCost.cs` | A stat and the amount to pay |
+| `Assets/SharedEngine/Abilities/Model/AbilityRefusal.cs` | Why an ability cannot be used |
+| `Assets/SharedEngine/Abilities/Model/StatBaseValueChanges.cs` | Changes base values for instant effects and costs, limiting stats first |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/AbilityTestData.cs` | Made-up stats, effects and abilities |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/TestOwner.cs` | A made-up owner |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/RefusingScript.cs` | A script that always refuses |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/ActivationTests.cs` | Each refusal changes nothing |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/CostAndCooldownTests.cs` | Paying once and counting down |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/EffectTests.cs` | Each duration type, the multiplier and several targets |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/RemovalTests.cs` | Removing by source |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/AbilityCopyTests.cs` | Copies stay separate |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/NoticeTests.cs` | Notices when lasting effects start and end |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/MistakeTests.cs` | Each mistake is reported |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/StatAdditionTests.cs` | Adding several stat modifiers at once |
 
 ## UI
 
