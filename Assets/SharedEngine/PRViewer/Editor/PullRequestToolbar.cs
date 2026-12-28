@@ -5,7 +5,7 @@ using UnityEditor.Toolbars;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace PRViewer
+namespace SharedEngine.PRViewer
 {
     /// <summary>
     /// Shows next to the play button which pull request is checked out. A click opens it on GitHub.
@@ -16,7 +16,7 @@ namespace PRViewer
     {
         public const string ElementPath = "Tools/Pull Request";
 
-        private const string StateKey = "PRViewer.PullRequestToolbar";
+        private const string StateKey = "SharedEngine.PRViewer.PullRequestToolbar";
         private const double SecondsBetweenChecks = 2;
         // GitHub answers 60 requests an hour without an account.
         private const double SecondsBeforeAskingAgain = 300;

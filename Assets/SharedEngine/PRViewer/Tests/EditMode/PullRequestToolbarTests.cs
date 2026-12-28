@@ -1,7 +1,7 @@
 using System.IO;
 using NUnit.Framework;
 
-namespace PRViewer.Tests
+namespace SharedEngine.PRViewer.Tests
 {
     [Category("EditorTools")]
     public sealed class PullRequestToolbarTests

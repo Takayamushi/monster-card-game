@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PRViewer
+namespace SharedEngine.PRViewer
 {
     /// <summary>A pull request, with the field names that GitHub uses.</summary>
     [Serializable]
