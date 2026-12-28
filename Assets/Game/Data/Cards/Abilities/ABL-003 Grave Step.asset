@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
-  m_Name: Jump
+  m_Name: ABL-003-A1 Jump
   m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
   abilityScript: {fileID: 11400000, guid: 9301507430da6264f96f1e5282c8d965, type: 2}
   abilityEffects: []
