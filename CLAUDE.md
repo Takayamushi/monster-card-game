@@ -341,6 +341,8 @@ powershell -ExecutionPolicy Bypass -File Tools/run-tests.ps1
 
 Add `-Base HEAD^` for work already merged into `main`, `-List` to see what would run, and `-All` only when asked to run everything. `Tools/run-tests.cmd` can be double-clicked.
 
+Tests are always run by Haiku: a testing thread runs on Haiku. Fixing what a run finds goes to Sonnet.
+
 ## Git
 
 - Models, textures, audio, video and fonts are stored with Git LFS (see `.gitattributes`). Run `git lfs install` once per machine.
