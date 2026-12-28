@@ -126,7 +126,8 @@ namespace Game.Data.Tests
         private static List<object[]> SettingRows()
         {
             var rows = Rows(Row("Setting", "Value", "ID"));
-            foreach (var field in typeof(GameSettings).GetFields())
+            foreach (var field in typeof(GameSettings).GetFields()
+                         .Where(field => field.GetCustomAttribute<SheetSettingAttribute>() != null))
             {
                 var id = field.GetCustomAttribute<SheetSettingAttribute>().Id;
                 var value = id switch
