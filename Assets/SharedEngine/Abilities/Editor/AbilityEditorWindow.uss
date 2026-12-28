@@ -1,0 +1,24 @@
+.ability-editor {
+    flex-grow: 1;
+}
+
+.ability-editor__main,
+.ability-editor__scroll {
+    flex-grow: 1;
+}
+
+.ability-editor__empty {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.ability-editor__empty-title {
+    font-size: var(--ability-title-size);
+    -unity-font-style: bold;
+}
+
+.ability-editor__empty-text {
+    margin: var(--ability-space-medium);
+    white-space: normal;
+}

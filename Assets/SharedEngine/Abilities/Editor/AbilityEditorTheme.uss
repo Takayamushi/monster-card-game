@@ -1,0 +1,21 @@
+/* The editor's own colours, so the window follows the light and dark themes. */
+.ability-editor,
+.ability-picker {
+    --ability-space-small: 4px;
+    --ability-space-medium: 8px;
+    --ability-space-large: 16px;
+    --ability-line: 1px;
+    --ability-line-strong: 2px;
+    --ability-radius: 3px;
+    --ability-icon-size: 16px;
+    --ability-title-size: 16px;
+    --ability-border-color: var(--unity-colors-default-border);
+    --ability-panel-color: var(--unity-colors-helpbox-background);
+    --ability-heading-color: var(--unity-colors-toolbar-background);
+    --ability-second-text-color: var(--unity-colors-label-text);
+    --ability-warning-color: var(--unity-colors-warning-text);
+}
+
+.ability-hidden {
+    display: none;
+}

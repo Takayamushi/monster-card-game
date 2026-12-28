@@ -4,8 +4,8 @@ Read this before any UI work. It covers game screens, in-game interface and edit
 
 ## How UI work is approved
 
-1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how mouse, gamepad and touch each do every action. Takayamushi approves it.
-2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it. It always starts in a new thread once the UX pass is approved.
+1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how mouse, gamepad and touch each do every action. Takayamushi approves it. Editor windows are mouse and keyboard only, like the rest of the Unity editor.
+2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it. It always starts in a new thread once the UX pass is approved. Editor windows need no visual pass: they use the editor's own look and are built once the UX pass is approved (agreed).
 3. **Build.** A change to layout or flow goes back to step 1. A change to looks only goes back to step 2.
 
 Every pass and its approval is recorded in the [UI and UX tracker](https://claude.ai/artifact/E5DBsggLzBL1vSJoPQastk). Update it when a pass is shown, approved or replaced.
@@ -40,7 +40,7 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 
 ### Input and feedback
 
-- Every action works with mouse, gamepad and touch.
+- Every action works with mouse, gamepad and touch. Editor windows are the exception: mouse and keyboard.
 - Nothing needs hover: selection shows the same information.
 - With a gamepad or keyboard, something is always focused and the focus is clearly visible.
 - Touch targets are at least 48 px, with space between them (starting value).

@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="ability-row">
+        <uie:ObjectField name="stat" label="Cost" class="ability-row__field" />
+        <ui:FloatField name="amount" class="ability-row__amount" />
+        <ui:Button name="remove" text="−" tooltip="Remove this cost" />
+    </ui:VisualElement>
+</ui:UXML>

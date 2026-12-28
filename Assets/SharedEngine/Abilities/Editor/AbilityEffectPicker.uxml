@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="AbilityEditorTheme.uss" />
+    <Style src="AbilityEffectPicker.uss" />
+    <ui:VisualElement class="ability-picker">
+        <uie:ToolbarSearchField name="search" class="ability-picker__search" />
+        <ui:ListView name="effects" fixed-item-height="24" selection-type="Single" class="ability-picker__items" />
+        <ui:Label name="none" text="No other effects found." class="ability-picker__none" />
+    </ui:VisualElement>
+</ui:UXML>

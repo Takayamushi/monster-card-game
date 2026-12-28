@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="AbilityEditorTheme.uss" />
+    <Style src="AbilityEditorWindow.uss" />
+    <Style src="AbilityListView.uss" />
+    <Style src="AbilityDetailView.uss" />
+    <Style src="AbilityEffectView.uss" />
+    <ui:VisualElement class="ability-editor">
+        <ui:TwoPaneSplitView fixed-pane-index="0" fixed-pane-initial-dimension="240" view-data-key="ability-editor-split">
+            <ui:VisualElement name="list-pane" class="ability-list">
+                <ui:VisualElement class="ability-list__toolbar">
+                    <uie:ToolbarSearchField name="search" class="ability-list__search" />
+                    <ui:Button name="new" text="+ New" />
+                </ui:VisualElement>
+                <ui:ListView name="abilities" fixed-item-height="28" selection-type="Single" view-data-key="ability-editor-list" class="ability-list__items" />
+                <ui:Label name="count" class="ability-list__count" />
+            </ui:VisualElement>
+            <ui:VisualElement class="ability-editor__main">
+                <ui:ScrollView name="detail-scroll" class="ability-editor__scroll">
+                    <ui:VisualElement name="detail" />
+                </ui:ScrollView>
+                <ui:VisualElement name="empty" class="ability-editor__empty">
+                    <ui:Label name="empty-title" class="ability-editor__empty-title" />
+                    <ui:Label name="empty-text" class="ability-editor__empty-text" />
+                    <ui:Button name="create" text="Create an ability" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:TwoPaneSplitView>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SharedEngine.Abilities
@@ -14,14 +15,23 @@ namespace SharedEngine.Abilities
 
         public AbilityEffectModifier[] modifiers = Array.Empty<AbilityEffectModifier>();
 
-        /// <summary>Reports an effect that was filled in wrongly.</summary>
-        internal void CheckForMistakes()
+        /// <summary>Everything filled in wrongly. Changes nothing.</summary>
+        public IEnumerable<AbilityMistake> FindMistakes()
         {
             if (durationType == AbilityEffectDurationType.Timed && !(duration > 0))
-                throw new InvalidOperationException($"The timed effect '{name}' has no duration.");
-            foreach (AbilityEffectModifier abilityEffectModifier in modifiers)
-                if (abilityEffectModifier.statDefinition == null)
-                    throw new InvalidOperationException($"The effect '{name}' has a modifier without a stat.");
+                yield return new AbilityMistake(this, nameof(duration), $"The timed effect '{name}' has no duration.");
+            for (int modifierIndex = 0; modifierIndex < modifiers.Length; modifierIndex++)
+                if (modifiers[modifierIndex].statDefinition == null)
+                    yield return new AbilityMistake(this,
+                        $"{nameof(modifiers)}.Array.data[{modifierIndex}].{nameof(AbilityEffectModifier.statDefinition)}",
+                        $"The effect '{name}' has a modifier without a stat.");
+        }
+
+        /// <summary>Stops at the first mistake, with an error that names it.</summary>
+        internal void CheckForMistakes()
+        {
+            foreach (AbilityMistake abilityMistake in FindMistakes())
+                throw new InvalidOperationException(abilityMistake.Message);
         }
     }
 }

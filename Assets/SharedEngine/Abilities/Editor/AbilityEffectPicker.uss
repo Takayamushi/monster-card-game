@@ -1,0 +1,24 @@
+.ability-picker {
+    flex-grow: 1;
+    border-width: var(--ability-line);
+    border-color: var(--ability-border-color);
+}
+
+.ability-picker__search {
+    width: auto;
+    margin: var(--ability-space-small);
+}
+
+.ability-picker__items {
+    flex-grow: 1;
+}
+
+.ability-picker__item {
+    padding-left: var(--ability-space-medium);
+    -unity-text-align: middle-left;
+}
+
+.ability-picker__none {
+    margin: var(--ability-space-medium);
+    color: var(--ability-second-text-color);
+}

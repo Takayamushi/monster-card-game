@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SharedEngine.Abilities
@@ -18,20 +19,35 @@ namespace SharedEngine.Abilities
         /// <summary>How long before it can be used again. 0 means no cooldown.</summary>
         public float cooldownDuration;
 
-        /// <summary>Reports a definition that was filled in wrongly.</summary>
-        internal void CheckForMistakes()
+        /// <summary>Everything filled in wrongly, in this definition and in its effects. Changes nothing.</summary>
+        public IEnumerable<AbilityMistake> FindMistakes()
         {
             if (abilityScript == null)
-                throw new InvalidOperationException($"The ability '{name}' has no script.");
-            foreach (AbilityEffect abilityEffect in abilityEffects)
+                yield return new AbilityMistake(this, nameof(abilityScript), $"The ability '{name}' has no script.");
+            for (int effectIndex = 0; effectIndex < abilityEffects.Length; effectIndex++)
             {
+                AbilityEffect abilityEffect = abilityEffects[effectIndex];
                 if (abilityEffect == null)
-                    throw new InvalidOperationException($"The ability '{name}' lists a missing effect.");
-                abilityEffect.CheckForMistakes();
+                {
+                    yield return new AbilityMistake(this, $"{nameof(abilityEffects)}.Array.data[{effectIndex}]",
+                        $"The ability '{name}' lists a missing effect.");
+                    continue;
+                }
+                foreach (AbilityMistake abilityMistake in abilityEffect.FindMistakes())
+                    yield return abilityMistake;
             }
-            foreach (AbilityCost abilityCost in abilityCosts)
-                if (abilityCost.statDefinition == null)
-                    throw new InvalidOperationException($"The ability '{name}' has a cost without a stat.");
+            for (int costIndex = 0; costIndex < abilityCosts.Length; costIndex++)
+                if (abilityCosts[costIndex].statDefinition == null)
+                    yield return new AbilityMistake(this,
+                        $"{nameof(abilityCosts)}.Array.data[{costIndex}].{nameof(AbilityCost.statDefinition)}",
+                        $"The ability '{name}' has a cost without a stat.");
+        }
+
+        /// <summary>Stops at the first mistake, with an error that names it.</summary>
+        internal void CheckForMistakes()
+        {
+            foreach (AbilityMistake abilityMistake in FindMistakes())
+                throw new InvalidOperationException(abilityMistake.Message);
         }
     }
 }

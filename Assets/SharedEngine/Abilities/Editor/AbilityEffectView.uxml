@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="ability-effect__header">
+        <ui:Foldout name="effect" value="false" class="ability-effect__name" />
+        <ui:Label name="used-by" class="ability-effect__used-by" />
+        <ui:Button name="show" text="Show" />
+        <ui:Button name="remove" text="Remove" />
+    </ui:VisualElement>
+    <ui:VisualElement name="effect-body" class="ability-effect__body">
+        <ui:EnumField name="duration-type" label="Duration type" />
+        <ui:FloatField name="duration" label="Duration" />
+        <ui:VisualElement name="modifiers" />
+        <ui:Button name="add-modifier" text="+ Add modifier" class="ability-section__add" />
+        <ui:VisualElement name="effect-more-fields" />
+    </ui:VisualElement>
+</ui:UXML>

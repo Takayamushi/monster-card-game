@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="ability-detail">
+        <ui:VisualElement class="ability-detail__header">
+            <ui:TextField name="name" is-delayed="true" class="ability-detail__name" />
+            <ui:Button name="show" text="Show in Project" />
+            <ui:Button name="duplicate" text="Duplicate" />
+            <ui:Button name="delete" text="Delete" />
+        </ui:VisualElement>
+        <ui:VisualElement name="problems" class="ability-problems">
+            <ui:VisualElement class="ability-problems__header">
+                <ui:Image name="problems-icon" class="ability-problems__icon" />
+                <ui:Label name="problems-title" class="ability-problems__title" />
+            </ui:VisualElement>
+            <ui:VisualElement name="problem-list" />
+        </ui:VisualElement>
+        <ui:VisualElement class="ability-section">
+            <ui:Label text="Script" class="ability-section__title" />
+            <ui:VisualElement class="ability-row">
+                <uie:ObjectField name="script" label="Script asset" class="ability-row__field" />
+                <ui:Button name="new-script" text="New ▾" />
+            </ui:VisualElement>
+            <ui:VisualElement name="script-settings" class="ability-section__body" />
+        </ui:VisualElement>
+        <ui:VisualElement class="ability-section">
+            <ui:Label text="Cost and cooldown" class="ability-section__title" />
+            <ui:VisualElement name="costs" />
+            <ui:Button name="add-cost" text="+ Add cost" class="ability-section__add" />
+            <ui:VisualElement class="ability-row">
+                <ui:FloatField name="cooldown" label="Cooldown" class="ability-row__field" />
+                <ui:Label text="in the game’s own time. 0 = none" class="ability-row__hint" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="ability-section">
+            <ui:VisualElement class="ability-section__header">
+                <ui:Label text="Effects" class="ability-section__title ability-section__title--stretched" />
+                <ui:Button name="add-existing" text="Add existing…" />
+                <ui:Button name="new-effect" text="New effect…" />
+            </ui:VisualElement>
+            <ui:VisualElement name="effects" />
+        </ui:VisualElement>
+        <ui:VisualElement name="more-section" class="ability-section">
+            <ui:Label text="More fields" class="ability-section__title" />
+            <ui:VisualElement name="more-fields" class="ability-section__body" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

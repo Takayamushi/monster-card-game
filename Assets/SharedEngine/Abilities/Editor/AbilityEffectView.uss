@@ -1,0 +1,27 @@
+.ability-effect {
+    padding: var(--ability-space-small) var(--ability-space-medium);
+    border-top-width: var(--ability-line);
+    border-color: var(--ability-border-color);
+}
+
+.ability-effect__header {
+    flex-direction: row;
+    align-items: center;
+}
+
+.ability-effect__name {
+    flex-shrink: 0;
+    -unity-font-style: bold;
+}
+
+.ability-effect__used-by {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-left: var(--ability-space-medium);
+    white-space: normal;
+    color: var(--ability-second-text-color);
+}
+
+.ability-effect__body {
+    padding-left: var(--ability-space-large);
+}

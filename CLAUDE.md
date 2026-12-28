@@ -297,6 +297,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatCopyTests.cs` | Copies stay separate |
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatNoticeTests.cs` | One notice per real change, none from copies |
 | `Assets/SharedEngine/Stats/Tests/EditMode/StatMistakeTests.cs` | Missing, repeated and circular stats are reported |
+| `Assets/SharedEngine/Abilities/Model/AbilityMistake.cs` | One thing filled in wrongly, and where it is |
 | `Assets/SharedEngine/Abilities/Model/IAbilitySystemOwner.cs` | Anything that owns abilities and has effects put on it |
 | `Assets/SharedEngine/Abilities/Model/AbilitySystem.cs` | One owner's abilities and running effects: activation, costs, cooldowns, time and copies |
 | `Assets/SharedEngine/Abilities/Model/Ability.cs` | One ability of one owner, with its source and remaining cooldown |
@@ -322,6 +323,21 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Abilities/Tests/EditMode/NoticeTests.cs` | Notices when lasting effects start and end |
 | `Assets/SharedEngine/Abilities/Tests/EditMode/MistakeTests.cs` | Each mistake is reported |
 | `Assets/SharedEngine/Abilities/Tests/EditMode/StatAdditionTests.cs` | Adding several stat modifiers at once |
+| `Assets/SharedEngine/Abilities/Editor/AbilityEditorWindow.cs` | The ability editor window: menu, selection, double click and shortcuts |
+| `Assets/SharedEngine/Abilities/Editor/AbilityListView.cs` | The list of abilities and its search |
+| `Assets/SharedEngine/Abilities/Editor/AbilityDetailView.cs` | The sections of one ability and its problems |
+| `Assets/SharedEngine/Abilities/Editor/AbilityEffectView.cs` | One effect, edited in place |
+| `Assets/SharedEngine/Abilities/Editor/AbilityEffectPicker.cs` | The drop down that picks an existing effect |
+| `Assets/SharedEngine/Abilities/Editor/AbilityAssetCommands.cs` | Creates, duplicates, renames and deletes asset files |
+| `Assets/SharedEngine/Abilities/Editor/AbilityAssetDialogs.cs` | Asks which type and where to save |
+| `Assets/SharedEngine/Abilities/Editor/AbilityAssetIndex.cs` | Finds abilities and counts which use each effect |
+| `Assets/SharedEngine/Abilities/Editor/AbilityEditorLayouts.cs` | Loads the UXML beside the scripts |
+| `Assets/SharedEngine/Abilities/Editor/AbilityFieldMarks.cs` | Marks the fields that have a mistake |
+| `Assets/SharedEngine/Abilities/Editor/AbilityArrayEdits.cs` | Undoable adds and removes in serialized lists |
+| `Assets/SharedEngine/Abilities/Editor/AbilityExtraFields.cs` | Draws script settings and a game's own fields |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/EditorWindow/AbilityAssetCommandsTests.cs` | Creating, duplicating, renaming and deleting |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/EditorWindow/AbilityAssetIndexTests.cs` | Sorting and the used-by count |
+| `Assets/SharedEngine/Abilities/Tests/EditMode/EditorWindow/AbilityMistakeListTests.cs` | `FindMistakes` lists every mistake and its place |
 
 ## UI
 

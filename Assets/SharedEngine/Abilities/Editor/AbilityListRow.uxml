@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Label name="name" class="ability-list__name" />
+    <ui:VisualElement name="warning" class="ability-list__warning">
+        <ui:Image name="warning-icon" class="ability-list__warning-icon" />
+        <ui:Label name="warning-count" />
+    </ui:VisualElement>
+</ui:UXML>

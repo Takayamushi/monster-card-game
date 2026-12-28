@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="ability-problems__row">
+        <ui:Label name="message" class="ability-problems__message" />
+        <ui:Button name="go-to" text="Go to" />
+    </ui:VisualElement>
+</ui:UXML>

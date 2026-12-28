@@ -1,0 +1,99 @@
+.ability-detail {
+    padding: var(--ability-space-large);
+}
+
+.ability-detail__header,
+.ability-section__header,
+.ability-problems__header,
+.ability-problems__row,
+.ability-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.ability-detail__header {
+    margin-bottom: var(--ability-space-medium);
+}
+
+.ability-detail__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: var(--ability-title-size);
+}
+
+.ability-problems {
+    margin-bottom: var(--ability-space-medium);
+    padding: var(--ability-space-medium);
+    border-width: var(--ability-line-strong);
+    border-color: var(--ability-warning-color);
+    border-radius: var(--ability-radius);
+}
+
+.ability-problems__icon,
+.ability-field__warning {
+    flex-shrink: 0;
+    width: var(--ability-icon-size);
+    height: var(--ability-icon-size);
+}
+
+.ability-problems__title {
+    -unity-font-style: bold;
+}
+
+.ability-problems__message {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.ability-section {
+    margin-bottom: var(--ability-space-medium);
+    padding-bottom: var(--ability-space-small);
+    background-color: var(--ability-panel-color);
+    border-width: var(--ability-line);
+    border-color: var(--ability-border-color);
+    border-radius: var(--ability-radius);
+}
+
+.ability-section__header {
+    background-color: var(--ability-heading-color);
+}
+
+.ability-section__title {
+    padding: var(--ability-space-small) var(--ability-space-medium);
+    -unity-font-style: bold;
+    background-color: var(--ability-heading-color);
+}
+
+.ability-section__title--stretched {
+    flex-grow: 1;
+}
+
+.ability-section__body {
+    padding-left: var(--ability-space-small);
+    padding-right: var(--ability-space-small);
+}
+
+.ability-section__add {
+    align-self: flex-start;
+    margin-left: var(--ability-space-large);
+}
+
+.ability-row__field {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.ability-row__operation,
+.ability-row__amount {
+    flex-basis: 20%;
+}
+
+.ability-row__hint {
+    color: var(--ability-second-text-color);
+}
+
+.ability-field--mistake {
+    border-width: var(--ability-line);
+    border-color: var(--ability-warning-color);
+    border-radius: var(--ability-radius);
+}

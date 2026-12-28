@@ -1,0 +1,11 @@
+{
+    "name": "SharedEngine.Abilities.Editor",
+    "rootNamespace": "SharedEngine.Abilities.Editor",
+    "references": [
+        "SharedEngine.Stats.Model",
+        "SharedEngine.Abilities.Model"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}
