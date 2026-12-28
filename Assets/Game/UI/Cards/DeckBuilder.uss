@@ -1,0 +1,93 @@
+@import url("../Combat/Theme.uss");
+@import url("../Combat/CardType.uss");
+@import url("Button.uss");
+
+.deck-builder-layer,
+.deck-builder__layer,
+.deck-builder {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.deck-builder {
+    background-color: var(--color-screen);
+    color: var(--color-text);
+    font-size: var(--font-size-text);
+    -unity-font-definition: var(--font-bold);
+}
+
+.deck-builder Label {
+    margin: 0;
+    padding: 0;
+}
+
+.deck-builder__back {
+    position: absolute;
+    left: 40px;
+    top: 24px;
+    height: 52px;
+    padding: 0 18px;
+}
+
+.deck-builder__title {
+    position: absolute;
+    left: 250px;
+    top: 22px;
+    font-size: 44px;
+}
+
+.deck-builder__tabs {
+    position: absolute;
+    left: 40px;
+    top: 104px;
+    height: 52px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.deck-builder__tab {
+    height: 52px;
+    margin-right: 10px;
+}
+
+.deck-builder__tab--all {
+    width: 90px;
+}
+
+.deck-builder__tab--monsters {
+    width: 150px;
+}
+
+.deck-builder__tab--equipment {
+    width: 160px;
+}
+
+.deck-builder__tab--abilities {
+    width: 140px;
+}
+
+.outline-button.deck-builder__tab--selected {
+    background-color: var(--color-text);
+    color: var(--color-text-on-light);
+}
+
+.deck-builder__sorting {
+    color: var(--color-text-second);
+}
+
+/* Cards wrap to the width left of the preview: five columns at 16:9. */
+.deck-builder__grid {
+    position: absolute;
+    left: 32px;
+    top: 170px;
+    right: 816px;
+    bottom: 8px;
+}
+
+.deck-builder__grid .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+}

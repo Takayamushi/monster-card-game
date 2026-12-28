@@ -66,6 +66,26 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckList.cs` | The deck of one side and its chosen starting hand |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckProblem.cs` | Why a deck is not allowed |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckRules.cs` | Deck size, copy limits by card type and the starting hand |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckDraft.cs` | A deck being built: adding, removing, the starting hand, saving and unsaved changes |
+| `Assets/Game/Scripts/Runtime/Cards/Model/CardSorting.cs` | Cards listed by mana cost, then name |
+| `Assets/Game/Scripts/Runtime/Cards/View/CardTypeLook.cs` | Name, shape and colours of each card type |
+| `Assets/Game/Scripts/Runtime/Cards/View/CardIcon.cs` | Paints card type shapes, the heart and swords |
+| `Assets/Game/Scripts/Runtime/Cards/View/CardIconShape.cs` | Those shapes |
+| `Assets/Game/Scripts/Runtime/Cards/View/OutlineShape.cs` | Paints dashed and glowing outlines |
+| `Assets/Game/Scripts/Runtime/Cards/View/CardText.cs` | A card's kind line, rules and monster values |
+| `Assets/Game/Scripts/Runtime/Cards/View/OutlineButton.cs` | A button that can be dashed and ringed, for screens that move their own cursor |
+| `Assets/Game/Scripts/Runtime/Cards/View/DeckBuilderView.cs` | The deck builder screen; its layouts are in `UI/Cards` |
+| `Assets/Game/Scripts/Runtime/Cards/View/DeckCardView.cs` | One card in the list of all cards |
+| `Assets/Game/Scripts/Runtime/Cards/View/CardPreviewView.cs` | The selected card in full, with add and remove |
+| `Assets/Game/Scripts/Runtime/Cards/View/DeckPanelView.cs` | The deck, starting hand, Clear and Save |
+| `Assets/Game/Scripts/Runtime/Cards/View/LeaveDialogView.cs` | The "Save your changes?" prompt |
+| `Assets/Game/Scripts/Runtime/Cards/View/CardTypeFilter.cs` | The tabs |
+| `Assets/Game/Scripts/Runtime/Cards/View/DeckTarget.cs` | Something that can be pressed in the deck panel |
+| `Assets/Game/Scripts/Runtime/Cards/View/DeckTargetType.cs` | Those kinds |
+| `Assets/Game/Scripts/Runtime/Cards/View/LeaveChoice.cs` | The prompt's answers |
+| `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderController.cs` | Runs the deck builder: the cursor, the inputs and what was saved |
+| `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderKeys.cs` | Its keys and gamepad buttons |
+| `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatSide.cs` | Player or enemy |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterPhase.cs` | Placing the hero, fighting, won or lost |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatGrid.cs` | Squares, which piece is on each, neighbours and distance |
@@ -192,10 +212,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/TurnPanelView.cs` | Deck and discard counts and the End turn button |
 | `Assets/Game/Scripts/Runtime/Combat/View/TurnStripView.cs` | The steps of a round and its number |
 | `Assets/Game/Scripts/Runtime/Combat/View/PieceName.cs` | What a piece is called on screen |
-| `Assets/Game/Scripts/Runtime/Combat/View/CardTypeLook.cs` | Name, shape and colours of each card type |
-| `Assets/Game/Scripts/Runtime/Combat/View/CardIcon.cs` | Paints card type shapes, the heart and swords |
-| `Assets/Game/Scripts/Runtime/Combat/View/CardIconShape.cs` | Those shapes |
-| `Assets/Game/Scripts/Runtime/Combat/View/OutlineShape.cs` | Paints dashed and glowing outlines |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPip.cs` | Paints one mana pip |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPipState.cs` | Available, would spend, spent or later |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the chosen line-up with a deck and places the hero |
@@ -205,7 +221,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatKeys.cs` | Keys and gamepad buttons |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CardReason.cs` | The line that says why a card cannot be played |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/PrototypeDeck.cs` | The player's deck until the deck builder exists |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/PrototypeDeck.cs` | The player's deck until they save their own |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/DeckBuilderEntry.cs` | Opens the deck builder over the fight and keeps the saved deck until quitting; T-45 takes this over |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewReader.cs` | Turns the preview of the monster turns into the selected monster's marks and words |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewContribution.cs` | One expected hit or heal while they are read |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewPicture.cs` | Everything the preview shows now |
@@ -224,9 +241,11 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Controller/MonsterPreviewController.cs` | Redraws the preview after each action and selection, and hides it while turns play |
 | `Assets/Game/Scripts/Editor/Combat/CombatSceneBuilder.cs` | Creates the Combat scene and its assets; Game menu |
 | `Assets/Game/Scripts/Editor/Combat/TestMonsterMenu.cs` | Temporary Game menu item that places a test monster from your hand; remove with T-23 |
+| `Assets/Game/Scripts/Editor/Combat/DeckBuilderMenu.cs` | Temporary Game menu items to open the deck builder and start the fight again; remove with T-45 |
 | `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera angle, distance and view settings |
 | `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
 | `Assets/Game/Tests/PlayMode/Combat/CombatHudTests.cs` | The interface, selection and ending turns on every line-up |
+| `Assets/Game/Tests/PlayMode/Combat/DeckBuilderTests.cs` | Saving a deck for the next fight, and leaving with changes |
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
@@ -279,6 +298,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Cards/CardTestData.cs` | Settings and cards made for the card tests |
 | `Assets/Game/Tests/EditMode/Cards/CardPilesTests.cs` | Reshuffling and seeded order |
 | `Assets/Game/Tests/EditMode/Cards/DeckRulesTests.cs` | Deck size, copy limits and starting hand |
+| `Assets/Game/Tests/EditMode/Cards/DeckDraftTests.cs` | Limits, the starting hand, saving and unsaved changes |
 | `Assets/Game/Tests/EditMode/Enemy/EnemyTestData.cs` | AI templates and fights made for the enemy tests |
 | `Assets/Game/Tests/EditMode/Enemy/WinNowTests.cs` | Wins when it can, with and without cards |
 | `Assets/Game/Tests/EditMode/Enemy/StayAliveTests.cs` | Backs off only in danger, and each card that helps |

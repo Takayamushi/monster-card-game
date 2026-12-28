@@ -1,0 +1,157 @@
+@import url("../Combat/Theme.uss");
+@import url("../Combat/CardType.uss");
+
+/* The margin around the face is room for the selection ring. */
+.deck-card {
+    width: 211px;
+    margin-right: 1px;
+    padding: 8px 8px 8px 8px;
+}
+
+.deck-card__face {
+    height: 250px;
+    padding: 8px;
+    border-radius: 16px;
+    background-color: var(--color-card);
+}
+
+.deck-card__head {
+    flex-direction: row;
+    align-items: center;
+    min-height: 46px;
+    padding: 4px 6px;
+    border-radius: var(--radius-small);
+}
+
+.deck-card__cost {
+    width: var(--cost-size);
+    height: var(--cost-size);
+    margin-right: 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    background-color: var(--color-mana-cost);
+    font-size: 20px;
+}
+
+.deck-card__name {
+    flex-shrink: 1;
+    white-space: normal;
+    font-size: 19px;
+}
+
+.deck-card__art {
+    flex-grow: 1;
+    margin-top: 6px;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-small);
+    background-color: var(--color-screen);
+}
+
+.deck-card__art-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.deck-card__type {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.deck-card__type-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+}
+
+.deck-card__values {
+    flex-direction: row;
+    justify-content: space-between;
+    height: 24px;
+    margin-top: 4px;
+}
+
+.deck-card__no-values {
+    visibility: hidden;
+}
+
+.deck-card__value {
+    flex-direction: row;
+    align-items: center;
+}
+
+.deck-card__value-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    --icon-color: var(--color-text);
+}
+
+.deck-card__outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-width: 3;
+    --outline-radius: 16;
+}
+
+.deck-card__ring {
+    position: absolute;
+    left: -8px;
+    top: -8px;
+    right: -8px;
+    bottom: -8px;
+    display: none;
+    --outline-color: var(--color-text);
+    --outline-width: 5;
+    --outline-radius: 22;
+}
+
+.card-type--monster .deck-card__outline {
+    --outline-color: var(--color-type-monster-edge);
+}
+
+.card-type--equipment .deck-card__outline {
+    --outline-color: var(--color-type-equipment-edge);
+}
+
+.card-type--ability .deck-card__outline {
+    --outline-color: var(--color-type-ability-edge);
+}
+
+.deck-card__count {
+    margin-top: 8px;
+    -unity-text-align: middle-center;
+}
+
+.deck-card--selected .deck-card__ring {
+    display: flex;
+}
+
+.deck-card--at-limit .deck-card__face {
+    background-color: var(--color-panel);
+}
+
+.deck-card--at-limit .deck-card__outline {
+    --outline-dash: 7;
+}
+
+.deck-card--at-limit .deck-card__art {
+    opacity: 0.45;
+}
+
+.card-type--monster .deck-card__type-name {
+    color: var(--color-type-monster-edge);
+}
+
+.card-type--equipment .deck-card__type-name {
+    color: var(--color-type-equipment-edge);
+}
+
+.card-type--ability .deck-card__type-name {
+    color: var(--color-type-ability-edge);
+}

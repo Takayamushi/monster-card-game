@@ -1,0 +1,62 @@
+using System;
+using UnityEngine.UIElements;
+
+namespace Game.Cards.View
+{
+    /// <summary>
+    /// A button with a painted outline, so that it can be dashed when unavailable, and a ring around it when the
+    /// keyboard or gamepad is on it. It takes no UI Toolkit focus: its screen moves the cursor itself.
+    /// </summary>
+    [UxmlElement]
+    public partial class OutlineButton : VisualElement
+    {
+        private const string BlockClass = "outline-button";
+        private const string UnavailableClass = "outline-button--unavailable";
+        private const string FocusedClass = "outline-button--focused";
+
+        private readonly Label label;
+
+        public OutlineButton()
+        {
+            AddToClassList(BlockClass);
+            label = new Label { pickingMode = PickingMode.Ignore };
+            label.AddToClassList("outline-button__label");
+            Add(label);
+            var outline = new OutlineShape();
+            outline.AddToClassList("outline-button__outline");
+            Add(outline);
+            var ring = new OutlineShape();
+            ring.AddToClassList("outline-button__ring");
+            Add(ring);
+            RegisterCallback<ClickEvent>(click => Press());
+        }
+
+        public event Action Pressed;
+
+        [UxmlAttribute]
+        public string Text
+        {
+            get => label.text;
+            set => label.text = value;
+        }
+
+        public bool IsAvailable
+        {
+            get => !ClassListContains(UnavailableClass);
+            set => EnableInClassList(UnavailableClass, !value);
+        }
+
+        public bool IsFocused
+        {
+            get => ClassListContains(FocusedClass);
+            set => EnableInClassList(FocusedClass, value);
+        }
+
+        /// <summary>What a press does, for any input. Nothing while unavailable.</summary>
+        public void Press()
+        {
+            if (IsAvailable)
+                Pressed?.Invoke();
+        }
+    }
+}

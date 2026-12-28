@@ -20,6 +20,15 @@ namespace Game.Combat.Controller
         public Encounter Encounter { get; private set; }
         public CombatView CombatView => combatView;
 
+        /// <summary>
+        /// The deck the player saved, used by the fights started from now on. Null until one is saved. It is lost on
+        /// quitting until T-42.4.
+        /// </summary>
+        public DeckList PlayerDeck { get; set; }
+
+        /// <summary>The deck the next fight gives the player when no other is asked for.</summary>
+        public DeckList NextDeck => PlayerDeck ?? PrototypeDeck.Create(GameDatabase.Load());
+
         /// <summary>The line-up on the board now.</summary>
         public EncounterDefinition ShownLineUp { get; private set; }
 
@@ -37,7 +46,7 @@ namespace Game.Combat.Controller
         {
             var gameDatabase = GameDatabase.Load();
             var encounter = new Encounter(encounterDefinition, gameDatabase.settings,
-                playerDeck ?? PrototypeDeck.Create(gameDatabase));
+                playerDeck ?? NextDeck);
             var actionReport = encounter.PerformAction(new PlaceHeroAction(heroSquare));
             if (!actionReport.IsAllowed)
                 Debug.LogError($"The hero cannot start on {heroSquare}: {actionReport.ActionRefusal}.", this);

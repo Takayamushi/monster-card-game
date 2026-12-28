@@ -6,7 +6,7 @@ using Game.Data;
 namespace Game.Combat.Controller
 {
     /// <summary>
-    /// The player's deck until the deck builder exists: the sheet's cards, a monster, an equipment and an ability in
+    /// The player's deck until they save their own: the sheet's cards, a monster, an equipment and an ability in
     /// turn, up to the deck size, with the first of them in the starting hand.
     /// </summary>
     public static class PrototypeDeck

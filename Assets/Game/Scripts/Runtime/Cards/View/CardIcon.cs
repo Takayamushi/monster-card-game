@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Game.Combat.View
+namespace Game.Cards.View
 {
     /// <summary>
     /// A card type's shape, a heart or crossed swords, painted so that it needs no font or picture. The style sheet

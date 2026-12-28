@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
+    <Style src="DeckRow.uss" />
+    <ui:VisualElement class="deck-row__content">
+        <ui:VisualElement class="deck-row__cost">
+            <ui:Label name="cost" />
+        </ui:VisualElement>
+        <cards:CardIcon name="type-icon" class="deck-row__type-icon" />
+        <ui:Label name="card-name" class="deck-row__name" />
+        <cards:OutlineButton name="hand" class="deck-row__hand" />
+    </ui:VisualElement>
+</ui:UXML>

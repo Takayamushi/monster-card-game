@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Game.Combat.View
+namespace Game.Cards.View
 {
     /// <summary>
     /// A rounded outline around its parent, solid or dashed, with an optional glow. UI Toolkit borders can be neither

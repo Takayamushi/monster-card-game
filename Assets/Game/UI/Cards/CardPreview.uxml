@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
+    <Style src="CardPreview.uss" />
+    <ui:VisualElement name="card-preview" class="card-preview card-preview--empty" picking-mode="Ignore">
+        <ui:VisualElement class="card-preview__placeholder">
+            <ui:Label text="Select a card to see it here." class="card-preview__placeholder-text" />
+            <cards:OutlineShape class="card-preview__placeholder-outline" />
+        </ui:VisualElement>
+        <ui:VisualElement class="card-preview__content" picking-mode="Ignore">
+            <ui:VisualElement class="card-preview__face">
+                <ui:VisualElement class="card-preview__head card-type__art">
+                    <ui:VisualElement class="card-preview__cost">
+                        <ui:Label name="cost" />
+                    </ui:VisualElement>
+                    <ui:Label name="card-name" class="card-preview__name" />
+                </ui:VisualElement>
+                <ui:VisualElement class="card-preview__art">
+                    <cards:CardIcon name="art-icon" class="card-preview__art-icon card-type__icon" />
+                </ui:VisualElement>
+                <ui:VisualElement class="card-preview__kind">
+                    <cards:CardIcon name="kind-icon" class="card-preview__kind-icon card-type__icon" />
+                    <ui:Label name="kind" class="card-preview__kind-text" />
+                </ui:VisualElement>
+                <ui:ScrollView name="rules" class="card-preview__rules" horizontal-scroller-visibility="Hidden" />
+                <ui:VisualElement name="stats" class="card-preview__stats" />
+                <cards:OutlineShape class="card-preview__outline" />
+            </ui:VisualElement>
+            <cards:OutlineButton name="add" text="+ Add to deck" class="card-preview__button card-preview__button--add" />
+            <ui:Label name="note" class="card-preview__note" />
+            <ui:VisualElement class="card-preview__row">
+                <cards:OutlineButton name="remove" text="− Remove" class="card-preview__button card-preview__button--half" />
+                <cards:OutlineButton name="hand" text="+ Hand" class="card-preview__button card-preview__button--half" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

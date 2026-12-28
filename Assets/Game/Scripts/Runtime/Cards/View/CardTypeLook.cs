@@ -1,18 +1,18 @@
 using Game.Data;
 
-namespace Game.Combat.View
+namespace Game.Cards.View
 {
     /// <summary>The name, shape and style class of each card type.</summary>
-    internal static class CardTypeLook
+    public static class CardTypeLook
     {
-        internal static string NameOf(CardDefinition card) => card switch
+        public static string NameOf(CardDefinition card) => card switch
         {
             MonsterCard _ => "Monster",
             EquipmentCard _ => "Equipment",
             _ => "Ability"
         };
 
-        internal static CardIconShape ShapeOf(CardDefinition card) => card switch
+        public static CardIconShape ShapeOf(CardDefinition card) => card switch
         {
             MonsterCard _ => CardIconShape.Circle,
             EquipmentCard _ => CardIconShape.Square,
@@ -20,7 +20,7 @@ namespace Game.Combat.View
         };
 
         /// <summary>Gives an element the colours of this card type.</summary>
-        internal static void Colour(UnityEngine.UIElements.VisualElement element, CardDefinition card)
+        public static void Colour(UnityEngine.UIElements.VisualElement element, CardDefinition card)
         {
             element.EnableInClassList("card-type--monster", card is MonsterCard);
             element.EnableInClassList("card-type--equipment", card is EquipmentCard);
