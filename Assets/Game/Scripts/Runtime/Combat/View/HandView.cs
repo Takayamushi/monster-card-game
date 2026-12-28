@@ -50,7 +50,7 @@ namespace Game.Combat.View
         public IReadOnlyList<HandCardView> HandCardViews => handCardViews;
 
         /// <summary>Shows these cards in this order, with one of them raised, or none for 0.</summary>
-        internal void Show(IReadOnlyList<HandCardState> handCardStates, int shownCardNumber)
+        public void Show(IReadOnlyList<HandCardState> handCardStates, int shownCardNumber)
         {
             foreach (var handCardView in handCardViews.ToList())
             {
@@ -88,7 +88,7 @@ namespace Game.Combat.View
         }
 
         /// <summary>Forgets the cards, for another fight.</summary>
-        internal void Clear()
+        public void Clear()
         {
             foreach (var handCardView in handCardViews)
                 handCardView.Remove();

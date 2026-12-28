@@ -24,7 +24,7 @@ namespace Game.Combat.View
 
         public string RoundText => roundLabel.text;
 
-        internal void Show(EncounterType encounterType, TurnStep turnStep, int round)
+        public void Show(EncounterType encounterType, TurnStep turnStep, int round)
         {
             roundLabel.text = $"Round {round}";
             // A Wild Encounter has no enemy Cardmancer.
