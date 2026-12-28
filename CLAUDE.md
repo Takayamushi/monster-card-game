@@ -223,6 +223,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewMarkShape.cs` | Paints a dashed burst, circle or box |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/MonsterPreviewController.cs` | Redraws the preview after each action and selection, and hides it while turns play |
 | `Assets/Game/Scripts/Editor/Combat/CombatSceneBuilder.cs` | Creates the Combat scene and its assets; Game menu |
+| `Assets/Game/Scripts/Editor/Combat/TestMonsterMenu.cs` | Temporary Game menu item that places a test monster from your hand; remove with T-23 |
 | `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera angle, distance and view settings |
 | `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
 | `Assets/Game/Tests/PlayMode/Combat/CombatHudTests.cs` | The interface, selection and ending turns on every line-up |

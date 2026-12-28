@@ -64,6 +64,19 @@ namespace Game.Combat.Controller
         /// <summary>What the button does: ends the turn, or starts the line-up again once the fight is over.</summary>
         public void PressTurnButton() => CombatHudView.TurnPanelView.Press();
 
+        /// <summary>
+        /// Performs an action of the player's hero and plays it on screen. False when it is not allowed, or while
+        /// something is still being played.
+        /// </summary>
+        public bool TryPerform(CombatAction combatAction)
+        {
+            if (IsPlayingTurns || Encounter.CheckAction(combatAction) != ActionRefusal.None)
+                return false;
+            IsPlayingTurns = true;
+            StartCoroutine(PlayTurns(combatAction));
+            return true;
+        }
+
         private void Start()
         {
             CombatHudView = new CombatHudView(CombatView.UiDocument.rootVisualElement, hudTemplate,
