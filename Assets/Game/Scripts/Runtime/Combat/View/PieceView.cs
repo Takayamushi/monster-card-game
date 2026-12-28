@@ -47,10 +47,13 @@ namespace Game.Combat.View
         }
 
         /// <summary>Takes the colour out of the piece, for a defeat. The shared materials stay as they are.</summary>
-        internal void TurnGrey()
+        internal void TurnGrey() => TurnGrey(gameObject);
+
+        /// <summary>The same for a shape that is not a piece, such as the preview's ghost.</summary>
+        internal static void TurnGrey(GameObject shape)
         {
             var propertyBlock = new MaterialPropertyBlock();
-            foreach (var meshRenderer in GetComponentsInChildren<MeshRenderer>())
+            foreach (var meshRenderer in shape.GetComponentsInChildren<MeshRenderer>())
             {
                 var grey = meshRenderer.sharedMaterial.color.grayscale * GreyBrightness;
                 propertyBlock.SetColor(BaseColorProperty, new Color(grey, grey, grey));

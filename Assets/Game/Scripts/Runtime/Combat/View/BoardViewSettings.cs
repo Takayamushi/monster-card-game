@@ -38,6 +38,10 @@ namespace Game.Combat.View
         public Color darkSquareColor = new Color32(0x52, 0x56, 0x69, 0xFF);
         public Color lightSquareColor = new Color32(0x60, 0x64, 0x76, 0xFF);
 
+        [Header("Monster preview")]
+        public Color previewLineColor = new Color32(0xFD, 0xF4, 0xDC, 0xFF);
+        public Color previewOutlineColor = new Color32(0x1A, 0x1D, 0x2E, 0xFF);
+
         [Header("Pieces")]
         public Color playerBaseColor = new Color32(0xB0, 0xC4, 0xE0, 0xFF);
         public Color enemyBaseColor = new Color32(0xC4, 0x5C, 0x68, 0xFF);
