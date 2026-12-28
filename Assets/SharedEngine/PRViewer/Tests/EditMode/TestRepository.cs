@@ -17,12 +17,12 @@ namespace SharedEngine.PRViewer.Tests
         {
             Directory.CreateDirectory(root);
             Git(root, "init", "--bare", "--initial-branch=main", "origin");
-            Git(root, "clone", "origin", "other");
+            CloneOrigin("other");
             Configure(Other);
             Git(Other, "switch", "-c", "main");
             Commit(Other, "shared.txt", "one\n");
             Git(Other, "push", "origin", "main");
-            Git(root, "clone", "origin", "clone");
+            CloneOrigin("clone");
             Configure(Clone);
             Git(Other, "switch", "-c", Feature);
             Commit(Other, "feature.txt", "one\n");
@@ -64,11 +64,13 @@ namespace SharedEngine.PRViewer.Tests
             Directory.Delete(root, true);
         }
 
+        // Line endings are set while cloning: changed after the checkout, the files would look modified.
+        private void CloneOrigin(string folder) => Git(root, "clone", "-c", "core.autocrlf=false", "origin", folder);
+
         private void Configure(string folder)
         {
             Git(folder, "config", "user.name", "Test");
             Git(folder, "config", "user.email", "test@example.com");
-            Git(folder, "config", "core.autocrlf", "false");
             Git(folder, "config", "commit.gpgsign", "false");
         }
     }
