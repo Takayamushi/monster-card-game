@@ -5,10 +5,9 @@ Read this before any UI work. It covers game screens, in-game interface and edit
 ## How UI work is approved
 
 1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how each input does every action (mouse, gamepad and touch in game). Takayamushi approves it.
-2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it. It always starts in a new thread once the UX pass is approved.
-3. **Build.** A change to layout or flow goes back to step 1. A change to looks only goes back to step 2.
+2. **Build.** There is no separate visual pass. Take colours, fonts and sizes from the agreed values below and add any new one here. A change to layout or flow goes back to step 1.
 
-Editor windows are the exception (agreed): they have no visual pass, so they are built once the UX pass is approved. They work with mouse and keyboard only.
+Editor windows work with mouse and keyboard only.
 
 Every pass and its approval is recorded on a board: in-game UI in the [UI and UX tracker](https://claude.ai/artifact/E5DBsggLzBL1vSJoPQastk), editor windows in [Editor Windows UX](https://claude.ai/artifact/P3phjhieAKjYfkS7D1BhVe). Update it when a pass is shown, approved or replaced.
 
@@ -65,7 +64,7 @@ Every pass and its approval is recorded on a board: in-game UI in the [UI and UX
 | Heal | `+` number 36 px, `#17192B` on a green `#5BC489` circle, 76 px |
 | Defeated piece | "DEFEATED" 28 px on `#1A1D2E`; the piece turns grey and sinks |
 | Keyword trigger | The keyword 24 px in a badge shape with the side's border |
-| Buttons | 280 by 72 px, `#22263C`, border `#B0C4E0`, text 24 px bold, `#FDF4DC` focus ring |
+| Buttons | End turn: 300 by 84 px, filled `#FDF4DC` with `#17192B` text 24 px, `#B0C4E0` on hover. Off: dashed `#C7CADF` outline and text |
 | Playback | One event at a time; speed is the view settings value times a runtime multiplier (default 1) |
 | Board edge labels | None. No letters or numbers around the board |
 | Font | Inter for everything that is read. Grenze Gotisch 600 for titles only |
@@ -73,6 +72,26 @@ Every pass and its approval is recorded on a board: in-game UI in the [UI and UX
 | Badge colours | Background `#1A1D2E`, main text `#FDF4DC`, secondary text `#C7CADF` |
 | Badge borders | Yours `#B0C4E0` round, enemy `#EE8A93` pointed |
 | Selected square | `#FDF4DC` outline; other badges fade to 35% |
+
+### Combat screen: hand, details, health and mana
+
+Sizes are at 1920 by 1080. Colours are those of the deck builder below.
+
+| Parameter | Value |
+| --- | --- |
+| Screen margin | 24 px |
+| Details of the open card or piece | Top left, 380 px wide, at least 560 px high. Art 210 px for a card and 110 px for a piece; 140 px below 1.7:1 and none below 1.55:1 |
+| Health, mana, move and attack | Bottom left, 300 by 226 px |
+| Hand | Bottom middle, 348 px from each side. Cards 176 by 206 px, 12 px apart; overlapping down to 116 px, then arrows that count the hidden cards |
+| Deck, discard and End turn | Bottom right, 300 px wide. End turn says "Monsters act" or "Enemy's turn" while off, and "Play again" after the fight |
+| Turn strip | Top middle, 48 px steps, the current one filled. "Round N" top right |
+| Playable card | 4 px `#FDF4DC` outline with a 12 px glow |
+| Unplayable card | 3 px dashed `#C7CADF` outline, `#22263C` face, faded art |
+| Not enough mana | Cost circle hollow and dashed |
+| Selected card | 5 px `#FDF4DC` ring, raised 14 px |
+| Mana pips | 26 px. Filled, striped (the selected card would spend it), empty ring (spent), small dot (later round) |
+| Move and attack | Solid outline "ready", dashed "used" |
+| Selecting | Point to show, click or tap to keep open, again or right click to close. Q and E or LB and RB step through the hand, arrows or d-pad move over the board, Esc or B close, T or Y end the turn |
 
 ### Deck builder and cards
 
@@ -103,7 +122,7 @@ The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
 
 ## Not agreed yet
 
-Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later visual passes.
+Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.
 
 | Role | Value in the mock-up |
 | --- | --- |
@@ -115,7 +134,7 @@ Only the values above are agreed. The values below are what the approved T-20.1 
 | Active turn | `#E8B25C` with dark text |
 | Move highlight | `#5D7592` |
 
-Open points for the visual pass:
+Open points:
 
 - Some mock-up text, such as piece names, is smaller than 18 px.
 - The art style guide proposes amber for checkpoints and safe places only, but the mock-up uses it for the active turn.

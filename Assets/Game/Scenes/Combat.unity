@@ -369,11 +369,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1850632201}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca9a338db0ef6184a835fa8b5e16444e, type: 3}
+  m_Script: {fileID: 11500000, guid: ad5757fb2eea4551b6606ae07de3f497, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Game.Combat.Controller::Game.Combat.Controller.CombatDemoController
+  m_EditorClassIdentifier: Game.Combat.Controller::Game.Combat.Controller.CombatHudController
   combatSceneController: {fileID: 1850632202}
-  demoButtonTemplate: {fileID: 9197481963319205126, guid: f298733ffff9f0a41b130d8ff0a4dbe4, type: 3}
+  hudTemplate: {fileID: 9197481963319205126, guid: 54ce5213060b477ba811ba6945b9aff0, type: 3}
+  handCardTemplate: {fileID: 9197481963319205126, guid: d6c46629e48743e79bf894c6b3008c30, type: 3}
 --- !u!1 &1959898287
 GameObject:
   m_ObjectHideFlags: 0

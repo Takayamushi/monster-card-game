@@ -10,6 +10,13 @@ namespace Game.Combat.View
     [DefaultExecutionOrder(100)] // After the camera has moved, so that the badges follow it.
     public class CombatView : MonoBehaviour
     {
+        private const float PickHeight = 1.8f;
+        private const float OutlineThickness = 0.1f;
+        private const float OutlineHeight = 0.02f;
+
+        /// <summary>The agreed outline of the selected square, the same as the main text colour.</summary>
+        private static readonly Color OutlineColor = new Color32(0xFD, 0xF4, 0xDC, 0xFF);
+
         [SerializeField] private BoardViewSettings boardViewSettings;
         [SerializeField] private BoardCamera boardCamera;
         [SerializeField] private UIDocument uiDocument;
@@ -25,6 +32,8 @@ namespace Game.Combat.View
 
         private PlainShapeBuilder plainShapeBuilder;
         private GameObject shown;
+        private GameObject squareOutline;
+        private VisualElement overlay;
 
         public IReadOnlyList<PieceView> PieceViews => pieceViews;
         public IReadOnlyList<PieceBadgeView> PieceBadgeViews => pieceBadgeViews;
@@ -43,6 +52,22 @@ namespace Game.Combat.View
         public float ActualPlaybackSpeed => boardViewSettings.playbackSpeed * runtimeSpeedMultiplier;
 
         private Vector2Int gridSize;
+
+        /// <summary>Holds the badges and effect labels, under the rest of the interface.</summary>
+        private VisualElement Overlay
+        {
+            get
+            {
+                var root = uiDocument.rootVisualElement;
+                if (overlay != null && overlay.parent == root)
+                    return overlay;
+                overlay = new VisualElement { pickingMode = PickingMode.Ignore };
+                overlay.style.position = Position.Absolute;
+                overlay.style.left = overlay.style.top = overlay.style.right = overlay.style.bottom = 0f;
+                root.Insert(0, overlay);
+                return overlay;
+            }
+        }
 
         /// <summary>Set by the scene builder.</summary>
         public void Connect(BoardViewSettings settings, BoardCamera viewCamera, UIDocument document,
@@ -80,6 +105,84 @@ namespace Game.Combat.View
         public IEnumerator Play(Encounter encounter, IReadOnlyList<CombatResult> combatResults) =>
             new CombatPlayback(this).Play(encounter, combatResults);
 
+        /// <summary>
+        /// Outlines a square and adds the name and maximum health to the badge of the piece on it, fading the others.
+        /// Null takes the selection away, and a null piece outlines an empty square.
+        /// </summary>
+        public void Select(Vector2Int? square, Piece piece)
+        {
+            if (squareOutline != null)
+                DestroyShown(squareOutline);
+            squareOutline = null;
+            if (square.HasValue && shown != null)
+                squareOutline = BuildSquareOutline(square.Value);
+
+            foreach (var pieceBadgeView in pieceBadgeViews)
+            {
+                var isSelected = piece != null && pieceBadgeView.PieceView.PieceNumber == piece.PieceNumber;
+                if (isSelected)
+                    pieceBadgeView.ShowDetail($"/ {piece.MaximumHealth} {PieceName.Of(piece)}");
+                else
+                    pieceBadgeView.HideDetail();
+                pieceBadgeView.SetFaded(piece != null && !isSelected);
+                if (isSelected)
+                    pieceBadgeView.BringToFront();
+            }
+        }
+
+        /// <summary>
+        /// The square under a point of the screen, given as a share of the panel from its top left corner. A piece
+        /// counts for its whole height, so that pointing at its head does not pick the square behind it.
+        /// </summary>
+        public bool TryPickSquare(Vector2 panelShare, out Vector2Int square)
+        {
+            square = default;
+            if (shown == null)
+                return false;
+            var ray = boardCamera.Camera.ViewportPointToRay(new Vector3(panelShare.x, 1f - panelShare.y, 0f));
+
+            var nearestDistance = float.MaxValue;
+            foreach (var pieceView in pieceViews)
+            {
+                var bounds = new Bounds(pieceView.transform.position + Vector3.up * (PickHeight * 0.5f),
+                    new Vector3(PlainShapeBuilder.BaseRadius * 1.4f, PickHeight,
+                        PlainShapeBuilder.BaseRadius * 1.4f));
+                if (bounds.IntersectRay(ray, out var distance) && distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    square = pieceView.Square;
+                }
+            }
+
+            if (nearestDistance < float.MaxValue)
+                return true;
+            if (!new Plane(Vector3.up, Vector3.zero).Raycast(ray, out var groundDistance))
+                return false;
+            var point = ray.GetPoint(groundDistance);
+            square = new Vector2Int(Mathf.RoundToInt(point.x / BoardLayout.SquareSize + (gridSize.x + 1) * 0.5f),
+                Mathf.RoundToInt(point.z / BoardLayout.SquareSize + (gridSize.y + 1) * 0.5f));
+            return square.x >= 1 && square.x <= gridSize.x && square.y >= 1 && square.y <= gridSize.y;
+        }
+
+        private GameObject BuildSquareOutline(Vector2Int square)
+        {
+            var outline = new GameObject("Selected square");
+            outline.transform.SetParent(shown.transform, false);
+            var centre = SquareCentre(square);
+            var half = (BoardLayout.SquareSize - OutlineThickness) * 0.5f;
+            var alongX = new Vector3(BoardLayout.SquareSize, OutlineHeight, OutlineThickness);
+            var alongZ = new Vector3(OutlineThickness, OutlineHeight, BoardLayout.SquareSize);
+            foreach (var side in new[] { -1f, 1f })
+            {
+                plainShapeBuilder.AddBox(outline.transform, "Edge", OutlineColor,
+                    centre + new Vector3(0f, 0f, side * half), alongX);
+                plainShapeBuilder.AddBox(outline.transform, "Edge", OutlineColor,
+                    centre + new Vector3(side * half, 0f, 0f), alongZ);
+            }
+
+            return outline;
+        }
+
         internal Vector3 SquareCentre(Vector2Int square) =>
             BoardLayout.SquareCentre(square, gridSize.x, gridSize.y);
 
@@ -95,7 +198,7 @@ namespace Game.Combat.View
         {
             var pieceView = PieceView.Create(shown.transform, piece, SquareCentre(piece.Square), plainShapeBuilder);
             pieceViews.Add(pieceView);
-            pieceBadgeViews.Add(new PieceBadgeView(uiDocument.rootVisualElement, badgeTemplate, pieceView,
+            pieceBadgeViews.Add(new PieceBadgeView(Overlay, badgeTemplate, pieceView,
                 piece.Health));
             return pieceView;
         }
@@ -121,7 +224,7 @@ namespace Game.Combat.View
 
         internal EffectLabelView AddEffectLabel(EffectLabelKind effectLabelKind, PieceView pieceView)
         {
-            var effectLabelView = new EffectLabelView(uiDocument.rootVisualElement, effectLabelTemplate,
+            var effectLabelView = new EffectLabelView(Overlay, effectLabelTemplate,
                 effectLabelKind, pieceView);
             effectLabelViews.Add(effectLabelView);
             PlaceOverlays();
@@ -193,6 +296,7 @@ namespace Game.Combat.View
 
             if (shown != null)
                 DestroyShown(shown);
+            squareOutline = null;
 
             plainShapeBuilder?.Dispose();
             plainShapeBuilder = null;

@@ -1,0 +1,166 @@
+@import url("Theme.uss");
+@import url("CardType.uss");
+
+.hand-card {
+    position: absolute;
+    bottom: 0;
+    width: var(--card-width);
+    height: var(--card-height);
+}
+
+.hand-card__hit {
+    flex-grow: 1;
+}
+
+.hand-card__face {
+    flex-grow: 1;
+    padding: 8px;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-card);
+    transition-property: translate, opacity;
+    transition-duration: 0.2s;
+}
+
+.hand-card__top {
+    flex-direction: row;
+    align-items: center;
+}
+
+.hand-card__cost {
+    width: var(--cost-size);
+    height: var(--cost-size);
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    background-color: var(--color-mana-cost);
+}
+
+.hand-card__cost-outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hand-card__type-icon {
+    width: 14px;
+    height: 14px;
+    margin-left: 10px;
+}
+
+.hand-card__name {
+    max-width: 100px;
+    height: 46px;
+    white-space: normal;
+    -unity-text-align: middle-left;
+}
+
+.hand-card__art {
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-tiny);
+}
+
+.hand-card__art-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.hand-card__foot {
+    height: 26px;
+    margin-top: 4px;
+    justify-content: center;
+}
+
+.hand-card__values {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.hand-card__value {
+    flex-direction: row;
+    align-items: center;
+}
+
+.hand-card__value-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    --icon-color: var(--color-text);
+}
+
+.hand-card__type-name {
+    color: var(--color-text-second);
+}
+
+.hand-card__outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-radius: 12;
+}
+
+.hand-card__ring {
+    position: absolute;
+    left: -8px;
+    top: -8px;
+    right: -8px;
+    bottom: -8px;
+    display: none;
+    --outline-color: var(--color-text);
+    --outline-width: 5;
+    --outline-radius: 18;
+}
+
+.hand-card--playable .hand-card__outline {
+    --outline-color: var(--color-text);
+    --outline-width: 4;
+    --outline-glow-color: var(--color-glow);
+    --outline-glow-width: 12;
+}
+
+.hand-card--unplayable .hand-card__face {
+    background-color: var(--color-panel);
+}
+
+.hand-card--unplayable .hand-card__art {
+    opacity: 0.45;
+}
+
+.hand-card--unplayable .hand-card__outline {
+    --outline-color: var(--color-text-second);
+    --outline-width: 3;
+    --outline-dash: 8;
+}
+
+.hand-card--lacks-mana .hand-card__cost {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hand-card--lacks-mana .hand-card__cost-outline {
+    --outline-color: var(--color-text-second);
+    --outline-width: 2;
+    --outline-radius: 18;
+    --outline-dash: 5;
+}
+
+.hand-card--selected .hand-card__face {
+    translate: 0 var(--card-rise);
+}
+
+.hand-card--selected .hand-card__ring {
+    display: flex;
+}
+
+.hand-card--entering .hand-card__face {
+    translate: 200px 0;
+    opacity: 0;
+}
+
+.hand-card__hidden {
+    display: none;
+}

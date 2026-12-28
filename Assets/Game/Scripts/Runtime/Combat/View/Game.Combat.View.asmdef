@@ -4,6 +4,7 @@
     "references": [
         "Game.Data",
         "SharedEngine.Abilities.Model",
-        "Game.Combat.Model"
+        "Game.Combat.Model",
+        "Game.Cards.Model"
     ]
 }

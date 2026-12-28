@@ -51,6 +51,12 @@ namespace Game.Combat
         /// <summary>How much less damage each hit does.</summary>
         public int BlockedDamage => ValueOf(StatReferences.blockedDamage);
 
+        /// <summary>How far equipment and effects have moved the attack from the piece's own value.</summary>
+        public int AttackDamageChange => ChangeOf(StatReferences.attackDamage);
+
+        public int MoveDistanceChange => ChangeOf(StatReferences.moveDistance);
+        public int AttackRangeChange => ChangeOf(StatReferences.attackRange);
+
         /// <summary>The equipment cards it holds, in the order they were played.</summary>
         public IReadOnlyList<CardInstance> Equipment => equipment.AsReadOnly();
 
@@ -86,6 +92,9 @@ namespace Game.Combat
 
         private protected int ValueOf(StatDefinition statDefinition) =>
             (int)AbilitySystem.StatCollection.GetCurrentValue(statDefinition);
+
+        private int ChangeOf(StatDefinition statDefinition) =>
+            ValueOf(statDefinition) - (int)AbilitySystem.StatCollection.GetBaseValue(statDefinition);
 
         private protected void SetBaseValue(StatDefinition statDefinition, int baseValue) =>
             AbilitySystem.StatCollection.SetBaseValue(statDefinition, baseValue);

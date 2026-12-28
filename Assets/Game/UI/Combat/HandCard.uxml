@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="HandCard.uss" />
+    <ui:VisualElement name="hit" class="hand-card__hit">
+        <ui:VisualElement name="face" class="hand-card__face" picking-mode="Ignore">
+            <ui:VisualElement class="hand-card__top" picking-mode="Ignore">
+                <ui:VisualElement class="hand-card__cost" picking-mode="Ignore">
+                    <ui:Label name="cost" class="hand-card__cost-amount" picking-mode="Ignore" />
+                    <combat:OutlineShape class="hand-card__cost-outline" />
+                </ui:VisualElement>
+                <combat:CardIcon name="type-icon" class="hand-card__type-icon card-type__icon" />
+            </ui:VisualElement>
+            <ui:Label name="card-name" class="hand-card__name" picking-mode="Ignore" />
+            <ui:VisualElement class="hand-card__art card-type__art" picking-mode="Ignore">
+                <combat:CardIcon name="art-icon" class="hand-card__art-icon card-type__icon" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hand-card__foot" picking-mode="Ignore">
+                <ui:VisualElement name="monster-values" class="hand-card__values" picking-mode="Ignore">
+                    <ui:VisualElement class="hand-card__value" picking-mode="Ignore">
+                        <combat:CardIcon shape="Heart" class="hand-card__value-icon" />
+                        <ui:Label name="health" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hand-card__value" picking-mode="Ignore">
+                        <combat:CardIcon shape="Swords" class="hand-card__value-icon" />
+                        <ui:Label name="attack" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="type-name" class="hand-card__type-name" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <combat:OutlineShape class="hand-card__outline" />
+            <combat:OutlineShape class="hand-card__ring" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

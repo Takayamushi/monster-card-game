@@ -29,6 +29,23 @@
     --badge-point-width: var(--badge-point);
 }
 
+.piece-badge__detail {
+    display: none;
+    margin: 0 0 0 4px;
+    padding: 0;
+    color: var(--color-text);
+    font-size: 20px;
+    -unity-font-definition: var(--font-bold);
+}
+
+.piece-badge--selected .piece-badge__detail {
+    display: flex;
+}
+
+.piece-badge--faded {
+    opacity: 0.35;
+}
+
 .piece-badge__health {
     margin: 0;
     padding: 0;

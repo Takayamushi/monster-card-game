@@ -1,0 +1,73 @@
+@import url("Theme.uss");
+
+/* The room left between the hero panel and the turn panel. */
+.hand {
+    position: absolute;
+    left: 348px;
+    right: 348px;
+    bottom: var(--screen-margin);
+    height: var(--card-height);
+}
+
+.hand__cards {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hand__arrow {
+    position: absolute;
+    top: 48px;
+    width: 52px;
+    height: 110px;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-value);
+    border-radius: var(--radius-button);
+    background-color: var(--color-card);
+}
+
+.hand__arrow--left {
+    left: 0;
+}
+
+.hand__arrow--right {
+    right: 0;
+}
+
+.hand__arrow-outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-color: var(--color-player-border);
+    --outline-width: 2;
+    --outline-radius: 10;
+}
+
+.hand__arrow--off {
+    color: var(--color-text-second);
+}
+
+.hand__arrow--off .hand__arrow-outline {
+    --outline-color: var(--color-text-second);
+    --outline-dash: 7;
+}
+
+.hand__empty {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    white-space: normal;
+    color: var(--color-text-second);
+    -unity-text-align: middle-center;
+}
+
+.hand__hidden {
+    display: none;
+}

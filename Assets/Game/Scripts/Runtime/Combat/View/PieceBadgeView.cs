@@ -12,6 +12,7 @@ namespace Game.Combat.View
         private readonly VisualElement layer;
         private readonly BadgeShape badge;
         private readonly Label healthLabel;
+        private readonly Label detailLabel;
 
         internal PieceBadgeView(VisualElement root, VisualTreeAsset badgeTemplate, PieceView pieceView, int health)
         {
@@ -21,6 +22,7 @@ namespace Game.Combat.View
             layer.pickingMode = PickingMode.Ignore;
             badge = layer.Q<BadgeShape>();
             healthLabel = layer.Q<Label>("health");
+            detailLabel = layer.Q<Label>("detail");
             badge.EnableInClassList(EnemyClass, pieceView.Side == CombatSide.Enemy);
             SetHealth(health);
             root.Add(layer);
@@ -41,6 +43,25 @@ namespace Game.Combat.View
         }
 
         internal void SetHealth(int health) => healthLabel.text = health.ToString();
+
+        public string DetailText => detailLabel.text;
+
+        /// <summary>Adds the maximum health and name of the selected piece.</summary>
+        internal void ShowDetail(string detail)
+        {
+            detailLabel.text = detail;
+            badge.AddToClassList("piece-badge--selected");
+            badge.MarkDirtyRepaint();
+        }
+
+        internal void HideDetail()
+        {
+            detailLabel.text = "";
+            badge.RemoveFromClassList("piece-badge--selected");
+        }
+
+        /// <summary>The other badges fade while a piece is selected.</summary>
+        internal void SetFaded(bool isFaded) => badge.EnableInClassList("piece-badge--faded", isFaded);
 
         internal void BringToFront() => layer.BringToFront();
 

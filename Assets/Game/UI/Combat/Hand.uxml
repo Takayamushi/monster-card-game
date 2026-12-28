@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+    <Style src="Hand.uss" />
+    <ui:VisualElement name="hand" class="hand" picking-mode="Ignore">
+        <ui:VisualElement name="hand-cards" class="hand__cards" picking-mode="Ignore" />
+        <ui:VisualElement name="hand-left" class="hand__arrow hand__arrow--left hand__hidden">
+            <ui:Label text="&lt;" picking-mode="Ignore" />
+            <ui:Label name="hidden-count" picking-mode="Ignore" />
+            <combat:OutlineShape class="hand__arrow-outline" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hand-right" class="hand__arrow hand__arrow--right hand__hidden">
+            <ui:Label text="&gt;" picking-mode="Ignore" />
+            <ui:Label name="hidden-count" picking-mode="Ignore" />
+            <combat:OutlineShape class="hand__arrow-outline" />
+        </ui:VisualElement>
+        <ui:Label name="hand-empty" text="No cards in hand. You draw one at the start of your next turn." class="hand__empty hand__hidden" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

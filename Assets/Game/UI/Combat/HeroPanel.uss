@@ -1,0 +1,87 @@
+@import url("Theme.uss");
+
+.hero-panel {
+    position: absolute;
+    left: var(--screen-margin);
+    bottom: var(--screen-margin);
+    width: var(--side-panel-width);
+    height: 226px;
+    padding: 14px 16px;
+    justify-content: space-between;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-panel);
+}
+
+.hero-panel__row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-panel__title {
+    flex-direction: row;
+    align-items: center;
+    color: var(--color-text-second);
+}
+
+.hero-panel__heart {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    --icon-color: var(--color-text-second);
+}
+
+.hero-panel__value {
+    font-size: var(--font-size-panel-value);
+}
+
+.hero-panel__bar {
+    height: 14px;
+    border-radius: 7px;
+    background-color: var(--color-screen);
+}
+
+.hero-panel__fill {
+    height: 100%;
+    border-radius: 7px;
+    background-color: var(--color-text);
+}
+
+.hero-panel__pips {
+    flex-direction: row;
+}
+
+.hero-panel__pip {
+    width: 26px;
+    height: 26px;
+    margin-right: 5px;
+    --pip-color: var(--color-text);
+    --pip-later-color: var(--color-text-second);
+}
+
+.hero-panel__chip {
+    width: 128px;
+    height: 36px;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-panel__chip-outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-color: var(--color-player-border);
+    --outline-width: 2;
+    --outline-radius: 8;
+}
+
+.hero-panel__chip--used {
+    color: var(--color-text-second);
+}
+
+.hero-panel__chip--used .hero-panel__chip-outline {
+    --outline-color: var(--color-text-second);
+    --outline-dash: 7;
+}
