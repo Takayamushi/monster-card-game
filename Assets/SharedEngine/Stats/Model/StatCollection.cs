@@ -72,10 +72,26 @@ namespace SharedEngine.Stats
             Recalculate();
         }
 
+        /// <summary>Adds them all and recalculates once, so no half-finished state can cost a limited stat.</summary>
+        public void AddModifiers(IReadOnlyList<StatModifier> addedModifiers)
+        {
+            foreach (StatModifier statModifier in addedModifiers) IndexOf(statModifier.StatDefinition);
+            statModifiers.AddRange(addedModifiers);
+            Recalculate();
+        }
+
         /// <summary>Removes every modifier that came from the source.</summary>
         public void RemoveModifiersFrom(object source)
         {
             if (statModifiers.RemoveAll(statModifier => statModifier.Source.Equals(source)) > 0) Recalculate();
+        }
+
+        /// <summary>Removes every modifier that came from any of the sources and recalculates once.</summary>
+        public void RemoveModifiersFromAll(IReadOnlyCollection<object> sources)
+        {
+            var removedSources = new HashSet<object>(sources);
+            if (statModifiers.RemoveAll(statModifier => removedSources.Contains(statModifier.Source)) > 0)
+                Recalculate();
         }
 
         private int IndexOf(StatDefinition statDefinition)
