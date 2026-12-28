@@ -17,7 +17,5 @@ namespace Game.Combat.View
         public Vector2Int From { get; }
         public Vector2Int To { get; }
         public MonsterActType MonsterActType { get; }
-        public bool IsSelected { get; internal set; }
-        public bool IsFaded { get; internal set; }
     }
 }

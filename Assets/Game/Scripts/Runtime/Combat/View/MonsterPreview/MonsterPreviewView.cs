@@ -6,14 +6,13 @@ using UnityEngine.UIElements;
 namespace Game.Combat.View
 {
     /// <summary>
-    /// Draws what the player's monsters will do: the marks on the board, the arrows and expected amounts over it, and
-    /// the selected monster's plan on the right. It only reads the fight.
+    /// Draws what the selected monster will do: the marks on the board, the arrows and expected amounts over it, and
+    /// its plan on the right. It only reads the fight.
     /// </summary>
     [DefaultExecutionOrder(101)] // After the camera and the badges, so that the marks follow the board.
     public class MonsterPreviewView : MonoBehaviour
     {
         private const string HiddenClass = "monster-preview--hidden";
-        private const string FadedClass = "monster-preview__mark--faded";
         private const float MarkHeight = 1.9f;
         private const float TargetHeight = 1f;
         private const float ArrowStartDistance = 0.62f;
@@ -110,8 +109,7 @@ namespace Game.Combat.View
         {
             var arrow = new MonsterPreviewArrowShape();
             arrow.AddToClassList("monster-preview__arrow");
-            arrow.EnableInClassList("monster-preview__arrow--selected", arrowMark.IsSelected);
-            AddMark(arrow, arrowMark.IsFaded);
+            AddMark(arrow);
 
             var from = Centre(arrowMark.From);
             var to = Centre(arrowMark.To);
@@ -141,16 +139,14 @@ namespace Game.Combat.View
                 return;
             var order = new Label(MonsterPreviewText.Ordinal(walkMark.TurnNumber));
             order.AddToClassList("monster-preview__order");
-            AddMark(order, walkMark.IsFaded);
+            AddMark(order);
 
             var end = Centre(walkMark.Path[walkMark.Path.Count - 1]);
             if (walkMark.Path.Count == 1)
                 Place(order, () => PanelPoint(BaseEdge(end)) + new Vector2(-OrderSideOffset, 0f));
-            else if (walkMark.IsSelected)
-                // The ghost stands in the ring, so the number moves below it.
-                Place(order, () => PanelPoint(BaseEdge(end)) + new Vector2(0f, OrderBelowOffset));
             else
-                Place(order, () => PanelPoint(end));
+                // The ghost stands in the ring, so the number goes below it.
+                Place(order, () => PanelPoint(BaseEdge(end)) + new Vector2(0f, OrderBelowOffset));
         }
 
         private void AddAmount(MonsterAmountMark amountMark)
@@ -164,7 +160,7 @@ namespace Game.Combat.View
             var number = new Label((amountMark.IsHeal ? "+" : "\u2212") + amountMark.Amount);
             number.AddToClassList("monster-preview__amount-number");
             amount.Add(number);
-            AddMark(amount, amountMark.IsFaded);
+            AddMark(amount);
 
             var above = Centre(amountMark.Square) + Vector3.up * MarkHeight;
             Place(amount, () => PanelPoint(above) + AmountOffset);
@@ -172,14 +168,14 @@ namespace Game.Combat.View
             if (amountMark.MonsterPreviewOutcome == MonsterPreviewOutcome.None)
                 return;
             var outcome = Word(MonsterPreviewText.Outcome(amountMark.MonsterPreviewOutcome));
-            AddMark(outcome, amountMark.IsFaded);
+            AddMark(outcome);
             Place(outcome, () => PanelPoint(above) + AmountOffset + new Vector2(0f, -OutcomeOffset));
         }
 
         private void AddTag(MonsterTagMark tagMark)
         {
             var tag = Word(MonsterPreviewText.Tag(tagMark.MonsterPreviewTagType));
-            AddMark(tag, tagMark.IsFaded);
+            AddMark(tag);
             var above = Centre(tagMark.Square) + Vector3.up * MarkHeight;
             Place(tag, () => PanelPoint(above) + new Vector2(0f, -TagOffset));
         }
@@ -216,11 +212,10 @@ namespace Game.Combat.View
             plan.Q<Label>("reason").text = planDescription.Reason;
         }
 
-        private void AddMark(VisualElement mark, bool isFaded)
+        private void AddMark(VisualElement mark)
         {
             mark.pickingMode = PickingMode.Ignore;
             mark.Query().ForEach(element => element.pickingMode = PickingMode.Ignore);
-            mark.EnableInClassList(FadedClass, isFaded);
             marks.Add(mark);
         }
 

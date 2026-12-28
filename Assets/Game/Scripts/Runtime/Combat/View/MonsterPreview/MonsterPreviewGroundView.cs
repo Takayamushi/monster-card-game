@@ -6,12 +6,11 @@ namespace Game.Combat.View
 {
     /// <summary>
     /// The marks that lie on the board, so that pieces stand in front of them: walk lines with a dot per square, a
-    /// dashed ring on each end square, and the selected monster's ghost there.
+    /// dashed ring on the end square, and the monster's ghost there.
     /// </summary>
     public class MonsterPreviewGroundView
     {
-        private const float LineWidth = 0.12f;
-        private const float SelectedLineWidth = 0.2f;
+        private const float LineWidth = 0.2f;
         private const float OutlineWidth = 0.06f;
         private const float OutlineHeight = 0.004f;
         private const float LineHeight = 0.012f;
@@ -20,7 +19,6 @@ namespace Game.Combat.View
         private const float RingWidth = 0.1f;
         private const int RingDashCount = 12;
         private const float RingDashShare = 0.62f;
-        private const float FadedShare = 0.65f;
 
         private readonly BoardViewSettings boardViewSettings;
         private readonly PlainShapeBuilder plainShapeBuilder;
@@ -40,12 +38,12 @@ namespace Game.Combat.View
             Clear();
             shown = new GameObject("Monster preview");
             shown.transform.SetParent(parent, false);
-            // Faded ones first, so that the selected walk lies on top.
-            foreach (var walkMark in picture.WalkMarks.OrderBy(walkMark => walkMark.IsSelected))
+            foreach (var walkMark in picture.WalkMarks)
+            {
                 AddWalk(walkMark);
-            foreach (var walkMark in picture.WalkMarks.Where(walkMark =>
-                         walkMark.IsSelected && walkMark.Arrives && walkMark.Path.Count > 1))
-                AddGhost(walkMark, (MonsterPiece)encounter.FindPiece(walkMark.PieceNumber));
+                if (walkMark.Arrives && walkMark.Path.Count > 1)
+                    AddGhost(walkMark, (MonsterPiece)encounter.FindPiece(walkMark.PieceNumber));
+            }
 
             foreach (var meshRenderer in shown.GetComponentsInChildren<MeshRenderer>())
             {
@@ -71,11 +69,8 @@ namespace Game.Combat.View
 
         private void AddWalk(MonsterWalkMark walkMark)
         {
-            var lineColor = Faded(boardViewSettings.previewLineColor, walkMark.IsFaded);
-            var outlineColor = Faded(boardViewSettings.previewOutlineColor, walkMark.IsFaded);
-            var width = walkMark.IsSelected ? SelectedLineWidth : LineWidth;
-            // The selected walk lies a little higher, so that it covers walks it crosses.
-            var lift = walkMark.IsSelected ? LineHeight : 0f;
+            var lineColor = boardViewSettings.previewLineColor;
+            var outlineColor = boardViewSettings.previewOutlineColor;
             var path = walkMark.Path.Select(Centre).ToArray();
 
             for (var step = 1; step < path.Length; step++)
@@ -85,12 +80,12 @@ namespace Game.Combat.View
                 // The line stops at the ring, when there is one.
                 if (walkMark.Arrives && step == path.Length - 1)
                     to = Vector3.MoveTowards(to, from, RingRadius);
-                AddStrip(from, to, width + OutlineWidth * 2f, outlineColor, lift + OutlineHeight);
-                AddStrip(from, to, width, lineColor, lift + LineHeight);
+                AddStrip(from, to, LineWidth + OutlineWidth * 2f, outlineColor, OutlineHeight);
+                AddStrip(from, to, LineWidth, lineColor, LineHeight);
                 if (step == path.Length - 1)
                     continue;
-                AddDisc(path[step], width * 2.4f + OutlineWidth, outlineColor, lift + OutlineHeight * 2f);
-                AddDisc(path[step], width * 2.4f, lineColor, lift + LineHeight + Thickness);
+                AddDisc(path[step], LineWidth * 2.4f + OutlineWidth, outlineColor, OutlineHeight * 2f);
+                AddDisc(path[step], LineWidth * 2.4f, lineColor, LineHeight + Thickness);
             }
 
             if (!walkMark.Arrives)
@@ -105,8 +100,8 @@ namespace Game.Combat.View
                 var along = new Vector3(-outward.z, 0f, outward.x) * (dashLength * 0.5f);
                 var middle = centre + outward * RingRadius;
                 AddStrip(middle - along * 1.15f, middle + along * 1.15f, RingWidth + OutlineWidth * 2f,
-                    outlineColor, lift + OutlineHeight);
-                AddStrip(middle - along, middle + along, RingWidth, lineColor, lift + LineHeight);
+                    outlineColor, OutlineHeight);
+                AddStrip(middle - along, middle + along, RingWidth, lineColor, LineHeight);
             }
         }
 
@@ -137,8 +132,5 @@ namespace Game.Combat.View
                 new Vector3(diameter, Thickness, diameter));
 
         private Vector3 Centre(Vector2Int square) => BoardLayout.SquareCentre(square, gridSize.x, gridSize.y);
-
-        private Color Faded(Color color, bool isFaded) =>
-            isFaded ? Color.Lerp(color, boardViewSettings.darkSquareColor, FadedShare) : color;
     }
 }

@@ -10,50 +10,69 @@ namespace Game.Combat.Tests
     public class MonsterPreviewReaderTests
     {
         [Test]
-        public void AMonsterShowsItsWalkItsArrowAndTheExpectedDamage()
+        public void ASelectedMonsterShowsItsWalkItsArrowAndTheExpectedDamage()
         {
             var encounter = Started(Wild(At(Monster(health: 9), 4, 5), At(Monster(), 7, 7)));
             var hunter = AddHunter(encounter, 4, 2);
 
-            var picture = MonsterPreviewReader.Read(encounter);
+            var picture = MonsterPreviewReader.Read(encounter, hunter);
 
             var walkMark = picture.WalkMarks.Single();
             Assert.That(walkMark.Path.Last(), Is.EqualTo(Square(4, 4)));
             Assert.That(walkMark.TurnNumber, Is.EqualTo(1));
             Assert.That(picture.ArrowMarks.Single().To, Is.EqualTo(Square(4, 5)));
             Assert.That(picture.AmountMarks.Single().Amount, Is.EqualTo(3));
-            Assert.That(picture.PlanDescription, Is.Null);
-            Assert.That(MonsterPreviewReader.Read(encounter, hunter).PlanDescription.Title, Is.EqualTo("Acts 1st"));
+            Assert.That(picture.PlanDescription.Title, Is.EqualTo("Acts 1st"));
         }
 
         [Test]
-        public void TwoOnOneTargetShowOneTotalAndASelectedMonsterItsOwnShare()
+        public void NothingShowsUnlessOneOfThePlayersMonstersIsSelected()
+        {
+            var encounter = Started(Wild(At(Monster(), 7, 7)));
+            AddHunter(encounter, 4, 2);
+            var enemyPieceNumber = encounter.Pieces.First(piece => piece.Side == CombatSide.Enemy).PieceNumber;
+
+            foreach (var pieceNumber in new[] { 0, enemyPieceNumber })
+            {
+                var picture = MonsterPreviewReader.Read(encounter, pieceNumber);
+
+                Assert.That(picture.WalkMarks, Is.Empty);
+                Assert.That(picture.ArrowMarks, Is.Empty);
+                Assert.That(picture.AmountMarks, Is.Empty);
+                Assert.That(picture.TagMarks, Is.Empty);
+                Assert.That(picture.PlanDescription, Is.Null);
+            }
+        }
+
+        [Test]
+        public void TwoOnOneTargetShowOnlyTheSelectedMonstersShare()
         {
             var encounter = Started(Wild(At(Monster(health: 6), 4, 4), At(Monster(), 7, 7)));
             var first = AddHunter(encounter, 3, 4);
-            AddHunter(encounter, 5, 4);
+            var second = AddHunter(encounter, 5, 4);
 
-            var total = MonsterPreviewReader.Read(encounter).AmountMarks.Single();
-            var share = MonsterPreviewReader.Read(encounter, first).AmountMarks.Single();
+            var firstShare = MonsterPreviewReader.Read(encounter, first).AmountMarks.Single();
+            var lastShare = MonsterPreviewReader.Read(encounter, second).AmountMarks.Single();
 
-            Assert.That(total.Amount, Is.EqualTo(6));
-            Assert.That(total.MonsterPreviewOutcome, Is.EqualTo(MonsterPreviewOutcome.Defeated));
-            Assert.That(share.Amount, Is.EqualTo(3));
-            Assert.That(share.MonsterPreviewOutcome, Is.EqualTo(MonsterPreviewOutcome.None));
+            Assert.That(firstShare.Amount, Is.EqualTo(3));
+            Assert.That(firstShare.MonsterPreviewOutcome, Is.EqualTo(MonsterPreviewOutcome.None));
+            Assert.That(lastShare.Amount, Is.EqualTo(3));
+            Assert.That(lastShare.MonsterPreviewOutcome, Is.EqualTo(MonsterPreviewOutcome.Defeated));
         }
 
         [Test]
         public void AfterTheWinningHitNobodyElseHasAPlan()
         {
             var encounter = Started(Wild(At(Monster(health: 3), 4, 4)));
-            AddHunter(encounter, 3, 4);
-            AddHunter(encounter, 5, 4);
+            var first = AddHunter(encounter, 3, 4);
+            var second = AddHunter(encounter, 5, 4);
 
-            var picture = MonsterPreviewReader.Read(encounter);
+            var winning = MonsterPreviewReader.Read(encounter, first);
+            var afterwards = MonsterPreviewReader.Read(encounter, second);
 
-            Assert.That(picture.WalkMarks.Count, Is.EqualTo(1));
-            Assert.That(picture.TagMarks, Is.Empty);
-            Assert.That(picture.AmountMarks.Single().MonsterPreviewOutcome, Is.EqualTo(MonsterPreviewOutcome.Won));
+            Assert.That(winning.AmountMarks.Single().MonsterPreviewOutcome, Is.EqualTo(MonsterPreviewOutcome.Won));
+            Assert.That(afterwards.WalkMarks, Is.Empty);
+            Assert.That(afterwards.TagMarks, Is.Empty);
         }
 
         [Test]
@@ -62,23 +81,25 @@ namespace Game.Combat.Tests
             var encounter = Started(Wild(At(Monster(), 7, 7)));
             var held = AddHunter(encounter, 1, 1);
             HoldStill(encounter.FindPiece(held));
-            encounter.AddMonster(CombatSide.Player, Behaving(MonsterBehaviour.Hunter), Square(2, 2));
+            var justPlaced = encounter
+                .AddMonster(CombatSide.Player, Behaving(MonsterBehaviour.Hunter), Square(2, 2)).PieceNumber;
 
-            var tags = MonsterPreviewReader.Read(encounter).TagMarks.Select(tag => tag.MonsterPreviewTagType);
+            var heldTag = MonsterPreviewReader.Read(encounter, held).TagMarks.Single();
+            var waitingTag = MonsterPreviewReader.Read(encounter, justPlaced).TagMarks.Single();
 
-            Assert.That(tags, Is.EquivalentTo(new[]
-                { MonsterPreviewTagType.Held, MonsterPreviewTagType.NextRound }));
+            Assert.That(heldTag.MonsterPreviewTagType, Is.EqualTo(MonsterPreviewTagType.Held));
+            Assert.That(waitingTag.MonsterPreviewTagType, Is.EqualTo(MonsterPreviewTagType.NextRound));
         }
 
         [Test]
         public void NothingShowsOutsideThePlayersHeroTurn()
         {
             var encounter = Started(Wild(At(Monster(), 7, 7)));
-            AddHunter(encounter, 4, 2);
+            var hunter = AddHunter(encounter, 4, 2);
 
             EndTurn(encounter);
 
-            Assert.That(MonsterPreviewReader.Read(encounter).WalkMarks, Is.Empty);
+            Assert.That(MonsterPreviewReader.Read(encounter, hunter).WalkMarks, Is.Empty);
         }
 
         /// <summary>A Battle-Ready Hunter of the player, which acts in the round it is placed.</summary>

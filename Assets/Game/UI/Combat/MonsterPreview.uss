@@ -15,20 +15,11 @@
     display: none;
 }
 
-.monster-preview__mark--faded {
-    opacity: var(--preview-faded-opacity);
-}
-
 .monster-preview__arrow {
     --preview-line-color: var(--color-text);
     --preview-outline-color: var(--color-badge-background);
-    --preview-line-width: 5;
-    --preview-outline-width: 3;
-    --preview-head-length: 20;
-}
-
-.monster-preview__arrow--selected {
     --preview-line-width: 8;
+    --preview-outline-width: 3;
     --preview-head-length: 26;
 }
 

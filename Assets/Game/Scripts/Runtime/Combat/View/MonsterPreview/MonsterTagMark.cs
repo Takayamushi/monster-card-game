@@ -17,6 +17,5 @@ namespace Game.Combat.View
 
         public Vector2Int Square { get; }
         public MonsterPreviewTagType MonsterPreviewTagType { get; }
-        public bool IsFaded { get; internal set; }
     }
 }

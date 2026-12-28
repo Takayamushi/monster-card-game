@@ -95,17 +95,17 @@ Sizes are at 1920 by 1080. Colours are those of the deck builder below.
 
 ### Monster preview
 
-Shown only on your hero's turn and hidden while anything plays. Sizes are at 1920 by 1080. Marks on the board have their colours in the view settings.
+Shown only for the selected monster of yours, only on your hero's turn, and hidden while anything plays. With nothing selected, or your hero, an enemy or a card selected, the board has no preview marks. Sizes are at 1920 by 1080. Marks on the board have their colours in the view settings.
 
 | Parameter | Value |
 | --- | --- |
-| Walk and end square | `#FDF4DC` with a `#1A1D2E` outline, lying on the board. A dot per square, a dashed ring where it ends; 0.12 m wide, 0.2 m when selected |
-| Attack and heal | Curved `#FDF4DC` arrow with a `#1A1D2E` outline, 5 px (8 px selected). Solid for an attack, dotted for a heal |
+| Walk and end square | `#FDF4DC` with a `#1A1D2E` outline, lying on the board. A dot per square, a dashed ring where it ends; 0.2 m wide |
+| Attack and heal | Curved `#FDF4DC` arrow with a `#1A1D2E` outline, 8 px. Solid for an attack, dotted for a heal |
 | Expected damage and heal | 76 px, 28 px bold. Damage on a `#B8323F` burst, heal on a `#5BC489` circle, both with a dashed `#FDF4DC` outline |
 | Named states | 20 px on `#1A1D2E` in a dashed box: Held, Next round, Stays, Watchful, Defeated, You win |
-| Order | "1st", "2nd", 20 px on `#1A1D2E` with a `#B0C4E0` border |
+| Order | When the selected monster acts: "1st", "2nd", 20 px on `#1A1D2E` with a `#B0C4E0` border |
 | Plan panel | Right side, 336 px wide, 100 px from the top. `#22263C` with a `#B0C4E0` border; title 34 px, steps 24 px, reason 20 px `#C7CADF` |
-| Selected monster | Others fade to 35%; its ghost on the end square is solid grey |
+| Ghost | The selected monster on its end square, in solid grey |
 
 ### Deck builder and cards
 

@@ -27,8 +27,8 @@ namespace Game.Combat.View
         }
 
         /// <summary>
-        /// What to show while the player's hero has the turn. A selected piece that is not one of the player's
-        /// monsters changes nothing.
+        /// The plan of the selected monster, while the player's hero has the turn. Empty when the selected piece is
+        /// not one of the player's monsters, or nothing is selected.
         /// </summary>
         public static MonsterPreviewPicture Read(Encounter encounter, int selectedPieceNumber = 0)
         {
@@ -36,9 +36,11 @@ namespace Game.Combat.View
             if (!(activePiece is HeroPiece) || activePiece.Side != CombatSide.Player)
                 return new MonsterPreviewPicture();
 
-            var selectsOwnMonster = encounter.FindPiece(selectedPieceNumber) is MonsterPiece monster
-                                    && monster.Side == CombatSide.Player;
-            return new MonsterPreviewReader(encounter, selectsOwnMonster ? selectedPieceNumber : 0).ReadAll();
+            if (!(encounter.FindPiece(selectedPieceNumber) is MonsterPiece monster)
+                || monster.Side != CombatSide.Player)
+                return new MonsterPreviewPicture();
+
+            return new MonsterPreviewReader(encounter, selectedPieceNumber).ReadAll();
         }
 
         private MonsterPreviewPicture ReadAll()
@@ -52,7 +54,7 @@ namespace Game.Combat.View
                 AddWaitingMonsters(monsterTurnPreviews);
 
             AddAmounts();
-            Highlight();
+            KeepSelectedMonsterMarks();
             return picture;
         }
 
@@ -189,41 +191,26 @@ namespace Game.Combat.View
             }
         }
 
-        /// <summary>One total for each piece and square. A selected monster that adds to it shows its own share.</summary>
+        /// <summary>The selected monster's own hits and heals, one amount for each piece and square.</summary>
         private void AddAmounts()
         {
-            foreach (var group in contributions.GroupBy(contribution =>
-                         (contribution.TargetPieceNumber, contribution.Square, contribution.IsHeal)))
+            foreach (var group in contributions
+                         .Where(contribution => contribution.SourcePieceNumber == selectedPieceNumber)
+                         .GroupBy(contribution =>
+                             (contribution.TargetPieceNumber, contribution.Square, contribution.IsHeal)))
             {
-                var ownShare = group.Where(contribution => contribution.SourcePieceNumber == selectedPieceNumber)
-                    .ToList();
-                var shown = ownShare.Count > 0 ? ownShare : group.ToList();
                 picture.amountMarks.Add(new MonsterAmountMark(group.Key.Square, group.Key.IsHeal,
-                    shown.Sum(contribution => contribution.Amount),
-                    shown.Max(contribution => contribution.Outcome),
-                    selectedPieceNumber != 0 && ownShare.Count == 0));
+                    group.Sum(contribution => contribution.Amount),
+                    group.Max(contribution => contribution.Outcome)));
             }
         }
 
-        private void Highlight()
+        /// <summary>Every monster's turn is read, because an earlier one changes a later one.</summary>
+        private void KeepSelectedMonsterMarks()
         {
-            if (selectedPieceNumber == 0)
-                return;
-
-            foreach (var walkMark in picture.walkMarks)
-            {
-                walkMark.IsSelected = walkMark.PieceNumber == selectedPieceNumber;
-                walkMark.IsFaded = !walkMark.IsSelected;
-            }
-
-            foreach (var arrowMark in picture.arrowMarks)
-            {
-                arrowMark.IsSelected = arrowMark.PieceNumber == selectedPieceNumber;
-                arrowMark.IsFaded = !arrowMark.IsSelected;
-            }
-
-            foreach (var tagMark in picture.tagMarks)
-                tagMark.IsFaded = tagMark.PieceNumber != selectedPieceNumber;
+            picture.walkMarks.RemoveAll(walkMark => walkMark.PieceNumber != selectedPieceNumber);
+            picture.arrowMarks.RemoveAll(arrowMark => arrowMark.PieceNumber != selectedPieceNumber);
+            picture.tagMarks.RemoveAll(tagMark => tagMark.PieceNumber != selectedPieceNumber);
         }
 
         private string ReasonOf(MonsterPiece monster)

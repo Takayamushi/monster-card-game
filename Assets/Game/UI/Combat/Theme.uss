@@ -55,7 +55,6 @@
     --font-size-preview: 20px;
     --font-size-preview-amount: 28px;
     --font-size-panel-title: 34px;
-    --preview-faded-opacity: 0.35;
     --preview-panel-top: 100px;
     --preview-panel-width: 336px;
 

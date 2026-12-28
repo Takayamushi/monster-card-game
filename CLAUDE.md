@@ -206,7 +206,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CardReason.cs` | The line that says why a card cannot be played |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/PrototypeDeck.cs` | The player's deck until the deck builder exists |
-| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewReader.cs` | Turns the preview of the monster turns into marks and words |
+| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewReader.cs` | Turns the preview of the monster turns into the selected monster's marks and words |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewContribution.cs` | One expected hit or heal while they are read |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewPicture.cs` | Everything the preview shows now |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterWalkMark.cs` | One walk, its end square and turn number |
@@ -217,8 +217,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewOutcome.cs` | Defeated or won |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPlanDescription.cs` | The selected monster's plan in words |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewText.cs` | Every word of the preview |
-| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewView.cs` | Draws the arrows, amounts, names and plan panel over the board |
-| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewGroundView.cs` | Draws the walks, end squares and ghost on the board |
+| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewView.cs` | Draws the selected monster's arrows, amounts, names and plan panel over the board |
+| `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewGroundView.cs` | Draws the selected monster's walk, end square and ghost on the board |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewArrowShape.cs` | Paints a solid or dotted arrow |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewMarkShape.cs` | Paints a dashed burst, circle or box |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/MonsterPreviewController.cs` | Redraws the preview after each action and selection, and hides it while turns play |
@@ -273,7 +273,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/StalkerTests.cs` | Stalker |
 | `Assets/Game/Tests/EditMode/Combat/SupporterTests.cs` | Supporter |
 | `Assets/Game/Tests/EditMode/Combat/MonsterPreviewTests.cs` | The preview matches the real turns and changes nothing |
-| `Assets/Game/Tests/EditMode/Combat/MonsterPreviewReaderTests.cs` | The preview's marks, totals and named states |
+| `Assets/Game/Tests/EditMode/Combat/MonsterPreviewReaderTests.cs` | The preview's marks, shares and named states |
 | `Assets/Game/Tests/EditMode/Combat/BattleReadyTests.cs` | Acting on the turn it is placed |
 | `Assets/Game/Tests/EditMode/Combat/WatchfulTests.cs` | Hits on walks, pushes and jumps |
 | `Assets/Game/Tests/EditMode/Cards/CardTestData.cs` | Settings and cards made for the card tests |

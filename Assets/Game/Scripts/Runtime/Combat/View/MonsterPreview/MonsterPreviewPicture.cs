@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Game.Combat.View
 {
-    /// <summary>Everything the preview shows now. Empty outside the player's hero turn.</summary>
+    /// <summary>Everything the preview shows now: one monster's plan, or nothing.</summary>
     public class MonsterPreviewPicture
     {
         internal readonly List<MonsterWalkMark> walkMarks = new List<MonsterWalkMark>();
@@ -15,7 +15,7 @@ namespace Game.Combat.View
         public IReadOnlyList<MonsterAmountMark> AmountMarks => amountMarks;
         public IReadOnlyList<MonsterTagMark> TagMarks => tagMarks;
 
-        /// <summary>Null unless one of the player's monsters is selected.</summary>
+        /// <summary>Null when there is nothing to show.</summary>
         public MonsterPlanDescription PlanDescription { get; internal set; }
     }
 }

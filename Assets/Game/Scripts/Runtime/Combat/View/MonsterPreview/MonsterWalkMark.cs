@@ -24,8 +24,5 @@ namespace Game.Combat.View
 
         /// <summary>False when it is defeated on the way, so there is no end square to show.</summary>
         public bool Arrives { get; }
-
-        public bool IsSelected { get; internal set; }
-        public bool IsFaded { get; internal set; }
     }
 }
