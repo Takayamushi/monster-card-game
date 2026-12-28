@@ -4,11 +4,13 @@ Read this before any UI work. It covers game screens, in-game interface and edit
 
 ## How UI work is approved
 
-1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how mouse, gamepad and touch each do every action. Takayamushi approves it.
+1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how each input does every action (mouse, gamepad and touch in game). Takayamushi approves it.
 2. **Visual pass.** The approved layout with fonts, sizes, colours and icons. Takayamushi approves it. It always starts in a new thread once the UX pass is approved.
 3. **Build.** A change to layout or flow goes back to step 1. A change to looks only goes back to step 2.
 
-Every pass and its approval is recorded in the [UI and UX tracker](https://claude.ai/artifact/E5DBsggLzBL1vSJoPQastk). Update it when a pass is shown, approved or replaced.
+Editor windows are the exception (agreed): they have no visual pass, so they are built once the UX pass is approved. They work with mouse and keyboard only.
+
+Every pass and its approval is recorded on a board: in-game UI in the [UI and UX tracker](https://claude.ai/artifact/E5DBsggLzBL1vSJoPQastk), editor windows in [Editor Windows UX](https://claude.ai/artifact/P3phjhieAKjYfkS7D1BhVe). Update it when a pass is shown, approved or replaced.
 
 ## Technology
 
@@ -40,7 +42,7 @@ Every pass and its approval is recorded in the [UI and UX tracker](https://claud
 
 ### Input and feedback
 
-- Every action works with mouse, gamepad and touch.
+- Every in-game action works with mouse, gamepad and touch.
 - Nothing needs hover: selection shows the same information.
 - With a gamepad or keyboard, something is always focused and the focus is clearly visible.
 - Touch targets are at least 48 px, with space between them (starting value).
