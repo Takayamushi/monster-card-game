@@ -53,8 +53,7 @@ namespace Game.Combat
         /// <summary>Ends the current turn and starts the next one, skipping steps that have nobody to act.</summary>
         internal void Advance(Encounter encounter, List<CombatResult> combatResults)
         {
-            if (encounter.FindPiece(ActivePieceNumber) is MonsterPiece finishedMonster)
-                finishedMonster.EndOwnTurn();
+            encounter.FindPiece(ActivePieceNumber)?.EndOwnTurn();
 
             while (true)
             {

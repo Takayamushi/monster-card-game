@@ -3,6 +3,7 @@
     "rootNamespace": "Game.Cards",
     "references": [
         "Game.Data",
+        "SharedEngine.Abilities.Model",
         "SharedEngine.Stats.Model"
     ]
 }

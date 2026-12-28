@@ -39,18 +39,21 @@ namespace Game.Enemy
             return cardSets;
         }
 
-        private static bool IsUseful(CardInstance card) => card.Card.cardEffects.Any(entry =>
-            entry.effect is DamageEffect || entry.effect is AttackBonusEffect || entry.effect is RangeBonusEffect
-            || entry.effect is MoveBonusEffect);
+        private static bool IsUseful(CardInstance card) => AbilityPurposes.Of(card.Card).Any(cardPurpose =>
+            cardPurpose.AbilityPurpose == AbilityPurpose.Damage
+            || cardPurpose.AbilityPurpose == AbilityPurpose.AttackBonus
+            || cardPurpose.AbilityPurpose == AbilityPurpose.RangeBonus
+            || cardPurpose.AbilityPurpose == AbilityPurpose.MoveBonus);
 
         /// <summary>What the cards and the attack do when all of them reach. Saves trying hopeless sets.</summary>
         private static int MostDamage(HeroOutlook outlook, List<CardInstance> cards)
         {
-            var effects = cards.SelectMany(card => card.Card.cardEffects).ToList();
+            var purposes = cards.SelectMany(card => AbilityPurposes.Of(card.Card)).ToList();
             var attackDamage = outlook.Hero.AttackDamage
-                + effects.Where(entry => entry.effect is AttackBonusEffect).Sum(entry => entry.effectAmount);
-            var cardDamage = effects.Where(entry => entry.effect is DamageEffect)
-                .Sum(entry => DangerEstimate.DamageOfOneHit(entry.effectAmount, outlook.OpposingHero));
+                + purposes.Where(cardPurpose => cardPurpose.AbilityPurpose == AbilityPurpose.AttackBonus)
+                    .Sum(cardPurpose => cardPurpose.Amount);
+            var cardDamage = purposes.Where(cardPurpose => cardPurpose.AbilityPurpose == AbilityPurpose.Damage)
+                .Sum(cardPurpose => DangerEstimate.DamageOfOneHit(cardPurpose.Amount, outlook.OpposingHero));
             return cardDamage + (outlook.HasAttacked
                 ? 0
                 : DangerEstimate.DamageOfOneHit(attackDamage, outlook.OpposingHero));

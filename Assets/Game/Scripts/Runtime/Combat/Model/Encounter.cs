@@ -196,13 +196,21 @@ namespace Game.Combat
             }
         }
 
-        /// <summary>
-        /// One hit on a piece. Block damage lowers it, but never below 1. A defeated piece leaves the grid.
-        /// </summary>
+        /// <summary>What a hit does after block damage, which never lowers it below 1.</summary>
+        internal static int DamageTaken(Piece target, int damage) =>
+            damage > 0 ? Math.Max(1, damage - target.BlockedDamage) : 0;
+
+        /// <summary>One hit on a piece. A defeated piece leaves the grid.</summary>
         internal void DamagePiece(Piece target, int damage, List<CombatResult> combatResults)
         {
-            var damageTaken = damage > 0 ? Math.Max(1, damage - target.BlockedDamage) : 0;
+            var damageTaken = DamageTaken(target, damage);
             target.Health = Math.Max(0, target.Health - damageTaken);
+            ReportDamage(target, damageTaken, combatResults);
+        }
+
+        /// <summary>Tells of health already lost, and takes a defeated piece off the grid.</summary>
+        internal void ReportDamage(Piece target, int damageTaken, List<CombatResult> combatResults)
+        {
             combatResults.Add(new PieceDamagedResult(target.PieceNumber, damageTaken, target.Health));
             if (target.IsDefeated)
                 DefeatPiece(target, combatResults);
@@ -212,14 +220,6 @@ namespace Game.Combat
         {
             combatResults.Add(new PieceAttackedResult(attacker.PieceNumber, target.PieceNumber));
             DamagePiece(target, attacker.AttackDamage, combatResults);
-        }
-
-        /// <summary>Gives a piece health back, never above its maximum.</summary>
-        internal void HealPiece(Piece target, int healAmount, List<CombatResult> combatResults)
-        {
-            var healthRestored = Math.Max(0, Math.Min(healAmount, target.LostHealth));
-            target.Health += healthRestored;
-            combatResults.Add(new PieceHealedResult(target.PieceNumber, healthRestored, target.Health));
         }
 
         internal void DiscardCard(CombatSide side, CardInstance card, List<CombatResult> combatResults)

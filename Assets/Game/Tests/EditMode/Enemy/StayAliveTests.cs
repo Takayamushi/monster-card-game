@@ -45,16 +45,16 @@ namespace Game.Enemy.Tests
         [Test]
         public void WithoutASafeSquareItUsesTheCardThatHelps()
         {
-            AssertPlaysWhenCornered(Ability(AllowedTarget.HeroOrOwnMonster, 3, Effect<HealEffect>(3)));
-            AssertPlaysWhenCornered(Ability(AllowedTarget.EnemyMonster, 3, Effect<HoldEffect>(durationInTurns: 1)));
-            AssertPlaysWhenCornered(Ability(AllowedTarget.AnyEnemy, 3, Effect<DamageEffect>(5)));
-            AssertPlaysWhenCornered(Equipment(Effect<BlockDamageEffect>(1)));
+            AssertPlaysWhenCornered(Ability(AllowedTarget.HeroOrOwnMonster, 3, Heal(3)));
+            AssertPlaysWhenCornered(Ability(AllowedTarget.EnemyMonster, 3, Hold(1)));
+            AssertPlaysWhenCornered(Ability(AllowedTarget.AnyEnemy, 3, Damage(5)));
+            AssertPlaysWhenCornered(Equipment(BlockDamage(1)));
         }
 
         [Test]
         public void ItPushesAwayAThreatThatCannotComeBackInTime()
         {
-            var push = Ability(AllowedTarget.AnyPiece, 3, Effect<PushEffect>(2));
+            var push = Ability(AllowedTarget.AnyPiece, 3, Push(2));
             var encounter = Cornered(push, Monster(), 4, 3, moveDistance: 2);
 
             Assert.AreEqual(InHand(encounter, push), ((PlayAbilityAction)StayAlive(encounter)).CardNumber);
@@ -63,7 +63,7 @@ namespace Game.Enemy.Tests
         [Test]
         public void ItJumpsToASafeSquareAtLast()
         {
-            var jump = Ability(AllowedTarget.Hero, 3, Effect<JumpEffect>());
+            var jump = Ability(AllowedTarget.Hero, 3, Jump());
             var encounter = Cornered(jump, Monster(), 4, 3, moveDistance: 1);
 
             var play = (PlayAbilityAction)StayAlive(encounter);
@@ -88,7 +88,7 @@ namespace Game.Enemy.Tests
             var encounter = FightAgainstLeader(20, Square(7, 7));
             var monster = Add(encounter, CombatSide.Enemy, Fast(), 4, 4);
             Hero(encounter).Health = 1;
-            ((MonsterPiece)encounter.FindPiece(monster)).TurnsHeld = 1;
+            HoldStill(encounter.FindPiece(monster));
 
             Assert.IsNull(StayAlive(encounter));
         }
@@ -138,7 +138,7 @@ namespace Game.Enemy.Tests
             var encounter = Cornered(card, Monster(), 4, 3, moveDistance: 3);
 
             Assert.AreEqual(InHand(encounter, card), ((PlayCardAction)StayAlive(encounter)).CardNumber,
-                card.cardEffects.Single().effect.GetType().Name);
+                card.cardAbilities.Single().name);
         }
     }
 }

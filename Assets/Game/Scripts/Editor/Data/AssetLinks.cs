@@ -7,6 +7,9 @@ namespace Game.Data.Editor
     {
         public readonly Dictionary<string, DataDefinition> Assets = new();
 
+        /// <summary>By the name the Effects tab uses.</summary>
+        public readonly Dictionary<string, CardAbilityScript> AbilityScripts = new();
+
         public T Get<T>(string id) where T : DataDefinition =>
             string.IsNullOrEmpty(id) ? null : (T)Assets[id];
     }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using SharedEngine.Stats;
@@ -9,6 +10,9 @@ namespace Game.Data
     {
         public BehaviourDefinition behaviour;
         public KeywordDefinition keyword;
+
+        /// <summary>What the creature can do on its own turns, such as healing an ally.</summary>
+        public CardAbilityDefinition[] creatureAbilities = Array.Empty<CardAbilityDefinition>();
 
         /// <summary>The stats of the creature it summons.</summary>
         public StatSet creatureStatSet;
@@ -23,6 +27,8 @@ namespace Game.Data
         public int Speed => CreatureValue(StatReferences.Load().speed);
 
         public override IEnumerable<StatSet> StatSets => base.StatSets.Append(creatureStatSet);
+
+        public override IEnumerable<CardAbilityDefinition> AllAbilities => cardAbilities.Concat(creatureAbilities);
 
         private int CreatureValue(StatDefinition statDefinition) =>
             creatureStatSet.StartingValueOf(statDefinition);

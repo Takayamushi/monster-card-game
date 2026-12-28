@@ -9,8 +9,8 @@ namespace Game.Combat.Tests
         [Test]
         public void EquipmentAddsItsBonusesToItsHolder()
         {
-            var equipmentCard = Equipment(Effect<HealthBonusEffect>(4), Effect<AttackBonusEffect>(1),
-                Effect<MoveBonusEffect>(-1), Effect<RangeBonusEffect>(2));
+            var equipmentCard = Equipment(HealthBonus(4), AttackBonus(1),
+                MoveBonus(-1), RangeBonus(2));
             var encounter = StartedWithCards(Wild(At(Monster(), 7, 7)), equipmentCard);
             var hero = encounter.FindHero(CombatSide.Player);
 
@@ -25,7 +25,7 @@ namespace Game.Combat.Tests
         [Test]
         public void EquipmentReachesAnOwnMonsterAtAnyDistanceButNeverAnEnemy()
         {
-            var equipmentCard = Equipment(Effect<AttackBonusEffect>(1));
+            var equipmentCard = Equipment(AttackBonus(1));
             var encounter = StartedWithCards(Wild(At(Monster(), 7, 6)), equipmentCard);
             var ally = encounter.AddMonster(CombatSide.Player, Monster(), Square(1, 7)).PieceNumber;
             var hero = PlayerHeroNumber(encounter);
@@ -40,7 +40,7 @@ namespace Game.Combat.Tests
         [Test]
         public void BlockDamageLowersAHitButNeverBelowOne()
         {
-            var equipmentCard = Equipment(Effect<BlockDamageEffect>(5));
+            var equipmentCard = Equipment(BlockDamage(5));
             var encounter = StartedWithCards(Wild(At(Monster(), 7, 7)), equipmentCard);
             var hero = encounter.FindHero(CombatSide.Player);
             encounter.PerformAction(new PlayEquipmentAction(hero.PieceNumber, InHand(encounter, equipmentCard),
@@ -54,7 +54,7 @@ namespace Game.Combat.Tests
         [Test]
         public void EquipmentOfADefeatedMonsterGoesToTheDiscardPile()
         {
-            var equipmentCard = Equipment(Effect<HealthBonusEffect>(1));
+            var equipmentCard = Equipment(HealthBonus(1));
             var encounter = StartedWithCards(Wild(At(Monster(), 7, 7)), equipmentCard);
             var ally = encounter.AddMonster(CombatSide.Player, Monster(health: 2), Square(1, 1)).PieceNumber;
             encounter.PerformAction(new PlayEquipmentAction(PlayerHeroNumber(encounter),

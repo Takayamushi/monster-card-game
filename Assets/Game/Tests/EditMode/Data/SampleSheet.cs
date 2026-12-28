@@ -21,10 +21,13 @@ namespace Game.Data.Tests
                 Row("Keyword", "What it does", "ID"),
                 Row("Watchful", "Watches", "KEY-002")),
             ["Effects"] = Rows(
-                Row("Effect", "Description", "ID"),
-                Row("Hold", "Holds for {turns} turn within {range} squares", "EFF-006"),
-                Row("Attack bonus", "{bonus} attack", "EFF-008"),
-                Row("Heal ally", "Heals an ally for {amount}", "EFF-012")),
+                Row("Effect", "Description", "ID", "Card type", "Script", "Stat", "Change", "Lasts"),
+                Row("Hold", "Holds for {turns} turn within {range} squares", "EFF-006", "Ability", "Change stats",
+                    "Move distance", "Set to 0", "Turns"),
+                Row("Attack bonus", "{bonus} attack", "EFF-008", "Equipment", "Equip item", "Attack damage", "Add",
+                    "While held"),
+                Row("Heal ally", "Heals an ally for {amount}", "EFF-012", "Monster", "Change stats", "Health", "Add",
+                    "At once")),
             ["Monsters"] = Rows(
                 Row("Name", "Behaviour", "Cost", "Health", "Attack", "Move", "Range", "Speed", "Keyword",
                     "Defeats to earn", "ID"),

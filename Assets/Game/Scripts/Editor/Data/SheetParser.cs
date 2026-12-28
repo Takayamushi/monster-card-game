@@ -4,6 +4,9 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using SharedEngine.Abilities;
+using SharedEngine.Stats;
+using UnityEditor;
 using UnityEngine;
 
 namespace Game.Data.Editor
@@ -29,7 +32,7 @@ namespace Game.Data.Editor
             var data = new SheetData();
             var behaviours = ParseBehaviours(data);
             var keywords = ParseKeywords(data);
-            var effects = ParseEffects(data);
+            var effects = ParseEffects();
             var monsters = ParseMonsters(data, behaviours, keywords);
             ParseEquipment(data);
             ParseAbilities(data);
@@ -91,45 +94,169 @@ namespace Game.Data.Editor
             return ByName(rows);
         }
 
-        private Dictionary<string, EffectInSheet> ParseEffects(SheetData data)
+        private Dictionary<string, EffectInSheet> ParseEffects()
         {
-            var classes = typeof(CardEffect).Assembly.GetTypes()
-                .Where(type => !type.IsAbstract && typeof(CardEffect).IsAssignableFrom(type))
-                .ToDictionary(type => type.GetCustomAttribute<SheetEffectAttribute>().Id);
+            // Scripts without the attribute, such as those made by tests, have no name on the sheet.
+            var scripts = TypeCache.GetTypesDerivedFrom<CardAbilityScript>()
+                .Select(type => type.GetCustomAttribute<SheetScriptAttribute>())
+                .Where(script => script != null)
+                .ToDictionary(script => script.ScriptName);
             var effects = new Dictionary<string, EffectInSheet>();
 
-            foreach (var row in Entries("Effects", "EFF", "Effect", "Description"))
+            foreach (var row in Entries("Effects", "EFF", "Effect", "Description", "Card type", "Script", "Stat",
+                         "Change", "Lasts"))
             {
-                var template = row.Text("Description");
-                if (!classes.TryGetValue(row.Id, out var type))
+                var effect = new EffectInSheet { Name = row.Name, Description = row.Text("Description") };
+                var cardTypeName = row.Text("Card type");
+                if (!Enum.TryParse(cardTypeName, out effect.CardType) && cardTypeName != "")
                 {
-                    row.Problem("this effect has no code yet");
+                    row.Problem($"card type must be Monster, Equipment or Ability, not '{cardTypeName}'");
+                }
+
+                var scriptName = row.Text("Script");
+                if (!scripts.TryGetValue(scriptName, out effect.Script))
+                {
+                    if (scriptName != "")
+                    {
+                        row.Problem($"the script '{scriptName}' has no code yet");
+                    }
+
                     continue;
                 }
 
-                var numbers = type.GetCustomAttribute<SheetEffectAttribute>();
-                foreach (Match blank in Regex.Matches(template, @"\{[^}]*\}"))
-                {
-                    var known = blank.Value switch
-                    {
-                        "{amount}" or "{bonus}" => numbers.UsesAmount,
-                        "{turns}" => numbers.UsesDuration,
-                        "{range}" => true,
-                        _ => false
-                    };
-                    if (!known)
-                    {
-                        row.Problem($"the description cannot use {blank.Value}");
-                    }
-                }
-
-                effects[row.Name] = new EffectInSheet { Id = row.Id, Type = type, Numbers = numbers };
-                var entry = row.Entry<CardEffect>((asset, _) => asset.descriptionTemplate = template);
-                entry.AssetType = type;
-                data.Effects.Add(entry);
+                ParseStatChange(row, effect);
+                CheckCardType(row, effect);
+                CheckBlanks(row, effect);
+                effects[row.Name] = effect;
             }
 
             return effects;
+        }
+
+        /// <summary>The Stat, Change and Lasts columns, and from them which numbers a card gives.</summary>
+        private static void ParseStatChange(SheetRow row, EffectInSheet effect)
+        {
+            var changesStats = effect.Script.ScriptName == "Change stats" || effect.Script.ScriptName == "Equip item";
+            if (!changesStats)
+            {
+                if (row.Has("Stat") || row.Has("Change") || row.Has("Lasts"))
+                {
+                    row.Problem($"'{effect.Script.ScriptName}' changes no stats");
+                }
+
+                effect.UsesAmount = effect.Script.UsesAmount;
+                effect.UsesDuration = effect.Script.UsesDuration;
+                return;
+            }
+
+            var statReferences = StatReferences.Load();
+            var statDefinitions = new[]
+            {
+                statReferences.maximumHealth, statReferences.health, statReferences.attackDamage,
+                statReferences.moveDistance, statReferences.attackRange, statReferences.blockedDamage
+            };
+            var statName = row.Text("Stat");
+            effect.StatDefinition = statDefinitions.FirstOrDefault(statDefinition => statDefinition.name == statName);
+            if (effect.StatDefinition == null && statName != "")
+            {
+                row.Problem($"unknown stat '{statName}'");
+            }
+
+            var change = row.Text("Change");
+            switch (change)
+            {
+                case "Add":
+                    effect.UsesAmount = true;
+                    break;
+                case "Subtract":
+                    effect.UsesAmount = true;
+                    effect.AmountSign = -1;
+                    break;
+                case "Set to 0":
+                    effect.Operation = StatModifierOperation.Override;
+                    break;
+                default:
+                    if (change != "")
+                    {
+                        row.Problem($"change must be Add, Subtract or Set to 0, not '{change}'");
+                    }
+
+                    break;
+            }
+
+            var lasts = row.Text("Lasts");
+            switch (lasts)
+            {
+                case "At once":
+                    effect.DurationType = AbilityEffectDurationType.Instant;
+                    break;
+                case "Turns":
+                    effect.DurationType = AbilityEffectDurationType.Timed;
+                    effect.UsesDuration = true;
+                    break;
+                case "While held":
+                    effect.DurationType = AbilityEffectDurationType.UntilRemoved;
+
+                    // A bonus can be a penalty, except for blocked damage.
+                    if (effect.StatDefinition != statReferences.blockedDamage)
+                    {
+                        effect.MinimumAmount = -99;
+                    }
+
+                    break;
+                default:
+                    if (lasts != "")
+                    {
+                        row.Problem($"lasts must be At once, Turns or While held, not '{lasts}'");
+                    }
+
+                    break;
+            }
+
+            if (effect.StatDefinition == statReferences.health && lasts != "At once")
+            {
+                row.Problem("health can only change at once");
+            }
+
+            if (lasts != "" && (effect.Script.ScriptName == "Equip item") != (lasts == "While held"))
+            {
+                row.Problem("only Equip item lasts while held");
+            }
+        }
+
+        private static void CheckCardType(SheetRow row, EffectInSheet effect)
+        {
+            var scriptName = effect.Script.ScriptName;
+            var isAllowed = effect.CardType switch
+            {
+                // A creature's own ability is only used to heal so far.
+                SheetCardType.Monster => scriptName == "Change stats" && effect.Operation == StatModifierOperation.Add
+                    && effect.AmountSign > 0 && effect.StatDefinition == StatReferences.Load().health,
+                SheetCardType.Equipment => scriptName == "Equip item",
+                _ => scriptName != "Equip item" && scriptName != "Summon creature"
+            };
+            if (!isAllowed)
+            {
+                row.Problem($"a {effect.CardType} card cannot use this effect");
+            }
+        }
+
+        private static void CheckBlanks(SheetRow row, EffectInSheet effect)
+        {
+            foreach (Match blank in Regex.Matches(effect.Description, @"\{[^}]*\}"))
+            {
+                var known = blank.Value switch
+                {
+                    "{amount}" or "{bonus}" => effect.UsesAmount,
+                    "{turns}" => effect.UsesDuration,
+                    "{range}" => true,
+                    _ => false
+                };
+                if (!known)
+                {
+                    row.Problem($"the description cannot use {blank.Value}");
+                }
+            }
         }
 
         private Dictionary<string, string> ParseMonsters(
@@ -160,7 +287,7 @@ namespace Game.Data.Editor
                 var speed = row.Whole("Speed");
                 var defeats = row.Whole("Defeats to earn", minimum: 1);
                 var worth = check?.Decimal("Points") ?? 0f;
-                var effectRows = AddCard(row, typeof(MonsterAbilityEffect));
+                var effectRows = AddCard(row, SheetCardType.Monster);
 
                 data.Monsters.Add(row.Entry<MonsterCard>((asset, links) =>
                 {
@@ -171,7 +298,9 @@ namespace Game.Data.Editor
                         CombatStatSets.Creature(asset.creatureStatSet, health, attack, move, range, speed);
                     asset.defeatsToEarnCard = defeats;
                     asset.balancePoints = worth;
-                    asset.cardEffects = Link(effectRows, links);
+                    asset.cardAbilities = CardAbilityAssets.Summon(asset.cardAbilities, links);
+                    asset.creatureAbilities =
+                        CardAbilityAssets.OnePerRow(asset.creatureAbilities, effectRows, 0, links);
                 }));
             }
 
@@ -183,12 +312,12 @@ namespace Game.Data.Editor
             foreach (var row in Entries("Equipment", "EQP", "Name", "Cost"))
             {
                 var cost = row.Whole("Cost");
-                var effectRows = AddCard(row, typeof(WhileHeldEffect));
+                var effectRows = AddCard(row, SheetCardType.Equipment);
 
                 data.Equipment.Add(row.Entry<EquipmentCard>((asset, links) =>
                 {
                     asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, 0);
-                    asset.cardEffects = Link(effectRows, links);
+                    asset.cardAbilities = CardAbilityAssets.Equip(asset.cardAbilities, effectRows, links);
                 }));
             }
         }
@@ -201,14 +330,15 @@ namespace Game.Data.Editor
                 var type = row.Text("Type");
                 var target = Target(row);
                 var reach = row.Whole("Reach", false);
-                var effectRows = AddCard(row, typeof(OneTimeEffect));
+                var effectRows = AddCard(row, SheetCardType.Ability);
 
                 data.Abilities.Add(row.Entry<AbilityCard>((asset, links) =>
                 {
                     asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, reach);
                     asset.abilityCategory = type;
                     asset.allowedTarget = target;
-                    asset.cardEffects = Link(effectRows, links);
+                    asset.cardAbilities =
+                        CardAbilityAssets.OnePerRow(asset.cardAbilities, effectRows, reach, links);
                 }));
             }
         }
@@ -234,9 +364,9 @@ namespace Game.Data.Editor
             }
         }
 
-        private List<CardEffectRow> AddCard(SheetRow row, Type allowedEffect)
+        private List<CardEffectRow> AddCard(SheetRow row, SheetCardType cardType)
         {
-            var card = new CardInSheet { Row = row, AllowedEffect = allowedEffect };
+            var card = new CardInSheet { Row = row, CardType = cardType };
             if (row.Name != "" && !cards.TryAdd(row.Name, card))
             {
                 row.Problem($"another card is also called '{row.Name}'");
@@ -272,16 +402,15 @@ namespace Game.Data.Editor
                     continue;
                 }
 
-                if (!card.AllowedEffect.IsAssignableFrom(effect.Type))
+                if (card.CardType != effect.CardType)
                 {
                     row.Problem($"'{cardName}' cannot have the effect '{effectName}'");
                 }
 
-                var numbers = effect.Numbers;
                 var amount = 0;
-                if (numbers.UsesAmount)
+                if (effect.UsesAmount)
                 {
-                    amount = row.Whole("Amount", minimum: numbers.MinimumAmount);
+                    amount = row.Whole("Amount", minimum: effect.MinimumAmount);
                     if (row.Has("Amount") && amount == 0)
                     {
                         row.Problem("'Amount' cannot be 0");
@@ -293,7 +422,7 @@ namespace Game.Data.Editor
                 }
 
                 var turns = 0;
-                if (numbers.UsesDuration)
+                if (effect.UsesDuration)
                 {
                     turns = row.Whole("Turns", minimum: 1);
                 }
@@ -302,10 +431,10 @@ namespace Game.Data.Editor
                     row.Problem($"'{effectName}' takes no turns");
                 }
 
-                card.Effects.Add(new CardEffectRow { EffectId = effect.Id, EffectAmount = amount, DurationInTurns = turns });
+                card.Effects.Add(new CardEffectRow { Effect = effect, EffectAmount = amount, DurationInTurns = turns });
             }
 
-            foreach (var card in cards.Values.Where(card => card.AllowedEffect != typeof(MonsterAbilityEffect)))
+            foreach (var card in cards.Values.Where(card => card.CardType != SheetCardType.Monster))
             {
                 if (card.Effects.Count == 0)
                 {
@@ -313,14 +442,6 @@ namespace Game.Data.Editor
                 }
             }
         }
-
-        private static CardEffectEntry[] Link(List<CardEffectRow> effectRows, AssetLinks links) =>
-            effectRows.Select(row => new CardEffectEntry
-            {
-                effect = links.Get<CardEffect>(row.EffectId),
-                effectAmount = row.EffectAmount,
-                durationInTurns = row.DurationInTurns
-            }).ToArray();
 
         private void ParseSettings(SheetData data)
         {
@@ -450,12 +571,12 @@ namespace Game.Data.Editor
         /// <summary>The most copies a deck may have of this card. Null when the setting is missing.</summary>
         private static int? CopyLimit(SheetData data, CardInSheet card)
         {
-            if (card.AllowedEffect == typeof(MonsterAbilityEffect))
+            if (card.CardType == SheetCardType.Monster)
             {
                 return Setting(data, "SET-033");
             }
 
-            return Setting(data, card.AllowedEffect == typeof(WhileHeldEffect) ? "SET-034" : "SET-035");
+            return Setting(data, card.CardType == SheetCardType.Equipment ? "SET-034" : "SET-035");
         }
 
         private static void CheckDeckSize(SheetData data, DeckInSheet deck)

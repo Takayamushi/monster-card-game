@@ -82,7 +82,7 @@ namespace Game.Combat.Tests
         public void AHeldMonsterStaysAndStillAttacksWhatIsInRange()
         {
             var encounter = Started(Wild(At(Behaving(MonsterBehaviour.Hunter), 4, 5)));
-            ((MonsterPiece)encounter.FindPiece(1)).TurnsHeld = 1;
+            HoldStill(encounter.FindPiece(1));
 
             Assert.AreEqual((Square(4, 5), MonsterActType.None, 0), Summary(PlanOf(encounter, 1)));
             var ally = encounter.AddMonster(CombatSide.Player, Monster(), Square(4, 6)).PieceNumber;

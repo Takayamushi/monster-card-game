@@ -9,7 +9,7 @@ namespace Game.Enemy
     {
         internal override CombatAction ChooseAction(HeroOutlook outlook, CardInstance card)
         {
-            var damage = CardUses.MainEffectOf(card).effectAmount;
+            var damage = AbilityPurposes.MainOf(card.Card).Value.Amount;
             return outlook.Opponents
                 .Select(target => (target,
                     isDefeated: DangerEstimate.DamageOfOneHit(damage, target) >= target.Health))

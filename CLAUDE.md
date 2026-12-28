@@ -42,24 +42,9 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card, with the creature stat set |
 | `Assets/Game/Scripts/Runtime/Data/EquipmentCard.cs` | An equipment card |
 | `Assets/Game/Scripts/Runtime/Data/AbilityCard.cs` | An ability card |
-| `Assets/Game/Scripts/Runtime/Data/CardEffect.cs` | A kind of effect, shared between cards, with its text template |
-| `Assets/Game/Scripts/Runtime/Data/SheetEffectAttribute.cs` | Links an effect class to its sheet row and the numbers it takes |
-| `Assets/Game/Scripts/Runtime/Data/CardEffectEntry.cs` | One effect on a card, with its amount and turns |
-| `Assets/Game/Scripts/Runtime/Data/OneTimeEffect.cs` | Base of ability card effects |
-| `Assets/Game/Scripts/Runtime/Data/WhileHeldEffect.cs` | Base of equipment effects |
-| `Assets/Game/Scripts/Runtime/Data/MonsterAbilityEffect.cs` | Base of monster effects |
-| `Assets/Game/Scripts/Runtime/Data/DamageEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/HealEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/JumpEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/PushEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/ChooseTargetEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/HoldEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/HealthBonusEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/AttackBonusEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/MoveBonusEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/RangeBonusEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/BlockDamageEffect.cs` | One kind of effect |
-| `Assets/Game/Scripts/Runtime/Data/HealAllyEffect.cs` | One kind of effect |
+| `Assets/Game/Scripts/Runtime/Data/CardAbilityDefinition.cs` | One ability of one card, with its text; saved inside the card with its effects |
+| `Assets/Game/Scripts/Runtime/Data/CardAbilityScript.cs` | Base of what a card ability does, shared between cards |
+| `Assets/Game/Scripts/Runtime/Data/SheetScriptAttribute.cs` | A script's name on the Effects tab and the numbers it takes |
 | `Assets/Game/Scripts/Runtime/Data/EncounterDefinition.cs` | A fight. A Leader has the enemy hero's stat set and names its enemy deck and AI |
 | `Assets/Game/Scripts/Runtime/Data/EncounterType.cs` | Wild or Leader |
 | `Assets/Game/Scripts/Runtime/Data/EncounterMonster.cs` | A monster and its starting square |
@@ -128,19 +113,20 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterOutcome.cs` | Decides whether the fight is won, lost or going |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterEndedResult.cs` | The fight is over, and who won |
 | `Assets/Game/Scripts/Runtime/Combat/Model/SideCards.cs` | One side's card piles |
-| `Assets/Game/Scripts/Runtime/Combat/Model/PlayCardAction.cs` | Base of playing a card: turn, hand and mana checks |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayCardAction.cs` | Base of playing a card: turn, hand and mana checks, then running its abilities |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayMonsterAction.cs` | Places a monster near the hero |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayEquipmentAction.cs` | Gives equipment to the hero or an own monster |
-| `Assets/Game/Scripts/Runtime/Combat/Model/PlayAbilityAction.cs` | Checks the target, then runs the card's effects in order |
-| `Assets/Game/Scripts/Runtime/Combat/Model/AbilityTargets.cs` | What an ability card is being used on |
-| `Assets/Game/Scripts/Runtime/Combat/Model/CardEffectResolver.cs` | Base of what a one-time effect does on the grid |
-| `Assets/Game/Scripts/Runtime/Combat/Model/CardEffectResolvers.cs` | The resolver of each effect; new effects are added here |
-| `Assets/Game/Scripts/Runtime/Combat/Model/DamageResolver.cs` | Damage |
-| `Assets/Game/Scripts/Runtime/Combat/Model/HealResolver.cs` | Heal |
-| `Assets/Game/Scripts/Runtime/Combat/Model/JumpResolver.cs` | The hero jumps |
-| `Assets/Game/Scripts/Runtime/Combat/Model/PushResolver.cs` | Push, zig-zag off the line, through pieces |
-| `Assets/Game/Scripts/Runtime/Combat/Model/ChooseTargetResolver.cs` | Tells a monster which opponent to attack |
-| `Assets/Game/Scripts/Runtime/Combat/Model/HoldResolver.cs` | Stops a monster moving |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayAbilityAction.cs` | Checks the target, then runs the card's abilities in order |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PieceAbilityOwner.cs` | Holds a piece's ability system, inside the Combat model only |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/CombatAbilityScript.cs` | Base of the scripts on the grid: the reason for a refusal, then the change |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/CombatAbilityContext.cs` | One use of an ability: the fight, who uses it, the card and the target |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/CombatAbilityEffects.cs` | Tells from an effect's stats whether it damages, heals or holds |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/ChangeStatsScript.cs` | Applies effects to the pieces found from the main target; splash and bounce derive from it |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/SummonCreatureScript.cs` | Places a monster near the hero |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/EquipItemScript.cs` | Gives equipment to the hero or an own monster |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/JumpScript.cs` | The hero jumps |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/PushScript.cs` | Push, zig-zag off the line, through pieces |
+| `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/ChooseTargetScript.cs` | Tells a monster which opponent to attack |
 | `Assets/Game/Scripts/Runtime/Combat/Model/ManaChangedResult.cs` | Mana was refilled or spent |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CardDrawnResult.cs` | A card was drawn |
 | `Assets/Game/Scripts/Runtime/Combat/Model/DiscardPileShuffledResult.cs` | The discard pile became the deck |
@@ -167,7 +153,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/AttackOption.cs` | One attack it could make, and the grid after it |
 | `Assets/Game/Scripts/Runtime/Enemy/Model/Priorities/WalkCloserPriority.cs` | Goes for the nearest opponent |
 | `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardUse.cs` | Base of the rules per effect: when a card is useful, and on what |
-| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardUses.cs` | The rule of each effect, in the order cards are played; new effects are added here |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/AbilityPurpose.cs` | What an ability can be for; new purposes are added here |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardPurpose.cs` | One purpose of a card and how much |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/AbilityPurposes.cs` | Tells a card's purposes from its scripts and stats |
+| `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardUses.cs` | The rule of each purpose, in the order cards are played |
 | `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/CardPlays.cs` | Every allowed way to play a card |
 | `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/DamageCardUse.cs` | Damage |
 | `Assets/Game/Scripts/Runtime/Enemy/Model/CardUses/ChooseTargetCardUse.cs` | Choose target |
@@ -208,14 +197,16 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/SheetException.cs` | The list of bad entries |
 | `Assets/Game/Scripts/Editor/Data/SheetData.cs` | The checked entries before they become assets |
 | `Assets/Game/Scripts/Editor/Data/SheetEntry.cs` | One checked entry |
-| `Assets/Game/Scripts/Editor/Data/EffectInSheet.cs` | An Effects row matched to its class |
+| `Assets/Game/Scripts/Editor/Data/SheetCardType.cs` | Monster, equipment or ability |
+| `Assets/Game/Scripts/Editor/Data/CardAbilityAssets.cs` | Fills a card's abilities and effects from its rows |
+| `Assets/Game/Scripts/Editor/Data/EffectInSheet.cs` | A checked Effects row: script, stat, change and how long |
 | `Assets/Game/Scripts/Editor/Data/CardInSheet.cs` | A card and the effects the sheet gives it |
 | `Assets/Game/Scripts/Editor/Data/CardEffectRow.cs` | A checked Card effects row |
 | `Assets/Game/Scripts/Editor/Data/DeckInSheet.cs` | An enemy deck and the cards the sheet gives it |
 | `Assets/Game/Scripts/Editor/Data/DeckCardRow.cs` | A checked Enemy deck cards row |
 | `Assets/Game/Scripts/Editor/Data/AssetLinks.cs` | Built assets by ID, for links between them |
 | `Assets/Game/Scripts/Editor/Data/GameDataBuilder.cs` | Creates, updates and removes assets, matched by ID |
-| `Assets/Game/Scripts/Editor/Data/StatSetAssets.cs` | Keeps each asset's stat sets inside its file |
+| `Assets/Game/Scripts/Editor/Data/OwnedSubAssets.cs` | Keeps each asset's stat sets, abilities and effects inside its file |
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
 | `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Building assets, bad entries, committed assets match the sheet |
 | `Assets/Game/Tests/EditMode/Data/SampleSheet.cs` | A small sheet the tests write and change |
@@ -234,7 +225,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/CardTurnTests.cs` | Mana and draws each turn, the enemy deck, copies and seeds |
 | `Assets/Game/Tests/EditMode/Combat/PlayMonsterTests.cs` | Placing monsters and the limit |
 | `Assets/Game/Tests/EditMode/Combat/PlayEquipmentTests.cs` | Bonuses, block damage and discard |
-| `Assets/Game/Tests/EditMode/Combat/PlayAbilityTests.cs` | Each ability effect and its refusals |
+| `Assets/Game/Tests/EditMode/Combat/PlayAbilityTests.cs` | Each ability script and its refusals, and cards with several abilities |
+| `Assets/Game/Tests/EditMode/Combat/TwoPieceScript.cs` | A made-up splash for those tests |
 | `Assets/Game/Tests/EditMode/Combat/MonsterPlanningTests.cs` | Rules all behaviours share: ties, ways around, chosen target, held |
 | `Assets/Game/Tests/EditMode/Combat/HunterTests.cs` | Hunter |
 | `Assets/Game/Tests/EditMode/Combat/GuardianTests.cs` | Guardian |
@@ -339,7 +331,7 @@ The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the 
 Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log
 ```
 
-Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, kind of effect, priority or setting also needs code. Cards get their effects on the Card effects tab. A Leader starts without monsters and names an enemy deck (Enemy decks and Enemy deck cards tabs) and an AI (Enemy AI tab).
+Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, script, priority or setting also needs code. Cards get their effects on the Card effects tab, and the Effects tab says what each one is made of (card type, script, stat, change, how long it lasts), so a new stat effect needs no code unless the rival must value it in a new way. A Leader starts without monsters and names an enemy deck (Enemy decks and Enemy deck cards tabs) and an AI (Enemy AI tab).
 
 ## Code best practices
 

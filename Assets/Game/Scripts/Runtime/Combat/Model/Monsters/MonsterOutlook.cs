@@ -16,7 +16,7 @@ namespace Game.Combat
             Opponents = encounter.Pieces.Where(piece => piece.Side != monster.Side).ToList();
             Allies = encounter.Pieces.Where(piece => piece.Side == monster.Side && piece != monster).ToList();
             OwnHero = encounter.FindHero(monster.Side);
-            stepsThisTurn = monster.TurnsHeld > 0 ? 0 : monster.MoveDistance;
+            stepsThisTurn = monster.MoveDistance;
             WalkThisTurn = PathFinder.Explore(encounter.Grid, monster.Square, stepsThisTurn);
             walkOverSeveralTurns = PathFinder.Explore(encounter.Grid, monster.Square, int.MaxValue);
         }

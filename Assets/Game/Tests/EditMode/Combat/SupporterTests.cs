@@ -74,7 +74,7 @@ namespace Game.Combat.Tests
         {
             var encounter = Started(Wild(At(Healer(2), 4, 6), At(Monster(), 5, 6)));
             encounter.FindPiece(2).Health = 1;
-            ((MonsterPiece)encounter.FindPiece(1)).TurnsHeld = 1;
+            HoldStill(encounter.FindPiece(1));
 
             Assert.AreEqual((Square(4, 6), MonsterActType.Heal, 2), Summary(PlanOf(encounter, 1)));
         }

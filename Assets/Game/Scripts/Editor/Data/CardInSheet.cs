@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace Game.Data.Editor
@@ -7,9 +6,7 @@ namespace Game.Data.Editor
     public class CardInSheet
     {
         public SheetRow Row;
-
-        /// <summary>The kind of effect this card can have.</summary>
-        public Type AllowedEffect;
+        public SheetCardType CardType;
 
         public readonly List<CardEffectRow> Effects = new();
     }

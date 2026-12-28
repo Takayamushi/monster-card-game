@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using Game.Data.Editor;
 using NUnit.Framework;
+using SharedEngine.Abilities;
 using UnityEditor;
 using UnityEngine;
 
@@ -36,13 +37,19 @@ namespace Game.Data.Tests
             Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.Health, hound.balancePoints));
             Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.monsterBehaviour);
             Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.monsterKeyword);
-            var blade = database.equipment.Single().cardEffects.Single();
-            Assert.IsInstanceOf<AttackBonusEffect>(blade.effect);
-            Assert.AreEqual(1, blade.effectAmount);
-            var snare = database.abilities.Single().cardEffects.Single();
-            Assert.IsInstanceOf<HoldEffect>(snare.effect);
-            Assert.AreEqual(1, snare.durationInTurns);
-            Assert.IsInstanceOf<HealAllyEffect>(hound.cardEffects.Single().effect);
+            var blade = database.equipment.Single().cardAbilities.Single();
+            Assert.AreEqual("Equip item", blade.abilityScript.name);
+            Assert.AreEqual(("Attack damage", 1f), Change(blade.abilityEffects.Single()));
+            var snare = database.abilities.Single().cardAbilities.Single();
+            Assert.AreEqual("Change stats", snare.abilityScript.name);
+            Assert.AreEqual(("Move distance", 0f), Change(snare.abilityEffects.Single()));
+            Assert.AreEqual(1f, snare.abilityEffects.Single().duration);
+            Assert.AreEqual("Summon creature", hound.cardAbilities.Single().abilityScript.name);
+            Assert.AreEqual(("Health", 2f), Change(hound.creatureAbilities.Single().abilityEffects.Single()));
+            Assert.AreEqual(AssetDatabase.GetAssetPath(snare),
+                AssetDatabase.GetAssetPath(database.abilities.Single()));
+            Assert.AreEqual(AssetDatabase.GetAssetPath(snare),
+                AssetDatabase.GetAssetPath(snare.abilityEffects.Single()));
             var placed = database.encounters[0].monsters.Single();
             Assert.AreSame(hound, placed.monster);
             Assert.AreEqual(new Vector2Int(4, 6), placed.square);
@@ -98,7 +105,7 @@ namespace Game.Data.Tests
         }
 
         [Test]
-        public void CardsBuildTheirTextFromTheirEffects()
+        public void CardsBuildTheirTextFromTheirAbilities()
         {
             Build(new SampleSheet());
 
@@ -108,28 +115,32 @@ namespace Game.Data.Tests
         }
 
         [Test]
-        public void TwoCardsShareOneEffectAssetWithTheirOwnAmounts()
+        public void TwoCardsShareOneScriptWithTheirOwnAmounts()
         {
             var sheet = new SampleSheet();
             sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, "EQP-002" });
             sheet.Tabs["Card effects"].Add(new object[] { "Axe", "Attack bonus", 2, null });
             Build(sheet);
 
-            var equipment = Database().equipment;
-            Assert.AreSame(equipment[0].cardEffects[0].effect, equipment[1].cardEffects[0].effect);
-            Assert.AreEqual((1, 2), (equipment[0].cardEffects[0].effectAmount, equipment[1].cardEffects[0].effectAmount));
+            var equipment = Database().equipment.Select(card => card.cardAbilities.Single()).ToArray();
+            Assert.AreSame(equipment[0].abilityScript, equipment[1].abilityScript);
+            Assert.AreEqual((1f, 2f), (Change(equipment[0].abilityEffects.Single()).Item2,
+                Change(equipment[1].abilityEffects.Single()).Item2));
         }
 
         [Test]
-        public void ACardListsItsEffectsInSheetOrder()
+        public void ACardListsItsAbilitiesInSheetOrder()
         {
             var sheet = new SampleSheet();
-            sheet.Tabs["Effects"].Add(new object[] { "Damage", "Deals {amount} damage", "EFF-001" });
+            sheet.Tabs["Effects"].Add(new object[]
+                { "Damage", "Deals {amount} damage", "EFF-001", "Ability", "Change stats", "Health", "Subtract",
+                    "At once" });
             sheet.Tabs["Card effects"].Add(new object[] { "Snare", "Damage", 2, null });
             Build(sheet);
 
-            var effects = Database().abilities.Single().cardEffects;
-            CollectionAssert.AreEqual(new[] { "EFF-006", "EFF-001" }, effects.Select(entry => entry.effect.id));
+            var snare = Database().abilities.Single();
+            CollectionAssert.AreEqual(new[] { "Hold", "Damage" }, snare.cardAbilities.Select(ability => ability.name));
+            Assert.AreEqual(("Health", -2f), Change(snare.cardAbilities[1].abilityEffects.Single()));
         }
 
         [Test]
@@ -193,7 +204,8 @@ namespace Game.Data.Tests
         [TestCase("Card effects", "Amount", 0, "cannot be 0")]
         [TestCase("Card effects", "Turns", 2, "takes no turns")]
         [TestCase("Effects", "Description", "Holds for {amount}", "cannot use {amount}")]
-        [TestCase("Effects", "ID", "EFF-099", "no code yet")]
+        [TestCase("Effects", "Script", "Explode", "no code yet")]
+        [TestCase("Effects", "Stat", "Luck", "unknown stat")]
         [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
         [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
         [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
@@ -292,7 +304,8 @@ namespace Game.Data.Tests
 
             var sheet = SheetParser.Parse(GameDataImport.SheetPath);
 
-            CollectionAssert.AreEqual(sheet.Effects.Select(entry => entry.Id), database.effects.Select(effect => effect.id));
+            Assert.IsTrue(database.monsters.Cast<CardDefinition>().Concat(database.equipment).Concat(database.abilities)
+                .All(card => card.cardAbilities.Length > 0));
             CollectionAssert.AreEqual(sheet.Monsters.Select(entry => entry.Id), database.monsters.Select(card => card.id));
             CollectionAssert.AreEqual(sheet.Equipment.Select(entry => entry.Id), database.equipment.Select(card => card.id));
             CollectionAssert.AreEqual(sheet.Abilities.Select(entry => entry.Id), database.abilities.Select(card => card.id));
@@ -308,9 +321,9 @@ namespace Game.Data.Tests
             CollectionAssert.AreEqual(rebuilt.monsters.Select(Values), database.monsters.Select(Values));
             CollectionAssert.AreEqual(rebuilt.equipment.Select(Values), database.equipment.Select(Values));
             CollectionAssert.AreEqual(rebuilt.abilities.Select(Values), database.abilities.Select(Values));
-            CollectionAssert.AreEqual(rebuilt.monsters.Select(EffectIds), database.monsters.Select(EffectIds));
-            CollectionAssert.AreEqual(rebuilt.equipment.Select(EffectIds), database.equipment.Select(EffectIds));
-            CollectionAssert.AreEqual(rebuilt.abilities.Select(EffectIds), database.abilities.Select(EffectIds));
+            CollectionAssert.AreEqual(rebuilt.monsters.Select(Abilities), database.monsters.Select(Abilities));
+            CollectionAssert.AreEqual(rebuilt.equipment.Select(Abilities), database.equipment.Select(Abilities));
+            CollectionAssert.AreEqual(rebuilt.abilities.Select(Abilities), database.abilities.Select(Abilities));
             Assert.AreEqual(WithoutLinks(rebuilt.settings), WithoutLinks(database.settings));
             CollectionAssert.AreEqual(rebuilt.monsters.Select(Stats), database.monsters.Select(Stats));
             CollectionAssert.AreEqual(rebuilt.equipment.Select(Stats), database.equipment.Select(Stats));
@@ -337,15 +350,26 @@ namespace Game.Data.Tests
             .Where(statSet => statSet != null).Select(statSet => string.Join(",",
                 statSet.statSetEntries.Select(entry => $"{entry.statDefinition.name} {entry.startingValue}"))));
 
-        private static string EffectIds(CardDefinition card) =>
-            string.Join(",", card.cardEffects.Select(entry => entry.effect.id));
+        private static string Abilities(CardDefinition card) => string.Join("; ", card.AllAbilities.Select(ability =>
+            $"{ability.abilityScript.name} {ability.description} {ability.effectAmount} {ability.durationInTurns} "
+            + string.Join(",", ability.abilityEffects.Select(abilityEffect =>
+                $"{abilityEffect.durationType} {abilityEffect.duration} "
+                + string.Join(" ", abilityEffect.modifiers.Select(modifier =>
+                    $"{modifier.statDefinition.name} {modifier.operation} {modifier.amount}"))))));
+
+        private static (string, float) Change(AbilityEffect abilityEffect)
+        {
+            var modifier = abilityEffect.modifiers.Single();
+            return (modifier.statDefinition.name, modifier.amount);
+        }
 
         /// <summary>An asset's values without the links, which differ between two folders.</summary>
         private static string Values(CardDefinition card) => WithoutLinks(card);
 
         private static string WithoutLinks(Object asset) => System.Text.RegularExpressions.Regex.Replace(
             EditorJsonUtility.ToJson(asset),
-            "\"(behaviour|keyword|effect|m_Script|cardStatSet|creatureStatSet|playerHeroStatSet)\":\\{[^}]*\\}", "");
+            "\"(behaviour|keyword|m_Script|cardStatSet|creatureStatSet|playerHeroStatSet)\":\\{[^}]*\\}"
+            + "|\"(cardAbilities|creatureAbilities)\":\\[[^\\]]*\\]", "");
 
         private System.Collections.Generic.List<string> Build(SampleSheet sheet)
         {

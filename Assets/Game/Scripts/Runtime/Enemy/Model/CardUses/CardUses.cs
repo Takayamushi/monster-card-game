@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Cards;
@@ -7,40 +6,42 @@ using Game.Data;
 namespace Game.Enemy
 {
     /// <summary>
-    /// The rule of each kind of effect, the one to play first at the top. A new kind of effect is added here. A card
-    /// with several effects is judged by its first one.
+    /// The rule of each purpose a card can have, the one to play first at the top. A new purpose is added here and in
+    /// <see cref="AbilityPurposes"/>. A card with several is judged by its first one.
     /// </summary>
     internal static class CardUses
     {
-        private static readonly List<(Type effectType, CardUse cardUse)> UsesInOrder =
-            new List<(Type effectType, CardUse cardUse)>
+        private static readonly List<(AbilityPurpose abilityPurpose, CardUse cardUse)> UsesInOrder =
+            new List<(AbilityPurpose abilityPurpose, CardUse cardUse)>
             {
-                (typeof(DamageEffect), new DamageCardUse()),
-                (typeof(ChooseTargetEffect), new ChooseTargetCardUse()),
-                (typeof(HoldEffect), new HoldCardUse()),
-                (typeof(HealEffect), new HealCardUse()),
-                (typeof(AttackBonusEffect), new FightingEquipmentUse()),
-                (typeof(MoveBonusEffect), new FightingEquipmentUse()),
-                (typeof(RangeBonusEffect), new FightingEquipmentUse()),
-                (typeof(HealthBonusEffect), new ProtectingEquipmentUse()),
-                (typeof(BlockDamageEffect), new ProtectingEquipmentUse()),
-                (typeof(PushEffect), new EscapeCardUse()),
-                (typeof(JumpEffect), new EscapeCardUse())
+                (AbilityPurpose.Damage, new DamageCardUse()),
+                (AbilityPurpose.ChooseTarget, new ChooseTargetCardUse()),
+                (AbilityPurpose.Hold, new HoldCardUse()),
+                (AbilityPurpose.Heal, new HealCardUse()),
+                (AbilityPurpose.AttackBonus, new FightingEquipmentUse()),
+                (AbilityPurpose.MoveBonus, new FightingEquipmentUse()),
+                (AbilityPurpose.RangeBonus, new FightingEquipmentUse()),
+                (AbilityPurpose.HealthBonus, new ProtectingEquipmentUse()),
+                (AbilityPurpose.BlockDamage, new ProtectingEquipmentUse()),
+                (AbilityPurpose.Push, new EscapeCardUse()),
+                (AbilityPurpose.Jump, new EscapeCardUse())
             };
 
         internal static CardUse For(CardInstance card) => UsesInOrder[OrderOf(card)].cardUse;
 
         /// <summary>The place in the order of what the card is for. Lower is played first.</summary>
-        internal static int OrderOf(CardInstance card) => OrderOf(MainEffectOf(card)?.effect.GetType());
+        internal static int OrderOf(CardInstance card)
+        {
+            var mainPurpose = AbilityPurposes.MainOf(card.Card);
+            return mainPurpose == null ? -1 : OrderOf(mainPurpose.Value.AbilityPurpose);
+        }
 
-        /// <summary>False for monster cards, which are not played for their effect.</summary>
+        /// <summary>False for monster cards, which are not played for an effect.</summary>
         internal static bool HasRuleFor(CardInstance card) => OrderOf(card) >= 0;
 
-        internal static bool HasRuleFor(Type effectType) => OrderOf(effectType) >= 0;
+        internal static bool HasRuleFor(AbilityPurpose abilityPurpose) => OrderOf(abilityPurpose) >= 0;
 
-        /// <summary>Null for a card without effects.</summary>
-        internal static CardEffectEntry MainEffectOf(CardInstance card) => card.Card.cardEffects.FirstOrDefault();
-
-        private static int OrderOf(Type effectType) => UsesInOrder.FindIndex(use => use.effectType == effectType);
+        private static int OrderOf(AbilityPurpose abilityPurpose) =>
+            UsesInOrder.FindIndex(use => use.abilityPurpose == abilityPurpose);
     }
 }

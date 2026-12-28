@@ -42,7 +42,7 @@ namespace Game.Combat.Tests
         {
             var encounter = Started(Wild(At(Behaving(MonsterBehaviour.Sniper, attackRange: 3), 4, 4)));
             var weakest = encounter.AddMonster(CombatSide.Player, Monster(health: 2), Square(4, 5)).PieceNumber;
-            ((MonsterPiece)encounter.FindPiece(1)).TurnsHeld = 1;
+            HoldStill(encounter.FindPiece(1));
 
             Assert.AreEqual((Square(4, 4), MonsterActType.Attack, weakest), Summary(PlanOf(encounter, 1)));
         }

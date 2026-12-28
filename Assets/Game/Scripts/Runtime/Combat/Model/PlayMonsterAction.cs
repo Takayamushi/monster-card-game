@@ -18,21 +18,15 @@ namespace Game.Combat
 
         private protected override bool IsRightCardType(CardInstance card) => card.Card is MonsterCard;
 
-        private protected override ActionRefusal CheckPlay(Encounter encounter, HeroPiece hero, CardInstance card)
-        {
-            if (!encounter.Grid.Contains(Square))
-                return ActionRefusal.SquareOutsideGrid;
-            if (CombatGrid.Distance(hero.Square, Square) > encounter.Settings.monsterPlacementDistanceFromHero)
-                return ActionRefusal.TooFarFromHero;
-            if (!encounter.Grid.IsFree(Square))
-                return ActionRefusal.SquareTaken;
-            return encounter.CountMonsters(hero.Side) >= encounter.MonsterLimit
-                ? ActionRefusal.MonsterLimitReached
-                : ActionRefusal.None;
-        }
+        private protected override ActionRefusal CheckPlay(Encounter encounter, HeroPiece hero, CardInstance card) =>
+            CheckAbilities(CreateContext(encounter, hero, card, null));
 
         private protected override void PerformPlay(Encounter encounter, HeroPiece hero, CardInstance card,
             List<CombatResult> combatResults) =>
-            combatResults.Add(encounter.AddMonster(hero.Side, (MonsterCard)card.Card, Square, card));
+            RunAbilities(CreateContext(encounter, hero, card, combatResults));
+
+        private CombatAbilityContext CreateContext(Encounter encounter, HeroPiece hero, CardInstance card,
+            List<CombatResult> combatResults) =>
+            new CombatAbilityContext(encounter, hero, card, null, Square, null, combatResults);
     }
 }

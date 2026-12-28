@@ -1,4 +1,4 @@
-using System.Linq;
+using System;
 using Game.Combat;
 using Game.Data;
 using NUnit.Framework;
@@ -10,19 +10,16 @@ namespace Game.Enemy.Tests
     public class PlayCardTests
     {
         [Test]
-        public void EveryEffectOfACardHasARule()
+        public void EveryPurposeOfACardHasARule()
         {
-            var effectTypes = typeof(CardEffect).Assembly.GetTypes().Where(type => !type.IsAbstract
-                && (typeof(OneTimeEffect).IsAssignableFrom(type) || typeof(WhileHeldEffect).IsAssignableFrom(type)));
-
-            foreach (var effectType in effectTypes)
-                Assert.IsTrue(CardUses.HasRuleFor(effectType), effectType.Name);
+            foreach (AbilityPurpose abilityPurpose in Enum.GetValues(typeof(AbilityPurpose)))
+                Assert.IsTrue(CardUses.HasRuleFor(abilityPurpose), abilityPurpose.ToString());
         }
 
         [Test]
         public void DamageDefeatsAMonsterOrHitsTheHeroButNeverJustHurtsAMonster()
         {
-            var bolt = Ability(AllowedTarget.AnyEnemy, 3, Effect<DamageEffect>(3));
+            var bolt = Ability(AllowedTarget.AnyEnemy, 3, Damage(3));
             var encounter = FightAgainstLeader(20, Square(4, 4), bolt);
             var monster = Add(encounter, CombatSide.Enemy, Monster(health: 4), 3, 3);
 
@@ -39,7 +36,7 @@ namespace Game.Enemy.Tests
         [Test]
         public void ChooseTargetSendsAMonsterAtTheHeroOnlyWhenItWouldNotGoThereItself()
         {
-            var scent = Ability(AllowedTarget.OwnMonster, 3, Effect<ChooseTargetEffect>(durationInTurns: 1));
+            var scent = Ability(AllowedTarget.OwnMonster, 3, ChooseTarget(1));
             var encounter = FightAgainstLeader(20, Square(2, 5), scent);
             // A Hunter goes for the nearest opponent, which is the monster on C5.
             var hunter = Add(encounter, CombatSide.Player, BattleReadyHunter(), 4, 4);
@@ -56,7 +53,7 @@ namespace Game.Enemy.Tests
         [Test]
         public void HoldStopsTheStrongestMonsterThatHasToWalkToHit()
         {
-            var snare = Ability(AllowedTarget.EnemyMonster, 3, Effect<HoldEffect>(durationInTurns: 1));
+            var snare = Ability(AllowedTarget.EnemyMonster, 3, Hold(1));
             var encounter = FightAgainstLeader(20, Square(7, 7), snare);
             Add(encounter, CombatSide.Enemy, Monster(attackDamage: 9), 4, 2);
             Assert.IsNull(PlayCard(encounter), "It hits from where it stands, so holding it is no use.");
@@ -69,7 +66,7 @@ namespace Game.Enemy.Tests
         [Test]
         public void HealWaitsUntilNothingIsWastedAndGoesToTheHeroFirst()
         {
-            var mend = Ability(AllowedTarget.HeroOrOwnMonster, 3, Effect<HealEffect>(3));
+            var mend = Ability(AllowedTarget.HeroOrOwnMonster, 3, Heal(3));
             var encounter = FightAgainstLeader(20, Square(7, 7), mend);
             var monster = Add(encounter, CombatSide.Player, Monster(health: 9), 4, 2);
             Hero(encounter).Health = HeroHealth - 2;
@@ -86,7 +83,7 @@ namespace Game.Enemy.Tests
         public void FightingEquipmentGoesToTheHealthiestMonsterAndProtectionToTheHero()
         {
             foreach (var fighting in new[]
-                     { Effect<AttackBonusEffect>(1), Effect<MoveBonusEffect>(1), Effect<RangeBonusEffect>(1) })
+                     { AttackBonus(1), MoveBonus(1), RangeBonus(1) })
             {
                 var encounter = FightAgainstLeader(20, Square(7, 7), Equipment(fighting));
                 Assert.AreEqual(Hero(encounter).PieceNumber, HolderOf(PlayCard(encounter)));
@@ -96,7 +93,7 @@ namespace Game.Enemy.Tests
                 Assert.AreEqual(healthiest, HolderOf(PlayCard(encounter)));
             }
 
-            foreach (var protecting in new[] { Effect<HealthBonusEffect>(1), Effect<BlockDamageEffect>(1) })
+            foreach (var protecting in new[] { HealthBonus(1), BlockDamage(1) })
             {
                 var encounter = FightAgainstLeader(20, Square(7, 7), Equipment(protecting));
                 Add(encounter, CombatSide.Player, Monster(), 3, 1);
@@ -108,8 +105,8 @@ namespace Game.Enemy.Tests
         public void PushAndJumpAreKeptForDanger()
         {
             var encounter = FightAgainstLeader(20, Square(4, 3),
-                Ability(AllowedTarget.AnyPiece, 3, Effect<PushEffect>(2)),
-                Ability(AllowedTarget.Hero, 3, Effect<JumpEffect>()));
+                Ability(AllowedTarget.AnyPiece, 3, Push(2)),
+                Ability(AllowedTarget.Hero, 3, Jump()));
 
             Assert.IsNull(PlayCard(encounter));
         }

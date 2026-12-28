@@ -18,7 +18,8 @@ namespace Game.Enemy
             {
                 EquipmentCard _ => pieces.Select(piece =>
                     (CombatAction)new PlayEquipmentAction(hero, card.CardNumber, piece)),
-                AbilityCard abilityCard when CardUses.MainEffectOf(card)?.effect is JumpEffect =>
+                AbilityCard abilityCard
+                    when AbilityPurposes.MainOf(abilityCard)?.AbilityPurpose == AbilityPurpose.Jump =>
                     outlook.FreeSquaresNearHero(abilityCard.RangeFromHero).Select(square =>
                         (CombatAction)new PlayAbilityAction(hero, card.CardNumber, square)),
                 AbilityCard _ => pieces.Select(piece =>

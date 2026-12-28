@@ -35,7 +35,7 @@ namespace Game.Data.Editor
         {
             var behaviours = BuildAll("Behaviours", data.Behaviours);
             var keywords = BuildAll("Keywords", data.Keywords);
-            var effects = BuildAll("Effects", data.Effects);
+            var abilityScripts = BuildAbilityScripts();
             var monsters = BuildAll("Cards/Monsters", data.Monsters);
             var equipment = BuildAll("Cards/Equipment", data.Equipment);
             var abilities = BuildAll("Cards/Abilities", data.Abilities);
@@ -62,7 +62,7 @@ namespace Game.Data.Editor
             {
                 database.behaviours = behaviours;
                 database.keywords = keywords;
-                database.effects = effects;
+                database.abilityScripts = abilityScripts;
                 database.monsters = monsters;
                 database.equipment = equipment;
                 database.abilities = abilities;
@@ -73,6 +73,33 @@ namespace Game.Data.Editor
             });
 
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>One asset for each script in code, which every card that uses it shares.</summary>
+        private CardAbilityScript[] BuildAbilityScripts()
+        {
+            var abilityScripts = new List<CardAbilityScript>();
+            var scriptTypes = TypeCache.GetTypesDerivedFrom<CardAbilityScript>()
+                .Select(type => (type, script: type.GetCustomAttribute<SheetScriptAttribute>()))
+                .Where(entry => entry.script != null)
+                .OrderBy(entry => entry.script.ScriptName);
+            foreach (var (type, script) in scriptTypes)
+            {
+                var path = $"{root}/AbilityScripts/{script.ScriptName}.asset";
+                var abilityScript = AssetDatabase.LoadAssetAtPath<CardAbilityScript>(path);
+                if (abilityScript == null)
+                {
+                    CreateFolder($"{root}/AbilityScripts");
+                    abilityScript = (CardAbilityScript)ScriptableObject.CreateInstance(type);
+                    AssetDatabase.CreateAsset(abilityScript, path);
+                    changes.Add($"added script {script.ScriptName}");
+                }
+
+                links.AbilityScripts[script.ScriptName] = abilityScript;
+                abilityScripts.Add(abilityScript);
+            }
+
+            return abilityScripts.ToArray();
         }
 
         private T[] BuildAll<T>(string folder, List<SheetEntry<T>> entries) where T : DataDefinition
@@ -140,7 +167,7 @@ namespace Game.Data.Editor
         {
             var before = Snapshot(asset);
             apply();
-            StatSetAssets.Save(asset);
+            OwnedSubAssets.Save(asset);
             if (Snapshot(asset) != before)
             {
                 EditorUtility.SetDirty(asset);
@@ -152,7 +179,7 @@ namespace Game.Data.Editor
 
         /// <summary>An asset's values, with those of the stat sets inside it.</summary>
         private static string Snapshot(Object asset) => string.Join("\n",
-            StatSetAssets.With(asset).Select(EditorJsonUtility.ToJson));
+            OwnedSubAssets.With(asset).Select(EditorJsonUtility.ToJson));
 
         private T Write<T>(string path, string label, System.Action<T> apply) where T : ScriptableObject
         {
@@ -177,7 +204,7 @@ namespace Game.Data.Editor
             var asset = (T)ScriptableObject.CreateInstance(type);
             apply(asset);
             AssetDatabase.CreateAsset(asset, path);
-            StatSetAssets.Save(asset);
+            OwnedSubAssets.Save(asset);
             AssetDatabase.SaveAssetIfDirty(asset);
             return asset;
         }
