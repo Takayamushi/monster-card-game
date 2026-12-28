@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text.RegularExpressions;
 
-namespace PRViewer
+namespace SharedEngine.PRViewer
 {
     /// <summary>
     /// What a folder has checked out, read from Git's own files, so that it is quick to check and

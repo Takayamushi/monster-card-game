@@ -1,0 +1,8 @@
+{
+    "name": "SharedEngine.PRViewer.Editor",
+    "rootNamespace": "SharedEngine.PRViewer",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

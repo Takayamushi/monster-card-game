@@ -272,10 +272,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
-| `Assets/Tools/PRViewer/GitCheckout.cs` | Reads the checked-out branch, commit and GitHub repository from Git's files |
-| `Assets/Tools/PRViewer/PullRequest.cs` | A pull request from GitHub, and which one a branch shows |
-| `Assets/Tools/PRViewer/PullRequestToolbar.cs` | Editor toolbar button for the checked-out branch's pull request |
-| `Assets/Tools/PRViewer/Tests/PullRequestToolbarTests.cs` | Branch reading and pull request choice |
+| `Assets/SharedEngine/PRViewer/Editor/GitCheckout.cs` | Reads the checked-out branch, commit and GitHub repository from Git's files |
+| `Assets/SharedEngine/PRViewer/Editor/PullRequest.cs` | A pull request from GitHub, and which one a branch shows |
+| `Assets/SharedEngine/PRViewer/Editor/PullRequestToolbar.cs` | Editor toolbar button for the checked-out branch's pull request |
+| `Assets/SharedEngine/PRViewer/Tests/EditMode/PullRequestToolbarTests.cs` | Branch reading and pull request choice |
 | `Tools/run-tests.ps1` | The testing step: tests and playtest comparison for what changed; `run-tests.cmd` runs it |
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
@@ -352,7 +352,7 @@ One type per file, named after it. Names say what they hold (`monsterKeyword`, n
 Each feature has its own test assembly, named `Game.<Feature>.EditModeTests` or `Game.<Feature>.PlayModeTests`. Each shared system has its own too, such as `SharedEngine.Stats.EditModeTests`.
 
 - A new game test assembly references `Game.Tests.Support`, which mutes the game. SharedEngine tests make no sound and never reference it.
-- `Assets/Tools/PRViewer` is shared between projects: keep game names and references out of it. Its tests make no sound and are in `PRViewer.EditModeTests`.
+- `Assets/SharedEngine/PRViewer` is editor-only and works in any project: keep it so. Its tests are in `SharedEngine.PRViewer.EditModeTests`.
 - Game code must not raise `AudioListener.volume` on its own during a test.
 - Run only the assemblies for the features a change touches and the features that use them. Run everything only when asked.
 

@@ -1,9 +1,9 @@
 {
-    "name": "PRViewer.EditModeTests",
-    "rootNamespace": "",
+    "name": "SharedEngine.PRViewer.EditModeTests",
+    "rootNamespace": "SharedEngine.PRViewer.Tests",
     "references": [
         "UnityEngine.TestRunner",
-        "PRViewer.Editor",
+        "SharedEngine.PRViewer.Editor",
         "UnityEditor.TestRunner"
     ],
     "includePlatforms": [
