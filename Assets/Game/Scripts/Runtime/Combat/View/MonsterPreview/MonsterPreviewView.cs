@@ -59,7 +59,7 @@ namespace Game.Combat.View
             groundView.Show(transform, Picture);
 
             foreach (var arrowMark in Picture.ArrowMarks)
-                AddArrow(arrowMark);
+                AddArrow(arrowMark, encounter.FindPiece(arrowMark.PieceNumber).Square != arrowMark.From);
             foreach (var walkMark in Picture.WalkMarks)
                 AddOrder(walkMark);
             foreach (var amountMark in Picture.AmountMarks)
@@ -105,7 +105,7 @@ namespace Game.Combat.View
             root.Insert(Mathf.Min(1, root.childCount), layer);
         }
 
-        private void AddArrow(MonsterArrowMark arrowMark)
+        private void AddArrow(MonsterArrowMark arrowMark, bool startsOnEmptySquare)
         {
             var arrow = new MonsterPreviewArrowShape();
             arrow.AddToClassList("monster-preview__arrow");
@@ -116,7 +116,8 @@ namespace Game.Combat.View
             var length = Vector3.Distance(from, to);
             if (length <= ArrowStartDistance + ArrowEndDistance)
                 return;
-            var firstShare = ArrowStartDistance / length;
+            // From the middle of the end square. A monster that stays put stands there, so its arrow starts beside it.
+            var firstShare = startsOnEmptySquare ? 0f : ArrowStartDistance / length;
             var lastShare = 1f - ArrowEndDistance / length;
             var lift = length > LongArrowLength ? LongArrowLift : ArrowLift;
             var panelPoints = new Vector2[ArrowPointCount];
