@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace SharedEngine.PRViewer
@@ -12,9 +13,11 @@ namespace SharedEngine.PRViewer
     {
         /// <summary>
         /// Asks bringAlong before uncommitted changes to tracked files are carried to the branch.
+        /// It is not asked when all of them are in savedFiles, which are named from the folder.
         /// </summary>
         public static async Task<SwitchResult> Run(
-            string folder, string branch, Func<IReadOnlyList<string>, bool> bringAlong)
+            string folder, string branch, Func<IReadOnlyList<string>, bool> bringAlong,
+            IReadOnlyCollection<string> savedFiles = null)
         {
             // Git would read such a name as an option.
             if (string.IsNullOrEmpty(branch) || branch.StartsWith("-", StringComparison.Ordinal))
@@ -26,7 +29,18 @@ namespace SharedEngine.PRViewer
                 return Refused(status);
 
             List<string> changedFiles = ReadChangedFiles(status.Output);
-            if (changedFiles.Count > 0 && !bringAlong(changedFiles))
+            var saved = new HashSet<string>();
+            if (savedFiles != null && changedFiles.Count > 0)
+            {
+                // Git names files from the top of the repository, which can be above the folder.
+                GitResult prefix = await GitCommand.Run(folder, "rev-parse", "--show-prefix");
+                if (!prefix.Succeeded)
+                    return Refused(prefix);
+
+                saved.UnionWith(savedFiles.Select(file => prefix.Output.Trim() + file));
+            }
+
+            if (!changedFiles.All(saved.Contains) && !bringAlong(changedFiles))
                 return new SwitchResult(SwitchOutcome.Cancelled);
 
             string local = $"refs/heads/{branch}";

@@ -57,6 +57,31 @@ namespace SharedEngine.PRViewer.Tests
         }
 
         [Test]
+        public async Task ItDoesNotAskAboutFilesThatWereJustSaved()
+        {
+            repository.Write(repository.Clone, "shared.txt", "mine\n");
+
+            SwitchResult result = await BranchSwitch.Run(
+                repository.Clone, TestRepository.Feature, AskedAboutAndRefused, new[] { "shared.txt" });
+
+            Assert.That(result.Outcome, Is.EqualTo(SwitchOutcome.Switched));
+            Assert.That(asked, Is.Empty);
+            Assert.That(repository.Read("shared.txt"), Is.EqualTo("mine\n"));
+        }
+
+        [Test]
+        public async Task ItStillAsksWhenOtherFilesHaveChangesToo()
+        {
+            repository.Write(repository.Clone, "shared.txt", "mine\n");
+
+            SwitchResult result = await BranchSwitch.Run(
+                repository.Clone, TestRepository.Feature, AskedAboutAndRefused, new[] { "other.txt" });
+
+            Assert.That(result.Outcome, Is.EqualTo(SwitchOutcome.Cancelled));
+            Assert.That(asked, Is.EqualTo(new[] { "shared.txt" }));
+        }
+
+        [Test]
         public async Task ItChangesNothingWhenToldNotToBringThem()
         {
             repository.Write(repository.Clone, "shared.txt", "mine\n");
@@ -111,6 +136,12 @@ namespace SharedEngine.PRViewer.Tests
             List<string> files = BranchSwitch.ReadChangedFiles(" M a b.txt\0R  new.txt\0old.txt\0D  gone.txt\0");
 
             Assert.That(files, Is.EqualTo(new[] { "a b.txt", "new.txt", "gone.txt" }));
+        }
+
+        private bool AskedAboutAndRefused(IReadOnlyList<string> files)
+        {
+            asked.AddRange(files);
+            return false;
         }
 
         private Task<SwitchResult> Switch(string branch, bool bringAlong) =>
