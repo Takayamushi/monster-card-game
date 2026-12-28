@@ -15,8 +15,9 @@ namespace SharedEngine.PRViewer
     public static class BranchSwitchController
     {
         private const string DialogTitle = "Switch Branch";
-        // Unity cuts off long dialog texts.
-        private const int FilesNamed = 10;
+        // The buttons of DisplayDialogComplex, by the number it returns.
+        private const int SaveChoice = 0;
+        private const int CancelChoice = 1;
 
         /// <summary>Raised when a switch starts or ends.</summary>
         public static event Action Changed;
@@ -42,12 +43,8 @@ namespace SharedEngine.PRViewer
             if (Blocker != "")
                 return;
 
-            List<string> unsaved = UnsavedWork.Find();
-            if (unsaved.Count > 0)
-            {
-                Tell($"Save or close these, then pick again:\n\n{Bullets(unsaved)}");
+            if (!SaveOrRevert(branch, out List<string> savedFiles))
                 return;
-            }
 
             Target = branch;
             Changed?.Invoke();
@@ -57,7 +54,8 @@ namespace SharedEngine.PRViewer
             try
             {
                 string folder = Path.GetDirectoryName(Application.dataPath);
-                SwitchResult result = await BranchSwitch.Run(folder, branch, files => AskToBring(files, branch));
+                SwitchResult result = await BranchSwitch.Run(
+                    folder, branch, files => AskToBring(files, branch), savedFiles);
                 filesMayHaveChanged = result.Outcome != SwitchOutcome.Cancelled &&
                     result.Outcome != SwitchOutcome.Refused;
                 await Report(folder, branch, result);
@@ -77,13 +75,53 @@ namespace SharedEngine.PRViewer
             }
         }
 
+        // Returns true when nothing is unsaved any more, so that the switch can go on.
+        private static bool SaveOrRevert(string branch, out List<string> savedFiles)
+        {
+            savedFiles = new List<string>();
+            List<UnsavedItem> unsaved = UnsavedWork.Find();
+            if (unsaved.Count == 0)
+                return true;
+
+            int choice = EditorUtility.DisplayDialogComplex(
+                "Unsaved changes",
+                Listing(
+                    "These have unsaved changes in Unity:\n\n",
+                    Names(unsaved),
+                    $"\n\nSave them and bring them to {branch}, or go back to the last save. " +
+                    "Reverted changes can't be recovered."),
+                "Save and Switch",
+                "Cancel",
+                "Revert and Switch");
+            if (choice == CancelChoice)
+                return false;
+
+            bool save = choice == SaveChoice;
+            if (save)
+                savedFiles = UnsavedWork.Save(unsaved);
+            else
+                UnsavedWork.Revert(unsaved);
+
+            List<UnsavedItem> left = UnsavedWork.Find();
+            if (left.Count == 0)
+                return true;
+
+            EditorUtility.DisplayDialog(
+                save ? "Something could not be saved" : "Something could not be reverted",
+                Listing("Still unsaved, so the branch was not switched:\n\n", Names(left), ""),
+                "OK");
+            return false;
+        }
+
         private static bool AskToBring(IReadOnlyList<string> files, string branch)
         {
             string changes = files.Count == 1 ? "1 file has changes" : $"{files.Count} files have changes";
             return EditorUtility.DisplayDialog(
                 "Uncommitted files",
-                $"{changes} that are not committed. They will come with you to {branch}.\n\n" +
-                Bullets(files.Select(Path.GetFileName).ToList()),
+                Listing(
+                    $"{changes} that are not committed. They will come with you to {branch}.\n\n",
+                    files.Select(Path.GetFileName).ToList(),
+                    ""),
                 "Bring Them",
                 "Cancel");
         }
@@ -108,10 +146,11 @@ namespace SharedEngine.PRViewer
 
         private static void Tell(string message) => EditorUtility.DisplayDialog(DialogTitle, message, "OK");
 
-        private static string Bullets(IReadOnlyList<string> names)
-        {
-            string list = string.Join("\n", names.Take(FilesNamed).Select(name => $"• {name}"));
-            return names.Count > FilesNamed ? $"{list}\n• and {names.Count - FilesNamed} more" : list;
-        }
+        private static List<string> Names(IReadOnlyList<UnsavedItem> items) =>
+            items.Select(item => item.Name).Distinct().ToList();
+
+        // The list is shortened, never the sentences around it.
+        private static string Listing(string before, IReadOnlyList<string> names, string after) =>
+            before + DialogList.Format(names, DialogList.DialogCharacters - before.Length - after.Length) + after;
     }
 }

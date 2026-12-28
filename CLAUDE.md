@@ -271,15 +271,23 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/PRViewer/Editor/PullRequestList.cs` | Asks GitHub for the open pull requests and keeps them for a minute |
 | `Assets/SharedEngine/PRViewer/Editor/PullRequestToolbar.cs` | Editor toolbar button for the checked-out branch's pull request, and the arrow that opens the picker |
 | `Assets/SharedEngine/PRViewer/Editor/PullRequestPicker.cs` | The list of open pull requests and the default branch; its layout is the .uxml and .uss beside it |
-| `Assets/SharedEngine/PRViewer/Editor/BranchSwitchController.cs` | Stops for Play or unsaved work, asks and reports in dialogs, and refreshes Unity |
+| `Assets/SharedEngine/PRViewer/Editor/BranchSwitchController.cs` | Stops for Play, offers to save or revert unsaved work, asks and reports in dialogs, and refreshes Unity |
 | `Assets/SharedEngine/PRViewer/Editor/BranchSwitch.cs` | The Git steps of switching; never resets, stashes or forces |
 | `Assets/SharedEngine/PRViewer/Editor/SwitchResult.cs` | The outcome of a switch and what Git said |
 | `Assets/SharedEngine/PRViewer/Editor/SwitchOutcome.cs` | Switched, cancelled, refused, diverged or not updated |
 | `Assets/SharedEngine/PRViewer/Editor/GitCommand.cs` | Runs the git program without freezing Unity |
 | `Assets/SharedEngine/PRViewer/Editor/GitResult.cs` | How one run of git ended |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedWork.cs` | Names the unsaved scenes, prefab, assets and windows |
+| `Assets/SharedEngine/PRViewer/Editor/UnsavedWork.cs` | Finds, saves and reverts what is unsaved in Unity |
+| `Assets/SharedEngine/PRViewer/Editor/UnsavedItem.cs` | Base of one thing with unsaved changes |
+| `Assets/SharedEngine/PRViewer/Editor/UnsavedScene.cs` | An unsaved open scene |
+| `Assets/SharedEngine/PRViewer/Editor/UnsavedPrefab.cs` | Unsaved changes in prefab mode |
+| `Assets/SharedEngine/PRViewer/Editor/UnsavedAsset.cs` | An unsaved asset or settings file |
+| `Assets/SharedEngine/PRViewer/Editor/UnsavedImportSettings.cs` | Unsaved import settings |
+| `Assets/SharedEngine/PRViewer/Editor/UnsavedWindow.cs` | An editor window with unsaved changes |
+| `Assets/SharedEngine/PRViewer/Editor/DialogList.cs` | A list of names that fits in a dialog |
 | `Assets/SharedEngine/PRViewer/Tests/EditMode/PullRequestToolbarTests.cs` | Branch reading, pull request lists and choice |
 | `Assets/SharedEngine/PRViewer/Tests/EditMode/BranchSwitchTests.cs` | Switching in temporary repositories |
+| `Assets/SharedEngine/PRViewer/Tests/EditMode/UnsavedWorkTests.cs` | What is listed, saving, reverting and the dialog list |
 | `Assets/SharedEngine/PRViewer/Tests/EditMode/TestRepository.cs` | The temporary repositories |
 | `Tools/run-tests.ps1` | The testing step: tests and playtest comparison for what changed; `run-tests.cmd` runs it |
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
