@@ -52,6 +52,12 @@
     --radius-small: 8px;
     --radius-button: 10px;
 
+    --font-size-preview: 20px;
+    --font-size-preview-amount: 28px;
+    --font-size-panel-title: 34px;
+    --preview-panel-top: 100px;
+    --preview-panel-width: 336px;
+
     --badge-height: 38px;
     --badge-width-minimum: 56px;
     --badge-padding: 14px;

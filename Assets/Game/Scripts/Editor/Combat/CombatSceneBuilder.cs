@@ -27,6 +27,7 @@ namespace Game.Combat.Editor
         private const string EffectLabelPath = "Assets/Game/UI/Combat/EffectLabel.uxml";
         private const string HudPath = "Assets/Game/UI/Combat/CombatHud.uxml";
         private const string HandCardPath = "Assets/Game/UI/Combat/HandCard.uxml";
+        private const string MonsterPreviewPath = "Assets/Game/UI/Combat/MonsterPreview.uxml";
 
         [MenuItem("Game/Build combat scene")]
         public static void Build()
@@ -64,8 +65,13 @@ namespace Game.Combat.Editor
             var firstLineUp = GameDatabase.Load().encounters.OrderBy(encounter => encounter.id).Last();
             var combatSceneController = combatObject.AddComponent<CombatSceneController>();
             combatSceneController.Connect(firstLineUp, combatView);
-            combatObject.AddComponent<CombatHudController>().Connect(combatSceneController,
-                Load<VisualTreeAsset>(HudPath), Load<VisualTreeAsset>(HandCardPath));
+            var combatHudController = combatObject.AddComponent<CombatHudController>();
+            combatHudController.Connect(combatSceneController, Load<VisualTreeAsset>(HudPath),
+                Load<VisualTreeAsset>(HandCardPath));
+            var monsterPreviewView = combatObject.AddComponent<MonsterPreviewView>();
+            monsterPreviewView.Connect(combatView, Load<VisualTreeAsset>(MonsterPreviewPath));
+            combatObject.AddComponent<MonsterPreviewController>()
+                .Connect(combatSceneController, combatHudController, monsterPreviewView);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

@@ -1,0 +1,145 @@
+@import url("Theme.uss");
+
+.monster-preview-layer,
+.monster-preview__marks,
+.monster-preview__arrow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.monster-preview--hidden,
+.monster-preview__plan--hidden {
+    display: none;
+}
+
+.monster-preview__arrow {
+    --preview-line-color: var(--color-text);
+    --preview-outline-color: var(--color-badge-background);
+    --preview-line-width: 8;
+    --preview-outline-width: 3;
+    --preview-head-length: 26;
+}
+
+.monster-preview__order,
+.monster-preview__amount,
+.monster-preview__word {
+    position: absolute;
+    translate: -50% -50%;
+    justify-content: center;
+    align-items: center;
+}
+
+.monster-preview__order {
+    margin: 0;
+    padding: 2px 10px;
+    border-width: 2px;
+    border-radius: var(--radius-small);
+    border-color: var(--color-player-border);
+    background-color: var(--color-badge-background);
+    color: var(--color-text);
+    font-size: var(--font-size-preview);
+    -unity-font-definition: var(--font-bold);
+}
+
+.monster-preview__amount {
+    width: var(--heal-size);
+    height: var(--heal-size);
+}
+
+.monster-preview__amount-shape,
+.monster-preview__word-shape {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --preview-border-color: var(--color-text);
+    --preview-border-width: 3;
+    --preview-dash-length: 7;
+}
+
+.monster-preview__amount-shape {
+    --preview-shape: "burst";
+    --preview-fill-color: var(--color-damage);
+}
+
+.monster-preview__amount--heal .monster-preview__amount-shape {
+    --preview-shape: "circle";
+    --preview-fill-color: var(--color-heal);
+}
+
+.monster-preview__amount-number {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-preview-amount);
+    -unity-font-definition: var(--font-bold);
+}
+
+.monster-preview__amount--heal .monster-preview__amount-number {
+    color: var(--color-text-on-light);
+}
+
+.monster-preview__word {
+    padding: 4px 12px;
+}
+
+.monster-preview__word-shape {
+    --preview-shape: "box";
+    --preview-fill-color: var(--color-badge-background);
+    --preview-border-width: 2;
+}
+
+.monster-preview__word-text {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-preview);
+    -unity-font-definition: var(--font-bold);
+}
+
+.monster-preview__plan {
+    position: absolute;
+    right: var(--screen-margin);
+    top: var(--preview-panel-top);
+    width: var(--preview-panel-width);
+    padding: 20px 24px;
+    border-width: 2px;
+    border-radius: var(--radius-panel);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+}
+
+.monster-preview__plan-title,
+.monster-preview__plan-step,
+.monster-preview__plan-reason {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--color-text);
+}
+
+.monster-preview__plan-title {
+    font-size: var(--font-size-panel-title);
+    -unity-font-definition: var(--font-bold);
+}
+
+.monster-preview__plan-steps {
+    margin: 12px 0;
+    padding: 12px 0;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-color: var(--color-text-second);
+}
+
+.monster-preview__plan-step {
+    font-size: var(--font-size-value);
+}
+
+.monster-preview__plan-reason {
+    color: var(--color-text-second);
+    font-size: var(--font-size-preview);
+}

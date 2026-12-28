@@ -93,6 +93,19 @@ Sizes are at 1920 by 1080. Colours are those of the deck builder below.
 | Move and attack | Solid outline "ready", dashed "used" |
 | Selecting | Point to show, click or tap to keep open, again or right click to close. Q and E or LB and RB step through the hand, arrows or d-pad move over the board, Esc or B close, T or Y end the turn |
 
+### Monster preview
+
+Shown only for the selected monster of yours, only on your hero's turn, and hidden while anything plays. With nothing selected, or your hero, an enemy or a card selected, the board has no preview marks. Sizes are at 1920 by 1080. Marks on the board have their colours in the view settings.
+
+| Parameter | Value |
+| --- | --- |
+| Walk and end square | `#FDF4DC` with a `#1A1D2E` outline, lying on the board. A dot per square, a dashed ring where it ends; 0.2 m wide |
+| Attack and heal | Curved `#FDF4DC` arrow with a `#1A1D2E` outline, 8 px. Solid for an attack, dotted for a heal. After a walk it starts at the middle of the end square, on the board; a monster that stays put has it start beside its model |
+| Expected damage and heal | 76 px, 28 px bold. Damage on a `#B8323F` burst, heal on a `#5BC489` circle, both with a dashed `#FDF4DC` outline |
+| Named states | 20 px on `#1A1D2E` in a dashed box: Held, Next round, Stays, Watchful, Defeated, You win |
+| Order | When the selected monster acts: "1st", "2nd", 20 px on `#1A1D2E` with a `#B0C4E0` border |
+| Plan panel | Right side, 336 px wide, 100 px from the top. `#22263C` with a `#B0C4E0` border; title 34 px, steps 24 px, reason 20 px `#C7CADF` |
+
 ### Deck builder and cards
 
 The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.

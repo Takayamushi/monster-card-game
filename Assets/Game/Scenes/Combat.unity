@@ -283,6 +283,8 @@ GameObject:
   - component: {fileID: 1850632203}
   - component: {fileID: 1850632202}
   - component: {fileID: 1850632206}
+  - component: {fileID: 1850632207}
+  - component: {fileID: 1850632208}
   m_Layer: 0
   m_Name: Combat
   m_TagString: Untagged
@@ -375,6 +377,35 @@ MonoBehaviour:
   combatSceneController: {fileID: 1850632202}
   hudTemplate: {fileID: 9197481963319205126, guid: 54ce5213060b477ba811ba6945b9aff0, type: 3}
   handCardTemplate: {fileID: 9197481963319205126, guid: d6c46629e48743e79bf894c6b3008c30, type: 3}
+--- !u!114 &1850632207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850632201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2af8e1a88cb4508ae38b22b2399bb35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Combat.View::Game.Combat.View.MonsterPreviewView
+  combatView: {fileID: 1850632203}
+  previewTemplate: {fileID: 9197481963319205126, guid: 59021835058343a3be48c3676e5fee24, type: 3}
+--- !u!114 &1850632208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850632201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: def50b44742d476892b5458ae428ed0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Combat.Controller::Game.Combat.Controller.MonsterPreviewController
+  combatSceneController: {fileID: 1850632202}
+  combatHudController: {fileID: 1850632206}
+  monsterPreviewView: {fileID: 1850632207}
 --- !u!1 &1959898287
 GameObject:
   m_ObjectHideFlags: 0

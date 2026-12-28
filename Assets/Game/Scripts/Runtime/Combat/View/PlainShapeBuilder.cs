@@ -105,6 +105,9 @@ namespace Game.Combat.View
         public void AddBox(Transform parent, string name, Color color, Vector3 position, Vector3 size) =>
             Add(parent, name, box, color, position, size);
 
+        public void AddDisc(Transform parent, string name, Color color, Vector3 position, Vector3 size) =>
+            Add(parent, name, cylinder, color, position, size);
+
         private void BuildGravehound(Transform parent)
         {
             var hide = new Color32(0x8C, 0x84, 0x74, 0xFF);
