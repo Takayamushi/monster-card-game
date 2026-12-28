@@ -1,5 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-328736747548752869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: Equip item
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: a2bc76a35c75e3c489ec77b8a708b992, type: 2}
+  abilityEffects:
+  - {fileID: 7666417771255862040}
+  abilityCosts: []
+  cooldownDuration: 0
+  description: Takes 1 less damage from each hit
+  effectAmount: 0
+  durationInTurns: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,10 +35,8 @@ MonoBehaviour:
   id: EQP-003
   displayName: Bark Shield
   cardStatSet: {fileID: 7637519115038481888}
-  cardEffects:
-  - effect: {fileID: 11400000, guid: 2acb43c0714e9b14fb5f2130a18c875b, type: 2}
-    effectAmount: 1
-    durationInTurns: 0
+  cardAbilities:
+  - {fileID: -328736747548752869}
 --- !u!114 &7637519115038481888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36,3 +54,21 @@ MonoBehaviour:
     startingValue: 2
   - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
     startingValue: 0
+--- !u!114 &7666417771255862040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d200403ee7094daabdbf45d16c0fbacb, type: 3}
+  m_Name: Block damage
+  m_EditorClassIdentifier: SharedEngine.Abilities.Model::SharedEngine.Abilities.AbilityEffect
+  durationType: 2
+  duration: 0
+  modifiers:
+  - statDefinition: {fileID: 11400000, guid: 0fa242921f254b0ab3e7e5a0ccc1adf4, type: 2}
+    operation: 0
+    amount: 1

@@ -15,10 +15,46 @@ MonoBehaviour:
   id: EQP-002
   displayName: Wolfskin Boots
   cardStatSet: {fileID: 7032705080781247893}
-  cardEffects:
-  - effect: {fileID: 11400000, guid: ef5c4dce3048fe34083f10e65b59a76c, type: 2}
-    effectAmount: 1
-    durationInTurns: 0
+  cardAbilities:
+  - {fileID: 1289787875380179081}
+--- !u!114 &1289787875380179081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: Equip item
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: a2bc76a35c75e3c489ec77b8a708b992, type: 2}
+  abilityEffects:
+  - {fileID: 2043536277101917208}
+  abilityCosts: []
+  cooldownDuration: 0
+  description: +1 move
+  effectAmount: 0
+  durationInTurns: 0
+--- !u!114 &2043536277101917208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d200403ee7094daabdbf45d16c0fbacb, type: 3}
+  m_Name: Move bonus
+  m_EditorClassIdentifier: SharedEngine.Abilities.Model::SharedEngine.Abilities.AbilityEffect
+  durationType: 2
+  duration: 0
+  modifiers:
+  - statDefinition: {fileID: 11400000, guid: 182200cc50c047eaac8163b6e1ef8f85, type: 2}
+    operation: 0
+    amount: 1
 --- !u!114 &7032705080781247893
 MonoBehaviour:
   m_ObjectHideFlags: 0

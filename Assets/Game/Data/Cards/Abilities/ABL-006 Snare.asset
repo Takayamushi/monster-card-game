@@ -15,10 +15,8 @@ MonoBehaviour:
   id: ABL-006
   displayName: Snare
   cardStatSet: {fileID: 1995383300643807862}
-  cardEffects:
-  - effect: {fileID: 11400000, guid: c6589d80fe9b77f40bbf1ac8727cd78a, type: 2}
-    effectAmount: 0
-    durationInTurns: 1
+  cardAbilities:
+  - {fileID: 3125938876721699776}
   abilityCategory: Control
   allowedTarget: 5
 --- !u!114 &1995383300643807862
@@ -38,3 +36,42 @@ MonoBehaviour:
     startingValue: 2
   - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
     startingValue: 3
+--- !u!114 &3125938876721699776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: Hold
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 727595b601b526b499faca7474399eef, type: 2}
+  abilityEffects:
+  - {fileID: 4915675086307118948}
+  abilityCosts: []
+  cooldownDuration: 0
+  description: An enemy monster within 3 squares of the hero cannot move on its next
+    turn
+  effectAmount: 0
+  durationInTurns: 0
+--- !u!114 &4915675086307118948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d200403ee7094daabdbf45d16c0fbacb, type: 3}
+  m_Name: Hold
+  m_EditorClassIdentifier: SharedEngine.Abilities.Model::SharedEngine.Abilities.AbilityEffect
+  durationType: 1
+  duration: 1
+  modifiers:
+  - statDefinition: {fileID: 11400000, guid: 182200cc50c047eaac8163b6e1ef8f85, type: 2}
+    operation: 2
+    amount: 0

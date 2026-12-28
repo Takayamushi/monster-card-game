@@ -5,6 +5,7 @@
         "Game.Data",
         "SharedEngine.Abilities.Model",
         "Game.Cards.Model",
-        "Game.Combat.Model"
+        "Game.Combat.Model",
+        "SharedEngine.Stats.Model"
     ]
 }

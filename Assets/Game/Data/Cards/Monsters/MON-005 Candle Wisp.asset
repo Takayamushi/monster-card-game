@@ -1,5 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8308874369311508872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: Heal ally
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 727595b601b526b499faca7474399eef, type: 2}
+  abilityEffects:
+  - {fileID: 4666207495362290875}
+  abilityCosts: []
+  cooldownDuration: 0
+  description: Heals an ally for 2 instead of attacking
+  effectAmount: 0
+  durationInTurns: 0
 --- !u!114 &-7314483341057029998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32,15 +52,33 @@ MonoBehaviour:
   id: MON-005
   displayName: Candle Wisp
   cardStatSet: {fileID: -7314483341057029998}
-  cardEffects:
-  - effect: {fileID: 11400000, guid: dc2c4a27ae5ba6647837bc4628cc7023, type: 2}
-    effectAmount: 2
-    durationInTurns: 0
+  cardAbilities:
+  - {fileID: 6590253697655167007}
   behaviour: {fileID: 11400000, guid: ccaaf3d1cfa68c34ea51802566776dc9, type: 2}
   keyword: {fileID: 0}
+  creatureAbilities:
+  - {fileID: -8308874369311508872}
   creatureStatSet: {fileID: 4884940084077303144}
   defeatsToEarnCard: 2
   balancePoints: 13
+--- !u!114 &4666207495362290875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d200403ee7094daabdbf45d16c0fbacb, type: 3}
+  m_Name: Heal ally
+  m_EditorClassIdentifier: SharedEngine.Abilities.Model::SharedEngine.Abilities.AbilityEffect
+  durationType: 0
+  duration: 0
+  modifiers:
+  - statDefinition: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
+    operation: 0
+    amount: 2
 --- !u!114 &4884940084077303144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,3 +106,22 @@ MonoBehaviour:
     startingValue: 0
   - statDefinition: {fileID: 11400000, guid: 5be088657ca24574a318deeee9ca5da7, type: 2}
     startingValue: 2
+--- !u!114 &6590253697655167007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: Summon creature
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 30bdeaf7b1315244cb1e784409520e49, type: 2}
+  abilityEffects: []
+  abilityCosts: []
+  cooldownDuration: 0
+  description: 
+  effectAmount: 0
+  durationInTurns: 0

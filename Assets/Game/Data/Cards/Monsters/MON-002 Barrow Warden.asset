@@ -15,9 +15,11 @@ MonoBehaviour:
   id: MON-002
   displayName: Barrow Warden
   cardStatSet: {fileID: 2850903730526289374}
-  cardEffects: []
+  cardAbilities:
+  - {fileID: 9012462404109448677}
   behaviour: {fileID: 11400000, guid: 678defc7a63d1384ba145f5d3ed28db5, type: 2}
   keyword: {fileID: 11400000, guid: 7f61deb3ba7824949a480d18fb90fd11, type: 2}
+  creatureAbilities: []
   creatureStatSet: {fileID: 5720392485244934051}
   defeatsToEarnCard: 2
   balancePoints: 15.5
@@ -65,3 +67,22 @@ MonoBehaviour:
     startingValue: 0
   - statDefinition: {fileID: 11400000, guid: 5be088657ca24574a318deeee9ca5da7, type: 2}
     startingValue: 1
+--- !u!114 &9012462404109448677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: Summon creature
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 30bdeaf7b1315244cb1e784409520e49, type: 2}
+  abilityEffects: []
+  abilityCosts: []
+  cooldownDuration: 0
+  description: 
+  effectAmount: 0
+  durationInTurns: 0

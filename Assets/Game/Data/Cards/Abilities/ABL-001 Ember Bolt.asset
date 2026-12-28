@@ -1,5 +1,23 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7601893234029357137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d200403ee7094daabdbf45d16c0fbacb, type: 3}
+  m_Name: Damage
+  m_EditorClassIdentifier: SharedEngine.Abilities.Model::SharedEngine.Abilities.AbilityEffect
+  durationType: 0
+  duration: 0
+  modifiers:
+  - statDefinition: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
+    operation: 0
+    amount: -3
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,10 +33,8 @@ MonoBehaviour:
   id: ABL-001
   displayName: Ember Bolt
   cardStatSet: {fileID: 384555021236741727}
-  cardEffects:
-  - effect: {fileID: 11400000, guid: 1837740394f808340889e599a5313593, type: 2}
-    effectAmount: 3
-    durationInTurns: 0
+  cardAbilities:
+  - {fileID: 7665026612236198653}
   abilityCategory: Damage
   allowedTarget: 0
 --- !u!114 &384555021236741727
@@ -38,3 +54,23 @@ MonoBehaviour:
     startingValue: 2
   - statDefinition: {fileID: 11400000, guid: ebe96892819b43feb0f3b5283334312d, type: 2}
     startingValue: 3
+--- !u!114 &7665026612236198653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4ce9e6b08a334584227058e1af6d0, type: 3}
+  m_Name: Damage
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardAbilityDefinition
+  abilityScript: {fileID: 11400000, guid: 727595b601b526b499faca7474399eef, type: 2}
+  abilityEffects:
+  - {fileID: -7601893234029357137}
+  abilityCosts: []
+  cooldownDuration: 0
+  description: Deals 3 damage to a target within 3 squares of the hero
+  effectAmount: 0
+  durationInTurns: 0
