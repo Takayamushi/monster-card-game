@@ -24,8 +24,9 @@ namespace Game.Combat.Editor
             }
 
             deckBuilderEntry.Open();
-            // So that the keys go to the game and not to the menu's window.
-            EditorApplication.ExecuteMenuItem("Window/General/Game");
+            // An unfocused Game view takes the first click for itself. Focused after the menu has closed, because
+            // closing it gives the focus back to the window it was opened from.
+            EditorApplication.delayCall += () => EditorApplication.ExecuteMenuItem("Window/General/Game");
         }
 
         [MenuItem(RestartPath)]
@@ -34,6 +35,7 @@ namespace Game.Combat.Editor
             var combatSceneController = Object.FindFirstObjectByType<CombatSceneController>();
             if (combatSceneController != null)
                 combatSceneController.StartLineUp(combatSceneController.ShownLineUp);
+            EditorApplication.delayCall += () => EditorApplication.ExecuteMenuItem("Window/General/Game");
         }
 
         [MenuItem(OpenPath, true)]

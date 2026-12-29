@@ -20,7 +20,6 @@ namespace Game.Cards.View
         private readonly Label noteLabel;
         private readonly OutlineButton addButton;
         private readonly OutlineButton removeButton;
-        private readonly OutlineButton handButton;
         private CardDefinition shownCard;
 
         internal CardPreviewView(VisualElement root)
@@ -36,15 +35,12 @@ namespace Game.Cards.View
             noteLabel = element.Q<Label>("note");
             addButton = element.Q<OutlineButton>("add");
             removeButton = element.Q<OutlineButton>("remove");
-            handButton = element.Q<OutlineButton>("hand");
             addButton.Pressed += () => AddPressed?.Invoke(shownCard);
             removeButton.Pressed += () => RemovePressed?.Invoke(shownCard);
-            handButton.Pressed += () => HandPressed?.Invoke(shownCard);
         }
 
         public event Action<CardDefinition> AddPressed;
         public event Action<CardDefinition> RemovePressed;
-        public event Action<CardDefinition> HandPressed;
 
         public CardDefinition ShownCard => shownCard;
 
@@ -60,7 +56,6 @@ namespace Game.Cards.View
 
             addButton.IsAvailable = deckDraft.CanAdd(card);
             removeButton.IsAvailable = deckDraft.CanRemove(card);
-            handButton.IsAvailable = deckDraft.CanAddToHand(card);
             noteLabel.text = deckDraft.IsAtCopyLimit(card)
                 ? $"{deckDraft.CopiesOf(card)} of {deckDraft.CopyLimit(card)} already in your deck"
                 : deckDraft.IsFull
