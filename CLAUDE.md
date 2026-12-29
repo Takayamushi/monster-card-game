@@ -385,6 +385,11 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestJson.cs` | Writes a result as the dashboard's file |
 | `Assets/Game/Scripts/Editor/Simulation/PlaytestRunner.cs` | Runs a session and saves it in `Playtests/`; Game menu |
 | `Assets/Game/Tests/EditMode/Simulation/PlaytestSessionTests.cs` | Same seeds same results, totals, stopping, the file |
+| `Assets/Game/Tests/EditMode/Builds/BuildCheckTests.cs` | Each build check on made-up builds: good passes, each bad part reported |
+| `Assets/Game/Tests/EditMode/Builds/BuildCheckRunnerTests.cs` | Report lines, stop and note results, skipped checks, long lists cut short |
+| `Assets/Game/Tests/EditMode/Builds/BuildContextFactory.cs` | A made-up build that passes every check |
+| `Assets/Game/Tests/EditMode/Builds/FakeBuildCheck.cs` | A check that reports the problems it is given |
+| `Assets/Game/Tests/EditMode/Builds/FakeBuildPlatform.cs` | A made-up platform with missing or present Build Support |
 | `Assets/Game/Tests/Support/PrepareTestRun.cs` | The one test run callback: passes each run on to the two below |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/Support/UseTemporarySaveFolderDuringTests.cs` | Keeps test runs away from the player's saved files |
