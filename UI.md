@@ -152,6 +152,7 @@ The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
 | Chosen card | Filled `#B0C4E0` with dark text |
 | No more copies | Dashed edge and dimmed art |
 | Amber | Not used on this screen |
+| Save | Asks "Save your deck?" whenever the deck can be saved, then leaves the deck builder. Same panel as the leave prompt, one line "Saving closes the deck builder.", two buttons 320 px wide: Save (main, focused first) and Keep editing. Esc, B and right click keep editing |
 | Card in the list | 195 by 232 px, rows 276 px apart so that a further row peeks in |
 | Line by the tabs | How many cards the tab lists, then "sorted by mana cost" |
 | Preview buttons | "+ Add" and "− Remove" side by side, each 184 by 60 px |

@@ -87,6 +87,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/View/CardPreviewView.cs` | The selected card in full, with add and remove |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckPanelView.cs` | The deck, starting hand, Clear and Save |
 | `Assets/Game/Scripts/Runtime/Cards/View/LeaveDialogView.cs` | The "Save your changes?" prompt |
+| `Assets/Game/Scripts/Runtime/Cards/View/SaveDialogView.cs` | The "Save your deck?" question before saving and leaving |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardTypeFilter.cs` | The tabs |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckTarget.cs` | Something that can be pressed in the deck panel |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckTargetType.cs` | Those kinds |

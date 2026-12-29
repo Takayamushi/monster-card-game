@@ -76,8 +76,9 @@ namespace Game.MainMenu.PlayTests
                 DeckBuilderController.Perform(DeckBuilderCommand.AddToHand);
             }
 
-            DeckBuilderController.Save();
-            DeckBuilderController.Back();
+            DeckBuilderController.AskToSave();
+            deckBuilderView.SaveDialogView.PressFocused();
+            Assert.That(DeckBuilderController.IsOpen, Is.False);
             Assert.That(EncounterPickerDeck.Saved.Cards, Is.EquivalentTo(chosen));
             // As after quitting: only the file is left.
             EncounterPickerDeck.Forget();
@@ -86,6 +87,47 @@ namespace Game.MainMenu.PlayTests
             var encounter = Object.FindFirstObjectByType<CombatSceneController>().Encounter;
             var piles = encounter.CardsOf(Game.Combat.CombatSide.Player).Piles;
             Assert.That(piles.Hand.Count + piles.Deck.Count, Is.EqualTo(chosen.Count));
+        }
+
+        [UnityTest]
+        public IEnumerator SaveAsksFirstAndKeepEditingSavesNothing()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+            var saveDialogView = DeckBuilderController.DeckBuilderView.SaveDialogView;
+
+            // The starter deck keeps to the rules, so Save asks even with nothing changed.
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+            Assert.That(saveDialogView.IsShown, Is.True);
+            Assert.That(saveDialogView.IsSaveFocused, Is.True);
+
+            DeckBuilderController.Perform(DeckBuilderCommand.Back);
+            Assert.That(saveDialogView.IsShown, Is.False);
+
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+            DeckBuilderController.Perform(DeckBuilderCommand.Right);
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+            DeckBuilderController.Perform(DeckBuilderCommand.Press);
+
+            Assert.That(saveDialogView.IsShown, Is.False);
+            Assert.That(DeckBuilderController.IsOpen, Is.True);
+            Assert.That(EncounterPickerDeck.Saved, Is.Null);
+            DeckBuilderController.Back();
+        }
+
+        [UnityTest]
+        public IEnumerator ADeckTheRulesRefuseIsNotAskedAbout()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+            var view = DeckBuilderController.DeckBuilderView;
+            view.DeckPanelView.Press(view.DeckPanelView.Targets.Count - 2);
+
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+
+            Assert.That(view.SaveDialogView.IsShown, Is.False);
+            DeckBuilderController.Back();
+            view.LeaveDialogView.Press(LeaveChoice.Discard);
         }
 
         [UnityTest]

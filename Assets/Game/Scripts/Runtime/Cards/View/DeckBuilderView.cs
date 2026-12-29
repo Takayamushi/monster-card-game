@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Game.Cards.View
 {
-    /// <summary>The deck builder screen: the tabs, every card, the preview, the deck and the leave prompt.</summary>
+    /// <summary>The deck builder screen: the tabs, every card, the preview, the deck and the save and leave prompts.</summary>
     public class DeckBuilderView
     {
         private const string SelectedTabClass = "deck-builder__tab--selected";
@@ -51,6 +51,7 @@ namespace Game.Cards.View
             CardPreviewView = new CardPreviewView(layer);
             DeckPanelView = new DeckPanelView(layer, rowTemplate);
             LeaveDialogView = new LeaveDialogView(layer);
+            SaveDialogView = new SaveDialogView(layer);
         }
 
         public event Action<CardDefinition> CardPressed;
@@ -61,6 +62,7 @@ namespace Game.Cards.View
         public CardPreviewView CardPreviewView { get; }
         public DeckPanelView DeckPanelView { get; }
         public LeaveDialogView LeaveDialogView { get; }
+        public SaveDialogView SaveDialogView { get; }
 
         /// <summary>The cards listed under the chosen tab, in order.</summary>
         public IReadOnlyList<DeckCardView> ShownCards { get; private set; }
@@ -106,6 +108,10 @@ namespace Game.Cards.View
         public void ShowLeaveDialog(string reason, LeaveChoice focused) => LeaveDialogView.Show(reason, focused);
 
         public void HideLeaveDialog() => LeaveDialogView.Hide();
+
+        public void ShowSaveDialog() => SaveDialogView.Show();
+
+        public void HideSaveDialog() => SaveDialogView.Hide();
 
         public void Remove() => layer.RemoveFromHierarchy();
 
