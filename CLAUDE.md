@@ -417,7 +417,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/PRViewer/Tests/EditMode/TestRepository.cs` | The temporary repositories |
 | `Tools/run-tests.ps1` | The testing step: tests and playtest comparison for what changed; `run-tests.cmd` runs it |
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
-| `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
+| `Assets/URP/TutorialInfo/Scripts/Editor/Readme.cs` | URP template readme asset; editor only (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
 | `Assets/SharedEngine/Items/Model/ItemData.cs` | One kind of item as an asset: name, description, icon and maximum stack; makes its items |
 | `Assets/SharedEngine/Items/Model/Item.cs` | The actual item, and which items stack |
