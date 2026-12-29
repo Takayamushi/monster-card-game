@@ -34,7 +34,7 @@ namespace Game.Combat.Editor
         {
             var combatSceneController = Object.FindFirstObjectByType<CombatSceneController>();
             if (combatSceneController != null)
-                combatSceneController.StartLineUp(combatSceneController.ShownLineUp);
+                combatSceneController.Restart();
             EditorApplication.delayCall += () => EditorApplication.ExecuteMenuItem("Window/General/Game");
         }
 

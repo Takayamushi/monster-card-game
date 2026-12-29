@@ -64,3 +64,60 @@
     --outline-width: 2;
     --outline-dash: 8;
 }
+
+.turn-result {
+    position: absolute;
+    right: var(--screen-margin);
+    bottom: var(--screen-margin);
+    width: var(--side-panel-width);
+    padding: 16px 10px 10px 10px;
+    border-width: 2px;
+    border-radius: var(--radius-panel);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+}
+
+.turn-result__title {
+    margin-left: 6px;
+    margin-bottom: 14px;
+    font-size: var(--font-size-panel-title);
+}
+
+/* Room round a button for the outline that marks the focused one. */
+.turn-result__ring {
+    padding: 3px;
+    margin-top: 6px;
+    border-width: 3px;
+    border-radius: 15px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.turn-result__ring--focused {
+    border-color: var(--color-text);
+}
+
+.turn-result__button {
+    height: var(--button-height);
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-button);
+    color: var(--color-text-on-light);
+    border-radius: var(--radius-button);
+    background-color: var(--color-text);
+}
+
+.turn-result__button--other {
+    height: 72px;
+    color: var(--color-text);
+    border-width: 2px;
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.turn-panel--hidden {
+    display: none;
+}
+
+.turn-result__button Label {
+    white-space: nowrap;
+}

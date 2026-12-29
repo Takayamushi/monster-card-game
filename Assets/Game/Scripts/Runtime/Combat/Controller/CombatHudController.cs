@@ -47,6 +47,9 @@ namespace Game.Combat.Controller
             handCardTemplate = cardTemplate;
         }
 
+        /// <summary>Whether the question about leaving the fight is on screen.</summary>
+        public bool IsAskingToLeave => CombatHudView.LeaveFightView.IsAsking;
+
         /// <summary>What a card press does, for any input.</summary>
         public void PressCard(int cardNumber)
         {
@@ -60,6 +63,25 @@ namespace Game.Combat.Controller
             combatSelection.PressSquare(square, PieceNumberOn(square));
             ShowSelection();
         }
+
+        /// <summary>
+        /// What going back does, for any input: asks first during a fight, and leaves at once when it is over. Does
+        /// nothing when the fight was not asked for by another scene.
+        /// </summary>
+        public void PressBack()
+        {
+            if (!combatSceneController.CanGoBack)
+                return;
+            if (IsAskingToLeave)
+                KeepFighting();
+            else if (Encounter.IsOver && !IsPlayingTurns)
+                combatSceneController.GoBack();
+            else
+                CombatHudView.ShowLeaveQuestion();
+        }
+
+        /// <summary>Takes the question about leaving away. The fight is as it was.</summary>
+        public void KeepFighting() => CombatHudView.LeaveFightView.Close();
 
         /// <summary>What the button does: ends the turn, or starts the line-up again once the fight is over.</summary>
         public void PressTurnButton() => CombatHudView.TurnPanelView.Press();
@@ -82,6 +104,11 @@ namespace Game.Combat.Controller
             CombatHudView = new CombatHudView(CombatView.UiDocument.rootVisualElement, hudTemplate,
                 handCardTemplate);
             CombatHudView.TurnPanelView.Pressed += EndTurn;
+            CombatHudView.TurnPanelView.PlayAgainPressed += combatSceneController.Restart;
+            CombatHudView.TurnPanelView.LeavePressed += combatSceneController.GoBack;
+            CombatHudView.LeaveFightView.BackPressed += PressBack;
+            CombatHudView.LeaveFightView.KeepFightingPressed += KeepFighting;
+            CombatHudView.LeaveFightView.LeavePressed += combatSceneController.GoBack;
             CombatHudView.HandView.CardEntered += cardNumber =>
             {
                 combatSelection.HoverCard(cardNumber);
@@ -109,7 +136,17 @@ namespace Game.Combat.Controller
         {
             if (Encounter == null)
                 return;
-            switch (CombatKeys.Read())
+            var combatCommand = CombatKeys.Read();
+            if (IsAskingToLeave)
+            {
+                AnswerLeaveQuestion(combatCommand);
+                return;
+            }
+
+            if (CombatHudView.TurnPanelView.IsShowingResult && AnswerResult(combatCommand))
+                return;
+
+            switch (combatCommand)
             {
                 case CombatCommand.PreviousCard:
                     StepThroughHand(-1);
@@ -135,6 +172,51 @@ namespace Game.Combat.Controller
                 case CombatCommand.EndTurn:
                     PressTurnButton();
                     break;
+                case CombatCommand.Back:
+                    PressBack();
+                    break;
+            }
+        }
+
+        /// <summary>While the question is open, nothing else on the screen takes keys.</summary>
+        private void AnswerLeaveQuestion(CombatCommand combatCommand)
+        {
+            switch (combatCommand)
+            {
+                case CombatCommand.Left:
+                    CombatHudView.LeaveFightView.FocusKeepFighting();
+                    break;
+                case CombatCommand.Right:
+                    CombatHudView.LeaveFightView.FocusLeave();
+                    break;
+                case CombatCommand.Confirm:
+                    CombatHudView.LeaveFightView.PressFocused();
+                    break;
+                case CombatCommand.Close:
+                case CombatCommand.Back:
+                    KeepFighting();
+                    break;
+            }
+        }
+
+        /// <summary>The keys of the result panel. False for a command that is not one of them.</summary>
+        private bool AnswerResult(CombatCommand combatCommand)
+        {
+            switch (combatCommand)
+            {
+                case CombatCommand.Up:
+                    CombatHudView.TurnPanelView.FocusPlayAgain();
+                    return true;
+                case CombatCommand.Down:
+                    CombatHudView.TurnPanelView.FocusLeave();
+                    return true;
+                case CombatCommand.Confirm:
+                    CombatHudView.TurnPanelView.PressFocusedResult();
+                    return true;
+                case CombatCommand.EndTurn:
+                    return true;
+                default:
+                    return false;
             }
         }
 
@@ -144,6 +226,7 @@ namespace Game.Combat.Controller
             StopAllCoroutines();
             IsPlayingTurns = false;
             combatSelection.Close();
+            CombatHudView.LeaveFightView.Close();
             CombatHudView.HandView.Clear();
             Refresh();
         }
@@ -152,7 +235,7 @@ namespace Game.Combat.Controller
         {
             if (Encounter.IsOver)
             {
-                combatSceneController.StartLineUp(combatSceneController.ShownLineUp);
+                combatSceneController.Restart();
                 return;
             }
 
@@ -220,7 +303,25 @@ namespace Game.Combat.Controller
             CombatHudView.TurnStripView.Show(encounter.EncounterType, turnOrder.TurnStep, turnOrder.Round);
             CombatHudView.TurnPanelView.Show(piles.Deck.Count, piles.DiscardPile.Count, TurnButtonText(),
                 encounter.IsOver || canAct);
+            ShowWayBack();
             ShowSelection();
+        }
+
+        /// <summary>
+        /// The way back to the scene that asked for the fight, and who won once everything has been played. Neither is
+        /// shown when no scene asked.
+        /// </summary>
+        private void ShowWayBack()
+        {
+            var isFinished = Encounter.IsOver && !IsPlayingTurns;
+            CombatHudView.LeaveFightView.SetBackShown(combatSceneController.CanGoBack && !isFinished);
+            if (isFinished)
+                CombatHudView.LeaveFightView.Close();
+            if (combatSceneController.CanGoBack && isFinished)
+                CombatHudView.TurnPanelView.ShowResult(
+                    Encounter.Phase == EncounterPhase.Won ? "You won" : "You lost");
+            else
+                CombatHudView.TurnPanelView.HideResult();
         }
 
         private string TurnButtonText()

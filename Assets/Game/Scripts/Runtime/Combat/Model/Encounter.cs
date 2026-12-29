@@ -26,10 +26,11 @@ namespace Game.Combat
 
         /// <summary>
         /// Starts a fight with the enemy pieces on their squares and the player's hero still to place. The enemy hero
-        /// of a Leader Encounter has its own deck. A side without a deck has no cards.
+        /// of a Leader Encounter has its own deck. A side without a deck has no cards. A monster limit replaces the
+        /// Encounter's own, for both sides.
         /// </summary>
         public Encounter(EncounterDefinition encounterDefinition, GameSettings settings, DeckList playerDeck = null,
-            int randomSeed = 0)
+            int randomSeed = 0, int? monsterLimit = null)
         {
             playerDeck = playerDeck ?? DeckList.Empty;
             var enemyDeck = encounterDefinition.enemyDeck == null
@@ -43,7 +44,7 @@ namespace Game.Combat
             TurnOrder = new TurnOrder();
             Grid = new CombatGrid(settings.gridWidth, settings.gridHeight);
             Phase = EncounterPhase.PlacingHero;
-            MonsterLimit = encounterDefinition.playerMonsterLimit;
+            MonsterLimit = monsterLimit ?? encounterDefinition.playerMonsterLimit;
             shuffleRandom = new ShuffleRandom(randomSeed);
             playerCards = DealCards(playerDeck);
             enemyCards = DealCards(enemyDeck);

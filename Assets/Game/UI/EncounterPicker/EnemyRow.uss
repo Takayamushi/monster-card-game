@@ -1,0 +1,40 @@
+@import url("../Combat/Theme.uss");
+
+.enemy-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-top-width: 2px;
+    border-top-color: var(--color-card);
+}
+
+.enemy-row__who {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.enemy-row__name {
+    font-size: var(--font-size-value);
+}
+
+.enemy-row__kind {
+    color: var(--color-text-second);
+}
+
+.enemy-row__values {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.enemy-row__icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    --icon-color: var(--color-text);
+}
+
+.enemy-row__icon--second {
+    margin-left: 14px;
+}

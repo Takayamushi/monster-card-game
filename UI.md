@@ -45,6 +45,7 @@ Every pass and its approval is recorded on a board: in-game UI in the [UI and UX
 - Nothing needs hover: selection shows the same information.
 - With a gamepad or keyboard, something is always focused and the focus is clearly visible.
 - Touch targets are at least 48 px, with space between them (starting value).
+- The words on a button stay on one line.
 - Every input gets a visible response at once. An unavailable action looks unavailable and says why.
 - No time limits (design document).
 - Text is kept out of code so it can be translated, with room for longer languages.
@@ -138,6 +139,25 @@ The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
 | Starting hand | One column of 50 px rows, 8 px apart, one per starting card. Past 4 rows it scrolls |
 | Empty starting hand slot | "Empty", dashed |
 | Scroll bar | 8 px, `#B0C4E0` thumb on a `#11131F` track, only when something is out of view |
+
+### Encounter picker and leaving a fight
+
+Its own scene, approved 2026-12-28. Sizes are at 1920 by 1080; colours are those of the deck builder.
+
+| Parameter | Value |
+| --- | --- |
+| Name on screen | "Encounter", never "line-up" |
+| Back | 112 by 48 px secondary button, 20 px text, on its own line 14 px above the title. Hidden, taking no space, until there is a main menu to go back to |
+| List | Left, 380 px wide. Entries at least 96 px high: name 24 px, type and monster count 20 px. Drag or wheel when it does not fit |
+| Details | Right, 480 px wide: name 34 px, goal, enemies with health and attack, then the monster limit and Start |
+| Board | The real board between the two panels; the camera steps back when it does not fit |
+| Monster limit | "Usual: N", the fewest and the most, 56 px high. The chosen one is filled `#B0C4E0` with a check mark |
+| Start | 84 px high, the main action button |
+| Picked entry | Filled `#B0C4E0` with dark text and a `#FDF4DC` outline around it |
+| Encounters button | In a fight started from the picker: 200 by 48 px, 160 px from the right edge |
+| Leaving question | 720 px panel over a dimmed screen. Keep fighting is focused first |
+| Result | In place of deck, discard and End turn: "You won" or "You lost" 34 px, Play again, and Encounters focused first |
+| Keys | In a fight, back to the picker is Backspace or View. In the picker, Back is Esc or B, and Q and E or LB and RB also change the limit. Confirm is Enter or A |
 
 ## Not agreed yet
 

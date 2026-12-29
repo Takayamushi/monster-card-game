@@ -1,0 +1,148 @@
+@import url("../Combat/Theme.uss");
+
+.encounter-picker-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-preview);
+    -unity-font-definition: var(--font-bold);
+}
+
+.encounter-picker-layer Label {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.encounter-picker__list-panel {
+    position: absolute;
+    left: var(--screen-margin);
+    top: var(--screen-margin);
+    bottom: var(--screen-margin);
+    width: 380px;
+}
+
+.encounter-picker__title {
+    margin-bottom: 20px;
+    font-size: var(--font-size-panel-title);
+}
+
+.encounter-picker__list {
+    flex-grow: 1;
+}
+
+.encounter-picker__details-panel {
+    position: absolute;
+    right: var(--screen-margin);
+    top: var(--screen-margin);
+    bottom: var(--screen-margin);
+    width: 480px;
+    padding: 22px;
+    border-width: 2px;
+    border-radius: var(--radius-panel);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+}
+
+.encounter-picker__details {
+    flex-grow: 1;
+}
+
+.encounter-picker__name {
+    font-size: var(--font-size-panel-title);
+}
+
+.encounter-picker__second {
+    color: var(--color-text-second);
+}
+
+.encounter-picker__kind {
+    margin-top: 6px;
+}
+
+.encounter-picker__heading {
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.encounter-picker__footer {
+    flex-shrink: 0;
+    padding-top: 14px;
+    border-top-width: 2px;
+    border-top-color: var(--color-player-border);
+}
+
+.encounter-picker__footer-heading {
+    margin-bottom: 4px;
+}
+
+.encounter-picker__limits {
+    flex-direction: row;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.encounter-picker__limit {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 56px;
+    margin-right: 10px;
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.encounter-picker__limit--usual {
+    flex-grow: 1.7;
+}
+
+.encounter-picker__limit--last {
+    margin-right: 0;
+}
+
+.encounter-picker__limit--chosen {
+    color: var(--color-text-on-light);
+    background-color: var(--color-player-border);
+}
+
+.encounter-picker__start {
+    height: var(--button-height);
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-button);
+    color: var(--color-text-on-light);
+    border-radius: var(--radius-button);
+    background-color: var(--color-text);
+}
+
+/* Words on a button stay on one line. Two classes, to win over the wrapping of every other label above. */
+.encounter-picker-layer .encounter-picker__start Label,
+.encounter-picker-layer .encounter-picker__limit Label {
+    white-space: nowrap;
+}
+
+.encounter-picker__back {
+    width: 112px;
+    height: 48px;
+    margin-bottom: 14px;
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.encounter-picker-layer .encounter-picker__back Label {
+    white-space: nowrap;
+}
+
+.encounter-picker--hidden {
+    display: none;
+}

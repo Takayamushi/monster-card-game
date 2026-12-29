@@ -64,6 +64,18 @@ namespace Game.Combat.Tests
         }
 
         [Test]
+        public void AChosenMonsterLimitReplacesTheEncountersAndCopiesKeepIt()
+        {
+            var encounterDefinition = Wild(At(Monster(), 7, 7));
+            encounterDefinition.playerMonsterLimit = 2;
+
+            Assert.That(new Encounter(encounterDefinition, Settings()).MonsterLimit, Is.EqualTo(2));
+            var encounter = new Encounter(encounterDefinition, Settings(), monsterLimit: 1);
+            Assert.That(encounter.MonsterLimit, Is.EqualTo(1));
+            Assert.That(encounter.Copy().MonsterLimit, Is.EqualTo(1));
+        }
+
+        [Test]
         public void ADefeatedMonstersCardGoesToTheDiscardPile()
         {
             var monsterCard = Monster(health: 1);

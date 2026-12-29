@@ -1,0 +1,12 @@
+{
+    "name": "Game.EncounterPicker.View",
+    "rootNamespace": "Game.EncounterPicker.View",
+    "references": [
+        "Game.Data",
+        "SharedEngine.Abilities.Model",
+        "Game.Cards.Model",
+        "Game.Combat.Model",
+        "Game.Cards.View",
+        "Game.EncounterPicker.Model"
+    ]
+}

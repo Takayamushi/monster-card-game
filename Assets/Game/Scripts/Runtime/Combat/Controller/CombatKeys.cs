@@ -25,6 +25,10 @@ namespace Game.Combat.Controller
                 return CombatCommand.Right;
             if (Pressed(keyboard?.escapeKey, gamepad?.buttonEast))
                 return CombatCommand.Close;
+            if (Pressed(keyboard?.backspaceKey, gamepad?.selectButton))
+                return CombatCommand.Back;
+            if (Pressed(keyboard?.enterKey, keyboard?.numpadEnterKey, gamepad?.buttonSouth))
+                return CombatCommand.Confirm;
             return Pressed(keyboard?.tKey, gamepad?.buttonNorth) ? CombatCommand.EndTurn : CombatCommand.None;
         }
 

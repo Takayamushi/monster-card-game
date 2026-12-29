@@ -31,6 +31,21 @@ namespace Game.Combat.PlayTests
             deckBuilderEntry = Object.FindFirstObjectByType<DeckBuilderEntry>();
         }
 
+        /// <summary>A saved deck outlives its scene, so other tests would get it.</summary>
+        [TearDown]
+        public void ForgetTheSavedDeck() => combatSceneController.PlayerDeck = null;
+
+        [UnityTest]
+        public IEnumerator TheSavedDeckIsStillThereAfterAnotherSceneLoad()
+        {
+            var deckList = combatSceneController.NextDeck;
+            combatSceneController.PlayerDeck = deckList;
+
+            yield return LoadScene();
+
+            Assert.That(combatSceneController.PlayerDeck, Is.SameAs(deckList));
+        }
+
         [UnityTest]
         public IEnumerator ASavedDeckIsUsedByTheNextFight()
         {

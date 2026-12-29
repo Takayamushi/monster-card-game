@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`.
 
 ## Code map
 
@@ -189,7 +189,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/BoardViewSettings.cs` | How the board looks: camera angle, distance and colours |
 | `Assets/Game/Scripts/Runtime/Combat/View/BoardLayout.cs` | Where each square is in the world |
 | `Assets/Game/Scripts/Runtime/Combat/View/BoardView.cs` | Draws the squares and frame |
-| `Assets/Game/Scripts/Runtime/Combat/View/BoardCameraOrbit.cs` | Where the camera is, circling the board at the set distance |
+| `Assets/Game/Scripts/Runtime/Combat/View/BoardCameraOrbit.cs` | Where the camera is, circling the board at the set distance, or stepped back to fit part of the screen |
 | `Assets/Game/Scripts/Runtime/Combat/View/BoardCamera.cs` | Applies the view settings to the camera |
 | `Assets/Game/Scripts/Runtime/Combat/View/PlainMeshes.cs` | Makes the boxes, cones, stars and balls |
 | `Assets/Game/Scripts/Runtime/Combat/View/PlainShapeBuilder.cs` | The plain silhouette of each monster and hero, and the bases |
@@ -209,13 +209,15 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/DetailsPanelView.cs` | Everything about the open card or piece |
 | `Assets/Game/Scripts/Runtime/Combat/View/HeroPanelView.cs` | Your health, mana, move and attack |
 | `Assets/Game/Scripts/Runtime/Combat/View/HeroPanelState.cs` | What that panel shows |
-| `Assets/Game/Scripts/Runtime/Combat/View/TurnPanelView.cs` | Deck and discard counts and the End turn button |
+| `Assets/Game/Scripts/Runtime/Combat/View/TurnPanelView.cs` | Deck and discard counts, the End turn button and the result panel |
+| `Assets/Game/Scripts/Runtime/Combat/View/LeaveFightView.cs` | The Encounters button and the question before leaving a fight |
 | `Assets/Game/Scripts/Runtime/Combat/View/TurnStripView.cs` | The steps of a round and its number |
 | `Assets/Game/Scripts/Runtime/Combat/View/PieceName.cs` | What a piece is called on screen |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPip.cs` | Paints one mana pip |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPipState.cs` | Available, would spend, spent or later |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the chosen line-up with a deck and places the hero |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatHudController.cs` | Keeps the interface in step with the fight, opens what is selected and ends the turn |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the requested fight, or the Inspector's, places the hero and goes back to the scene that asked |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/FightRequest.cs` | What another scene starts a fight with, and the scene to go back to |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatHudController.cs` | Keeps the interface in step with the fight, opens what is selected, ends the turn and leaves the fight |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatTurnLoop.cs` | The next action nobody has to choose: monsters and the enemy hero |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSelection.cs` | The one card or piece that is open |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatKeys.cs` | Keys and gamepad buttons |
@@ -247,6 +249,14 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/PlayMode/Combat/CombatHudTests.cs` | The interface, selection and ending turns on every line-up |
 | `Assets/Game/Tests/PlayMode/Combat/DeckBuilderTests.cs` | Saving a deck for the next fight, and leaving with changes |
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/Model/MonsterLimitChoice.cs` | Usual, the fewest or the most monsters |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/View/EncounterPickerView.cs` | The list, details, monster limit and Start, and the room left for the board |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/View/EncounterPickerText.cs` | Every word of the picker that depends on the Encounter |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerController.cs` | What is picked, its preview on the board and sending the fight; remembers the choices |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerKeys.cs` | Keys and gamepad buttons of the picker |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Editor/EncounterPicker/EncounterPickerSceneBuilder.cs` | Creates the picker scene and puts it first in the build; Game menu |
+| `Assets/Game/Tests/PlayMode/EncounterPicker/EncounterPickerTests.cs` | Listing, preview, leaving, playing again and the Combat scene on its own |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
 | `Assets/Game/Scripts/Editor/Data/SheetRow.cs` | One row of a tab and its problems |

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Game/Scenes/EncounterPicker.unity
+    guid: 30df08562d8fbd346a41dc111281966c
+  - enabled: 1
     path: Assets/Game/Scenes/Combat.unity
     guid: 41ed6d93d36ff8644a1c7461dd036d67
   - enabled: 1
