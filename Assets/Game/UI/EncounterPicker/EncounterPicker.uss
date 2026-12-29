@@ -120,3 +120,29 @@
     border-radius: var(--radius-button);
     background-color: var(--color-text);
 }
+
+/* Words on a button stay on one line. Two classes, to win over the wrapping of every other label above. */
+.encounter-picker-layer .encounter-picker__start Label,
+.encounter-picker-layer .encounter-picker__limit Label {
+    white-space: nowrap;
+}
+
+.encounter-picker__back {
+    width: 112px;
+    height: 48px;
+    margin-bottom: 14px;
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.encounter-picker-layer .encounter-picker__back Label {
+    white-space: nowrap;
+}
+
+.encounter-picker--hidden {
+    display: none;
+}

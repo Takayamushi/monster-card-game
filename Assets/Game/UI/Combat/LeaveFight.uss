@@ -79,3 +79,9 @@
 .leave-fight--hidden {
     display: none;
 }
+
+/* Words on a button stay on one line. */
+.leave-fight__back Label,
+.leave-fight__button Label {
+    white-space: nowrap;
+}

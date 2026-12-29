@@ -15,6 +15,7 @@ namespace Game.EncounterPicker.View
         private const string LayerClass = "encounter-picker-layer";
         private const string PickedClass = "encounter-entry__ring--picked";
         private const string ChosenClass = "encounter-picker__limit--chosen";
+        private const string HiddenClass = "encounter-picker--hidden";
 
         /// <summary>How far the mouse moves before a press on the list drags it instead of picking.</summary>
         private const float DragThreshold = 8f;
@@ -27,6 +28,7 @@ namespace Game.EncounterPicker.View
         private readonly VisualTreeAsset enemyTemplate;
         private readonly VisualElement listPanel;
         private readonly VisualElement detailsPanel;
+        private readonly VisualElement backButton;
         private readonly ScrollView list;
         private readonly ScrollView details;
         private readonly VisualElement enemies;
@@ -50,6 +52,8 @@ namespace Game.EncounterPicker.View
 
             listPanel = layer.Q("list-panel");
             detailsPanel = layer.Q("details-panel");
+            backButton = layer.Q("back");
+            backButton.RegisterCallback<ClickEvent>(click => BackPressed?.Invoke());
             list = layer.Q<ScrollView>("encounters");
             details = layer.Q<ScrollView>("details");
             enemies = layer.Q("enemies");
@@ -77,12 +81,14 @@ namespace Game.EncounterPicker.View
 
         public event Action<MonsterLimitChoice> LimitPressed;
         public event Action StartPressed;
+        public event Action BackPressed;
 
         /// <summary>
         /// The part of the screen left for the board changed: its left and right edge as shares of the width.
         /// </summary>
         public event Action<float, float> BoardAreaChanged;
 
+        public bool IsBackShown => !backButton.ClassListContains(HiddenClass);
         public int EntryCount => entries.Count;
         public string PickedName => layer.Q<Label>("name").text;
 
@@ -91,6 +97,8 @@ namespace Game.EncounterPicker.View
 
         public string LimitText(MonsterLimitChoice monsterLimitChoice) =>
             limitButtons[monsterLimitChoice].Q<Label>().text;
+
+        public void SetBackShown(bool isShown) => backButton.EnableInClassList(HiddenClass, !isShown);
 
         public void ShowList(IReadOnlyList<EncounterDefinition> encounterDefinitions)
         {

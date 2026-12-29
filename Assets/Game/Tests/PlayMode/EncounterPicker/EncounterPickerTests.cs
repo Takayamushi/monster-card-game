@@ -49,6 +49,21 @@ namespace Game.EncounterPicker.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator BackIsHiddenUntilThereIsASceneToGoBackTo()
+        {
+            var view = encounterPickerController.EncounterPickerView;
+            Assert.That(view.IsBackShown, Is.False);
+
+            encounterPickerController.BackSceneName = "Combat";
+            Assert.That(view.IsBackShown, Is.True);
+            encounterPickerController.GoBack();
+            yield return null;
+            yield return null;
+
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Combat"));
+        }
+
+        [UnityTest]
         public IEnumerator LeavingAFightReturnsWithTheSameChoices()
         {
             yield return StartSecondEncounterWithTheMostMonsters();
