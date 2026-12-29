@@ -15,7 +15,11 @@
         "Game.EncounterPicker.View",
         "Game.EncounterPicker.Controller",
         "Game.MainMenu.View",
-        "Game.MainMenu.Controller"
+        "Game.MainMenu.Controller",
+        "Game.Settings.Model",
+        "Game.Settings.View",
+        "Game.Settings.Controller",
+        "Game.Interface.View"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

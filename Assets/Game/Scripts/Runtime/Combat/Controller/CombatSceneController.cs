@@ -1,5 +1,6 @@
 using System;
 using Game.Cards;
+using Game.Settings;
 using Game.Combat.View;
 using Game.Data;
 using UnityEngine;
@@ -63,8 +64,13 @@ namespace Game.Combat.Controller
         }
 
         /// <summary>Starts the requested fight, or the one set in the Inspector when none was requested.</summary>
+        private void OnEnable() => PlayerPreferences.Changed += UseChosenSpeed;
+
+        private void OnDisable() => PlayerPreferences.Changed -= UseChosenSpeed;
+
         private void Start()
         {
+            UseChosenSpeed();
             var fightRequest = FightRequest.Take();
             if (fightRequest == null)
             {
@@ -74,6 +80,18 @@ namespace Game.Combat.Controller
 
             returnScene = fightRequest.ReturnScene;
             StartLineUp(fightRequest.EncounterDefinition, fightRequest.PlayerDeck, fightRequest.MonsterLimit);
+        }
+
+        private void UseChosenSpeed()
+        {
+            var boardViewSettings = combatView.BoardCamera.BoardViewSettings;
+            combatView.ChosenSpeedMultiplier = PlayerPreferences.AnimationSpeed switch
+            {
+                AnimationSpeed.Slow => boardViewSettings.slowSpeedMultiplier,
+                AnimationSpeed.Fast => boardViewSettings.fastSpeedMultiplier,
+                AnimationSpeed.VeryFast => boardViewSettings.veryFastSpeedMultiplier,
+                _ => 1f
+            };
         }
     }
 }

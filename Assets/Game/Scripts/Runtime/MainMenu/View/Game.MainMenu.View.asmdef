@@ -1,5 +1,7 @@
 {
     "name": "Game.MainMenu.View",
     "rootNamespace": "Game.MainMenu.View",
-    "references": []
+    "references": [
+        "Game.Interface.View"
+    ]
 }

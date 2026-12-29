@@ -23,8 +23,12 @@ namespace Game.Combat.Controller
                 return CombatCommand.Left;
             if (Pressed(keyboard?.rightArrowKey, gamepad?.dpad.right, gamepad?.leftStick.right))
                 return CombatCommand.Right;
-            if (Pressed(keyboard?.escapeKey, gamepad?.buttonEast))
+            if (Pressed(keyboard?.escapeKey))
+                return CombatCommand.Escape;
+            if (Pressed(gamepad?.buttonEast))
                 return CombatCommand.Close;
+            if (Pressed(gamepad?.startButton))
+                return CombatCommand.Menu;
             if (Pressed(keyboard?.backspaceKey, gamepad?.selectButton))
                 return CombatCommand.Back;
             if (Pressed(keyboard?.enterKey, keyboard?.numpadEnterKey, keyboard?.spaceKey, gamepad?.buttonSouth))

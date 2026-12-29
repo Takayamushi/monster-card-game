@@ -1,0 +1,5 @@
+{
+    "name": "Game.Interface.View",
+    "rootNamespace": "Game.Interface.View",
+    "references": []
+}

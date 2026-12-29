@@ -41,7 +41,7 @@
 
 .turn-strip__round {
     position: absolute;
-    right: var(--screen-margin);
+    right: var(--round-right);
     top: 32px;
     font-size: var(--font-size-value);
 }

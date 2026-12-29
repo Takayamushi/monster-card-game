@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Interface.View;
 using UnityEngine.UIElements;
 
 namespace Game.MainMenu.View
@@ -39,12 +40,14 @@ namespace Game.MainMenu.View
             {
                 { MainMenuButton.Encounters, layer.Q("encounters") },
                 { MainMenuButton.DeckBuilder, layer.Q("deck-builder") },
+                { MainMenuButton.Settings, layer.Q("settings") },
                 { MainMenuButton.Quit, layer.Q("quit") }
             };
             rings = new Dictionary<MainMenuButton, VisualElement>
             {
                 { MainMenuButton.Encounters, layer.Q("encounters-ring") },
                 { MainMenuButton.DeckBuilder, layer.Q("deck-builder-ring") },
+                { MainMenuButton.Settings, layer.Q("settings-ring") },
                 { MainMenuButton.Quit, layer.Q("quit-ring") }
             };
             foreach (var button in buttons)

@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Interface/Overlay.uss" />
+    <Style src="../Interface/QuitQuestion.uss" />
+    <Style src="EncounterMenu.uss" />
+    <ui:Template name="QuitQuestion" src="../Interface/QuitQuestion.uxml" />
+    <ui:VisualElement name="encounter-menu-button" class="encounter-menu__open">
+        <ui:VisualElement class="encounter-menu__bar" picking-mode="Ignore" />
+        <ui:VisualElement class="encounter-menu__bar" picking-mode="Ignore" />
+        <ui:VisualElement class="encounter-menu__bar" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <!-- Covers the screen, so that nothing behind the menu takes the pointer. -->
+    <ui:VisualElement name="encounter-menu" class="overlay overlay--hidden">
+        <ui:VisualElement name="encounter-menu-back" class="overlay__back">
+            <ui:Label text="‹ Back" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="encounter-menu__buttons">
+            <ui:VisualElement name="menu-settings-ring" class="encounter-menu__ring">
+                <ui:VisualElement name="menu-settings" class="overlay__button encounter-menu__button">
+                    <ui:Label text="Settings" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="menu-quit-ring" class="encounter-menu__ring">
+                <ui:VisualElement name="menu-quit" class="overlay__button encounter-menu__button">
+                    <ui:Label text="Quit game" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Instance template="QuitQuestion" class="quit-question-layer" picking-mode="Ignore" />
+</ui:UXML>

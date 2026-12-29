@@ -2,10 +2,10 @@
 
 .leave-fight__back {
     position: absolute;
-    right: 160px;
+    right: var(--leave-back-right);
     top: var(--screen-margin);
-    width: 200px;
-    height: 48px;
+    width: var(--leave-back-width);
+    height: var(--back-height);
     justify-content: center;
     align-items: center;
     font-size: var(--font-size-preview);

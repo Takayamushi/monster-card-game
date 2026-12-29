@@ -1,0 +1,9 @@
+{
+    "name": "Game.Settings.Controller",
+    "rootNamespace": "Game.Settings.Controller",
+    "references": [
+        "Game.Settings.Model",
+        "Game.Settings.View",
+        "Unity.InputSystem"
+    ]
+}

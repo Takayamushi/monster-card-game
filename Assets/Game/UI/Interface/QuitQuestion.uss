@@ -1,0 +1,85 @@
+@import url("../Combat/Theme.uss");
+
+.quit-question-layer,
+.quit-question {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.quit-question {
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(23, 25, 43, 0.65);
+    color: var(--color-text);
+    -unity-font-definition: var(--font-bold);
+}
+
+.quit-question Label {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.quit-question__panel {
+    width: var(--question-width);
+    padding: 32px;
+    border-width: 2px;
+    border-radius: var(--radius-panel);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+}
+
+.quit-question__title {
+    font-size: var(--font-size-panel-title);
+}
+
+.quit-question .quit-question__line {
+    margin-top: 10px;
+    white-space: normal;
+    color: var(--color-text-second);
+    font-size: var(--font-size-preview);
+}
+
+.quit-question__buttons {
+    flex-direction: row;
+    margin-top: 20px;
+}
+
+/* Room round a button for the outline that marks the focused one. */
+.quit-question__ring {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 3px;
+    border-width: 5px;
+    border-radius: 17px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.quit-question__ring--focused {
+    border-color: var(--color-text);
+}
+
+.quit-question__button {
+    min-height: var(--question-button-height);
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-question-button);
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.quit-question__button--main {
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+    color: var(--color-text-on-light);
+}
+
+.quit-question--hidden,
+.quit-question__line.quit-question--hidden {
+    display: none;
+}

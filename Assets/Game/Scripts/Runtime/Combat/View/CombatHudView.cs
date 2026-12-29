@@ -29,6 +29,7 @@ namespace Game.Combat.View
             LeaveFightView = new LeaveFightView(layer);
             AimPanelView = new AimPanelView(layer);
             CardDragView = layer.Q<CardDragView>("card-drag");
+            EncounterMenuView = new EncounterMenuView(layer);
             Layer = layer;
 
             var board = layer.Q("board-pointer");
@@ -60,6 +61,7 @@ namespace Game.Combat.View
         public DetailsPanelView DetailsPanelView { get; }
         public LeaveFightView LeaveFightView { get; }
 
+        public EncounterMenuView EncounterMenuView { get; }
         public AimPanelView AimPanelView { get; }
         public CardDragView CardDragView { get; }
 
@@ -86,6 +88,9 @@ namespace Game.Combat.View
             layer.BringToFront();
             LeaveFightView.Ask();
         }
+
+        /// <summary>Puts this view over everything else on the screen, for its menu.</summary>
+        public void BringToFront() => layer.BringToFront();
 
         private static Vector2 Share(VisualElement board, Vector2 panelPosition)
         {

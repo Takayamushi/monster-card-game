@@ -10,6 +10,10 @@
         "Game.Combat.Model",
         "Game.Combat.View",
         "Game.MainMenu.View",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
+        "Game.Settings.View",
+        "Game.Settings.Controller"
     ]
 }

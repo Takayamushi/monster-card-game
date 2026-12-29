@@ -1,0 +1,65 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Interface/Overlay.uss" />
+    <Style src="Settings.uss" />
+    <ui:Template name="ControlsList" src="ControlsList.uxml" />
+    <ui:VisualElement name="settings" class="overlay">
+        <ui:VisualElement name="settings-back" class="overlay__back">
+            <ui:Label text="‹ Back" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="settings-page" class="settings__page">
+            <ui:Label text="Settings" class="settings__title" />
+            <ui:VisualElement name="animation-speed-row" class="settings__row">
+                <ui:VisualElement>
+                    <ui:Label text="Animation speed" class="settings__name" />
+                <ui:Label text="How fast moves and attacks play" class="settings__note" />
+                </ui:VisualElement>
+                <ui:VisualElement class="settings__choices">
+                    <ui:VisualElement name="speed-slow" class="settings__choice">
+                        <ui:Label text="✓" picking-mode="Ignore" class="settings__tick" />
+                        <ui:Label text="Slow" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="speed-normal" class="settings__choice">
+                        <ui:Label text="✓" picking-mode="Ignore" class="settings__tick" />
+                        <ui:Label text="Normal" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="speed-fast" class="settings__choice">
+                        <ui:Label text="✓" picking-mode="Ignore" class="settings__tick" />
+                        <ui:Label text="Fast" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="speed-very-fast" class="settings__choice">
+                        <ui:Label text="✓" picking-mode="Ignore" class="settings__tick" />
+                        <ui:Label text="Very fast" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="screen-row" class="settings__row">
+                <ui:VisualElement>
+                    <ui:Label text="Screen" class="settings__name" />
+                </ui:VisualElement>
+                <ui:VisualElement class="settings__choices">
+                    <ui:VisualElement name="full-screen" class="settings__choice">
+                        <ui:Label text="✓" picking-mode="Ignore" class="settings__tick" />
+                        <ui:Label text="Full screen" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="window" class="settings__choice">
+                        <ui:Label text="✓" picking-mode="Ignore" class="settings__tick" />
+                        <ui:Label text="Window" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="settings__separator" />
+            <ui:VisualElement name="controls-row" class="settings__row">
+                <ui:VisualElement>
+                    <ui:Label text="Controls" class="settings__name" />
+                <ui:Label text="What every button does" class="settings__note" />
+                </ui:VisualElement>
+                <ui:VisualElement class="settings__choices">
+                    <ui:VisualElement name="show-controls" class="settings__choice">
+                        <ui:Label text="Show ›" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Instance template="ControlsList" />
+    </ui:VisualElement>
+</ui:UXML>

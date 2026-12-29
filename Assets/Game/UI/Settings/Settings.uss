@@ -1,0 +1,75 @@
+@import url("../Combat/Theme.uss");
+
+.settings__page {
+    width: var(--settings-width);
+}
+
+.settings__title {
+    margin-bottom: 18px;
+    font-size: var(--font-size-panel-title);
+}
+
+.settings__row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 11px;
+    border-width: 5px;
+    border-radius: var(--radius-small);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.settings__row--chosen {
+    border-color: var(--color-text);
+    background-color: var(--color-panel);
+}
+
+.settings__name {
+    font-size: var(--font-size-value);
+}
+
+.settings__note {
+    margin-top: 4px;
+    color: var(--color-text-second);
+    font-size: var(--font-size-preview);
+}
+
+.settings__choices {
+    flex-direction: row;
+}
+
+.settings__choice {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: var(--choice-height);
+    margin-left: 10px;
+    padding: 0 18px;
+    font-size: var(--font-size-preview);
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.settings__choice--chosen {
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+    color: var(--color-text-on-light);
+}
+
+.settings__tick {
+    display: none;
+}
+
+.settings__choice--chosen .settings__tick {
+    display: flex;
+    margin-right: 6px;
+}
+
+.settings__separator {
+    height: 2px;
+    margin: 0 5px;
+    background-color: var(--color-card);
+}

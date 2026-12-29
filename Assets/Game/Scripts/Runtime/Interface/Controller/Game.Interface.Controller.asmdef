@@ -1,0 +1,5 @@
+{
+    "name": "Game.Interface.Controller",
+    "rootNamespace": "Game.Interface.Controller",
+    "references": []
+}

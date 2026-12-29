@@ -17,6 +17,7 @@ namespace Game.Combat.Controller
         [SerializeField] private CombatSceneController combatSceneController;
         [SerializeField] private VisualTreeAsset hudTemplate;
         [SerializeField] private VisualTreeAsset handCardTemplate;
+        [SerializeField] private EncounterMenuController encounterMenuController;
 
         private readonly CombatSelection combatSelection = new CombatSelection();
         private List<HandCardState> handCardStates = new List<HandCardState>();
@@ -51,8 +52,9 @@ namespace Game.Combat.Controller
 
         /// <summary>Set by the scene builder.</summary>
         public void Connect(CombatSceneController sceneController, VisualTreeAsset template,
-            VisualTreeAsset cardTemplate)
+            VisualTreeAsset cardTemplate, EncounterMenuController menuController)
         {
+            encounterMenuController = menuController;
             combatSceneController = sceneController;
             hudTemplate = template;
             handCardTemplate = cardTemplate;
@@ -216,9 +218,25 @@ namespace Game.Combat.Controller
                 ShowSelection();
         }
 
+        /// <summary>Lets a dragged card go back to the hand, for a menu that opens over the fight.</summary>
+        public void CancelDrag()
+        {
+            if (!isDragging)
+                return;
+            EndDrag();
+            ShowSelection();
+        }
+
         /// <summary>Does what a key or gamepad button asks for.</summary>
         public void Run(CombatCommand combatCommand)
         {
+            // While the menu is open, nothing in the fight takes keys.
+            if (encounterMenuController.IsOpen)
+            {
+                encounterMenuController.Perform(combatCommand);
+                return;
+            }
+
             if (IsAskingToLeave)
             {
                 AnswerLeaveQuestion(combatCommand);
@@ -253,6 +271,15 @@ namespace Game.Combat.Controller
                     break;
                 case CombatCommand.Close:
                     GoBackStep();
+                    break;
+                case CombatCommand.Escape:
+                    if (IsSomethingOpen)
+                        GoBackStep();
+                    else
+                        encounterMenuController.Open();
+                    break;
+                case CombatCommand.Menu:
+                    encounterMenuController.Open();
                     break;
                 case CombatCommand.EndTurn:
                     PressTurnButton();
@@ -302,6 +329,7 @@ namespace Game.Combat.Controller
         {
             CombatHudView = new CombatHudView(CombatView.UiDocument.rootVisualElement, hudTemplate,
                 handCardTemplate);
+            encounterMenuController.Show(CombatHudView);
             CombatHudView.TurnPanelView.Pressed += EndTurn;
             CombatHudView.TurnPanelView.PlayAgainPressed += combatSceneController.Restart;
             CombatHudView.TurnPanelView.LeavePressed += combatSceneController.GoBack;
@@ -355,6 +383,10 @@ namespace Game.Combat.Controller
                 ShowSelection();
             }
 
+            // Settings reads its own keys.
+            if (encounterMenuController.HoldsInput)
+                return;
+
             var combatCommand = CombatKeys.Read();
             if (combatCommand != CombatCommand.None)
                 Run(combatCommand);
@@ -378,11 +410,16 @@ namespace Game.Combat.Controller
                     CombatHudView.LeaveFightView.PressFocused();
                     break;
                 case CombatCommand.Close:
+                case CombatCommand.Escape:
                 case CombatCommand.Back:
                     KeepFighting();
                     break;
             }
         }
+
+        /// <summary>Whether a card, piece or square is shown, which Esc closes before it opens the menu.</summary>
+        private bool IsSomethingOpen =>
+            combatSelection.CardNumber != 0 || combatSelection.PieceNumber != 0 || combatSelection.Square.HasValue;
 
         /// <summary>The keys of the result panel. False for a command that is not one of them.</summary>
         private bool AnswerResult(CombatCommand combatCommand)
@@ -442,6 +479,9 @@ namespace Game.Combat.Controller
             var encounter = Encounter;
             while (combatAction != null)
             {
+                // Nothing happens while a menu is open over the fight.
+                while (CombatView.IsPlaybackPaused)
+                    yield return null;
                 // Before the action, so that the screen shows whose turn is being played.
                 Refresh();
                 var actionReport = encounter.PerformAction(combatAction);

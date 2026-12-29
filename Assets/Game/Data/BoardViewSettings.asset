@@ -18,6 +18,9 @@ MonoBehaviour:
   cameraDistance: 40
   boardHeightOnScreen: 0.588
   playbackSpeed: 1
+  slowSpeedMultiplier: 0.5
+  fastSpeedMultiplier: 2
+  veryFastSpeedMultiplier: 4
   shapeMaterial: {fileID: 2100000, guid: 54ea1b3345f42e74a8788290ed752522, type: 2}
   backgroundColor: {r: 0.11372549, g: 0.10980392, b: 0.19215687, a: 1}
   frameColor: {r: 0.21176471, g: 0.22352941, b: 0.29803923, a: 1}

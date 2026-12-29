@@ -75,6 +75,20 @@
     --menu-width-narrow: 400px;
     --question-button-height: 72px;
 
+    --color-overlay: rgba(12, 13, 24, 0.9);
+    --back-width: 112px;
+    --back-height: 48px;
+    --menu-open-width: 56px;
+    --round-right: 96px;
+    --leave-back-right: 222px;
+    --leave-back-width: 168px;
+    --encounter-menu-width: 480px;
+    --settings-width: 960px;
+    --choice-height: 56px;
+    --controls-width: 1280px;
+    --controls-row-height: 62px;
+    --question-width: 720px;
+
     /* No unit on the next two: BadgeShape reads them as plain numbers. */
     --badge-border: 2;
     --badge-point: 15;

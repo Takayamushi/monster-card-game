@@ -3,7 +3,9 @@ using Game.Cards.Controller;
 using Game.Combat;
 using Game.Combat.View;
 using Game.Data;
+using Game.Interface.Controller;
 using Game.MainMenu.View;
+using Game.Settings.Controller;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -17,6 +19,7 @@ namespace Game.MainMenu.Controller
     public class MainMenuController : MonoBehaviour
     {
         private const string EncounterPickerSceneName = "EncounterPicker";
+        private const string SavedDeckLine = "The deck you saved is lost when the game closes.";
 
         private static MainMenuButton rememberedButton;
 
@@ -27,6 +30,7 @@ namespace Game.MainMenu.Controller
 
         [SerializeField] private VisualTreeAsset screenTemplate;
         [SerializeField] private DeckBuilderController deckBuilderController;
+        [SerializeField] private SettingsController settingsController;
 
         private GameSettings settings;
         private bool hasQuit;
@@ -34,6 +38,7 @@ namespace Game.MainMenu.Controller
 
         public MainMenuView MainMenuView { get; private set; }
         public DeckBuilderController DeckBuilderController => deckBuilderController;
+        public SettingsController SettingsController => settingsController;
         public MainMenuButton ChosenButton { get; private set; }
 
         /// <summary>Phones and tablets quit in their own way, so they have no Quit button.</summary>
@@ -51,8 +56,9 @@ namespace Game.MainMenu.Controller
 
         /// <summary>Set by the scene builder.</summary>
         public void Connect(CombatView view, EncounterDefinition decoration, VisualTreeAsset screen,
-            DeckBuilderController builderController)
+            DeckBuilderController builderController, SettingsController settingsScreen)
         {
+            settingsController = settingsScreen;
             combatView = view;
             decorationEncounter = decoration;
             screenTemplate = screen;
@@ -68,7 +74,7 @@ namespace Game.MainMenu.Controller
         /// <summary>What a press on a button does, for any input.</summary>
         public void Press(MainMenuButton mainMenuButton)
         {
-            if (deckBuilderController.IsOpen || MainMenuView.QuitQuestionView.IsAsking)
+            if (deckBuilderController.IsOpen || settingsController.IsOpen || MainMenuView.QuitQuestionView.IsAsking)
                 return;
             Choose(mainMenuButton);
             rememberedButton = mainMenuButton;
@@ -80,6 +86,9 @@ namespace Game.MainMenu.Controller
                 case MainMenuButton.DeckBuilder:
                     deckBuilderController.Open(GameDatabase.Load(), SavedDeck.Next);
                     break;
+                case MainMenuButton.Settings:
+                    settingsController.Open(combatView.UiDocument.rootVisualElement);
+                    break;
                 case MainMenuButton.Quit:
                     AskToQuit();
                     break;
@@ -89,8 +98,9 @@ namespace Game.MainMenu.Controller
         /// <summary>What a key or gamepad button does.</summary>
         public void Perform(MainMenuCommand command)
         {
-            // The deck builder reads its own keys.
-            if (command == MainMenuCommand.None || MainMenuView == null || deckBuilderController.IsOpen)
+            // The deck builder and Settings read their own keys.
+            if (command == MainMenuCommand.None || MainMenuView == null || deckBuilderController.IsOpen
+                || settingsController.HoldsInput)
                 return;
             var quitQuestionView = MainMenuView.QuitQuestionView;
             if (quitQuestionView.IsAsking)
@@ -151,7 +161,7 @@ namespace Game.MainMenu.Controller
             MainMenuView.ButtonPointedAt += Choose;
             MainMenuView.BoardAreaChanged += FitBoard;
             MainMenuView.QuitQuestionView.StayPressed += MainMenuView.QuitQuestionView.Close;
-            MainMenuView.QuitQuestionView.QuitPressed += Quit;
+            MainMenuView.QuitQuestionView.QuitPressed += GameQuit.Quit;
             deckBuilderController.Saved += Keep;
             deckBuilderController.Closed += NoteClosedFrame;
 
@@ -176,11 +186,12 @@ namespace Game.MainMenu.Controller
 
         private void Step(int step)
         {
-            var last = HasQuit ? MainMenuButton.Quit : MainMenuButton.DeckBuilder;
+            var last = HasQuit ? MainMenuButton.Quit : MainMenuButton.Settings;
             Choose((MainMenuButton)Mathf.Clamp((int)ChosenButton + step, (int)MainMenuButton.Encounters, (int)last));
         }
 
-        private void AskToQuit() => MainMenuView.QuitQuestionView.Ask(SavedDeck.Saved != null);
+        private void AskToQuit() =>
+            MainMenuView.QuitQuestionView.Ask(SavedDeck.Saved != null ? SavedDeckLine : null);
 
         private static void Keep(DeckList deckList) => SavedDeck.Saved = deckList;
 
@@ -188,15 +199,6 @@ namespace Game.MainMenu.Controller
 
         private void FitBoard(float leftShare, float rightShare) =>
             combatView.BoardCamera.FitBetween(leftShare, rightShare, settings.gridWidth, settings.gridHeight);
-
-        private static void Quit()
-        {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
-        }
 
         /// <summary>Entering Play mode can keep static fields, so the last button is dropped then.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

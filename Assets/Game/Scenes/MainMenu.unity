@@ -390,6 +390,7 @@ GameObject:
   - component: {fileID: 2022776546}
   - component: {fileID: 2022776545}
   - component: {fileID: 2022776544}
+  - component: {fileID: 2022776549}
   m_Layer: 0
   m_Name: Main menu
   m_TagString: Untagged
@@ -413,6 +414,7 @@ MonoBehaviour:
   decorationEncounter: {fileID: 11400000, guid: def7d3b8d10e511409a165255d7ced90, type: 2}
   screenTemplate: {fileID: 9197481963319205126, guid: 603ba9442d3b96449b8431d60f23e14e, type: 3}
   deckBuilderController: {fileID: 2022776545}
+  settingsController: {fileID: 2022776549}
 --- !u!114 &2022776545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -470,6 +472,19 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &2022776549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022776543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85264d76f0de4ef3ac2dc64832f96e0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Settings.Controller::Game.Settings.Controller.SettingsController
+  settingsTemplate: {fileID: 9197481963319205126, guid: 2974008e749b4e67bb58637c61d4e559, type: 3}
 --- !u!4 &2022776548
 Transform:
   m_ObjectHideFlags: 0

@@ -13,6 +13,12 @@ namespace Game.Combat.Controller
         Close,
         EndTurn,
         Back,
-        Confirm
+        Confirm,
+
+        /// <summary>The Esc key: goes back one step, and opens the menu when nothing is open.</summary>
+        Escape,
+
+        /// <summary>The gamepad's Menu button.</summary>
+        Menu
     }
 }
