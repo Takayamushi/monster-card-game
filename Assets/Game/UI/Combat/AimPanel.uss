@@ -1,0 +1,80 @@
+@import url("Theme.uss");
+
+.aim-panel {
+    position: absolute;
+    right: var(--screen-margin);
+    top: var(--preview-panel-top);
+    width: var(--preview-panel-width);
+    padding: 18px 20px;
+    border-width: 2px;
+    border-radius: var(--radius-panel);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+}
+
+.aim-panel--hidden,
+.aim-panel__part--hidden {
+    display: none;
+}
+
+.aim-panel__title,
+.aim-panel__instruction,
+.aim-panel__result,
+.aim-panel__button-name,
+.aim-panel__action-name {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--color-text);
+}
+
+.aim-panel__title {
+    font-size: var(--font-size-details-name);
+    -unity-font-definition: var(--font-bold);
+}
+
+.aim-panel__instruction {
+    margin-top: 6px;
+    color: var(--color-text-second);
+    font-size: var(--font-size-preview);
+}
+
+.aim-panel__result,
+.aim-panel__prompts {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top-width: 2px;
+    border-top-color: var(--color-card);
+}
+
+.aim-panel__result {
+    font-size: var(--font-size-button);
+}
+
+.aim-panel__prompt {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.aim-panel__button-name {
+    min-width: 34px;
+    height: 34px;
+    margin-right: 12px;
+    padding: 0 9px;
+    border-width: 2px;
+    border-radius: 7px;
+    border-color: var(--color-text);
+    background-color: var(--color-screen);
+    -unity-text-align: middle-center;
+    -unity-font-definition: var(--font-bold);
+}
+
+.aim-panel__button-name--round {
+    border-radius: 17px;
+}
+
+.aim-panel__action-name {
+    flex-shrink: 1;
+    font-size: var(--font-size-preview);
+}

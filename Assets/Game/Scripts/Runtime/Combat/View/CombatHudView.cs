@@ -27,6 +27,9 @@ namespace Game.Combat.View
             TurnStripView = new TurnStripView(layer);
             DetailsPanelView = new DetailsPanelView(layer);
             LeaveFightView = new LeaveFightView(layer);
+            AimPanelView = new AimPanelView(layer);
+            CardDragView = layer.Q<CardDragView>("card-drag");
+            Layer = layer;
 
             var board = layer.Q("board-pointer");
             board.RegisterCallback<PointerMoveEvent>(pointer =>
@@ -34,13 +37,19 @@ namespace Game.Combat.View
                 if (pointer.pointerType == UnityEngine.UIElements.PointerType.mouse)
                     BoardPointed?.Invoke(Share(board, pointer.position));
             });
-            board.RegisterCallback<PointerLeaveEvent>(pointer => BoardLeft?.Invoke());
+            board.RegisterCallback<PointerLeaveEvent>(pointer =>
+            {
+                // A finger leaves whenever it is lifted, which must not take the aim away.
+                if (pointer.pointerType == UnityEngine.UIElements.PointerType.mouse)
+                    BoardLeft?.Invoke();
+            });
             board.RegisterCallback<PointerDownEvent>(pointer =>
             {
                 if (pointer.button == 1)
                     Dismissed?.Invoke();
                 else
-                    BoardPressed?.Invoke(Share(board, pointer.position));
+                    BoardPressed?.Invoke(Share(board, pointer.position),
+                        pointer.pointerType != UnityEngine.UIElements.PointerType.mouse);
             });
         }
 
@@ -51,9 +60,22 @@ namespace Game.Combat.View
         public DetailsPanelView DetailsPanelView { get; }
         public LeaveFightView LeaveFightView { get; }
 
+        public AimPanelView AimPanelView { get; }
+        public CardDragView CardDragView { get; }
+
+        internal VisualElement Layer { get; }
+
+        /// <summary>Makes the view of the marks drawn while aiming, over the board of this view.</summary>
+        public AimMarksView CreateAimMarksView(CombatView combatView) => new AimMarksView(Layer, combatView);
+
+        /// <summary>A point of the panel as a share of it, from its top left corner.</summary>
+        public Vector2 ShareOf(Vector2 panelPosition) => Share(layer.Q("board-pointer"), panelPosition);
+
         public event Action<Vector2> BoardPointed;
         public event Action BoardLeft;
-        public event Action<Vector2> BoardPressed;
+
+        /// <summary>The second value is whether it was a finger or a pen, which confirm with a second press.</summary>
+        public event Action<Vector2, bool> BoardPressed;
 
         /// <summary>A right click, which closes what is open.</summary>
         public event Action Dismissed;

@@ -33,6 +33,11 @@ namespace Game.Combat.PlayTests
             {
                 controller.StartLineUp(lineUp);
                 yield return null;
+                var combatHudController = Object.FindFirstObjectByType<CombatHudController>();
+                Assert.That(combatHudController.TryPerform(new PlaceHeroAction(new Vector2Int(4, 1))), Is.True,
+                    lineUp.id);
+                while (combatHudController.IsPlayingTurns)
+                    yield return null;
 
                 var pieces = controller.Encounter.Pieces;
                 var combatView = controller.CombatView;

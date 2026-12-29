@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MonsterPreview.uss" />
+    <ui:VisualElement name="aim-marks" class="monster-preview__marks" picking-mode="Ignore" />
+</ui:UXML>

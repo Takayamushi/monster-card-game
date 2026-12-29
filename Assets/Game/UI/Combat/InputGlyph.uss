@@ -1,0 +1,30 @@
+@import url("Theme.uss");
+
+.input-glyph {
+    position: absolute;
+    min-width: 44px;
+    height: 34px;
+    margin: 0;
+    padding: 0 9px;
+    border-width: 2px;
+    border-radius: 7px;
+    border-color: var(--color-text);
+    background-color: var(--color-screen);
+    color: var(--color-text);
+    font-size: var(--font-size-text);
+    -unity-text-align: middle-center;
+    -unity-font-definition: var(--font-bold);
+}
+
+.input-glyph--round {
+    min-width: 34px;
+    border-radius: 17px;
+}
+
+.input-glyph--hidden {
+    display: none;
+}
+
+.input-glyph--on-button {
+    left: 20px;
+}

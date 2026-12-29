@@ -7,6 +7,8 @@ namespace Game.Combat
     [SheetScript("Jump")]
     public class JumpScript : CombatAbilityScript
     {
+        internal override bool UsesSquare => true;
+
         internal override ActionRefusal CheckUse(CardAbilityDefinition cardAbility, CombatAbilityContext context)
         {
             var grid = context.Encounter.Grid;

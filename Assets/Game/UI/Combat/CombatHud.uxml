@@ -6,13 +6,20 @@
     <ui:Template name="TurnPanel" src="TurnPanel.uxml" />
     <ui:Template name="DetailsPanel" src="DetailsPanel.uxml" />
     <ui:Template name="LeaveFight" src="LeaveFight.uxml" />
+    <ui:Template name="AimMarks" src="AimMarks.uxml" />
+    <ui:Template name="AimPanel" src="AimPanel.uxml" />
+    <Style src="CardDrag.uss" />
     <!-- Behind everything else: catches the pointer on the board. -->
     <ui:VisualElement name="board-pointer" class="combat-hud__layer" />
+    <!-- Over the board and under the panels. -->
+    <ui:Instance template="AimMarks" class="combat-hud__layer" picking-mode="Ignore" />
     <ui:Instance template="TurnStrip" class="combat-hud__layer" picking-mode="Ignore" />
     <ui:Instance template="HeroPanel" class="combat-hud__layer" picking-mode="Ignore" />
     <ui:Instance template="Hand" class="combat-hud__layer" picking-mode="Ignore" />
     <ui:Instance template="TurnPanel" class="combat-hud__layer" picking-mode="Ignore" />
     <ui:Instance template="DetailsPanel" class="combat-hud__layer" picking-mode="Ignore" />
+    <ui:Instance template="AimPanel" class="combat-hud__layer" picking-mode="Ignore" />
+    <combat:CardDragView name="card-drag" class="card-drag" picking-mode="Ignore" />
     <!-- Last, so that its question covers the rest. -->
     <ui:Instance template="LeaveFight" class="combat-hud__layer" picking-mode="Ignore" />
 </ui:UXML>

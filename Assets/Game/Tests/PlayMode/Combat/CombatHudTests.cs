@@ -39,6 +39,20 @@ namespace Game.Combat.PlayTests
         [TearDown]
         public void RestoreSpeed() => boardViewSettings.playbackSpeed = speedBefore;
 
+        private IEnumerator PlaceHero()
+        {
+            Assert.That(combatHudController.TryPerform(new PlaceHeroAction(new Vector2Int(4, 1))), Is.True);
+            yield return WaitForTurns();
+        }
+
+        private IEnumerator WaitForTurns()
+        {
+            var deadline = Time.realtimeSinceStartup + TimeLimitSeconds;
+            while (combatHudController.IsPlayingTurns && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(combatHudController.IsPlayingTurns, Is.False, combatSceneController.ShownLineUp.id);
+        }
+
         [UnityTest]
         public IEnumerator TheScreenMatchesTheFightAfterEndingTurnsOnEachLineUp()
         {
@@ -47,13 +61,11 @@ namespace Game.Combat.PlayTests
             {
                 combatSceneController.StartLineUp(lineUp);
                 var encounter = combatSceneController.Encounter;
+                yield return PlaceHero();
                 for (var turn = 0; turn < TurnsToEnd && !encounter.IsOver; turn++)
                 {
                     combatHudController.PressTurnButton();
-                    var deadline = Time.realtimeSinceStartup + TimeLimitSeconds;
-                    while (combatHudController.IsPlayingTurns && Time.realtimeSinceStartup < deadline)
-                        yield return null;
-                    Assert.That(combatHudController.IsPlayingTurns, Is.False, lineUp.id);
+                    yield return WaitForTurns();
                 }
 
                 Assert.That(combatView.PieceViews.Count, Is.EqualTo(encounter.Pieces.Count), lineUp.id);
@@ -76,7 +88,7 @@ namespace Game.Combat.PlayTests
         [UnityTest]
         public IEnumerator TheStartingScreenShowsTheHandHealthAndMana()
         {
-            yield return null;
+            yield return PlaceHero();
             var encounter = combatSceneController.Encounter;
             var hero = encounter.FindHero(CombatSide.Player);
             var piles = encounter.CardsOf(CombatSide.Player).Piles;
@@ -93,7 +105,7 @@ namespace Game.Combat.PlayTests
         [UnityTest]
         public IEnumerator OneCardOrPieceIsOpenAtATime()
         {
-            yield return null;
+            yield return PlaceHero();
             var encounter = combatSceneController.Encounter;
             var card = encounter.CardsOf(CombatSide.Player).Piles.Hand[0];
             var hero = encounter.FindHero(CombatSide.Player);

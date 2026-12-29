@@ -20,5 +20,27 @@ namespace Game.Combat.Controller
                     return "";
             }
         }
+
+        /// <summary>
+        /// The word over a square or piece that the open card or hero cannot be aimed at. Empty when there is nothing
+        /// to say.
+        /// </summary>
+        public static string OfTarget(ActionRefusal actionRefusal) => actionRefusal switch
+        {
+            ActionRefusal.TargetOutOfRange => "Too far",
+            ActionRefusal.SquareOutOfReach => "Too far",
+            ActionRefusal.TooFarFromHero => "Too far",
+            ActionRefusal.SquareOutsideStartRows => "Too far forward",
+            ActionRefusal.SquareTaken => "Taken",
+            ActionRefusal.TargetAtFullHealth => "Full health",
+            ActionRefusal.TargetCannotBePushed => "Can\u2019t be pushed",
+            ActionRefusal.MonsterCannotActThisTurn => "Can\u2019t act again",
+            ActionRefusal.TargetNotAllowed => "Not a target",
+            ActionRefusal.TargetOnOwnSide => "Not a target",
+            ActionRefusal.ChosenTargetNotAllowed => "Not a target",
+            ActionRefusal.AlreadyMoved => "Already moved",
+            ActionRefusal.AlreadyAttacked => "Already attacked",
+            _ => ""
+        };
     }
 }

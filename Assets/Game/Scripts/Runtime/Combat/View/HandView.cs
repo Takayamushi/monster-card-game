@@ -11,18 +11,23 @@ namespace Game.Combat.View
     {
         private const float SwipeDistance = 60f;
         private const string HiddenClass = "hand__hidden";
+        private const float GlyphRoom = 60f;
+        private const float GlyphWidth = 44f;
+        private const float GlyphBesideTop = 86f;
 
         private readonly VisualElement hand;
         private readonly VisualElement cards;
         private readonly Label emptyLabel;
         private readonly VisualElement leftArrow;
         private readonly VisualElement rightArrow;
+        private readonly Label previousGlyph;
+        private readonly Label nextGlyph;
         private readonly VisualTreeAsset handCardTemplate;
         private readonly List<HandCardView> handCardViews = new List<HandCardView>();
 
         private int firstShown;
         private int selectedCardNumber;
-        private float pointerDownX;
+        private Vector2 pointerDownPosition;
         private bool hasShownCards;
 
         internal HandView(VisualElement root, VisualTreeAsset handCardTemplate)
@@ -34,10 +39,13 @@ namespace Game.Combat.View
             leftArrow = hand.Q("hand-left");
             rightArrow = hand.Q("hand-right");
 
+            previousGlyph = hand.Q<Label>("hand-glyph-previous");
+            nextGlyph = hand.Q<Label>("hand-glyph-next");
+
             leftArrow.RegisterCallback<ClickEvent>(click => Scroll(-1));
             rightArrow.RegisterCallback<ClickEvent>(click => Scroll(1));
             hand.RegisterCallback<WheelEvent>(wheel => Scroll(wheel.delta.y > 0f ? 1 : -1));
-            hand.RegisterCallback<PointerDownEvent>(pointer => pointerDownX = pointer.position.x,
+            hand.RegisterCallback<PointerDownEvent>(pointer => pointerDownPosition = pointer.position,
                 TrickleDown.TrickleDown);
             hand.RegisterCallback<PointerUpEvent>(Swipe, TrickleDown.TrickleDown);
             hand.RegisterCallback<GeometryChangedEvent>(geometry => Arrange());
@@ -46,6 +54,32 @@ namespace Game.Combat.View
         public event Action<int> CardEntered;
         public event Action<int> CardLeft;
         public event Action<int> CardPressed;
+
+        /// <summary>A card began to be dragged out of the hand.</summary>
+        public event Action<int> CardDragStarted;
+
+        /// <summary>The card, and the point of the panel it is dragged to.</summary>
+        public event Action<int, Vector2> CardDragged;
+
+        /// <summary>The card, and the point of the panel it was let go on.</summary>
+        public event Action<int, Vector2> CardDropped;
+
+        public event Action<int> CardDragCancelled;
+
+        /// <summary>Shows the buttons that step through the hand. Null or empty for none.</summary>
+        public void ShowGlyphs(string previousButtonName, string nextButtonName)
+        {
+            ShowGlyph(previousGlyph, previousButtonName);
+            ShowGlyph(nextGlyph, nextButtonName);
+            Arrange();
+        }
+
+        /// <summary>The middle of a card's top edge, on the panel. Zero when the card is not in the hand.</summary>
+        public Vector2 TopOfCard(int cardNumber)
+        {
+            var handCardView = handCardViews.Find(view => view.CardNumber == cardNumber);
+            return handCardView?.TopMiddle ?? Vector2.zero;
+        }
 
         public IReadOnlyList<HandCardView> HandCardViews => handCardViews;
 
@@ -69,6 +103,10 @@ namespace Game.Combat.View
                 handCardView.Entered += cardNumber => CardEntered?.Invoke(cardNumber);
                 handCardView.Left += cardNumber => CardLeft?.Invoke(cardNumber);
                 handCardView.Pressed += cardNumber => CardPressed?.Invoke(cardNumber);
+                handCardView.DragStarted += cardNumber => CardDragStarted?.Invoke(cardNumber);
+                handCardView.Dragged += (cardNumber, position) => CardDragged?.Invoke(cardNumber, position);
+                handCardView.Dropped += (cardNumber, position) => CardDropped?.Invoke(cardNumber, position);
+                handCardView.DragCancelled += cardNumber => CardDragCancelled?.Invoke(cardNumber);
                 handCardViews.Add(handCardView);
             }
 
@@ -118,9 +156,11 @@ namespace Game.Combat.View
 
         private void Swipe(PointerUpEvent pointer)
         {
-            var distance = pointer.position.x - pointerDownX;
+            var distance = pointer.position.x - pointerDownPosition.x;
+            // Mostly upwards is a card being dragged to the board.
             if (pointer.pointerType == UnityEngine.UIElements.PointerType.mouse
-                || Mathf.Abs(distance) < SwipeDistance)
+                || Mathf.Abs(distance) < SwipeDistance
+                || pointerDownPosition.y - pointer.position.y > Mathf.Abs(distance))
                 return;
             Scroll(distance < 0f ? 1 : -1);
         }
@@ -145,9 +185,26 @@ namespace Game.Combat.View
                 handCardView.BringToFront();
             handCardViews.Find(view => view.CardNumber == selectedCardNumber)?.BringToFront();
 
+            PlaceGlyphs(handLayout, width);
             ShowArrow(leftArrow, handLayout.IsScrolled, handLayout.FirstShown);
             ShowArrow(rightArrow, handLayout.IsScrolled,
                 handCardViews.Count - handLayout.FirstShown - handLayout.ShownCount);
+        }
+
+        /// <summary>Beside the cards where there is room, else over the ends of the hand.</summary>
+        private void PlaceGlyphs(HandLayout handLayout, float handWidth)
+        {
+            var isBeside = !handLayout.IsScrolled && handLayout.Left >= GlyphRoom;
+            var cardsRight = handWidth - handLayout.Left;
+            previousGlyph.style.left = isBeside ? handLayout.Left - GlyphRoom : 0f;
+            nextGlyph.style.left = isBeside ? cardsRight + GlyphRoom - GlyphWidth : handWidth - GlyphWidth;
+            previousGlyph.style.top = nextGlyph.style.top = isBeside ? GlyphBesideTop : -GlyphRoom;
+        }
+
+        private static void ShowGlyph(Label glyph, string buttonName)
+        {
+            glyph.text = buttonName ?? "";
+            glyph.EnableInClassList("input-glyph--hidden", string.IsNullOrEmpty(buttonName));
         }
 
         private static void ShowArrow(VisualElement arrow, bool isScrolled, int hiddenCount)

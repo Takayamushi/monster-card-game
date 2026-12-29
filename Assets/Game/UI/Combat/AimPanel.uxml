@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="AimPanel.uss" />
+    <ui:VisualElement name="aim-panel" class="aim-panel aim-panel--hidden" picking-mode="Ignore">
+        <ui:Label name="aim-title" class="aim-panel__title" picking-mode="Ignore" />
+        <ui:Label name="aim-instruction" class="aim-panel__instruction" picking-mode="Ignore" />
+        <ui:Label name="aim-result" class="aim-panel__result" picking-mode="Ignore" />
+        <ui:VisualElement name="aim-prompts" class="aim-panel__prompts" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

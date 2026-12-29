@@ -109,7 +109,7 @@ namespace Game.Combat.View
         /// Outlines a square and adds the name and maximum health to the badge of the piece on it, fading the others.
         /// Null takes the selection away, and a null piece outlines an empty square.
         /// </summary>
-        public void Select(Vector2Int? square, Piece piece)
+        public void Select(Vector2Int? square, Piece piece, IReadOnlyCollection<int> litPieceNumbers = null)
         {
             if (squareOutline != null)
                 DestroyShown(squareOutline);
@@ -124,7 +124,10 @@ namespace Game.Combat.View
                     pieceBadgeView.ShowDetail($"/ {piece.MaximumHealth} {PieceName.Of(piece)}");
                 else
                     pieceBadgeView.HideDetail();
-                pieceBadgeView.SetFaded(piece != null && !isSelected);
+                var isLit = litPieceNumbers != null
+                            && litPieceNumbers.Contains(pieceBadgeView.PieceView.PieceNumber);
+                var isAnyPickedOut = piece != null || litPieceNumbers != null && litPieceNumbers.Count > 0;
+                pieceBadgeView.SetFaded(isAnyPickedOut && !isSelected && !isLit);
                 if (isSelected)
                     pieceBadgeView.BringToFront();
             }
@@ -141,8 +144,51 @@ namespace Game.Combat.View
                 return false;
             var ray = boardCamera.Camera.ViewportPointToRay(new Vector3(panelShare.x, 1f - panelShare.y, 0f));
 
+            return TryPickPiece(ray, pieceViews, out square) || TryPickGround(ray, out square);
+        }
+
+        /// <summary>
+        /// The square under a point of the screen while aiming. A target's badge and body come first, then a lit
+        /// square, which wins over a piece that is no target standing in front of it.
+        /// </summary>
+        public bool TryPickTarget(Vector2 panelShare, IReadOnlyCollection<Vector2Int> targetSquares,
+            out Vector2Int square)
+        {
+            square = default;
+            if (shown == null)
+                return false;
+
+            var root = uiDocument.rootVisualElement;
+            var panelPoint = root.worldBound.position
+                             + Vector2.Scale(panelShare, root.worldBound.size);
+            var targetViews = pieceViews.Where(pieceView => targetSquares.Contains(pieceView.Square)).ToList();
+            foreach (var targetView in targetViews)
+            {
+                var badgeView = FindBadgeView(targetView.PieceNumber);
+                if (badgeView != null && badgeView.Contains(panelPoint))
+                {
+                    square = targetView.Square;
+                    return true;
+                }
+            }
+
+            var ray = boardCamera.Camera.ViewportPointToRay(new Vector3(panelShare.x, 1f - panelShare.y, 0f));
+            if (TryPickPiece(ray, targetViews, out square))
+                return true;
+            if (TryPickGround(ray, out var groundSquare) && targetSquares.Contains(groundSquare))
+            {
+                square = groundSquare;
+                return true;
+            }
+
+            return TryPickSquare(panelShare, out square);
+        }
+
+        private bool TryPickPiece(Ray ray, IEnumerable<PieceView> candidates, out Vector2Int square)
+        {
+            square = default;
             var nearestDistance = float.MaxValue;
-            foreach (var pieceView in pieceViews)
+            foreach (var pieceView in candidates)
             {
                 var bounds = new Bounds(pieceView.transform.position + Vector3.up * (PickHeight * 0.5f),
                     new Vector3(PlainShapeBuilder.BaseRadius * 1.4f, PickHeight,
@@ -154,8 +200,12 @@ namespace Game.Combat.View
                 }
             }
 
-            if (nearestDistance < float.MaxValue)
-                return true;
+            return nearestDistance < float.MaxValue;
+        }
+
+        private bool TryPickGround(Ray ray, out Vector2Int square)
+        {
+            square = default;
             if (!new Plane(Vector3.up, Vector3.zero).Raycast(ray, out var groundDistance))
                 return false;
             var point = ray.GetPoint(groundDistance);
