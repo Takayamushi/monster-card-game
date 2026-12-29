@@ -2,8 +2,6 @@ using System.IO;
 using System.Linq;
 using Game.Data;
 using NUnit.Framework;
-using UnityEngine;
-using UnityEngine.TestTools;
 using static Game.Cards.Tests.CardTestData;
 
 namespace Game.Cards.Tests
@@ -41,7 +39,6 @@ namespace Game.Cards.Tests
             deckStore.Write(File("first"));
             // A folder where the temporary file goes makes the write fail.
             Directory.CreateDirectory(TemporaryPath);
-            LogAssert.ignoreFailingMessages = true;
 
             Assert.IsFalse(deckStore.Write(File("second")));
 
@@ -53,7 +50,6 @@ namespace Game.Cards.Tests
         public void AFileThatHoldsNoDeckReadsAsNothing(string text)
         {
             System.IO.File.WriteAllText(deckStore.FilePath, text);
-            LogAssert.ignoreFailingMessages = true;
 
             Assert.IsNull(deckStore.Read());
         }
