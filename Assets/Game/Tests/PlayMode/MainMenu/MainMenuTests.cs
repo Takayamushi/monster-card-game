@@ -1,0 +1,151 @@
+using System.Collections;
+using System.Linq;
+using Game.Cards;
+using Game.Cards.Controller;
+using Game.Combat.Controller;
+using Game.EncounterPicker.Controller;
+using Game.MainMenu.Controller;
+using Game.MainMenu.View;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace Game.MainMenu.PlayTests
+{
+    /// <summary>The main menu opens the picker and the deck builder, and asks before quitting.</summary>
+    public class MainMenuTests
+    {
+        private MainMenuController mainMenuController;
+
+        private QuitQuestionView QuitQuestionView => mainMenuController.MainMenuView.QuitQuestionView;
+        private DeckBuilderController DeckBuilderController => mainMenuController.DeckBuilderController;
+
+        [UnitySetUp]
+        public IEnumerator LoadScene()
+        {
+            yield return Load("MainMenu");
+            mainMenuController = Object.FindFirstObjectByType<MainMenuController>();
+            mainMenuController.HasQuit = true;
+            mainMenuController.Choose(MainMenuButton.Encounters);
+        }
+
+        /// <summary>A saved deck outlives its scene, so other tests would get it.</summary>
+        [TearDown]
+        public void ForgetTheSavedDeck() => SavedDeck.Saved = null;
+
+        [UnityTest]
+        public IEnumerator BackFromThePickerReturnsWithEncountersChosen()
+        {
+            mainMenuController.Perform(MainMenuCommand.Press);
+            yield return null;
+            yield return null;
+            var encounterPickerController = Object.FindFirstObjectByType<EncounterPickerController>();
+            Assert.That(encounterPickerController.EncounterPickerView.IsBackShown, Is.True);
+
+            encounterPickerController.GoBack();
+            yield return null;
+            yield return null;
+
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu"));
+            Assert.That(Object.FindFirstObjectByType<MainMenuController>().ChosenButton,
+                Is.EqualTo(MainMenuButton.Encounters));
+        }
+
+        [UnityTest]
+        public IEnumerator ADeckSavedFromTheMenuIsUsedByTheNextFight()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+            var deckBuilderView = DeckBuilderController.DeckBuilderView;
+            deckBuilderView.DeckPanelView.Press(deckBuilderView.DeckPanelView.Targets.Count - 2);
+            var chosen = deckBuilderView.ShownCards.Take(3).Select(cardView => cardView.Card).ToList();
+            foreach (var card in chosen)
+            {
+                DeckBuilderController.PressCard(card);
+                DeckBuilderController.PressCard(card);
+                DeckBuilderController.Perform(DeckBuilderCommand.AddToHand);
+            }
+
+            DeckBuilderController.Save();
+            DeckBuilderController.Back();
+            Assert.That(SavedDeck.Saved.Cards, Is.EquivalentTo(chosen));
+
+            yield return Load("Combat");
+            var encounter = Object.FindFirstObjectByType<CombatSceneController>().Encounter;
+            var piles = encounter.CardsOf(Game.Combat.CombatSide.Player).Piles;
+            Assert.That(piles.Hand.Count + piles.Deck.Count, Is.EqualTo(chosen.Count));
+        }
+
+        [UnityTest]
+        public IEnumerator QuitAsksFirstAndStayChangesNothing()
+        {
+            mainMenuController.Perform(MainMenuCommand.Back);
+            Assert.That(QuitQuestionView.IsAsking, Is.True);
+            Assert.That(QuitQuestionView.IsStayFocused, Is.True);
+            Assert.That(QuitQuestionView.IsSavedDeckLineShown, Is.False);
+
+            mainMenuController.Perform(MainMenuCommand.Down);
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            Assert.That(mainMenuController.ChosenButton, Is.EqualTo(MainMenuButton.Encounters));
+            Assert.That(DeckBuilderController.IsOpen, Is.False);
+
+            mainMenuController.Perform(MainMenuCommand.Press);
+            Assert.That(QuitQuestionView.IsAsking, Is.False);
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu"));
+            yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator KeysDoNothingBehindTheDeckBuilder()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+
+            mainMenuController.Perform(MainMenuCommand.Down);
+            mainMenuController.Perform(MainMenuCommand.Back);
+
+            Assert.That(mainMenuController.ChosenButton, Is.EqualTo(MainMenuButton.DeckBuilder));
+            Assert.That(QuitQuestionView.IsAsking, Is.False);
+            DeckBuilderController.Back();
+        }
+
+        [UnityTest]
+        public IEnumerator WithoutQuitThereIsNoWayToAsk()
+        {
+            mainMenuController.HasQuit = false;
+
+            mainMenuController.Perform(MainMenuCommand.Down);
+            mainMenuController.Perform(MainMenuCommand.Down);
+            Assert.That(mainMenuController.ChosenButton, Is.EqualTo(MainMenuButton.DeckBuilder));
+            mainMenuController.Perform(MainMenuCommand.Back);
+
+            Assert.That(mainMenuController.MainMenuView.IsQuitShown, Is.False);
+            Assert.That(QuitQuestionView.IsAsking, Is.False);
+            yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator TheBoardHasNoBadgesAndStaysClearOfTheButtons()
+        {
+            yield return null;
+            var combatView = Object.FindFirstObjectByType<Game.Combat.View.CombatView>();
+            var root = combatView.UiDocument.rootVisualElement;
+            var column = root.Q("column");
+            var camera = combatView.BoardCamera.Camera;
+
+            Assert.That(combatView.PieceViews, Is.Not.Empty);
+            Assert.That(combatView.PieceBadgeViews, Is.Empty);
+            foreach (var pieceView in combatView.PieceViews)
+                Assert.That(camera.WorldToViewportPoint(pieceView.transform.position).x,
+                    Is.GreaterThan(column.worldBound.xMax / root.worldBound.width));
+        }
+
+        private static IEnumerator Load(string sceneName)
+        {
+            yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+            yield return null;
+        }
+    }
+}

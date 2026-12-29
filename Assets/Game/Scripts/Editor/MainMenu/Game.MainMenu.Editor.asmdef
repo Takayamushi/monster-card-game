@@ -1,0 +1,17 @@
+{
+    "name": "Game.MainMenu.Editor",
+    "rootNamespace": "Game.MainMenu.Editor",
+    "references": [
+        "Game.Data",
+        "SharedEngine.Abilities.Model",
+        "Game.Cards.Controller",
+        "Game.Combat.View",
+        "Game.Combat.Editor",
+        "Game.EncounterPicker.Controller",
+        "Game.EncounterPicker.Editor",
+        "Game.MainMenu.Controller"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

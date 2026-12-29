@@ -1,0 +1,122 @@
+@import url("../Combat/Theme.uss");
+
+.main-menu-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--color-text);
+    -unity-font-definition: var(--font-bold);
+}
+
+.main-menu-layer Label {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.main-menu__column {
+    position: absolute;
+    left: var(--menu-left);
+    top: 0;
+    bottom: 0;
+    width: var(--menu-width);
+    justify-content: center;
+}
+
+.main-menu-layer--narrow .main-menu__column {
+    left: var(--menu-left-narrow);
+    width: var(--menu-width-narrow);
+}
+
+.main-menu__title {
+    margin-bottom: 40px;
+    font-size: var(--font-size-menu-title);
+}
+
+/* Room round a button for the outline that marks the chosen one; the margins keep the buttons in line. */
+.main-menu__ring {
+    margin: 1px -8px;
+    padding: 3px;
+    border-width: 5px;
+    border-radius: 17px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.main-menu__ring--question {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0;
+}
+
+.main-menu__ring--focused {
+    border-color: var(--color-text);
+}
+
+.main-menu__button,
+.main-menu__question-button {
+    justify-content: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.main-menu__button {
+    min-height: var(--button-height);
+    padding: 0 28px;
+    font-size: var(--font-size-menu-button);
+}
+
+.main-menu__question-button {
+    min-height: var(--question-button-height);
+    align-items: center;
+    font-size: var(--font-size-question-button);
+}
+
+.main-menu__button--main {
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+    color: var(--color-text-on-light);
+}
+
+.main-menu__shade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(23, 25, 43, 0.65);
+}
+
+.main-menu__panel {
+    width: 720px;
+    padding: 32px;
+    border-width: 2px;
+    border-radius: var(--radius-panel);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+}
+
+.main-menu__question-title {
+    font-size: var(--font-size-panel-title);
+}
+
+.main-menu-layer .main-menu__question-text {
+    margin-top: 10px;
+    white-space: normal;
+    color: var(--color-text-second);
+    font-size: var(--font-size-preview);
+}
+
+.main-menu__question-buttons {
+    flex-direction: row;
+    margin-top: 20px;
+}
+
+.main-menu--hidden {
+    display: none;
+}

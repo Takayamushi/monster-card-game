@@ -33,17 +33,17 @@ namespace Game.Combat.PlayTests
 
         /// <summary>A saved deck outlives its scene, so other tests would get it.</summary>
         [TearDown]
-        public void ForgetTheSavedDeck() => combatSceneController.PlayerDeck = null;
+        public void ForgetTheSavedDeck() => SavedDeck.Saved = null;
 
         [UnityTest]
         public IEnumerator TheSavedDeckIsStillThereAfterAnotherSceneLoad()
         {
-            var deckList = combatSceneController.NextDeck;
-            combatSceneController.PlayerDeck = deckList;
+            var deckList = SavedDeck.Next;
+            SavedDeck.Saved = deckList;
 
             yield return LoadScene();
 
-            Assert.That(combatSceneController.PlayerDeck, Is.SameAs(deckList));
+            Assert.That(SavedDeck.Saved, Is.SameAs(deckList));
         }
 
         [UnityTest]
@@ -121,7 +121,7 @@ namespace Game.Combat.PlayTests
 
             view.LeaveDialogView.Press(LeaveChoice.Discard);
             Assert.That(DeckBuilderController.IsOpen, Is.False);
-            Assert.That(combatSceneController.PlayerDeck, Is.Null);
+            Assert.That(SavedDeck.Saved, Is.Null);
         }
     }
 }

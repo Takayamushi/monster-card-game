@@ -166,7 +166,7 @@ Its own scene, approved 2026-12-28. Sizes are at 1920 by 1080; colours are those
 | Parameter | Value |
 | --- | --- |
 | Name on screen | "Encounter", never "line-up" |
-| Back | 112 by 48 px secondary button, 20 px text, on its own line 14 px above the title. Hidden, taking no space, until there is a main menu to go back to |
+| Back | 112 by 48 px secondary button, 20 px text, on its own line 14 px above the title. Goes back to the main menu. Hidden, taking no space, when the scene has no menu to go back to |
 | List | Left, 380 px wide. Entries at least 96 px high: name 24 px, type and monster count 20 px. Drag or wheel when it does not fit |
 | Details | Right, 480 px wide: name 34 px, goal, enemies with health and attack, then the monster limit and Start |
 | Board | The real board between the two panels; the camera steps back when it does not fit |
@@ -177,6 +177,20 @@ Its own scene, approved 2026-12-28. Sizes are at 1920 by 1080; colours are those
 | Leaving question | 720 px panel over a dimmed screen. Keep fighting is focused first |
 | Result | In place of deck, discard and End turn: "You won" or "You lost" 34 px, Play again, and Encounters focused first |
 | Keys | In a fight, back to the picker is Backspace or View. In the picker, Back is Esc or B, and Q and E or LB and RB also change the limit. Confirm is Enter or A |
+
+### Main menu
+
+Its own scene, approved 2026-12-29. Sizes are at 1920 by 1080; colours are those of the deck builder.
+
+| Parameter | Value |
+| --- | --- |
+| Title | "Monster Card Game" on two lines, 72 px bold, 40 px above the buttons |
+| Column | 96 px from the left and 420 px wide; 72 and 400 px on screens narrower than 1.5:1. Centred top to bottom |
+| Buttons | Encounters, Deck builder, Quit. 84 px high, 18 px apart, 26 px text on the left, 28 px in. Encounters is the main action button |
+| Chosen button | 5 px `#FDF4DC` ring, 3 px off the button. Hidden after a touch |
+| Board | The real board with the enemies of one Encounter and no badges, in the room right of the buttons |
+| Quit question | 720 px panel over a dimmed screen. Stay is focused first; buttons 72 px high, 22 px text. The line about losing the saved deck shows only when one is saved |
+| Phones and tablets | No Quit button |
 
 ## Not agreed yet
 

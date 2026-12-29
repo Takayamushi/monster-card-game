@@ -53,6 +53,9 @@ namespace Game.Combat.View
 
         private Vector2Int gridSize;
 
+        /// <summary>Off for a board that is only decoration. Applies to the pieces shown from then on.</summary>
+        public bool ShowsBadges { get; set; } = true;
+
         /// <summary>Holds the badges and effect labels, under the rest of the interface.</summary>
         private VisualElement Overlay
         {
@@ -248,8 +251,9 @@ namespace Game.Combat.View
         {
             var pieceView = PieceView.Create(shown.transform, piece, SquareCentre(piece.Square), plainShapeBuilder);
             pieceViews.Add(pieceView);
-            pieceBadgeViews.Add(new PieceBadgeView(Overlay, badgeTemplate, pieceView,
-                piece.Health));
+            if (ShowsBadges)
+                pieceBadgeViews.Add(new PieceBadgeView(Overlay, badgeTemplate, pieceView,
+                    piece.Health));
             return pieceView;
         }
 
