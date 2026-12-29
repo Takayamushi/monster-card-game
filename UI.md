@@ -27,7 +27,7 @@ Every pass and its approval is recorded on a board: in-game UI in the [UI and UX
 ### Readability
 
 - Text is at least 18 px. Treat this as the floor, not the usual size ([XAG 101](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101), PC).
-- Text can grow to 200% without cutting off or overlapping (same source, and the design document asks for adjustable card text).
+- Text can grow to 150% without cutting off or overlapping (agreed; the same source asks for 200%). The design document asks for adjustable card text.
 - Contrast is at least 4.5:1 for normal text and important shapes, and 3:1 for text of 36 px or more and inactive items ([XAG 102](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102)).
 - Sans-serif for anything that has to be read. A gothic display font is for titles only.
 - Never show information by colour alone. Add a shape, icon or label.
