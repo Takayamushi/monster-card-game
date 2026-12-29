@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
+    <Style src="LeaveDialog.uss" />
+    <ui:VisualElement name="leave-dialog" class="leave-dialog leave-dialog--hidden">
+        <ui:VisualElement class="leave-dialog__box">
+            <ui:Label text="Save your changes?" class="leave-dialog__title" />
+            <ui:Label name="reason" class="leave-dialog__reason" />
+            <ui:VisualElement class="leave-dialog__buttons">
+                <cards:OutlineButton name="save" text="Save" class="leave-dialog__button leave-dialog__button--save" />
+                <cards:OutlineButton name="discard" text="Discard changes" class="leave-dialog__button" />
+                <cards:OutlineButton name="keep-editing" text="Keep editing" class="leave-dialog__button" />
+            </ui:VisualElement>
+            <cards:OutlineShape class="leave-dialog__outline" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

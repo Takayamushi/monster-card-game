@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
+    <Style src="DeckPanel.uss" />
+    <ui:VisualElement name="deck-panel" class="deck-panel">
+        <ui:VisualElement class="deck-panel__head">
+            <ui:Label text="Your deck" />
+            <ui:Label name="size" />
+        </ui:VisualElement>
+        <ui:VisualElement class="deck-panel__bar">
+            <ui:VisualElement name="bar-fill" class="deck-panel__bar-fill" />
+        </ui:VisualElement>
+        <ui:VisualElement class="deck-panel__hand-head">
+            <ui:Label text="Starting hand" />
+            <ui:Label name="chosen" class="deck-panel__chosen" />
+        </ui:VisualElement>
+        <ui:ScrollView name="slots" class="deck-panel__slots" horizontal-scroller-visibility="Hidden" />
+        <ui:VisualElement class="deck-panel__divider" />
+        <ui:Label name="empty" text="Your deck is empty.&#10;Select a card, then press it&#10;again to add it." class="deck-panel__empty" />
+        <ui:ScrollView name="list" class="deck-panel__list" horizontal-scroller-visibility="Hidden" />
+        <ui:Label name="hint" class="deck-panel__hint" />
+        <ui:VisualElement class="deck-panel__buttons">
+            <cards:OutlineButton name="clear" text="Clear" class="deck-panel__clear" />
+            <cards:OutlineButton name="save" text="Save" class="deck-panel__save" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

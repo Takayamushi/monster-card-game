@@ -1,0 +1,127 @@
+@import url("../Combat/Theme.uss");
+@import url("../Combat/CardType.uss");
+@import url("Button.uss");
+
+.deck-panel {
+    position: absolute;
+    right: 40px;
+    top: 24px;
+    bottom: 26px;
+    width: 376px;
+    padding: 18px;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-panel);
+}
+
+.deck-panel__head,
+.deck-panel__hand-head {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.deck-panel__head {
+    font-size: var(--font-size-panel-title);
+}
+
+.deck-panel__bar {
+    height: 10px;
+    margin-top: 9px;
+    border-radius: 5px;
+    background-color: var(--color-screen);
+}
+
+.deck-panel__bar-fill {
+    height: 10px;
+    border-radius: 5px;
+    background-color: var(--color-player-border);
+}
+
+.deck-panel__hand-head {
+    margin-top: 9px;
+}
+
+.deck-panel__chosen,
+.deck-panel__empty,
+.deck-panel__hint {
+    color: var(--color-text-second);
+}
+
+/* The negative margins and the padding make room inside the clipped area for the ring of a slot. */
+.deck-panel__slots {
+    flex-grow: 0;
+    flex-shrink: 0;
+    max-height: var(--starting-hand-shown-height);
+    margin: 2px -7px -7px -7px;
+}
+
+.deck-panel__slots .unity-scroll-view__content-container {
+    padding: 7px;
+}
+
+.deck-panel__slot {
+    height: 50px;
+    flex-shrink: 0;
+    margin-top: 8px;
+}
+
+.deck-panel__slot--first {
+    margin-top: 0;
+}
+
+.outline-button.deck-panel__slot--filled {
+    justify-content: space-between;
+    padding: 0 14px;
+    background-color: var(--color-player-border);
+    color: var(--color-text-on-light);
+}
+
+.deck-panel__divider {
+    height: 2px;
+    margin: 9px 0;
+    background-color: var(--color-card);
+}
+
+.deck-panel__list {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.deck-panel__empty {
+    flex-grow: 1;
+    margin-top: 100px;
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.deck-panel__hint {
+    margin-top: 9px;
+    -unity-text-align: middle-center;
+}
+
+.deck-panel__buttons {
+    flex-direction: row;
+    margin-top: 9px;
+}
+
+.deck-panel__clear {
+    width: 78px;
+    height: 60px;
+    margin-right: 8px;
+}
+
+.outline-button.deck-panel__save {
+    flex-grow: 1;
+    height: 60px;
+    font-size: var(--font-size-button);
+    background-color: var(--color-text);
+    color: var(--color-text-on-light);
+}
+
+.outline-button.deck-panel__save.outline-button--unavailable {
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--color-text-second);
+}
+
+.deck-panel .deck-panel__hidden {
+    display: none;
+}

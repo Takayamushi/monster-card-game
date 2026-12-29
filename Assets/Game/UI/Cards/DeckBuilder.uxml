@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
+    <Style src="DeckBuilder.uss" />
+    <ui:Template name="CardPreview" src="CardPreview.uxml" />
+    <ui:Template name="DeckPanel" src="DeckPanel.uxml" />
+    <ui:Template name="LeaveDialog" src="LeaveDialog.uxml" />
+    <ui:VisualElement name="deck-builder" class="deck-builder">
+        <cards:OutlineButton name="back" text="‹ Back" class="deck-builder__back" />
+        <ui:Label text="Build your deck" class="deck-builder__title" />
+        <ui:VisualElement class="deck-builder__tabs">
+            <cards:OutlineButton name="tab-all" text="All" class="deck-builder__tab deck-builder__tab--all" />
+            <cards:OutlineButton name="tab-monsters" text="Monsters" class="deck-builder__tab deck-builder__tab--monsters" />
+            <cards:OutlineButton name="tab-equipment" text="Equipment" class="deck-builder__tab deck-builder__tab--equipment" />
+            <cards:OutlineButton name="tab-abilities" text="Abilities" class="deck-builder__tab deck-builder__tab--abilities" />
+            <ui:Label name="sorting" class="deck-builder__sorting" />
+        </ui:VisualElement>
+        <ui:ScrollView name="grid" class="deck-builder__grid" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+        <ui:Instance template="CardPreview" class="deck-builder__layer" picking-mode="Ignore" />
+        <ui:Instance template="DeckPanel" class="deck-builder__layer" picking-mode="Ignore" />
+        <ui:Instance template="LeaveDialog" class="deck-builder__layer" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
+    <Style src="DeckCard.uss" />
+    <ui:VisualElement name="face" class="deck-card__face">
+        <ui:VisualElement class="deck-card__head card-type__art" picking-mode="Ignore">
+            <ui:VisualElement class="deck-card__cost" picking-mode="Ignore">
+                <ui:Label name="cost" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="card-name" class="deck-card__name" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="deck-card__art" picking-mode="Ignore">
+            <cards:CardIcon name="art-icon" class="deck-card__art-icon card-type__icon" />
+        </ui:VisualElement>
+        <ui:VisualElement class="deck-card__type" picking-mode="Ignore">
+            <cards:CardIcon name="type-icon" class="deck-card__type-icon card-type__icon" />
+            <ui:Label name="type-name" class="deck-card__type-name" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="monster-values" class="deck-card__values" picking-mode="Ignore">
+            <ui:VisualElement class="deck-card__value" picking-mode="Ignore">
+                <cards:CardIcon shape="Heart" class="deck-card__value-icon" />
+                <ui:Label name="health" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="deck-card__value" picking-mode="Ignore">
+                <cards:CardIcon shape="Swords" class="deck-card__value-icon" />
+                <ui:Label name="attack" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <cards:OutlineShape class="deck-card__outline" />
+        <cards:OutlineShape class="deck-card__ring" />
+    </ui:VisualElement>
+    <ui:Label name="count" class="deck-card__count" />
+</ui:UXML>

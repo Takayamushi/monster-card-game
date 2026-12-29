@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Game.Cards.View;
 using Game.Cards;
 using Game.Data;
 using UnityEngine.UIElements;
@@ -71,18 +71,11 @@ namespace Game.Combat.View
             panel.EnableInClassList("details__panel--unplayable", !handCardState.IsPlayable);
             panel.EnableInClassList("details__panel--lacks-mana", handCardState.LacksMana);
 
+            ShowRules(card);
             if (card is MonsterCard monsterCard)
             {
-                ShowMonsterRules(monsterCard);
-                AddStat("Health", monsterCard.Health.ToString());
-                AddStat("Attack", monsterCard.AttackDamage.ToString());
-                AddStat("Move", monsterCard.MoveDistance.ToString());
-                AddStat("Range", monsterCard.AttackRange.ToString());
-                AddStat("Speed", monsterCard.Speed.ToString());
-            }
-            else
-            {
-                AddRule(null, card.BuildDescription());
+                foreach (var (statName, statValue) in CardText.Stats(monsterCard))
+                    AddStat(statName, statValue);
             }
 
             reason.EnableInClassList(HiddenClass, string.IsNullOrEmpty(unplayableReason));
@@ -105,7 +98,7 @@ namespace Game.Combat.View
             reason.AddToClassList(HiddenClass);
 
             if (monsterPiece != null)
-                ShowMonsterRules(monsterPiece.MonsterCard);
+                ShowRules(monsterPiece.MonsterCard);
             AddStat("Health", piece.LostHealth > 0
                 ? $"{piece.Health}/{piece.MaximumHealth}"
                 : piece.Health.ToString());
@@ -145,37 +138,22 @@ namespace Game.Combat.View
 
             artIcon.Shape = CardTypeLook.ShapeOf(card);
             kindIcon.Shape = CardTypeLook.ShapeOf(card);
-            var kinds = new List<string> { CardTypeLook.NameOf(card) };
-            if (card is MonsterCard monsterCard)
-            {
-                if (monsterCard.behaviour != null)
-                    kinds.Add(monsterCard.behaviour.displayName);
-                if (monsterCard.keyword != null)
-                    kinds.Add(monsterCard.keyword.displayName);
-            }
-
-            kindLabel.text = string.Join(" \u00B7 ", kinds);
+            kindLabel.text = CardText.KindLine(card);
         }
 
-        private void ShowMonsterRules(MonsterCard monsterCard)
+        private void ShowRules(CardDefinition card)
         {
-            if (monsterCard.behaviour != null)
-                AddRule(monsterCard.behaviour.displayName, monsterCard.behaviour.description);
-            if (monsterCard.keyword != null)
-                AddRule(monsterCard.keyword.displayName, monsterCard.keyword.description);
-            foreach (var cardAbility in monsterCard.creatureAbilities)
-                AddRule(null, cardAbility.description);
+            foreach (var (ruleName, ruleText) in CardText.Rules(card))
+                AddRule(ruleName, ruleText);
         }
 
         private void AddRule(string ruleName, string ruleText)
         {
-            if (string.IsNullOrEmpty(ruleText))
-                return;
             var rule = new VisualElement();
             rule.AddToClassList("details__rule");
             if (ruleName != null)
                 rule.Add(Text(ruleName, "details__rule-name"));
-            rule.Add(Text(ruleText.EndsWith(".") ? ruleText : ruleText + ".", "details__rule-text"));
+            rule.Add(Text(ruleText, "details__rule-text"));
             rules.Add(rule);
         }
 

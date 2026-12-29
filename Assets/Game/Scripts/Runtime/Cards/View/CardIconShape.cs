@@ -1,4 +1,4 @@
-namespace Game.Combat.View
+namespace Game.Cards.View
 {
     /// <summary>The small shapes painted on cards and panels.</summary>
     public enum CardIconShape

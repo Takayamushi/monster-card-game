@@ -1,0 +1,211 @@
+@import url("../Combat/Theme.uss");
+@import url("../Combat/CardType.uss");
+@import url("Button.uss");
+
+.card-preview {
+    position: absolute;
+    right: 436px;
+    top: 104px;
+    bottom: 26px;
+    width: 380px;
+}
+
+.card-preview__placeholder {
+    display: none;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-panel);
+    color: var(--color-text-second);
+}
+
+.card-preview__placeholder-outline,
+.card-preview__outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-width: 2;
+    --outline-radius: 14;
+}
+
+.card-preview__placeholder-outline {
+    --outline-color: var(--color-card);
+}
+
+.card-preview--empty .card-preview__placeholder {
+    display: flex;
+}
+
+.card-preview--empty .card-preview__content {
+    display: none;
+}
+
+.card-preview__face {
+    height: 560px;
+    padding: 12px;
+    border-radius: 16px;
+    background-color: var(--color-card);
+}
+
+.card-type--monster .card-preview__outline {
+    --outline-color: var(--color-type-monster-edge);
+    --outline-width: 3;
+}
+
+.card-type--equipment .card-preview__outline {
+    --outline-color: var(--color-type-equipment-edge);
+    --outline-width: 3;
+}
+
+.card-type--ability .card-preview__outline {
+    --outline-color: var(--color-type-ability-edge);
+    --outline-width: 3;
+}
+
+.card-preview__head {
+    flex-direction: row;
+    align-items: center;
+    min-height: 46px;
+    padding: 4px 6px;
+    border-radius: var(--radius-small);
+}
+
+.card-preview__cost {
+    width: var(--cost-size);
+    height: var(--cost-size);
+    margin-right: 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    background-color: var(--color-mana-cost);
+    font-size: 20px;
+}
+
+.card-preview__name {
+    flex-shrink: 1;
+    white-space: normal;
+    font-size: var(--font-size-details-name);
+}
+
+.card-preview__art {
+    height: 220px;
+    flex-shrink: 0;
+    margin-top: 10px;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-small);
+    background-color: var(--color-screen);
+}
+
+.card-preview__art-icon {
+    width: 72px;
+    height: 72px;
+}
+
+.card-preview__kind {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.card-preview__kind-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+}
+
+.card-preview__kind-text {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.card-preview__rules {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: var(--radius-small);
+    background-color: var(--color-screen);
+}
+
+.card-preview__rule {
+    margin-bottom: 8px;
+}
+
+.card-preview__rule-name,
+.card-preview__rule-text {
+    white-space: normal;
+}
+
+.card-preview__rule-text {
+    color: var(--color-text-second);
+}
+
+.card-preview__stats {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+.card-preview__stat {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+    margin: 0 2px;
+    padding: 4px 0;
+    border-width: 1px;
+    border-radius: var(--radius-tiny);
+    border-color: var(--color-text-second);
+}
+
+.card-preview__stat-value {
+    font-size: var(--font-size-value);
+}
+
+.card-preview__stat-name {
+    color: var(--color-text-second);
+}
+
+.card-preview__button {
+    width: 184px;
+    height: 60px;
+}
+
+.outline-button.card-preview__button--add {
+    background-color: var(--color-text);
+    color: var(--color-text-on-light);
+}
+
+.outline-button.card-preview__button--add.outline-button--unavailable {
+    color: var(--color-text-second);
+}
+
+.card-preview__note {
+    margin-top: 8px;
+    color: var(--color-text-second);
+    -unity-text-align: middle-center;
+}
+
+.card-preview__row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.card-preview .card-preview__hidden {
+    display: none;
+}
+
+.card-type--monster .card-preview__kind-text {
+    color: var(--color-type-monster-edge);
+}
+
+.card-type--equipment .card-preview__kind-text {
+    color: var(--color-type-equipment-edge);
+}
+
+.card-type--ability .card-preview__kind-text {
+    color: var(--color-type-ability-edge);
+}

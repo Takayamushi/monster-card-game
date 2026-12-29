@@ -132,6 +132,12 @@ The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
 | Chosen card | Filled `#B0C4E0` with dark text |
 | No more copies | Dashed edge and dimmed art |
 | Amber | Not used on this screen |
+| Card in the list | 195 by 232 px, rows 276 px apart so that a further row peeks in |
+| Line by the tabs | How many cards the tab lists, then "sorted by mana cost" |
+| Preview buttons | "+ Add" and "− Remove" side by side, each 184 by 60 px |
+| Starting hand | One column of 50 px rows, 8 px apart, one per starting card. Past 4 rows it scrolls |
+| Empty starting hand slot | "Empty", dashed |
+| Scroll bar | 8 px, `#B0C4E0` thumb on a `#11131F` track, only when something is out of view |
 
 ## Not agreed yet
 
