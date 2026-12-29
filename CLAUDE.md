@@ -425,6 +425,17 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Items/Model/IItemContainer.cs` | Anything that holds items: counting and all-or-nothing exchanges |
 | `Assets/SharedEngine/Items/Tests/EditMode/ItemTestData.cs` | Made-up items |
 | `Assets/SharedEngine/Items/Tests/EditMode/ItemTests.cs` | Which items stack, and items knowing their data |
+| `Assets/SharedEngine/Inventories/Model/Inventory.cs` | Items in slots: adding, removing, moving and exchanging, all or nothing, with change notices |
+| `Assets/SharedEngine/Inventories/Model/InventoryItem.cs` | One slot: an item and its count |
+| `Assets/SharedEngine/Inventories/Model/InventoryChange.cs` | What a change notice says |
+| `Assets/SharedEngine/Inventories/Model/InventorySystem.cs` | The global inventory and its helpers |
+| `Assets/SharedEngine/Inventories/Controller/InventoryComponent.cs` | An object's own inventory, with its slots and starting items |
+| `Assets/SharedEngine/Inventories/Tests/EditMode/InventoryTestData.cs` | Made-up items |
+| `Assets/SharedEngine/Inventories/Tests/EditMode/AddAndRemoveTests.cs` | Slots, stacks, order and what fits |
+| `Assets/SharedEngine/Inventories/Tests/EditMode/ExchangeAndMoveTests.cs` | Exchanges and moving, and refusals that change nothing |
+| `Assets/SharedEngine/Inventories/Tests/EditMode/NoticeTests.cs` | Notices after the whole change |
+| `Assets/SharedEngine/Inventories/Tests/EditMode/InventoryOwnerTests.cs` | Starting items and the global inventory |
+| `Assets/SharedEngine/Inventories/Tests/Scene/InventoryTester.cs` | Tries the inventory by hand in `InventoryTestScene.unity` beside it, from its component menu |
 | `Assets/SharedEngine/Stats/Model/StatDefinition.cs` | A kind of number, with its limits and rounding |
 | `Assets/SharedEngine/Stats/Model/StatRounding.cs` | Keep decimals, down, nearest or up |
 | `Assets/SharedEngine/Stats/Model/StatSet.cs` | The stats an owner has |

@@ -1,0 +1,7 @@
+{
+    "name": "SharedEngine.Inventories.Model",
+    "rootNamespace": "SharedEngine.Inventories",
+    "references": [
+        "SharedEngine.Items.Model"
+    ]
+}

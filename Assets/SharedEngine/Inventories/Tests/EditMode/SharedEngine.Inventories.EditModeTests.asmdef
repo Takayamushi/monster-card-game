@@ -1,0 +1,26 @@
+{
+    "name": "SharedEngine.Inventories.EditModeTests",
+    "rootNamespace": "SharedEngine.Inventories.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "SharedEngine.Items.Model",
+        "SharedEngine.Inventories.Model",
+        "SharedEngine.Inventories.Controller"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
