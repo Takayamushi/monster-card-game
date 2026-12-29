@@ -9,6 +9,14 @@ namespace SharedEngine.Crafting
     [CreateAssetMenu(menuName = "Shared Engine/Crafting/Crafting recipe")]
     public class CraftingRecipe : ScriptableObject
     {
+        /// <summary>The name shown to the player.</summary>
+        public string displayName;
+
+        [TextArea]
+        public string description;
+
+        public Sprite icon;
+
         public List<CraftingItem> inputItems = new List<CraftingItem>();
         public List<CraftingItem> outputItems = new List<CraftingItem>();
 
