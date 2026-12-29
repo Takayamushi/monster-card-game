@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MainMenu.uss" />
+    <ui:VisualElement name="column" class="main-menu__column" picking-mode="Ignore">
+        <ui:Label text="Monster&#10;Card Game" class="main-menu__title" />
+            <ui:VisualElement name="encounters-ring" class="main-menu__ring">
+                <ui:VisualElement name="encounters" class="main-menu__button main-menu__button--main">
+                    <ui:Label text="Encounters" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="deck-builder-ring" class="main-menu__ring">
+                <ui:VisualElement name="deck-builder" class="main-menu__button">
+                    <ui:Label text="Deck builder" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="quit-ring" class="main-menu__ring">
+                <ui:VisualElement name="quit" class="main-menu__button">
+                    <ui:Label text="Quit" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+    </ui:VisualElement>
+    <!-- Covers the screen, so that nothing behind the question takes the pointer. -->
+    <ui:VisualElement name="quit-question" class="main-menu__shade main-menu--hidden">
+        <ui:VisualElement class="main-menu__panel">
+            <ui:Label text="Quit the game?" class="main-menu__question-title" />
+            <ui:Label name="saved-deck-line" text="The deck you saved is lost when the game closes." class="main-menu__question-text" />
+            <ui:VisualElement class="main-menu__question-buttons">
+                    <ui:VisualElement name="stay-ring" class="main-menu__ring main-menu__ring--question">
+                        <ui:VisualElement name="stay" class="main-menu__question-button main-menu__button--main">
+                            <ui:Label text="Stay" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="confirm-quit-ring" class="main-menu__ring main-menu__ring--question">
+                        <ui:VisualElement name="confirm-quit" class="main-menu__question-button">
+                            <ui:Label text="Quit" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

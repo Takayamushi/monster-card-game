@@ -66,6 +66,15 @@
     /* Four starting hand slots of 50 px, 8 px apart, and 7 px above and below for the ring. More slots scroll. */
     --starting-hand-shown-height: 238px;
 
+    --font-size-menu-title: 72px;
+    --font-size-menu-button: 26px;
+    --font-size-question-button: 22px;
+    --menu-left: 96px;
+    --menu-left-narrow: 72px;
+    --menu-width: 420px;
+    --menu-width-narrow: 400px;
+    --question-button-height: 72px;
+
     /* No unit on the next two: BadgeShape reads them as plain numbers. */
     --badge-border: 2;
     --badge-point: 15;

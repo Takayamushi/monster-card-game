@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using Game.Cards;
 using Game.Data;
 
-namespace Game.Combat.Controller
+namespace Game.Cards
 {
     /// <summary>
     /// The player's deck until they save their own: the sheet's cards, a monster, an equipment and an ability in

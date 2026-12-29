@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`.
 
 ## Code map
 
@@ -68,6 +68,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckRules.cs` | Deck size, copy limits by card type and the starting hand |
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckDraft.cs` | A deck being built: adding, removing, the starting hand, saving and unsaved changes |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardSorting.cs` | Cards listed by mana cost, then name |
+| `Assets/Game/Scripts/Runtime/Cards/Model/PrototypeDeck.cs` | The player's deck until they save their own |
+| `Assets/Game/Scripts/Runtime/Cards/Model/SavedDeck.cs` | The deck the player saved, or the prototype deck, shared by the main menu and the fight |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardTypeLook.cs` | Name, shape and colours of each card type |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardIcon.cs` | Paints card type shapes, the heart and swords |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardIconShape.cs` | Those shapes |
@@ -243,8 +245,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Controller/InputDeviceTracker.cs` | Which input was used last, for the button names |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatAimPresenter.cs` | Turns what is aimed at into the board marks and the panel |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CardReason.cs` | The line that says why a card cannot be played |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/PrototypeDeck.cs` | The player's deck until they save their own |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/DeckBuilderEntry.cs` | Opens the deck builder over the fight and keeps the saved deck until quitting; T-45 takes this over |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/DeckBuilderEntry.cs` | Opens the deck builder over the fight and saves the deck for the next one; T-45 takes this over |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewReader.cs` | Turns the preview of the monster turns into the selected monster's marks and words |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewContribution.cs` | One expected hit or heal while they are read |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewPicture.cs` | Everything the preview shows now |
@@ -277,6 +278,14 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Editor/EncounterPicker/EncounterPickerSceneBuilder.cs` | Creates the picker scene and puts it first in the build; Game menu |
 | `Assets/Game/Tests/PlayMode/EncounterPicker/EncounterPickerTests.cs` | Listing, preview, leaving, playing again and the Combat scene on its own |
+| `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuView.cs` | Title and buttons, which one is chosen, and the room left for the board |
+| `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuButton.cs` | Encounters, Deck builder or Quit |
+| `Assets/Game/Scripts/Runtime/MainMenu/View/QuitQuestionView.cs` | The question before quitting |
+| `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuController.cs` | Opens what is chosen, asks before quitting, remembers the last button and shows the decoration board |
+| `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuKeys.cs` | Keys and gamepad buttons of the main menu |
+| `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Editor/MainMenu/MainMenuSceneBuilder.cs` | Creates the main menu scene, puts it first in the build and gives the picker its way back; Game menu |
+| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, a deck saved from the menu, quitting and the board |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
 | `Assets/Game/Scripts/Editor/Data/SheetRow.cs` | One row of a tab and its problems |

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.Combat.Controller
 {
     /// <summary>
-    /// Opens the deck builder over the fight and keeps the saved deck for the next one. The in-game menu (T-45) takes
+    /// Opens the deck builder over the fight and saves the deck for the next one. The in-game menu (T-45) takes
     /// this over.
     /// </summary>
     public class DeckBuilderEntry : MonoBehaviour
@@ -32,7 +32,7 @@ namespace Game.Combat.Controller
                 return;
             // So that the keys of the deck builder do nothing to the fight behind it.
             combatHudController.enabled = false;
-            deckBuilderController.Open(GameDatabase.Load(), combatSceneController.NextDeck);
+            deckBuilderController.Open(GameDatabase.Load(), SavedDeck.Next);
         }
 
         private void OnEnable()
@@ -47,7 +47,7 @@ namespace Game.Combat.Controller
             deckBuilderController.Closed -= GiveBackTheFight;
         }
 
-        private void Keep(DeckList deckList) => combatSceneController.PlayerDeck = deckList;
+        private static void Keep(DeckList deckList) => SavedDeck.Saved = deckList;
 
         private void GiveBackTheFight() => combatHudController.enabled = true;
     }

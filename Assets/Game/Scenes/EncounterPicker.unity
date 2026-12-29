@@ -251,6 +251,7 @@ MonoBehaviour:
   screenTemplate: {fileID: 9197481963319205126, guid: d3a2bd70b0574e07b482531d3b8d68ab, type: 3}
   entryTemplate: {fileID: 9197481963319205126, guid: 3b4f7703eabe4bdc979501459226c14e, type: 3}
   enemyTemplate: {fileID: 9197481963319205126, guid: 94e8179473e54bedb8c0a85bccc7da34, type: 3}
+  backSceneName: MainMenu
 --- !u!114 &1774812039
 MonoBehaviour:
   m_ObjectHideFlags: 0

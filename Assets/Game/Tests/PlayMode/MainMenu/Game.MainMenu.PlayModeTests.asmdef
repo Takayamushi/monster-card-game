@@ -1,0 +1,33 @@
+{
+    "name": "Game.MainMenu.PlayModeTests",
+    "rootNamespace": "",
+    "references": [
+        "UnityEngine.TestRunner",
+        "Game.Tests.Support",
+        "Game.Data",
+        "SharedEngine.Abilities.Model",
+        "Game.Cards.Model",
+        "Game.Cards.View",
+        "Game.Cards.Controller",
+        "Game.Combat.Model",
+        "Game.Combat.View",
+        "Game.Combat.Controller",
+        "Game.EncounterPicker.View",
+        "Game.EncounterPicker.Controller",
+        "Game.MainMenu.View",
+        "Game.MainMenu.Controller"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -49,9 +49,10 @@ namespace Game.EncounterPicker.PlayTests
         }
 
         [UnityTest]
-        public IEnumerator BackIsHiddenUntilThereIsASceneToGoBackTo()
+        public IEnumerator BackIsHiddenWhileThereIsNoSceneToGoBackTo()
         {
             var view = encounterPickerController.EncounterPickerView;
+            encounterPickerController.BackSceneName = "";
             Assert.That(view.IsBackShown, Is.False);
 
             encounterPickerController.BackSceneName = "Combat";
