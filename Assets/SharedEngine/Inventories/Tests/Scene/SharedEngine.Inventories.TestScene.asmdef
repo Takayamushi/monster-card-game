@@ -1,0 +1,13 @@
+{
+    "name": "SharedEngine.Inventories.TestScene",
+    "rootNamespace": "SharedEngine.Inventories.Tests",
+    "references": [
+        "SharedEngine.Items.Model",
+        "SharedEngine.Inventories.Model",
+        "SharedEngine.Inventories.Controller"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR"
+    ]
+}

@@ -435,6 +435,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Inventories/Tests/EditMode/ExchangeAndMoveTests.cs` | Exchanges and moving, and refusals that change nothing |
 | `Assets/SharedEngine/Inventories/Tests/EditMode/NoticeTests.cs` | Notices after the whole change |
 | `Assets/SharedEngine/Inventories/Tests/EditMode/InventoryOwnerTests.cs` | Starting items and the global inventory |
+| `Assets/SharedEngine/Inventories/Tests/Scene/InventoryTester.cs` | Tries the inventory by hand in `InventoryTestScene.unity` beside it, from its component menu |
 | `Assets/SharedEngine/Stats/Model/StatDefinition.cs` | A kind of number, with its limits and rounding |
 | `Assets/SharedEngine/Stats/Model/StatRounding.cs` | Keep decimals, down, nearest or up |
 | `Assets/SharedEngine/Stats/Model/StatSet.cs` | The stats an owner has |
