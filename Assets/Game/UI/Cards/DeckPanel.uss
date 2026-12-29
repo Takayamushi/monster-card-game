@@ -46,9 +46,26 @@
     color: var(--color-text-second);
 }
 
+/* The negative margins and the padding make room inside the clipped area for the ring of a slot. */
+.deck-panel__slots {
+    flex-grow: 0;
+    flex-shrink: 0;
+    max-height: var(--starting-hand-shown-height);
+    margin: 2px -7px -7px -7px;
+}
+
+.deck-panel__slots .unity-scroll-view__content-container {
+    padding: 7px;
+}
+
 .deck-panel__slot {
     height: 50px;
-    margin-top: 9px;
+    flex-shrink: 0;
+    margin-top: 8px;
+}
+
+.deck-panel__slot--first {
+    margin-top: 0;
 }
 
 .outline-button.deck-panel__slot--filled {

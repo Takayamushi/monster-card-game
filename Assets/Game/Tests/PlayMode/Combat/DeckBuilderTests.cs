@@ -4,6 +4,7 @@ using Game.Cards;
 using Game.Cards.Controller;
 using Game.Cards.View;
 using Game.Combat.Controller;
+using Game.Data;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -75,6 +76,34 @@ namespace Game.Combat.PlayTests
             var piles = combatSceneController.Encounter.CardsOf(CombatSide.Player).Piles;
             Assert.That(piles.Hand.Count + piles.Deck.Count, Is.EqualTo(chosen.Count));
             Assert.That(piles.Hand.Select(card => card.Card), Is.SupersetOf(chosen));
+        }
+
+        [UnityTest]
+        public IEnumerator TheStartingHandHasASlotPerCardAndScrollsPastFour()
+        {
+            var settings = GameDatabase.Load().settings;
+            var startingHandBefore = settings.startingHand;
+            try
+            {
+                foreach (var startingHandSize in new[] { 2, 4, 6 })
+                {
+                    settings.startingHand = startingHandSize;
+                    deckBuilderEntry.Open();
+                    yield return null;
+                    yield return null;
+                    var deckPanelView = DeckBuilderController.DeckBuilderView.DeckPanelView;
+
+                    Assert.That(deckPanelView.SlotCount, Is.EqualTo(startingHandSize));
+                    Assert.That(deckPanelView.IsHandScrolling, Is.EqualTo(startingHandSize > 4),
+                        $"{startingHandSize} cards");
+                    // Nothing was changed, so this leaves without asking.
+                    DeckBuilderController.Back();
+                }
+            }
+            finally
+            {
+                settings.startingHand = startingHandBefore;
+            }
         }
 
         [UnityTest]

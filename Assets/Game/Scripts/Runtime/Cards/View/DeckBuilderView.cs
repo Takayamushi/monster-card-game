@@ -13,6 +13,7 @@ namespace Game.Cards.View
 
         private readonly VisualElement layer;
         private readonly ScrollView grid;
+        private readonly Label sortingLabel;
         private readonly OutlineButton[] tabs;
         private readonly List<DeckCardView> cardViews = new List<DeckCardView>();
         private readonly VisualTreeAsset deckCardTemplate;
@@ -27,6 +28,8 @@ namespace Game.Cards.View
 
             grid = layer.Q<ScrollView>("grid");
             grid.focusable = false;
+            grid.verticalScroller.slider.focusable = false;
+            sortingLabel = layer.Q<Label>("sorting");
             foreach (var card in cards.ByManaCost())
             {
                 var cardView = new DeckCardView(grid.contentContainer, deckCardTemplate, card);
@@ -81,6 +84,8 @@ namespace Game.Cards.View
                 tabs[index].EnableInClassList(SelectedTabClass, index == (int)cardTypeFilter);
 
             ShownCards = cardViews.Where(cardView => IsListed(cardView.Card, cardTypeFilter)).ToList();
+            sortingLabel.text =
+                $"{ShownCards.Count} card{(ShownCards.Count == 1 ? "" : "s")}, sorted by mana cost";
             foreach (var cardView in cardViews)
             {
                 cardView.Element.style.display = ShownCards.Contains(cardView) ? DisplayStyle.Flex : DisplayStyle.None;

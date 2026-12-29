@@ -1,0 +1,42 @@
+@import url("../Combat/Theme.uss");
+
+/* A thin bar with no arrow buttons, shown only when there is more than fits. */
+.deck-builder .unity-scroller--vertical {
+    width: var(--scroll-bar-width);
+    min-width: var(--scroll-bar-width);
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.deck-builder .unity-scroller--vertical > .unity-scroller__low-button,
+.deck-builder .unity-scroller--vertical > .unity-scroller__high-button {
+    display: none;
+}
+
+.deck-builder .unity-scroller--vertical > .unity-scroller__slider {
+    width: var(--scroll-bar-width);
+    min-width: var(--scroll-bar-width);
+    margin: 0;
+}
+
+.deck-builder .unity-scroller--vertical .unity-base-slider__tracker {
+    left: 0;
+    width: var(--scroll-bar-width);
+    margin: 0;
+    border-width: 0;
+    border-radius: 4px;
+    background-color: var(--color-scroll-track);
+}
+
+.deck-builder .unity-scroller--vertical .unity-base-slider__dragger {
+    left: 0;
+    width: var(--scroll-bar-width);
+    margin: 0;
+    border-width: 0;
+    border-radius: 4px;
+    background-color: var(--color-player-border);
+}
+
+.deck-builder .unity-scroller--vertical .unity-base-slider__dragger-border {
+    display: none;
+}

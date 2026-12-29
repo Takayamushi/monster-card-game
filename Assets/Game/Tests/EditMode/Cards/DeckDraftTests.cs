@@ -51,6 +51,24 @@ namespace Game.Cards.Tests
             Assert.AreEqual(0, deckDraft.HandCopiesOf(ability));
         }
 
+        [TestCase(2)]
+        [TestCase(4)]
+        [TestCase(6)]
+        public void TheStartingHandHoldsAsManyCardsAsTheSettingSays(int startingHandSize)
+        {
+            var settings = Settings();
+            settings.startingHand = startingHandSize;
+            var deckDraft = new DeckDraft(DeckList.Empty, settings);
+            var cards = Enumerable.Range(0, startingHandSize + 1).Select(_ => Card<MonsterCard>()).ToArray();
+            foreach (var card in cards)
+                deckDraft.Add(card);
+            foreach (var card in cards.Take(startingHandSize))
+                Assert.IsTrue(deckDraft.AddToHand(card));
+
+            Assert.IsFalse(deckDraft.AddToHand(cards[startingHandSize]));
+            Assert.AreEqual(DeckProblem.None, deckDraft.Problem);
+        }
+
         [Test]
         public void SavingNeedsAFullStartingHandAndEndsTheUnsavedChanges()
         {

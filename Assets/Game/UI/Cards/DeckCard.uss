@@ -4,12 +4,14 @@
 /* The margin around the face is room for the selection ring. */
 .deck-card {
     width: 211px;
+    height: 276px;
     margin-right: 1px;
-    padding: 8px 8px 8px 8px;
+    padding: 8px 8px 0 8px;
 }
 
 .deck-card__face {
-    height: 250px;
+    height: 232px;
+    flex-shrink: 0;
     padding: 8px;
     border-radius: 16px;
     background-color: var(--color-card);
