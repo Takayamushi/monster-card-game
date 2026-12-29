@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="Hand.uss" />
+    <Style src="InputGlyph.uss" />
     <ui:VisualElement name="hand" class="hand" picking-mode="Ignore">
         <ui:VisualElement name="hand-cards" class="hand__cards" picking-mode="Ignore" />
         <ui:VisualElement name="hand-left" class="hand__arrow hand__arrow--left hand__hidden">
@@ -12,6 +13,8 @@
             <ui:Label name="hidden-count" picking-mode="Ignore" />
             <cards:OutlineShape class="hand__arrow-outline" />
         </ui:VisualElement>
+        <ui:Label name="hand-glyph-previous" class="input-glyph input-glyph--hidden" picking-mode="Ignore" />
+        <ui:Label name="hand-glyph-next" class="input-glyph input-glyph--hidden" picking-mode="Ignore" />
         <ui:Label name="hand-empty" text="No cards in hand. You draw one at the start of your next turn." class="hand__empty hand__hidden" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

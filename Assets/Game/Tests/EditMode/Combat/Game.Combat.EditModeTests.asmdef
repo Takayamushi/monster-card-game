@@ -10,7 +10,8 @@
         "SharedEngine.Stats.Model",
         "Game.Cards.Model",
         "Game.Combat.Model",
-        "Game.Combat.View"
+        "Game.Combat.View",
+        "Game.Combat.Controller"
     ],
     "includePlatforms": [
         "Editor"

@@ -7,14 +7,11 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Combat.Controller
 {
-    /// <summary>Starts the chosen line-up, places the hero and shows the fight.</summary>
+    /// <summary>Starts the chosen line-up and shows it. The player then places the hero.</summary>
     public class CombatSceneController : MonoBehaviour
     {
         [SerializeField, Tooltip("The fight shown when the scene starts")]
         private EncounterDefinition lineUp;
-
-        [SerializeField, Tooltip("Column and row, counted from 1. Row 1 is the player's side")]
-        private Vector2Int heroSquare = new Vector2Int(4, 1);
 
         [SerializeField] private CombatView combatView;
 
@@ -65,9 +62,6 @@ namespace Game.Combat.Controller
             var gameDatabase = GameDatabase.Load();
             var encounter = new Encounter(encounterDefinition, gameDatabase.settings,
                 playerDeck ?? NextDeck, monsterLimit: monsterLimit);
-            var actionReport = encounter.PerformAction(new PlaceHeroAction(heroSquare));
-            if (!actionReport.IsAllowed)
-                Debug.LogError($"The hero cannot start on {heroSquare}: {actionReport.ActionRefusal}.", this);
             Encounter = encounter;
             ShownLineUp = encounterDefinition;
             combatView.Show(encounter);

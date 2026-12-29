@@ -2,14 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Combat.View;
+using Game.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Game.Combat.Controller
 {
     /// <summary>
-    /// Runs the combat interface: keeps it in step with the fight, opens what the player points at or selects, and
-    /// ends their turn.
+    /// Runs the combat interface: keeps it in step with the fight, turns every input into opening, aiming, confirming
+    /// and going back, and ends the turn.
     /// </summary>
     public class CombatHudController : MonoBehaviour
     {
@@ -19,7 +20,11 @@ namespace Game.Combat.Controller
 
         private readonly CombatSelection combatSelection = new CombatSelection();
         private List<HandCardState> handCardStates = new List<HandCardState>();
+        private readonly CombatAiming combatAiming = new CombatAiming();
+        private readonly InputDeviceTracker inputDeviceTracker = new InputDeviceTracker();
         private HeroPanelState heroPanelState;
+        private CombatAimPresenter combatAimPresenter;
+        private bool isDragging;
 
         /// <summary>
         /// What is open was shown again, because it or the fight under it changed. Read <see cref="ShownPieceNumber"/>
@@ -34,6 +39,12 @@ namespace Game.Combat.Controller
 
         /// <summary>Whether the turns after the player's are still being played out.</summary>
         public bool IsPlayingTurns { get; private set; }
+
+        /// <summary>What is open for aiming now. Only read.</summary>
+        public CombatAiming CombatAiming => combatAiming;
+
+        /// <summary>The input used last, which names the buttons on screen.</summary>
+        public InputDeviceType InputDeviceType => inputDeviceTracker.InputDeviceType;
 
         private Encounter Encounter => combatSceneController.Encounter;
         private CombatView CombatView => combatSceneController.CombatView;
@@ -54,6 +65,7 @@ namespace Game.Combat.Controller
         public void PressCard(int cardNumber)
         {
             combatSelection.PressCard(cardNumber);
+            combatAiming.PointAt(null);
             ShowSelection();
         }
 
@@ -62,6 +74,193 @@ namespace Game.Combat.Controller
         {
             combatSelection.PressSquare(square, PieceNumberOn(square));
             ShowSelection();
+        }
+
+        /// <summary>Shows the button names of another input.</summary>
+        public void UseInputDevice(InputDeviceType inputDeviceType)
+        {
+            if (!inputDeviceTracker.Use(inputDeviceType))
+                return;
+            ShowInputGlyphs();
+            ShowSelection();
+        }
+
+        /// <summary>
+        /// What pointing at a square does, or at nothing for null. While aiming it moves the aim; otherwise it shows
+        /// the piece there for as long as it is pointed at.
+        /// </summary>
+        public void PointAtSquare(Vector2Int? square)
+        {
+            if (!combatAiming.IsAiming)
+            {
+                var pieceNumber = square.HasValue ? PieceNumberOn(square.Value) : 0;
+                combatSelection.HoverSquare(pieceNumber != 0 ? square : null, pieceNumber);
+                ShowSelection();
+                return;
+            }
+
+            if (square.HasValue && (square == combatAiming.AimedSquare || square == combatAiming.RefusedSquare))
+                return;
+            combatAiming.PointAt(square);
+            // While the hero is still to be placed, the enemies can be read by pointing at them.
+            var readPieceNumber = square.HasValue
+                                  && combatAiming.AimingSourceType == AimingSourceType.Placement
+                ? PieceNumberOn(square.Value)
+                : 0;
+            combatSelection.HoverSquare(readPieceNumber != 0 ? square : null, readPieceNumber);
+            ShowSelection();
+        }
+
+        /// <summary>
+        /// What a press on a square does. A mouse does what is aimed at at once; a finger aims first and does it on the
+        /// second press.
+        /// </summary>
+        public void PressTarget(Vector2Int square, bool isTouch = false)
+        {
+            if (!combatAiming.IsAiming)
+            {
+                if (PieceNumberOn(square) != 0)
+                    PressSquare(square);
+                else
+                    Close();
+                return;
+            }
+
+            if (combatAiming.IsTarget(square))
+            {
+                var wasAimed = combatAiming.AimedSquare == square;
+                PointAtSquare(square);
+                if (!isTouch || wasAimed)
+                    ConfirmAim();
+                return;
+            }
+
+            if (combatAiming.AimingSourceType == AimingSourceType.Placement)
+            {
+                if (PieceNumberOn(square) != 0)
+                    PressSquare(square);
+            }
+            else if (combatAiming.AimingSourceType == AimingSourceType.Hero
+                     && square == Encounter.FindHero(CombatSide.Player).Square)
+            {
+                Close();
+            }
+            else
+            {
+                PointAtSquare(square);
+            }
+        }
+
+        /// <summary>
+        /// Does what is aimed at, or takes it as the first of two choices. A card closes once it is played; the hero
+        /// stays open.
+        /// </summary>
+        public void ConfirmAim()
+        {
+            var combatAction = combatAiming.Confirm();
+            if (combatAction == null)
+            {
+                ShowSelection();
+                return;
+            }
+
+            if (combatAction is PlayCardAction)
+                combatSelection.Close();
+            TryPerform(combatAction);
+        }
+
+        /// <summary>Goes back one step: to the first of two choices, else closes what is open.</summary>
+        public void GoBackStep()
+        {
+            if (combatAiming.TryGoBackToFirstChoice())
+                ShowSelection();
+            else
+                Close();
+        }
+
+        /// <summary>A card starts to be dragged from the hand. One that cannot be played stays where it is.</summary>
+        public void StartDrag(int cardNumber)
+        {
+            var cardIndex = handCardStates.FindIndex(state => state.Card.CardNumber == cardNumber);
+            if (IsPlayingTurns || cardIndex < 0 || !handCardStates[cardIndex].IsPlayable)
+                return;
+            if (combatSelection.PinnedCardNumber != cardNumber)
+                combatSelection.PressCard(cardNumber);
+            combatSelection.HoverCard(0);
+            combatAiming.PointAt(null);
+            isDragging = true;
+            ShowSelection();
+        }
+
+        /// <summary>The dragged card is over a square, or off the board for null.</summary>
+        public void DragOver(Vector2Int? square)
+        {
+            if (isDragging)
+                PointAtSquare(square);
+        }
+
+        /// <summary>
+        /// Lets the dragged card go. On a lit target it is played, off the board it is closed, and elsewhere it stays
+        /// open.
+        /// </summary>
+        public void DropCard(Vector2Int? square)
+        {
+            if (!isDragging)
+                return;
+            EndDrag();
+            if (!square.HasValue)
+                Close();
+            else if (combatAiming.IsTarget(square.Value))
+                PressTarget(square.Value);
+            else
+                ShowSelection();
+        }
+
+        /// <summary>Does what a key or gamepad button asks for.</summary>
+        public void Run(CombatCommand combatCommand)
+        {
+            if (IsAskingToLeave)
+            {
+                AnswerLeaveQuestion(combatCommand);
+                return;
+            }
+
+            if (CombatHudView.TurnPanelView.IsShowingResult && AnswerResult(combatCommand))
+                return;
+
+            switch (combatCommand)
+            {
+                case CombatCommand.PreviousCard:
+                    StepThroughHand(-1);
+                    break;
+                case CombatCommand.NextCard:
+                    StepThroughHand(1);
+                    break;
+                case CombatCommand.Up:
+                    Step(Vector2Int.up);
+                    break;
+                case CombatCommand.Down:
+                    Step(Vector2Int.down);
+                    break;
+                case CombatCommand.Left:
+                    Step(Vector2Int.left);
+                    break;
+                case CombatCommand.Right:
+                    Step(Vector2Int.right);
+                    break;
+                case CombatCommand.Confirm:
+                    Confirm();
+                    break;
+                case CombatCommand.Close:
+                    GoBackStep();
+                    break;
+                case CombatCommand.EndTurn:
+                    PressTurnButton();
+                    break;
+                case CombatCommand.Back:
+                    PressBack();
+                    break;
+            }
         }
 
         /// <summary>
@@ -120,63 +319,49 @@ namespace Game.Combat.Controller
                 ShowSelection();
             };
             CombatHudView.HandView.CardPressed += PressCard;
-            CombatHudView.BoardPointed += panelShare => HoverSquare(PieceSquareAt(panelShare));
-            CombatHudView.BoardLeft += () => HoverSquare(null);
+            CombatHudView.HandView.CardDragStarted += StartDrag;
+            CombatHudView.HandView.CardDragged += FollowDrag;
+            CombatHudView.HandView.CardDropped += DropCardAt;
+            CombatHudView.HandView.CardDragCancelled += cardNumber =>
+            {
+                EndDrag();
+                ShowSelection();
+            };
+            CombatHudView.BoardPointed += panelShare => PointAtSquare(SquareAt(panelShare));
+            CombatHudView.BoardLeft += () => PointAtSquare(null);
             CombatHudView.BoardPressed += PressBoard;
-            CombatHudView.Dismissed += Close;
+            CombatHudView.Dismissed += GoBackStep;
+            combatAimPresenter = new CombatAimPresenter(CombatHudView.CreateAimMarksView(CombatView),
+                CombatHudView.AimPanelView);
 
             combatSceneController.LineUpStarted += StartAgain;
             if (Encounter != null)
                 StartAgain();
         }
 
-        private void OnDestroy() => combatSceneController.LineUpStarted -= StartAgain;
+        private void OnDestroy()
+        {
+            combatSceneController.LineUpStarted -= StartAgain;
+            combatAimPresenter?.Dispose();
+        }
 
         private void Update()
         {
             if (Encounter == null)
                 return;
+            if (inputDeviceTracker.Poll())
+            {
+                ShowInputGlyphs();
+                ShowSelection();
+            }
+
             var combatCommand = CombatKeys.Read();
-            if (IsAskingToLeave)
-            {
-                AnswerLeaveQuestion(combatCommand);
-                return;
-            }
-
-            if (CombatHudView.TurnPanelView.IsShowingResult && AnswerResult(combatCommand))
-                return;
-
-            switch (combatCommand)
-            {
-                case CombatCommand.PreviousCard:
-                    StepThroughHand(-1);
-                    break;
-                case CombatCommand.NextCard:
-                    StepThroughHand(1);
-                    break;
-                case CombatCommand.Up:
-                    MoveCursor(Vector2Int.up);
-                    break;
-                case CombatCommand.Down:
-                    MoveCursor(Vector2Int.down);
-                    break;
-                case CombatCommand.Left:
-                    MoveCursor(Vector2Int.left);
-                    break;
-                case CombatCommand.Right:
-                    MoveCursor(Vector2Int.right);
-                    break;
-                case CombatCommand.Close:
-                    Close();
-                    break;
-                case CombatCommand.EndTurn:
-                    PressTurnButton();
-                    break;
-                case CombatCommand.Back:
-                    PressBack();
-                    break;
-            }
+            if (combatCommand != CombatCommand.None)
+                Run(combatCommand);
         }
+
+        // After the camera has moved.
+        private void LateUpdate() => combatAimPresenter?.Place();
 
         /// <summary>While the question is open, nothing else on the screen takes keys.</summary>
         private void AnswerLeaveQuestion(CombatCommand combatCommand)
@@ -226,6 +411,9 @@ namespace Game.Combat.Controller
             StopAllCoroutines();
             IsPlayingTurns = false;
             combatSelection.Close();
+            EndDrag();
+            combatAiming.Close();
+            combatAimPresenter.Hide();
             CombatHudView.LeaveFightView.Close();
             CombatHudView.HandView.Clear();
             Refresh();
@@ -242,6 +430,8 @@ namespace Game.Combat.Controller
             var hero = Encounter.FindHero(CombatSide.Player);
             if (IsPlayingTurns || Encounter.TurnOrder.ActivePieceNumber != hero?.PieceNumber)
                 return;
+            if (combatAiming.IsAiming)
+                combatSelection.Close();
             IsPlayingTurns = true;
             StartCoroutine(PlayTurns(new EndHeroTurnAction(hero.PieceNumber)));
         }
@@ -277,6 +467,7 @@ namespace Game.Combat.Controller
             var turnOrder = encounter.TurnOrder;
             var hero = encounter.FindHero(CombatSide.Player);
             var piles = encounter.CardsOf(CombatSide.Player).Piles;
+            var isPlacing = encounter.Phase == EncounterPhase.PlacingHero;
             var isHeroTurn = !encounter.IsOver && hero != null && turnOrder.ActivePieceNumber == hero.PieceNumber;
             var canAct = isHeroTurn && !IsPlayingTurns;
 
@@ -285,25 +476,27 @@ namespace Game.Combat.Controller
                     canAct
                         ? encounter.CheckCard(hero.PieceNumber, card.CardNumber)
                         : ActionRefusal.NotThisPiecesTurn,
-                    card.ManaCost > (hero?.Mana ?? 0)))
+                    card.ManaCost > (hero?.Mana ?? encounter.Settings.startingMana)))
                 .ToList();
 
             var settings = encounter.Settings;
             heroPanelState = new HeroPanelState
             {
-                health = hero?.Health ?? 0,
+                // Before the hero is placed, the panel shows what it starts with.
+                health = hero?.Health ?? settings.heroHealth,
                 maximumHealth = hero?.MaximumHealth ?? settings.heroHealth,
-                mana = hero?.Mana ?? 0,
-                manaOfTurn = hero?.ManaOfTurn(turnOrder.Round) ?? 0,
+                mana = hero?.Mana ?? settings.startingMana,
+                manaOfTurn = hero?.ManaOfTurn(turnOrder.Round) ?? settings.startingMana,
                 maximumMana = hero?.MaximumMana ?? settings.maximumMana,
-                isMoveReady = isHeroTurn && !turnOrder.HasMoved,
-                isAttackReady = isHeroTurn && !turnOrder.HasAttacked
+                isMoveReady = isPlacing || isHeroTurn && !turnOrder.HasMoved,
+                isAttackReady = isPlacing || isHeroTurn && !turnOrder.HasAttacked
             };
 
-            CombatHudView.TurnStripView.Show(encounter.EncounterType, turnOrder.TurnStep, turnOrder.Round);
+            CombatHudView.TurnStripView.Show(encounter.EncounterType, turnOrder.TurnStep, turnOrder.Round, !isPlacing);
             CombatHudView.TurnPanelView.Show(piles.Deck.Count, piles.DiscardPile.Count, TurnButtonText(),
                 encounter.IsOver || canAct);
             ShowWayBack();
+            ShowInputGlyphs();
             ShowSelection();
         }
 
@@ -328,6 +521,8 @@ namespace Game.Combat.Controller
         {
             if (Encounter.IsOver)
                 return "Play again";
+            if (Encounter.Phase == EncounterPhase.PlacingHero)
+                return "Choose a square";
             return Encounter.TurnOrder.TurnStep switch
             {
                 TurnStep.PlayerHero => "End turn",
@@ -339,6 +534,7 @@ namespace Game.Combat.Controller
         /// <summary>Shows the open card or piece, and what the card would spend.</summary>
         private void ShowSelection()
         {
+            UpdateAiming();
             var shownState = heroPanelState;
             // An open piece is followed to where it is now; one that left the grid closes.
             var piece = Encounter.FindPiece(combatSelection.PieceNumber);
@@ -364,39 +560,129 @@ namespace Game.Combat.Controller
 
             CombatHudView.HandView.Show(handCardStates, cardIndex >= 0 ? combatSelection.CardNumber : 0);
             CombatHudView.HeroPanelView.Show(shownState);
-            CombatView.Select(square, piece);
-            ShownPieceNumber = cardIndex < 0 && piece != null ? piece.PieceNumber : 0;
+            if (combatAiming.IsAiming)
+                ShowAimedPieces(piece);
+            else
+                CombatView.Select(square, piece);
+            combatAimPresenter.Show(Encounter, combatAiming, InputDeviceType, isDragging);
+            // The monster plan has the same place on screen as the panel of the aim, so never both.
+            ShownPieceNumber = !combatAiming.IsAiming && cardIndex < 0 && piece != null ? piece.PieceNumber : 0;
             SelectionShown?.Invoke();
         }
 
-        private Vector2Int? PieceSquareAt(Vector2 panelShare) =>
-            CombatView.TryPickSquare(panelShare, out var square)
-            && Encounter.Pieces.Any(piece => piece.Square == square)
-                ? square
-                : (Vector2Int?)null;
+        /// <summary>Opens for aiming what is kept open, if it is something the player can use now.</summary>
+        private void UpdateAiming()
+        {
+            var encounter = Encounter;
+            if (encounter.IsOver || IsPlayingTurns)
+            {
+                combatAiming.Close();
+                return;
+            }
+
+            if (encounter.Phase == EncounterPhase.PlacingHero)
+            {
+                combatAiming.Open(encounter, AimingSourceType.Placement);
+                return;
+            }
+
+            var hero = encounter.FindHero(CombatSide.Player);
+            if (hero == null || encounter.TurnOrder.ActivePieceNumber != hero.PieceNumber)
+                combatAiming.Close();
+            else if (combatSelection.PinnedCardNumber != 0)
+                combatAiming.Open(encounter, AimingSourceType.Card, hero.PieceNumber,
+                    combatSelection.PinnedCardNumber);
+            else if (combatSelection.PinnedPieceNumber == hero.PieceNumber)
+                combatAiming.Open(encounter, AimingSourceType.Hero, hero.PieceNumber);
+            else
+                combatAiming.Close();
+        }
+
+        /// <summary>Keeps the badges of the targets and of what is open, and names the piece aimed at.</summary>
+        private void ShowAimedPieces(Piece openPiece)
+        {
+            var aimedPiece = combatAiming.AimedSquare.HasValue
+                ? Encounter.Grid.PieceAt(combatAiming.AimedSquare.Value)
+                : null;
+            var litPieceNumbers = Encounter.Pieces
+                .Where(piece => combatAiming.IsTarget(piece.Square)
+                                || piece.PieceNumber == combatAiming.FirstChoicePieceNumber
+                                || combatAiming.AimingSourceType == AimingSourceType.Hero
+                                && piece.PieceNumber == combatSelection.PinnedPieceNumber)
+                .Select(piece => piece.PieceNumber)
+                .ToList();
+            // With nothing aimed at, the piece that is open stays named.
+            var detailedPiece = aimedPiece ?? (combatAiming.AimedSquare.HasValue ? null : openPiece);
+            CombatView.Select(null, detailedPiece, litPieceNumbers);
+        }
+
+        private void ShowInputGlyphs()
+        {
+            switch (InputDeviceType)
+            {
+                case InputDeviceType.Gamepad:
+                    CombatHudView.HandView.ShowGlyphs("LB", "RB");
+                    CombatHudView.TurnPanelView.ShowGlyph("Y", true);
+                    break;
+                case InputDeviceType.Keyboard:
+                    CombatHudView.HandView.ShowGlyphs("Q", "E");
+                    CombatHudView.TurnPanelView.ShowGlyph("T");
+                    break;
+                default:
+                    CombatHudView.HandView.ShowGlyphs(null, null);
+                    CombatHudView.TurnPanelView.ShowGlyph(null);
+                    break;
+            }
+        }
+
+        /// <summary>The square a point of the screen stands for. A lit target comes first while aiming.</summary>
+        private Vector2Int? SquareAt(Vector2 panelShare)
+        {
+            var isFound = combatAiming.IsAiming
+                ? CombatView.TryPickTarget(panelShare, combatAiming.TargetSquares, out var square)
+                : CombatView.TryPickSquare(panelShare, out square);
+            return isFound ? square : (Vector2Int?)null;
+        }
 
         private int PieceNumberOn(Vector2Int square) =>
             Encounter.Pieces.FirstOrDefault(piece => piece.Square == square)?.PieceNumber ?? 0;
 
-        private void HoverSquare(Vector2Int? square)
+        /// <summary>
+        /// A press on the board. Off it, or on an empty spot with nothing to aim, closes what is open.
+        /// </summary>
+        private void PressBoard(Vector2 panelShare, bool isTouch)
         {
-            combatSelection.HoverSquare(square, square.HasValue ? PieceNumberOn(square.Value) : 0);
-            ShowSelection();
-        }
-
-        /// <summary>A press on an empty spot closes what is open.</summary>
-        private void PressBoard(Vector2 panelShare)
-        {
-            var square = PieceSquareAt(panelShare);
+            if (isDragging)
+                return;
+            UseInputDevice(isTouch ? InputDeviceType.Touch : InputDeviceType.Mouse);
+            var square = SquareAt(panelShare);
             if (square.HasValue)
-                PressSquare(square.Value);
+                PressTarget(square.Value, isTouch);
             else
                 Close();
+        }
+
+        private void FollowDrag(int cardNumber, Vector2 panelPosition)
+        {
+            if (!isDragging)
+                return;
+            DragOver(SquareAt(CombatHudView.ShareOf(panelPosition)));
+            CombatHudView.CardDragView.Show(CombatHudView.HandView.TopOfCard(cardNumber), panelPosition);
+        }
+
+        private void DropCardAt(int cardNumber, Vector2 panelPosition) =>
+            DropCard(SquareAt(CombatHudView.ShareOf(panelPosition)));
+
+        private void EndDrag()
+        {
+            isDragging = false;
+            CombatHudView.CardDragView.Hide();
         }
 
         private void Close()
         {
             combatSelection.Close();
+            combatAiming.PointAt(null);
             ShowSelection();
         }
 
@@ -412,16 +698,84 @@ namespace Game.Combat.Controller
             PressCard(handCardStates[index].Card.CardNumber);
         }
 
-        /// <summary>Moves the selected square, starting from your hero.</summary>
+        /// <summary>Where aiming with keys starts: the piece chosen first, else the hero.</summary>
+        private Vector2Int OriginSquare =>
+            Encounter.FindPiece(combatAiming.FirstChoicePieceNumber)?.Square
+            ?? Encounter.FindHero(CombatSide.Player)?.Square
+            ?? new Vector2Int((Encounter.Grid.Width + 1) / 2, 1);
+
+        /// <summary>
+        /// A direction goes to the next lit target that way. With nothing to aim it moves over the board to read the
+        /// pieces.
+        /// </summary>
+        private void Step(Vector2Int direction)
+        {
+            if (!combatAiming.IsAiming)
+            {
+                MoveCursor(direction);
+                return;
+            }
+
+            // The start squares are side by side, so placing moves one square at a time, onto enemies too.
+            if (combatAiming.AimingSourceType == AimingSourceType.Placement)
+            {
+                var current = combatAiming.AimedSquare ?? combatAiming.RefusedSquare;
+                PointAtSquare(current.HasValue
+                    ? OnGrid(current.Value + direction)
+                    : TargetStepper.Nearest(combatAiming.TargetSquares, OriginSquare));
+                return;
+            }
+
+            var next = TargetStepper.Next(combatAiming.TargetSquares, combatAiming.AimedSquare ?? OriginSquare,
+                direction);
+            if (!next.HasValue && !combatAiming.AimedSquare.HasValue)
+                next = TargetStepper.Nearest(combatAiming.TargetSquares, OriginSquare);
+            if (next.HasValue)
+                PointAtSquare(next);
+        }
+
+        /// <summary>
+        /// A first press while aiming goes to the nearest target, so nothing is done unseen. With nothing open it opens
+        /// your hero.
+        /// </summary>
+        private void Confirm()
+        {
+            if (combatAiming.IsAiming)
+            {
+                if (combatAiming.AimedSquare.HasValue)
+                    ConfirmAim();
+                else
+                    PointAtSquare(TargetStepper.Nearest(combatAiming.TargetSquares, OriginSquare));
+                return;
+            }
+
+            var hero = Encounter.FindHero(CombatSide.Player);
+            var isElsewhere = combatSelection.CardNumber != 0
+                              || combatSelection.Square.HasValue && combatSelection.PieceNumber != hero?.PieceNumber;
+            if (IsPlayingTurns || hero == null || isElsewhere
+                || combatSelection.PinnedPieceNumber == hero.PieceNumber)
+                return;
+            combatSelection.Close();
+            PressSquare(hero.Square);
+        }
+
+        /// <summary>Moves the read square, starting from your hero. It shows a piece without opening it.</summary>
         private void MoveCursor(Vector2Int step)
         {
             var current = Encounter.FindPiece(combatSelection.PieceNumber)?.Square ?? combatSelection.Square;
             var next = current.HasValue
                 ? current.Value + step
                 : Encounter.FindHero(CombatSide.Player)?.Square ?? Vector2Int.one;
-            next.Clamp(Vector2Int.one, new Vector2Int(Encounter.Grid.Width, Encounter.Grid.Height));
+            next = OnGrid(next);
             combatSelection.Close();
-            PressSquare(next);
+            combatSelection.HoverSquare(next, PieceNumberOn(next));
+            ShowSelection();
+        }
+
+        private Vector2Int OnGrid(Vector2Int square)
+        {
+            square.Clamp(Vector2Int.one, new Vector2Int(Encounter.Grid.Width, Encounter.Grid.Height));
+            return square;
         }
     }
 }

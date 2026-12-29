@@ -153,6 +153,9 @@ namespace Game.Combat
         /// </summary>
         public IReadOnlyList<MonsterTurnPreview> PreviewMonsterTurns() => MonsterTurnPreviews.Create(this);
 
+        /// <summary>What an action would do. Changes nothing.</summary>
+        public ActionPreview PreviewAction(CombatAction combatAction) => ActionPreview.Create(this, combatAction);
+
         /// <summary>Why an action is not allowed now, or None. Changes nothing.</summary>
         public ActionRefusal CheckAction(CombatAction combatAction) =>
             IsOver ? ActionRefusal.EncounterOver : combatAction.Check(this);

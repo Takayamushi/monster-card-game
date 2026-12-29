@@ -92,7 +92,26 @@ Sizes are at 1920 by 1080. Colours are those of the deck builder below.
 | Selected card | 5 px `#FDF4DC` ring, raised 14 px |
 | Mana pips | 26 px. Filled, striped (the selected card would spend it), empty ring (spent), small dot (later round) |
 | Move and attack | Solid outline "ready", dashed "used" |
-| Selecting | Point to show, click or tap to keep open, again or right click to close. Q and E or LB and RB step through the hand, arrows or d-pad move over the board, Esc or B close, T or Y end the turn |
+| Selecting | Point to show, click or tap to keep open, again or right click to close. See "Controls while aiming" for what each input does |
+
+### Controls while aiming
+
+The same flow for every input: choose a card or your Cardmancer, the targets light up, aim at one to see the result, confirm. Placing your Cardmancer works the same way.
+
+| Parameter | Value |
+| --- | --- |
+| Lit square | Lighter fill, `#FDF4DC` outline and a dot |
+| Lit piece | `#FDF4DC` corner brackets |
+| Aimed target | Stronger fill and a thicker outline |
+| Not a target | Dashed outline with the reason in words |
+| Result | Only of your own action, on the board and in the panel |
+| Panel | Right side, 336 px wide, 100 px from the top: the monster plan's place, so never both |
+| Mouse | Point aims, click confirms, right click goes back |
+| Keyboard | Arrows go to the next lit target, Enter or Space confirm, Esc goes back, Q and E step through the hand, T ends the turn |
+| Gamepad | D-pad or left stick go to the next lit target, A confirms, B goes back, LB and RB step through the hand, Y ends the turn |
+| Touch | First tap aims, second confirms, tap off the board goes back |
+| Dragging a card | Mouse or touch. Starts after 24 px upwards. Drop on a lit target to play it, off the board to close it |
+| Button names | Follow the input used last. Keyboard and gamepad also show them beside the hand and on End turn |
 
 ### Monster preview
 

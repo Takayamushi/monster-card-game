@@ -1,6 +1,7 @@
 using Game.Cards.View;
 using System;
 using Game.Data;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Game.Combat.View
@@ -14,7 +15,16 @@ namespace Game.Combat.View
         private const string SelectedClass = "hand-card--selected";
         private const string EnteringClass = "hand-card--entering";
 
+        /// <summary>How far up a press has to move to become a drag.</summary>
+        private const float DragDistance = 24f;
+
         private readonly VisualElement element;
+        private readonly VisualElement face;
+
+        private Vector2 pressPosition;
+        private bool isPressed;
+        private bool isDragged;
+        private bool hasBeenDragged;
 
         internal HandCardView(VisualElement parent, VisualTreeAsset handCardTemplate, HandCardState handCardState,
             bool isEntering)
@@ -52,7 +62,51 @@ namespace Game.Combat.View
                 if (pointer.pointerType == UnityEngine.UIElements.PointerType.mouse)
                     Left?.Invoke(CardNumber);
             });
-            hit.RegisterCallback<ClickEvent>(click => Pressed?.Invoke(CardNumber));
+            // The click that follows letting a dragged card go is not a press.
+            hit.RegisterCallback<ClickEvent>(click =>
+            {
+                if (!hasBeenDragged)
+                    Pressed?.Invoke(CardNumber);
+            });
+            face = element.Q("face");
+            hit.RegisterCallback<PointerDownEvent>(pointer =>
+            {
+                if (pointer.button != 0)
+                    return;
+                isPressed = true;
+                isDragged = hasBeenDragged = false;
+                pressPosition = pointer.position;
+                hit.CapturePointer(pointer.pointerId);
+            });
+            hit.RegisterCallback<PointerMoveEvent>(pointer =>
+            {
+                if (!isPressed)
+                    return;
+                if (!isDragged && pressPosition.y - pointer.position.y > DragDistance)
+                {
+                    isDragged = hasBeenDragged = true;
+                    DragStarted?.Invoke(CardNumber);
+                }
+
+                if (isDragged)
+                    Dragged?.Invoke(CardNumber, pointer.position);
+            });
+            hit.RegisterCallback<PointerUpEvent>(pointer =>
+            {
+                var wasDragged = isDragged;
+                isPressed = isDragged = false;
+                if (hit.HasPointerCapture(pointer.pointerId))
+                    hit.ReleasePointer(pointer.pointerId);
+                if (wasDragged)
+                    Dropped?.Invoke(CardNumber, pointer.position);
+            });
+            hit.RegisterCallback<PointerCaptureOutEvent>(pointer =>
+            {
+                var wasDragged = isDragged;
+                isPressed = isDragged = false;
+                if (wasDragged)
+                    DragCancelled?.Invoke(CardNumber);
+            });
 
             parent.Add(element);
             if (isEntering)
@@ -65,6 +119,12 @@ namespace Game.Combat.View
         public event Action<int> Entered;
         public event Action<int> Left;
         public event Action<int> Pressed;
+        public event Action<int> DragStarted;
+        public event Action<int, Vector2> Dragged;
+        public event Action<int, Vector2> Dropped;
+        public event Action<int> DragCancelled;
+
+        internal Vector2 TopMiddle => new Vector2(face.worldBound.center.x, face.worldBound.yMin);
 
         public int CardNumber { get; }
         public bool IsPlayable => element.ClassListContains(PlayableClass);

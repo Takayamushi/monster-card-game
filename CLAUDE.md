@@ -138,6 +138,9 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayEquipmentAction.cs` | Gives equipment to the hero or an own monster |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PlayAbilityAction.cs` | Checks the target, then runs the card's abilities in order |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CardPlayCheck.cs` | Whether a card can be played on anything; use `Encounter.CheckCard()` |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayerActionOptions.cs` | Every allowed walk, attack, placement and card play by target, and why a square is none |
+| `Assets/Game/Scripts/Runtime/Combat/Model/PlayerActionOption.cs` | One of those: the action and what it is aimed at |
+| `Assets/Game/Scripts/Runtime/Combat/Model/ActionPreview.cs` | What an action would do, on a copy; use `Encounter.PreviewAction()` |
 | `Assets/Game/Scripts/Runtime/Combat/Model/PieceAbilityOwner.cs` | Holds a piece's ability system, inside the Combat model only |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/CombatAbilityScript.cs` | Base of the scripts on the grid: the reason for a refusal, then the change |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CardAbilities/CombatAbilityContext.cs` | One use of an ability: the fight, who uses it, the card and the target |
@@ -215,13 +218,30 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/PieceName.cs` | What a piece is called on screen |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPip.cs` | Paints one mana pip |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPipState.cs` | Available, would spend, spent or later |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the requested fight, or the Inspector's, places the hero and goes back to the scene that asked |
+| `Assets/Game/Scripts/Runtime/Combat/View/InputDeviceType.cs` | Mouse, keyboard, gamepad or touch |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimPictureReader.cs` | Reads the result of the aimed action into marks and words |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimPicture.cs` | Everything shown on the board while aiming |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimAmountMark.cs` | Damage or healing on one square |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimWordMark.cs` | A word over a square |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimArrowMark.cs` | An arrow from one square to another |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimText.cs` | Every word shown while aiming |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimPrompt.cs` | One button and what it does now |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimPanelView.cs` | The panel on the right: title, instruction, result and buttons |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimMarksView.cs` | Draws the amounts, words, arrows and walk over the board |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimGroundView.cs` | Draws the lit squares, brackets and outlines on the board |
+| `Assets/Game/Scripts/Runtime/Combat/View/Aiming/CardDragView.cs` | The dotted line and ring while a card is dragged |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the requested fight, or the Inspector's, and goes back to the scene that asked |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/FightRequest.cs` | What another scene starts a fight with, and the scene to go back to |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatHudController.cs` | Keeps the interface in step with the fight, opens what is selected, ends the turn and leaves the fight |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatHudController.cs` | Keeps the interface in step with the fight, turns every input into opening, aiming, confirming and going back, ends the turn and leaves the fight |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatTurnLoop.cs` | The next action nobody has to choose: monsters and the enemy hero |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSelection.cs` | The one card or piece that is open |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatKeys.cs` | Keys and gamepad buttons |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatAiming.cs` | What is open for aiming: its targets, the aimed one and the first of two choices |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/AimingSourceType.cs` | Nothing, placement, hero or card |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/TargetStepper.cs` | The next lit target in a direction |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/InputDeviceTracker.cs` | Which input was used last, for the button names |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatAimPresenter.cs` | Turns what is aimed at into the board marks and the panel |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CardReason.cs` | The line that says why a card cannot be played |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/PrototypeDeck.cs` | The player's deck until they save their own |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/DeckBuilderEntry.cs` | Opens the deck builder over the fight and keeps the saved deck until quitting; T-45 takes this over |
@@ -242,13 +262,13 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewMarkShape.cs` | Paints a dashed burst, circle or box |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/MonsterPreviewController.cs` | Redraws the preview after each action and selection, and hides it while turns play |
 | `Assets/Game/Scripts/Editor/Combat/CombatSceneBuilder.cs` | Creates the Combat scene and its assets; Game menu |
-| `Assets/Game/Scripts/Editor/Combat/TestMonsterMenu.cs` | Temporary Game menu item that places a test monster from your hand; remove with T-23 |
 | `Assets/Game/Scripts/Editor/Combat/DeckBuilderMenu.cs` | Temporary Game menu items to open the deck builder and start the fight again; remove with T-45 |
 | `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera angle, distance and view settings |
 | `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
 | `Assets/Game/Tests/PlayMode/Combat/CombatHudTests.cs` | The interface, selection and ending turns on every line-up |
 | `Assets/Game/Tests/PlayMode/Combat/DeckBuilderTests.cs` | Saving a deck for the next fight, and leaving with changes |
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
+| `Assets/Game/Tests/PlayMode/Combat/CombatControlsTests.cs` | A whole fight with each input, and dragging cards |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/Model/MonsterLimitChoice.cs` | Usual, the fewest or the most monsters |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/View/EncounterPickerView.cs` | The list, details, monster limit and Start, and the room left for the board |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/View/EncounterPickerText.cs` | Every word of the picker that depends on the Encounter |
@@ -293,6 +313,9 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/PlayEquipmentTests.cs` | Bonuses, block damage and discard |
 | `Assets/Game/Tests/EditMode/Combat/PlayAbilityTests.cs` | Each ability script and its refusals, and cards with several abilities |
 | `Assets/Game/Tests/EditMode/Combat/CardPlayCheckTests.cs` | Whether a card can be played, and why not |
+| `Assets/Game/Tests/EditMode/Combat/PlayerActionOptionsTests.cs` | Lit targets match the rules |
+| `Assets/Game/Tests/EditMode/Combat/ActionPreviewTests.cs` | The preview matches the real action and changes nothing |
+| `Assets/Game/Tests/EditMode/Combat/TargetStepperTests.cs` | Directions reach every target, and two-choice aiming |
 | `Assets/Game/Tests/EditMode/Combat/HandLayoutTests.cs` | Where the cards of the hand go |
 | `Assets/Game/Tests/EditMode/Combat/TwoPieceScript.cs` | A made-up splash for those tests |
 | `Assets/Game/Tests/EditMode/Combat/MonsterPlanningTests.cs` | Rules all behaviours share: ties, ways around, chosen target, held |

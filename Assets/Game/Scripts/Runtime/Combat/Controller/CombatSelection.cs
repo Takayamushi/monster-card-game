@@ -15,6 +15,12 @@ namespace Game.Combat.Controller
 
         private bool IsHovering => hoveredCardNumber != 0 || hoveredSquare.HasValue;
 
+        /// <summary>The card kept open, or 0, whatever is pointed at.</summary>
+        public int PinnedCardNumber => pinnedCardNumber;
+
+        /// <summary>The piece kept open, or 0, whatever is pointed at.</summary>
+        public int PinnedPieceNumber => pinnedPieceNumber;
+
         /// <summary>The card shown, or 0.</summary>
         public int CardNumber => IsHovering ? hoveredCardNumber : pinnedCardNumber;
 

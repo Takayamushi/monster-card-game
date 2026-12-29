@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="TurnPanel.uss" />
+    <Style src="InputGlyph.uss" />
     <ui:VisualElement name="turn-panel" class="turn-panel">
         <ui:VisualElement class="turn-panel__counts">
             <ui:VisualElement class="turn-panel__count">
@@ -13,6 +14,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="end-turn" class="turn-panel__button">
             <ui:Label picking-mode="Ignore" />
+            <ui:Label name="end-turn-glyph" class="input-glyph input-glyph--on-button input-glyph--hidden" picking-mode="Ignore" />
             <cards:OutlineShape class="turn-panel__button-outline" />
         </ui:VisualElement>
     </ui:VisualElement>

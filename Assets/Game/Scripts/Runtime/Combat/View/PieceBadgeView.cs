@@ -63,6 +63,9 @@ namespace Game.Combat.View
         /// <summary>The other badges fade while a piece is selected.</summary>
         internal void SetFaded(bool isFaded) => badge.EnableInClassList("piece-badge--faded", isFaded);
 
+        /// <summary>Whether a point of the panel is on the badge.</summary>
+        internal bool Contains(Vector2 panelPoint) => badge.worldBound.Contains(panelPoint);
+
         internal void BringToFront() => layer.BringToFront();
 
         internal void Remove() => layer.RemoveFromHierarchy();

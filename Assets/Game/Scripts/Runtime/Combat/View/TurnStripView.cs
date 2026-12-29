@@ -24,9 +24,9 @@ namespace Game.Combat.View
 
         public string RoundText => roundLabel.text;
 
-        public void Show(EncounterType encounterType, TurnStep turnStep, int round)
+        public void Show(EncounterType encounterType, TurnStep turnStep, int round, bool hasStarted = true)
         {
-            roundLabel.text = $"Round {round}";
+            roundLabel.text = $"Round {(hasStarted ? round : 1)}";
             // A Wild Encounter has no enemy Cardmancer.
             var isWild = encounterType == EncounterType.Wild;
             steps[(int)TurnStep.EnemyHero].EnableInClassList(HiddenClass, isWild);
@@ -35,7 +35,7 @@ namespace Game.Combat.View
             {
                 if (!steps[index].ClassListContains(HiddenClass))
                     steps[index].Q<Label>("number").text = (++number).ToString();
-                steps[index].EnableInClassList(CurrentClass, index == (int)turnStep);
+                steps[index].EnableInClassList(CurrentClass, hasStarted && index == (int)turnStep);
             }
         }
     }

@@ -14,6 +14,7 @@ namespace Game.Combat.View
         private readonly Label discardLabel;
         private readonly VisualElement button;
         private readonly Label buttonLabel;
+        private readonly Label glyphLabel;
 
         private readonly VisualElement turnPanel;
         private readonly VisualElement result;
@@ -36,6 +37,7 @@ namespace Game.Combat.View
             discardLabel = panel.Q<Label>("discard-count");
             button = panel.Q("end-turn");
             buttonLabel = button.Q<Label>();
+            glyphLabel = button.Q<Label>("end-turn-glyph");
             button.RegisterCallback<ClickEvent>(click => Press());
         }
 
@@ -54,6 +56,16 @@ namespace Game.Combat.View
         public bool IsButtonOn => !button.ClassListContains(OffClass);
         public string DeckText => deckLabel.text;
         public string DiscardText => discardLabel.text;
+
+        /// <summary>The key or gamepad button shown on the button. Null or empty for none.</summary>
+        public void ShowGlyph(string buttonName, bool isRound = false)
+        {
+            glyphLabel.text = buttonName ?? "";
+            glyphLabel.EnableInClassList("input-glyph--hidden", string.IsNullOrEmpty(buttonName));
+            glyphLabel.EnableInClassList("input-glyph--round", isRound);
+        }
+
+        public string GlyphText => glyphLabel.text;
 
         public void Show(int deckCount, int discardCount, string buttonText, bool isButtonOn)
         {

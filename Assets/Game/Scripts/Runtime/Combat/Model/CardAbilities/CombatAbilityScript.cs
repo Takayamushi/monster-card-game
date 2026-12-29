@@ -16,6 +16,9 @@ namespace Game.Combat
         public sealed override void Execute(Ability ability, AbilityContext abilityContext) =>
             Perform(ability, (CombatAbilityContext)abilityContext);
 
+        /// <summary>Whether the card is aimed at a square rather than at a piece.</summary>
+        internal virtual bool UsesSquare => false;
+
         /// <summary>Why the ability cannot be used like this, or None. Changes nothing.</summary>
         internal virtual ActionRefusal CheckUse(CardAbilityDefinition cardAbility, CombatAbilityContext context) =>
             ActionRefusal.None;

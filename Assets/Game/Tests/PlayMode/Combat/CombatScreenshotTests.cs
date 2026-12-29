@@ -33,6 +33,11 @@ namespace Game.Combat.PlayTests
                 foreach (var lineUp in GameDatabase.Load().encounters)
                 {
                     controller.StartLineUp(lineUp);
+                    yield return null;
+                    var combatHudController = Object.FindFirstObjectByType<CombatHudController>();
+                    combatHudController.TryPerform(new PlaceHeroAction(new Vector2Int(4, 1)));
+                    while (combatHudController.IsPlayingTurns)
+                        yield return null;
                     for (var frame = 0; frame < 5; frame++)
                         yield return null;
 
