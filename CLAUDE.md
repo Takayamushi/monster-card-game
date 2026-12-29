@@ -419,6 +419,12 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/URP/TutorialInfo/Scripts/Readme.cs` | URP template readme asset (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
+| `Assets/SharedEngine/Items/Model/ItemData.cs` | One kind of item as an asset: name, description, icon and maximum stack; makes its items |
+| `Assets/SharedEngine/Items/Model/Item.cs` | The actual item, and which items stack |
+| `Assets/SharedEngine/Items/Model/ItemCount.cs` | A kind of item and how many |
+| `Assets/SharedEngine/Items/Model/IItemContainer.cs` | Anything that holds items: counting and all-or-nothing exchanges |
+| `Assets/SharedEngine/Items/Tests/EditMode/ItemTestData.cs` | Made-up items |
+| `Assets/SharedEngine/Items/Tests/EditMode/ItemTests.cs` | Which items stack, and items knowing their data |
 | `Assets/SharedEngine/Stats/Model/StatDefinition.cs` | A kind of number, with its limits and rounding |
 | `Assets/SharedEngine/Stats/Model/StatRounding.cs` | Keep decimals, down, nearest or up |
 | `Assets/SharedEngine/Stats/Model/StatSet.cs` | The stats an owner has |
