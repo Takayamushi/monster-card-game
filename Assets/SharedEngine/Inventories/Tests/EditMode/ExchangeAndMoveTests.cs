@@ -1,6 +1,5 @@
 using NUnit.Framework;
 using SharedEngine.Items;
-using UnityEngine;
 using static SharedEngine.Inventories.Tests.InventoryTestData;
 
 namespace SharedEngine.Inventories.Tests
@@ -47,7 +46,7 @@ namespace SharedEngine.Inventories.Tests
         [Test]
         public void MovingKeepsTheSameItem()
         {
-            var sword = ScriptableObject.CreateInstance<SingleItemData>();
+            ItemData sword = Data("Sword", 1);
             var chest = new Inventory();
             var bag = new Inventory();
             chest.AddItem(sword, 1);

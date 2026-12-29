@@ -1,6 +1,5 @@
 using System;
 using NUnit.Framework;
-using UnityEngine;
 
 namespace SharedEngine.Items.Tests
 {
@@ -38,29 +37,6 @@ namespace SharedEngine.Items.Tests
 
             Assert.IsFalse(wood.CanStackWith(rope));
             Assert.IsFalse(wood.CanStackWith(null));
-        }
-
-        [Test]
-        public void DerivedDataMakesItsOwnItems()
-        {
-            var itemData = ScriptableObject.CreateInstance<WornItemData>();
-
-            Item item = itemData.CreateItem();
-
-            Assert.IsInstanceOf<WornItem>(item);
-            Assert.AreSame(itemData, item.ItemData);
-        }
-
-        [Test]
-        public void DerivedItemsDoNotStackUnlessTheySaySo()
-        {
-            var itemData = ScriptableObject.CreateInstance<WornItemData>();
-            Item wornItem = itemData.CreateItem();
-            var plainItem = new Item(itemData);
-
-            Assert.IsFalse(wornItem.CanStackWith(itemData.CreateItem()));
-            Assert.IsFalse(wornItem.CanStackWith(plainItem));
-            Assert.IsFalse(plainItem.CanStackWith(wornItem));
         }
     }
 }

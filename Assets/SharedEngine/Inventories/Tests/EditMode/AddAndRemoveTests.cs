@@ -1,7 +1,6 @@
 using System;
 using NUnit.Framework;
 using SharedEngine.Items;
-using UnityEngine;
 using static SharedEngine.Inventories.Tests.InventoryTestData;
 
 namespace SharedEngine.Inventories.Tests
@@ -37,9 +36,9 @@ namespace SharedEngine.Inventories.Tests
         }
 
         [Test]
-        public void ItemsThatDoNotStackTakeASlotEach()
+        public void ItemsWithAStackOfOneTakeASlotEach()
         {
-            var sword = ScriptableObject.CreateInstance<SingleItemData>();
+            ItemData sword = Data("Sword", 1);
             var inventory = new Inventory(3);
 
             Assert.AreEqual(3, inventory.CountThatFits(sword));
@@ -51,7 +50,7 @@ namespace SharedEngine.Inventories.Tests
         [Test]
         public void AddingOneItemKeepsThatObject()
         {
-            var sword = ScriptableObject.CreateInstance<SingleItemData>();
+            ItemData sword = Data("Sword", 1);
             var inventory = new Inventory();
             Item item = sword.CreateItem();
 
