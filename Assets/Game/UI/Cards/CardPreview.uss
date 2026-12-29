@@ -169,11 +169,8 @@
 }
 
 .card-preview__button {
+    width: 184px;
     height: 60px;
-}
-
-.outline-button.card-preview__button--add {
-    margin-top: 16px;
 }
 
 .outline-button.card-preview__button--add {
@@ -194,11 +191,7 @@
 .card-preview__row {
     flex-direction: row;
     justify-content: space-between;
-    margin-top: 10px;
-}
-
-.card-preview__button--half {
-    width: 184px;
+    margin-top: 16px;
 }
 
 .card-preview .card-preview__hidden {
