@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71f673232e84e0cafee14e7dcbc02af, type: 3}
+  m_Name: Spear recipe
+  m_EditorClassIdentifier: 
+  displayName: Spear
+  description: 1 wood and 1 rope make 1 spear.
+  icon: {fileID: 0}
+  inputItems:
+  - itemData: {fileID: 11400000, guid: 9d30d728674b48638b993701e43698cc, type: 2}
+    count: 1
+  - itemData: {fileID: 11400000, guid: 04d558cbe9524d3f96d3c288ca7aecff, type: 2}
+    count: 1
+  outputItems:
+  - itemData: {fileID: 11400000, guid: 0bd2af36f734447bbfd6b97e2c2e2145, type: 2}
+    count: 1

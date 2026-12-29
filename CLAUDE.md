@@ -475,6 +475,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingTestData.cs` | Made-up items and a recipe |
 | `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingRecipeTests.cs` | Crafting, refusals that change nothing and each mistake |
 | `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingComponentTests.cs` | Known recipes and notices |
+| `Assets/SharedEngine/Crafting/Tests/Scene/TestSceneContainer.cs` | The stand-in inventory of the test scene `CraftingTest.unity` beside it |
+| `Assets/SharedEngine/Crafting/Tests/Scene/CraftingTestDriver.cs` | Tries crafting in that scene from its component menu and logs the results |
 
 ## UI
 

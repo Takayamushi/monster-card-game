@@ -1,0 +1,13 @@
+{
+    "name": "SharedEngine.Crafting.TestScene",
+    "rootNamespace": "SharedEngine.Crafting.TestScene",
+    "references": [
+        "SharedEngine.Items.Model",
+        "SharedEngine.Crafting.Model",
+        "SharedEngine.Crafting.Controller"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR"
+    ]
+}
