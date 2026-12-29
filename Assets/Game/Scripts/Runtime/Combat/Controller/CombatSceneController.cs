@@ -46,7 +46,7 @@ namespace Game.Combat.Controller
             requestedMonsterLimit = monsterLimit;
             var gameDatabase = GameDatabase.Load();
             var encounter = new Encounter(encounterDefinition, gameDatabase.settings,
-                playerDeck ?? SavedDeck.Next, monsterLimit: monsterLimit);
+                playerDeck ?? EncounterPickerDeck.Next, monsterLimit: monsterLimit);
             Encounter = encounter;
             ShownLineUp = encounterDefinition;
             combatView.Show(encounter);

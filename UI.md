@@ -189,8 +189,10 @@ Its own scene, approved 2026-12-29. Sizes are at 1920 by 1080; colours are those
 | Buttons | Encounters, Deck builder, Quit. 84 px high, 18 px apart, 26 px text on the left, 28 px in. Encounters is the main action button |
 | Chosen button | 5 px `#FDF4DC` ring, 3 px off the button. Hidden after a touch |
 | Board | The real board with the enemies of one Encounter and no badges, in the room right of the buttons |
-| Quit question | 720 px panel over a dimmed screen. Stay is focused first; buttons 72 px high, 22 px text. The line about losing the saved deck shows only when one is saved |
+| Quit question | 720 px panel over a dimmed screen. Stay is focused first; buttons 72 px high, 22 px text. |
 | Phones and tablets | No Quit button |
+| Changed deck message | Opens over the menu at the start, only when the saved deck had to be adjusted. Looks like the quit question, with the same 720 px panel and buttons. Lists 10 px apart, card names 20 px; several copies are named once, as "Gust ×2" |
+| Message buttons | OK (focused first) and Deck builder. Esc, B and right click do what OK does |
 
 ### Encounter menu and Settings
 

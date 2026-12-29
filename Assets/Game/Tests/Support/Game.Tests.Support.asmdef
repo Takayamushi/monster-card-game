@@ -2,7 +2,8 @@
     "name": "Game.Tests.Support",
     "rootNamespace": "",
     "references": [
-        "UnityEngine.TestRunner"
+        "UnityEngine.TestRunner",
+        "Game.Data"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

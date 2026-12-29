@@ -1,0 +1,15 @@
+@import url("../Combat/Theme.uss");
+
+/* What the changed deck message adds to the look of the quit question: its lists of cards. */
+.deck-message__section {
+    margin-top: 10px;
+}
+
+.quit-question .deck-message__names {
+    white-space: normal;
+    font-size: var(--font-size-preview);
+}
+
+.deck-message__section--hidden {
+    display: none;
+}

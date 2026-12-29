@@ -2,6 +2,7 @@
     "name": "Game.MainMenu.View",
     "rootNamespace": "Game.MainMenu.View",
     "references": [
-        "Game.Interface.View"
+        "Game.Interface.View",
+        "Game.Cards.Model"
     ]
 }
