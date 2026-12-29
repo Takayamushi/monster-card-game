@@ -126,3 +126,23 @@
 .encounter-picker-layer .encounter-picker__limit Label {
     white-space: nowrap;
 }
+
+.encounter-picker__back {
+    width: 112px;
+    height: 48px;
+    margin-bottom: 14px;
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.encounter-picker-layer .encounter-picker__back Label {
+    white-space: nowrap;
+}
+
+.encounter-picker--hidden {
+    display: none;
+}

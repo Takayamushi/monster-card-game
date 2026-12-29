@@ -8,6 +8,7 @@ namespace Game.EncounterPicker.Controller
         Next,
         LowerLimit,
         HigherLimit,
-        Start
+        Start,
+        Back
     }
 }
