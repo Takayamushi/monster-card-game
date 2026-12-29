@@ -1,6 +1,7 @@
 @import url("../Combat/Theme.uss");
 @import url("../Combat/CardType.uss");
 @import url("Button.uss");
+@import url("Scrollbar.uss");
 
 .deck-builder-layer,
 .deck-builder__layer,
