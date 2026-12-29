@@ -1,0 +1,51 @@
+@import url("../Combat/Theme.uss");
+
+.outline-button {
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    border-radius: var(--radius-button);
+    background-color: var(--color-card);
+    color: var(--color-text);
+}
+
+.outline-button__label {
+    white-space: nowrap;
+}
+
+.outline-button__outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    --outline-color: var(--color-player-border);
+    --outline-width: 2;
+    --outline-radius: 10;
+}
+
+.outline-button__ring {
+    position: absolute;
+    left: -7px;
+    top: -7px;
+    right: -7px;
+    bottom: -7px;
+    display: none;
+    --outline-color: var(--color-text);
+    --outline-width: 5;
+    --outline-radius: 15;
+}
+
+.outline-button--focused .outline-button__ring {
+    display: flex;
+}
+
+.outline-button--unavailable {
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--color-text-second);
+}
+
+.outline-button--unavailable .outline-button__outline {
+    --outline-color: var(--color-text-second);
+    --outline-dash: 7;
+}

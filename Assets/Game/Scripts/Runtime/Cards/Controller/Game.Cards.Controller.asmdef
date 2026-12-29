@@ -1,0 +1,12 @@
+{
+    "name": "Game.Cards.Controller",
+    "rootNamespace": "Game.Cards.Controller",
+    "references": [
+        "Game.Data",
+        "SharedEngine.Abilities.Model",
+        "SharedEngine.Stats.Model",
+        "Game.Cards.Model",
+        "Game.Cards.View",
+        "Unity.InputSystem"
+    ]
+}

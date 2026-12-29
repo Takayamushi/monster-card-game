@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="EnemyRow.uss" />
     <ui:VisualElement class="enemy-row">
         <ui:VisualElement class="enemy-row__who">
@@ -6,9 +6,9 @@
             <ui:Label name="enemy-kind" class="enemy-row__kind" />
         </ui:VisualElement>
         <ui:VisualElement class="enemy-row__values">
-            <combat:CardIcon shape="Heart" class="enemy-row__icon" />
+            <cards:CardIcon shape="Heart" class="enemy-row__icon" />
             <ui:Label name="enemy-health" />
-            <combat:CardIcon shape="Swords" class="enemy-row__icon enemy-row__icon--second" />
+            <cards:CardIcon shape="Swords" class="enemy-row__icon enemy-row__icon--second" />
             <ui:Label name="enemy-attack" />
         </ui:VisualElement>
     </ui:VisualElement>

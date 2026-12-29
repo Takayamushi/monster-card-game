@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="TurnPanel.uss" />
     <ui:VisualElement name="turn-panel" class="turn-panel">
         <ui:VisualElement class="turn-panel__counts">
@@ -13,7 +13,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="end-turn" class="turn-panel__button">
             <ui:Label picking-mode="Ignore" />
-            <combat:OutlineShape class="turn-panel__button-outline" />
+            <cards:OutlineShape class="turn-panel__button-outline" />
         </ui:VisualElement>
     </ui:VisualElement>
     <!-- In its place once a fight that can be gone back from is over. -->

@@ -1,0 +1,10 @@
+{
+    "name": "Game.Cards.View",
+    "rootNamespace": "Game.Cards.View",
+    "references": [
+        "Game.Data",
+        "SharedEngine.Abilities.Model",
+        "SharedEngine.Stats.Model",
+        "Game.Cards.Model"
+    ]
+}

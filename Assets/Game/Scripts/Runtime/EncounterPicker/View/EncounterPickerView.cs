@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Game.Cards;
 using Game.Combat;
-using Game.Combat.View;
 using Game.Data;
 using UnityEngine;
 using UnityEngine.UIElements;

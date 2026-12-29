@@ -1,0 +1,38 @@
+@import url("../Combat/Theme.uss");
+@import url("Button.uss");
+
+/* The space around the row is room for the ring of its button. */
+.deck-row__content {
+    flex-direction: row;
+    align-items: center;
+    min-height: 56px;
+    padding-right: 7px;
+}
+
+.deck-row__cost {
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    background-color: var(--color-mana-cost);
+}
+
+.deck-row__type-icon {
+    width: 14px;
+    height: 14px;
+    margin: 0 8px;
+    --icon-color: var(--color-text);
+}
+
+.deck-row__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.deck-row__hand {
+    width: 96px;
+    height: 48px;
+    flex-shrink: 0;
+}

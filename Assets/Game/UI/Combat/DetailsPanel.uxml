@@ -1,20 +1,20 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:combat="Game.Combat.View">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="DetailsPanel.uss" />
     <ui:VisualElement name="details" class="details details__hidden" picking-mode="Ignore">
         <ui:VisualElement name="details-panel" class="details__panel">
             <ui:VisualElement class="details__head">
                 <ui:VisualElement class="details__cost">
                     <ui:Label name="details-cost" class="details__cost-amount" />
-                    <combat:OutlineShape class="details__cost-outline" />
+                    <cards:OutlineShape class="details__cost-outline" />
                 </ui:VisualElement>
                 <ui:Label name="details-name" class="details__name" />
                 <ui:Label name="details-side" class="details__side" />
             </ui:VisualElement>
             <ui:VisualElement class="details__art card-type__art">
-                <combat:CardIcon name="details-art-icon" class="details__art-icon card-type__icon" />
+                <cards:CardIcon name="details-art-icon" class="details__art-icon card-type__icon" />
             </ui:VisualElement>
             <ui:VisualElement name="details-kind-row" class="details__kind">
-                <combat:CardIcon name="details-kind-icon" class="details__kind-icon card-type__icon" />
+                <cards:CardIcon name="details-kind-icon" class="details__kind-icon card-type__icon" />
                 <ui:Label name="details-kind" class="details__kind-text" />
             </ui:VisualElement>
             <ui:VisualElement name="details-rules" class="details__rules" />
@@ -23,11 +23,11 @@
                 <ui:Label text="Holding" class="details__holding-title" />
                 <ui:VisualElement name="details-holding-list" />
             </ui:VisualElement>
-            <combat:OutlineShape class="details__outline" />
+            <cards:OutlineShape class="details__outline" />
         </ui:VisualElement>
         <ui:VisualElement name="details-reason" class="details__reason details__hidden">
             <ui:Label class="details__reason-text" />
-            <combat:OutlineShape class="details__reason-outline" />
+            <cards:OutlineShape class="details__reason-outline" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
