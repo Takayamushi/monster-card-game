@@ -1,0 +1,8 @@
+{
+    "name": "SharedEngine.Crafting.Controller",
+    "rootNamespace": "SharedEngine.Crafting",
+    "references": [
+        "SharedEngine.Items.Model",
+        "SharedEngine.Crafting.Model"
+    ]
+}
