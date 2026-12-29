@@ -467,6 +467,14 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Abilities/Tests/EditMode/NoticeTests.cs` | Notices when lasting effects start and end |
 | `Assets/SharedEngine/Abilities/Tests/EditMode/MistakeTests.cs` | Each mistake is reported |
 | `Assets/SharedEngine/Abilities/Tests/EditMode/StatAdditionTests.cs` | Adding several stat modifiers at once |
+| `Assets/SharedEngine/Crafting/Model/CraftingItem.cs` | One input or output of a recipe: item data and a count |
+| `Assets/SharedEngine/Crafting/Model/CraftingRefusal.cs` | Why a recipe cannot be crafted |
+| `Assets/SharedEngine/Crafting/Model/CraftingRecipe.cs` | A recipe asset; checks and crafts through `IItemContainer`, and reports mistakes in it |
+| `Assets/SharedEngine/Crafting/Controller/CraftingComponent.cs` | The recipes one object knows; crafts with them and tells when it did |
+| `Assets/SharedEngine/Crafting/Tests/EditMode/TestItemContainer.cs` | A made-up container, so Crafting is tested without Inventory |
+| `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingTestData.cs` | Made-up items and a recipe |
+| `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingRecipeTests.cs` | Crafting, refusals that change nothing and each mistake |
+| `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingComponentTests.cs` | Known recipes and notices |
 
 ## UI
 
