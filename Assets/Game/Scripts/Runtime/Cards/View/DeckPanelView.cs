@@ -14,7 +14,7 @@ namespace Game.Cards.View
         private readonly Label sizeLabel;
         private readonly VisualElement bar;
         private readonly Label chosenLabel;
-        private readonly VisualElement slots;
+        private readonly ScrollView slots;
         private readonly ScrollView list;
         private readonly Label emptyLabel;
         private readonly Label hintLabel;
@@ -23,6 +23,7 @@ namespace Game.Cards.View
         private readonly VisualTreeAsset deckRowTemplate;
         private readonly List<DeckTarget> targets = new List<DeckTarget>();
         private readonly List<OutlineButton> targetButtons = new List<OutlineButton>();
+        private List<CardDefinition> shownHand;
 
         internal DeckPanelView(VisualElement root, VisualTreeAsset rowTemplate)
         {
@@ -31,9 +32,12 @@ namespace Game.Cards.View
             sizeLabel = panel.Q<Label>("size");
             bar = panel.Q("bar-fill");
             chosenLabel = panel.Q<Label>("chosen");
-            slots = panel.Q("slots");
+            slots = panel.Q<ScrollView>("slots");
+            slots.focusable = false;
+            slots.verticalScroller.slider.focusable = false;
             list = panel.Q<ScrollView>("list");
             list.focusable = false;
+            list.verticalScroller.slider.focusable = false;
             emptyLabel = panel.Q<Label>("empty");
             hintLabel = panel.Q<Label>("hint");
             clearButton = panel.Q<OutlineButton>("clear");
@@ -50,6 +54,10 @@ namespace Game.Cards.View
         public string SizeText => sizeLabel.text;
         public string HintText => hintLabel.text;
         public bool CanSave => saveButton.IsAvailable;
+        public int SlotCount => slots.contentContainer.childCount;
+
+        /// <summary>Whether there are more starting hand slots than are shown at once.</summary>
+        public bool IsHandScrolling => slots.contentContainer.layout.height > slots.contentViewport.layout.height;
 
         /// <summary>Presses one of <see cref="Targets"/>, unless it is unavailable.</summary>
         public void Press(int targetIndex) => targetButtons[targetIndex].Press();
@@ -85,30 +93,40 @@ namespace Game.Cards.View
 
             for (var index = 0; index < targetButtons.Count; index++)
                 targetButtons[index].IsFocused = index == focusedTarget;
-            if (focusedTarget >= 0 && focusedTarget < targetButtons.Count
-                                   && targets[focusedTarget].DeckTargetType == DeckTargetType.AddToHand)
+            if (focusedTarget >= 0 && focusedTarget < targetButtons.Count)
             {
-                var row = targetButtons[focusedTarget].parent;
-                row.schedule.Execute(() =>
-                {
-                    if (row.panel != null)
-                        list.ScrollTo(row);
-                });
+                var button = targetButtons[focusedTarget];
+                if (targets[focusedTarget].DeckTargetType == DeckTargetType.HandSlot)
+                    ScrollIntoView(slots, button);
+                else if (targets[focusedTarget].DeckTargetType == DeckTargetType.AddToHand)
+                    ScrollIntoView(list, button.parent);
             }
         }
+
+        /// <summary>Once the element has its place, which it gets after this frame's layout.</summary>
+        private static void ScrollIntoView(ScrollView scrollView, VisualElement element) => element.schedule.Execute(() =>
+        {
+            if (element.panel != null)
+                scrollView.ScrollTo(element);
+        });
 
         private void ShowSlots(DeckDraft deckDraft)
         {
             slots.Clear();
             var chosen = deckDraft.StartingHand.ByManaCost().ToList();
+            var addedSlot = AddedSlot(chosen);
+            shownHand = chosen;
             for (var index = 0; index < deckDraft.StartingHandSize; index++)
             {
                 var slot = new OutlineButton();
                 slot.AddToClassList("deck-panel__slot");
+                slot.EnableInClassList("deck-panel__slot--first", index == 0);
                 slots.Add(slot);
+                if (index == addedSlot)
+                    ScrollIntoView(slots, slot);
                 if (index >= chosen.Count)
                 {
-                    slot.Text = "Press + Hand on a card below";
+                    slot.Text = "Empty";
                     slot.IsAvailable = false;
                     continue;
                 }
@@ -123,6 +141,20 @@ namespace Game.Cards.View
                 slot.Pressed += () => TargetPressed?.Invoke(target);
                 AddTarget(target, slot);
             }
+        }
+
+        /// <summary>The slot of the card that joined the hand since it was last shown, or -1.</summary>
+        private int AddedSlot(IReadOnlyList<CardDefinition> chosen)
+        {
+            if (shownHand == null || chosen.Count <= shownHand.Count)
+                return -1;
+            for (var index = 0; index < shownHand.Count; index++)
+            {
+                if (chosen[index] != shownHand[index])
+                    return index;
+            }
+
+            return shownHand.Count;
         }
 
         private void ShowList(DeckDraft deckDraft)
