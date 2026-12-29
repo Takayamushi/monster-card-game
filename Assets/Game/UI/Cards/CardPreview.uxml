@@ -24,12 +24,11 @@
                 <ui:VisualElement name="stats" class="card-preview__stats" />
                 <cards:OutlineShape class="card-preview__outline" />
             </ui:VisualElement>
-            <cards:OutlineButton name="add" text="+ Add to deck" class="card-preview__button card-preview__button--add" />
-            <ui:Label name="note" class="card-preview__note" />
             <ui:VisualElement class="card-preview__row">
-                <cards:OutlineButton name="remove" text="− Remove" class="card-preview__button card-preview__button--half" />
-                <cards:OutlineButton name="hand" text="+ Hand" class="card-preview__button card-preview__button--half" />
+                <cards:OutlineButton name="add" text="+ Add to deck" class="card-preview__button card-preview__button--add" />
+                <cards:OutlineButton name="remove" text="− Remove" class="card-preview__button" />
             </ui:VisualElement>
+            <ui:Label name="note" class="card-preview__note" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

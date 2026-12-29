@@ -69,7 +69,6 @@ namespace Game.Cards.Controller
             DeckBuilderView.BackPressed += Back;
             DeckBuilderView.CardPreviewView.AddPressed += AddCopy;
             DeckBuilderView.CardPreviewView.RemovePressed += RemoveCopy;
-            DeckBuilderView.CardPreviewView.HandPressed += AddToHand;
             DeckBuilderView.DeckPanelView.TargetPressed += PressTarget;
             DeckBuilderView.LeaveDialogView.Chosen += Choose;
 
