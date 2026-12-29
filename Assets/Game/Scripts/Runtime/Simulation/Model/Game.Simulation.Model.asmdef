@@ -7,5 +7,8 @@
         "Game.Cards.Model",
         "Game.Combat.Model",
         "Game.Enemy.Model"
+    ],
+    "includePlatforms": [
+        "Editor"
     ]
 }
