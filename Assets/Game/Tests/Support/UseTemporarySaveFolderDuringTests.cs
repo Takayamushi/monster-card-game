@@ -1,11 +1,8 @@
 using System.IO;
 using Game.Data;
-using Game.Tests.Support;
 using NUnit.Framework.Interfaces;
-using UnityEngine;
 using UnityEngine.TestRunner;
-
-[assembly: TestRunCallback(typeof(UseTemporarySaveFolderDuringTests))]
+using UnityEngine;
 
 namespace Game.Tests.Support
 {

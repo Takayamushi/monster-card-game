@@ -384,6 +384,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestJson.cs` | Writes a result as the dashboard's file |
 | `Assets/Game/Scripts/Editor/Simulation/PlaytestRunner.cs` | Runs a session and saves it in `Playtests/`; Game menu |
 | `Assets/Game/Tests/EditMode/Simulation/PlaytestSessionTests.cs` | Same seeds same results, totals, stopping, the file |
+| `Assets/Game/Tests/Support/PrepareTestRun.cs` | The one test run callback: passes each run on to the two below |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/Support/UseTemporarySaveFolderDuringTests.cs` | Keeps test runs away from the player's saved files |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
