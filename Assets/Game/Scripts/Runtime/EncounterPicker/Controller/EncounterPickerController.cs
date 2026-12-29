@@ -27,6 +27,9 @@ namespace Game.EncounterPicker.Controller
         [SerializeField] private VisualTreeAsset entryTemplate;
         [SerializeField] private VisualTreeAsset enemyTemplate;
 
+        [SerializeField, Tooltip("The scene Back opens, such as a main menu. Empty hides the button")]
+        private string backSceneName = "";
+
         private EncounterDefinition[] encounterDefinitions;
         private GameSettings settings;
 
@@ -46,6 +49,19 @@ namespace Game.EncounterPicker.Controller
             MonsterLimitChoice.Most => settings.monstersOnGridAtEnd,
             _ => null
         };
+
+        /// <summary>The scene Back opens. Empty while there is none, which hides the button.</summary>
+        public string BackSceneName
+        {
+            get => backSceneName;
+            set
+            {
+                backSceneName = value;
+                EncounterPickerView?.SetBackShown(CanGoBack);
+            }
+        }
+
+        private bool CanGoBack => !string.IsNullOrEmpty(backSceneName);
 
         /// <summary>Set by the scene builder.</summary>
         public void Connect(CombatView view, VisualTreeAsset screen, VisualTreeAsset entry, VisualTreeAsset enemy)
@@ -81,6 +97,13 @@ namespace Game.EncounterPicker.Controller
             SceneManager.LoadScene(CombatSceneName);
         }
 
+        /// <summary>Does nothing while there is no scene to go back to.</summary>
+        public void GoBack()
+        {
+            if (CanGoBack)
+                SceneManager.LoadScene(backSceneName);
+        }
+
         private void Start()
         {
             var gameDatabase = GameDatabase.Load();
@@ -94,7 +117,9 @@ namespace Game.EncounterPicker.Controller
             EncounterPickerView.EntryPressed += Pick;
             EncounterPickerView.LimitPressed += ChooseLimit;
             EncounterPickerView.StartPressed += StartFight;
+            EncounterPickerView.BackPressed += GoBack;
             EncounterPickerView.BoardAreaChanged += FitBoard;
+            EncounterPickerView.SetBackShown(CanGoBack);
             EncounterPickerView.ShowList(encounterDefinitions);
 
             MonsterLimitChoice = rememberedLimit;
@@ -121,6 +146,9 @@ namespace Game.EncounterPicker.Controller
                     break;
                 case EncounterPickerCommand.Start:
                     StartFight();
+                    break;
+                case EncounterPickerCommand.Back:
+                    GoBack();
                     break;
             }
         }

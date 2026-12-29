@@ -21,6 +21,9 @@ namespace Game.EncounterPicker.Controller
             if (Pressed(keyboard?.rightArrowKey, keyboard?.eKey, gamepad?.dpad.right, gamepad?.leftStick.right,
                     gamepad?.rightShoulder))
                 return EncounterPickerCommand.HigherLimit;
+            // Not Backspace or View: those come back here from a fight, so a double press would leave twice.
+            if (Pressed(keyboard?.escapeKey, gamepad?.buttonEast))
+                return EncounterPickerCommand.Back;
             return Pressed(keyboard?.enterKey, keyboard?.numpadEnterKey, gamepad?.buttonSouth)
                 ? EncounterPickerCommand.Start
                 : EncounterPickerCommand.None;
