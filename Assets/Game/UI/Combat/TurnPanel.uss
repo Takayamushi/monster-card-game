@@ -117,3 +117,7 @@
 .turn-panel--hidden {
     display: none;
 }
+
+.turn-result__button Label {
+    white-space: nowrap;
+}

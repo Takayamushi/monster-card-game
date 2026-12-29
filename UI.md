@@ -45,6 +45,7 @@ Every pass and its approval is recorded on a board: in-game UI in the [UI and UX
 - Nothing needs hover: selection shows the same information.
 - With a gamepad or keyboard, something is always focused and the focus is clearly visible.
 - Touch targets are at least 48 px, with space between them (starting value).
+- The words on a button stay on one line.
 - Every input gets a visible response at once. An unavailable action looks unavailable and says why.
 - No time limits (design document).
 - Text is kept out of code so it can be translated, with room for longer languages.
