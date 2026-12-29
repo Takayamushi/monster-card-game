@@ -424,9 +424,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Items/Model/ItemCount.cs` | A kind of item and how many |
 | `Assets/SharedEngine/Items/Model/IItemContainer.cs` | Anything that holds items: counting and all-or-nothing exchanges |
 | `Assets/SharedEngine/Items/Tests/EditMode/ItemTestData.cs` | Made-up items |
-| `Assets/SharedEngine/Items/Tests/EditMode/WornItem.cs` | A made-up derived item |
-| `Assets/SharedEngine/Items/Tests/EditMode/WornItemData.cs` | Data that makes it |
-| `Assets/SharedEngine/Items/Tests/EditMode/ItemTests.cs` | Which items stack, and items made by derived data |
+| `Assets/SharedEngine/Items/Tests/EditMode/ItemTests.cs` | Which items stack, and items knowing their data |
 | `Assets/SharedEngine/Stats/Model/StatDefinition.cs` | A kind of number, with its limits and rounding |
 | `Assets/SharedEngine/Stats/Model/StatRounding.cs` | Keep decimals, down, nearest or up |
 | `Assets/SharedEngine/Stats/Model/StatSet.cs` | The stats an owner has |
