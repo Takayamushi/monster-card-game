@@ -35,6 +35,24 @@ function Invoke-Unity([string]$arguments, [string]$logName) {
     return $unityProcess.ExitCode
 }
 
+# Gradle, which builds the APK, connects to itself through a socket file in the temp folder. Windows
+# refuses that under AppData for programs started by a packaged app, such as the Claude desktop app,
+# and Gradle then stops with "Unable to establish loopback connection". So the build gets a temp folder
+# in the project. Unity removes the Java option variables, so TEMP and TMP it is. They are put back
+# afterwards, for a terminal that stays open.
+function Invoke-UnityWithProjectTemp([string]$arguments, [string]$logName) {
+    $tempFolder = Join-Path $logFolder 'temp'
+    New-Item -ItemType Directory -Force -Path $tempFolder | Out-Null
+    $tempBefore = $env:TEMP
+    $tmpBefore = $env:TMP
+    $env:TEMP = $env:TMP = $tempFolder
+    try { return Invoke-Unity $arguments $logName }
+    finally {
+        $env:TEMP = $tempBefore
+        $env:TMP = $tmpBefore
+    }
+}
+
 # For a run that left no report or a failed build: the compile errors, or else the first errors.
 function Write-LogErrors([string]$logName) {
     $logPath = Join-Path $logFolder $logName
@@ -89,7 +107,8 @@ if ($SkipChecks) { $unityArguments += " -skipChecks `"$($SkipChecks -join ',')`"
 $what = if ($CheckOnly) { "Checking the $Platform build" } else { "Building for $Platform" }
 Write-Host "$what from $branch at $commit..."
 $timer = [System.Diagnostics.Stopwatch]::StartNew()
-$exitCode = Invoke-Unity $unityArguments $logName
+$exitCode = if ($Platform -eq 'Android') { Invoke-UnityWithProjectTemp $unityArguments $logName }
+else { Invoke-Unity $unityArguments $logName }
 $timer.Stop()
 
 if (Test-Path $reportPath) { Get-Content $reportPath -Encoding UTF8 | ForEach-Object { Write-Host $_ } }
