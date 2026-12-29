@@ -19,7 +19,6 @@ namespace Game.MainMenu.Controller
     public class MainMenuController : MonoBehaviour
     {
         private const string EncounterPickerSceneName = "EncounterPicker";
-        private const string SavedDeckLine = "The deck you saved is lost when the game closes.";
 
         private static MainMenuButton rememberedButton;
 
@@ -74,7 +73,8 @@ namespace Game.MainMenu.Controller
         /// <summary>What a press on a button does, for any input.</summary>
         public void Press(MainMenuButton mainMenuButton)
         {
-            if (deckBuilderController.IsOpen || settingsController.IsOpen || MainMenuView.QuitQuestionView.IsAsking)
+            if (deckBuilderController.IsOpen || settingsController.IsOpen || MainMenuView.QuitQuestionView.IsAsking
+                || MainMenuView.DeckMessageView.IsShown)
                 return;
             Choose(mainMenuButton);
             rememberedButton = mainMenuButton;
@@ -84,7 +84,7 @@ namespace Game.MainMenu.Controller
                     SceneManager.LoadScene(EncounterPickerSceneName);
                     break;
                 case MainMenuButton.DeckBuilder:
-                    deckBuilderController.Open(GameDatabase.Load(), SavedDeck.Next);
+                    deckBuilderController.Open(GameDatabase.Load(), EncounterPickerDeck.Next);
                     break;
                 case MainMenuButton.Settings:
                     settingsController.Open(combatView.UiDocument.rootVisualElement);
@@ -102,6 +102,12 @@ namespace Game.MainMenu.Controller
             if (command == MainMenuCommand.None || MainMenuView == null || deckBuilderController.IsOpen
                 || settingsController.HoldsInput)
                 return;
+            if (MainMenuView.DeckMessageView.IsShown)
+            {
+                PerformInDeckMessage(command);
+                return;
+            }
+
             var quitQuestionView = MainMenuView.QuitQuestionView;
             if (quitQuestionView.IsAsking)
             {
@@ -148,6 +154,38 @@ namespace Game.MainMenu.Controller
             }
         }
 
+        private void PerformInDeckMessage(MainMenuCommand command)
+        {
+            var deckMessageView = MainMenuView.DeckMessageView;
+            switch (command)
+            {
+                case MainMenuCommand.Left:
+                    deckMessageView.FocusOk();
+                    break;
+                case MainMenuCommand.Right:
+                    deckMessageView.FocusDeckBuilder();
+                    break;
+                case MainMenuCommand.Press:
+                    deckMessageView.PressFocused();
+                    break;
+                case MainMenuCommand.Back:
+                    CloseDeckMessage();
+                    break;
+            }
+        }
+
+        private void CloseDeckMessage()
+        {
+            EncounterPickerDeck.AcceptChanges();
+            MainMenuView.DeckMessageView.Close();
+        }
+
+        private void OpenDeckBuilderFromMessage()
+        {
+            CloseDeckMessage();
+            Press(MainMenuButton.DeckBuilder);
+        }
+
         private void Start()
         {
             settings = GameDatabase.Load().settings;
@@ -162,18 +200,22 @@ namespace Game.MainMenu.Controller
             MainMenuView.BoardAreaChanged += FitBoard;
             MainMenuView.QuitQuestionView.StayPressed += MainMenuView.QuitQuestionView.Close;
             MainMenuView.QuitQuestionView.QuitPressed += GameQuit.Quit;
-            deckBuilderController.Saved += Keep;
+            MainMenuView.DeckMessageView.OkPressed += CloseDeckMessage;
+            MainMenuView.DeckMessageView.DeckBuilderPressed += OpenDeckBuilderFromMessage;
+            deckBuilderController.Saved += EncounterPickerDeck.Save;
             deckBuilderController.Closed += NoteClosedFrame;
 
             HasQuit = !Application.isMobilePlatform;
             Choose(rememberedButton);
+            if (EncounterPickerDeck.Changes != null)
+                MainMenuView.DeckMessageView.Show(EncounterPickerDeck.Changes);
         }
 
         private void OnDestroy()
         {
             if (deckBuilderController == null)
                 return;
-            deckBuilderController.Saved -= Keep;
+            deckBuilderController.Saved -= EncounterPickerDeck.Save;
             deckBuilderController.Closed -= NoteClosedFrame;
         }
 
@@ -190,10 +232,7 @@ namespace Game.MainMenu.Controller
             Choose((MainMenuButton)Mathf.Clamp((int)ChosenButton + step, (int)MainMenuButton.Encounters, (int)last));
         }
 
-        private void AskToQuit() =>
-            MainMenuView.QuitQuestionView.Ask(SavedDeck.Saved != null ? SavedDeckLine : null);
-
-        private static void Keep(DeckList deckList) => SavedDeck.Saved = deckList;
+        private void AskToQuit() => MainMenuView.QuitQuestionView.Ask();
 
         private void NoteClosedFrame() => deckBuilderClosedFrame = Time.frameCount;
 

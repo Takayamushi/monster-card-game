@@ -71,6 +71,8 @@ namespace Game.Cards.Controller
             DeckBuilderView.CardPreviewView.RemovePressed += RemoveCopy;
             DeckBuilderView.DeckPanelView.TargetPressed += PressTarget;
             DeckBuilderView.LeaveDialogView.Chosen += Choose;
+            DeckBuilderView.SaveDialogView.SavePressed += SaveAndClose;
+            DeckBuilderView.SaveDialogView.KeepEditingPressed += DeckBuilderView.HideSaveDialog;
 
             cardTypeFilter = CardTypeFilter.All;
             selectedCard = null;
@@ -100,13 +102,20 @@ namespace Game.Cards.Controller
             ShowLeaveDialog();
         }
 
-        public void Save()
+        /// <summary>What Save does: asks first, when the rules allow the deck.</summary>
+        public void AskToSave()
+        {
+            if (DeckDraft.Problem == DeckProblem.None)
+                DeckBuilderView.ShowSaveDialog();
+        }
+
+        private void SaveAndClose()
         {
             var deckList = DeckDraft.Save();
             if (deckList == null)
                 return;
             Saved?.Invoke(deckList);
-            Show();
+            Close();
         }
 
         private void Update()
@@ -123,6 +132,12 @@ namespace Game.Cards.Controller
             if (DeckBuilderView.LeaveDialogView.IsShown)
             {
                 PerformInDialog(command);
+                return;
+            }
+
+            if (DeckBuilderView.SaveDialogView.IsShown)
+            {
+                PerformInSaveDialog(command);
                 return;
             }
 
@@ -166,7 +181,7 @@ namespace Game.Cards.Controller
                     SwitchArea();
                     break;
                 case DeckBuilderCommand.Save:
-                    Save();
+                    AskToSave();
                     break;
                 case DeckBuilderCommand.Back:
                     Back();
@@ -193,6 +208,26 @@ namespace Game.Cards.Controller
             }
         }
 
+        private void PerformInSaveDialog(DeckBuilderCommand command)
+        {
+            var saveDialogView = DeckBuilderView.SaveDialogView;
+            switch (command)
+            {
+                case DeckBuilderCommand.Left:
+                    saveDialogView.FocusSave();
+                    break;
+                case DeckBuilderCommand.Right:
+                    saveDialogView.FocusKeepEditing();
+                    break;
+                case DeckBuilderCommand.Press:
+                    saveDialogView.PressFocused();
+                    break;
+                case DeckBuilderCommand.Back:
+                    DeckBuilderView.HideSaveDialog();
+                    break;
+            }
+        }
+
         private void ShowLeaveDialog()
         {
             var missing = DeckDraft.StartingHandSize - DeckDraft.StartingHand.Count;
@@ -209,8 +244,7 @@ namespace Game.Cards.Controller
             switch (choice)
             {
                 case LeaveChoice.Save:
-                    Save();
-                    Close();
+                    SaveAndClose();
                     break;
                 case LeaveChoice.Discard:
                     Close();
@@ -268,7 +302,7 @@ namespace Game.Cards.Controller
                     DeckDraft.Clear();
                     break;
                 default:
-                    Save();
+                    AskToSave();
                     return;
             }
 

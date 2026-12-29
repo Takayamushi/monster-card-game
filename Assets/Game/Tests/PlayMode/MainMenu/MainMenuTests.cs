@@ -35,9 +35,13 @@ namespace Game.MainMenu.PlayTests
             mainMenuController.Choose(MainMenuButton.Encounters);
         }
 
-        /// <summary>A saved deck outlives its scene, so other tests would get it.</summary>
+        /// <summary>A saved deck outlives its scene and the run, so other tests would get it.</summary>
         [TearDown]
-        public void ForgetTheSavedDeck() => SavedDeck.Saved = null;
+        public void DeleteTheSavedDeck()
+        {
+            EncounterPickerDeck.Store.Delete();
+            EncounterPickerDeck.Forget();
+        }
 
         [UnityTest]
         public IEnumerator BackFromThePickerReturnsWithEncountersChosen()
@@ -72,14 +76,58 @@ namespace Game.MainMenu.PlayTests
                 DeckBuilderController.Perform(DeckBuilderCommand.AddToHand);
             }
 
-            DeckBuilderController.Save();
-            DeckBuilderController.Back();
-            Assert.That(SavedDeck.Saved.Cards, Is.EquivalentTo(chosen));
+            DeckBuilderController.AskToSave();
+            deckBuilderView.SaveDialogView.PressFocused();
+            Assert.That(DeckBuilderController.IsOpen, Is.False);
+            Assert.That(EncounterPickerDeck.Saved.Cards, Is.EquivalentTo(chosen));
+            // As after quitting: only the file is left.
+            EncounterPickerDeck.Forget();
 
             yield return Load("Combat");
             var encounter = Object.FindFirstObjectByType<CombatSceneController>().Encounter;
             var piles = encounter.CardsOf(Game.Combat.CombatSide.Player).Piles;
             Assert.That(piles.Hand.Count + piles.Deck.Count, Is.EqualTo(chosen.Count));
+        }
+
+        [UnityTest]
+        public IEnumerator SaveAsksFirstAndKeepEditingSavesNothing()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+            var saveDialogView = DeckBuilderController.DeckBuilderView.SaveDialogView;
+
+            // The starter deck keeps to the rules, so Save asks even with nothing changed.
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+            Assert.That(saveDialogView.IsShown, Is.True);
+            Assert.That(saveDialogView.IsSaveFocused, Is.True);
+
+            DeckBuilderController.Perform(DeckBuilderCommand.Back);
+            Assert.That(saveDialogView.IsShown, Is.False);
+
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+            DeckBuilderController.Perform(DeckBuilderCommand.Right);
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+            DeckBuilderController.Perform(DeckBuilderCommand.Press);
+
+            Assert.That(saveDialogView.IsShown, Is.False);
+            Assert.That(DeckBuilderController.IsOpen, Is.True);
+            Assert.That(EncounterPickerDeck.Saved, Is.Null);
+            DeckBuilderController.Back();
+        }
+
+        [UnityTest]
+        public IEnumerator ADeckTheRulesRefuseIsNotAskedAbout()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+            var view = DeckBuilderController.DeckBuilderView;
+            view.DeckPanelView.Press(view.DeckPanelView.Targets.Count - 2);
+
+            DeckBuilderController.Perform(DeckBuilderCommand.Save);
+
+            Assert.That(view.SaveDialogView.IsShown, Is.False);
+            DeckBuilderController.Back();
+            view.LeaveDialogView.Press(LeaveChoice.Discard);
         }
 
         [UnityTest]
@@ -173,7 +221,7 @@ namespace Game.MainMenu.PlayTests
 
             view.LeaveDialogView.Press(LeaveChoice.Discard);
             Assert.That(DeckBuilderController.IsOpen, Is.False);
-            Assert.That(SavedDeck.Saved, Is.Null);
+            Assert.That(EncounterPickerDeck.Saved, Is.Null);
         }
 
         [UnityTest]
@@ -205,6 +253,55 @@ namespace Game.MainMenu.PlayTests
             foreach (var pieceView in combatView.PieceViews)
                 Assert.That(camera.WorldToViewportPoint(pieceView.transform.position).x,
                     Is.GreaterThan(column.worldBound.xMax / root.worldBound.width));
+        }
+
+        [UnityTest]
+        public IEnumerator AChangedDeckIsToldOnce()
+        {
+            yield return StartWithADeckThatLostACard();
+            var deckMessageView = mainMenuController.MainMenuView.DeckMessageView;
+            Assert.That(deckMessageView.IsShown, Is.True);
+            Assert.That(deckMessageView.IsOkFocused, Is.True);
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            Assert.That(DeckBuilderController.IsOpen, Is.False);
+
+            mainMenuController.Perform(MainMenuCommand.Back);
+
+            Assert.That(deckMessageView.IsShown, Is.False);
+            Assert.That(QuitQuestionView.IsAsking, Is.False);
+            yield return StartAgain();
+            Assert.That(mainMenuController.MainMenuView.DeckMessageView.IsShown, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator TheMessageOpensTheDeckBuilder()
+        {
+            yield return StartWithADeckThatLostACard();
+
+            mainMenuController.Perform(MainMenuCommand.Right);
+            mainMenuController.Perform(MainMenuCommand.Press);
+
+            Assert.That(mainMenuController.MainMenuView.DeckMessageView.IsShown, Is.False);
+            Assert.That(DeckBuilderController.IsOpen, Is.True);
+            Assert.That(EncounterPickerDeck.Changes, Is.Null);
+            DeckBuilderController.Back();
+        }
+
+        private IEnumerator StartWithADeckThatLostACard()
+        {
+            var deckFile = DeckFile.Of(EncounterPickerDeck.Next);
+            deckFile.cards = deckFile.cards
+                .Append(new DeckFileCard { id = "no such card", name = "Gone" })
+                .ToArray();
+            EncounterPickerDeck.Store.Write(deckFile);
+            yield return StartAgain();
+        }
+
+        private IEnumerator StartAgain()
+        {
+            EncounterPickerDeck.Forget();
+            yield return Load("MainMenu");
+            mainMenuController = Object.FindFirstObjectByType<MainMenuController>();
         }
 
         private static IEnumerator Load(string sceneName)

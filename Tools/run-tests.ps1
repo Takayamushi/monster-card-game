@@ -38,7 +38,7 @@ function Get-Assemblies {
         [pscustomobject]@{
             Name       = $definition.name
             Folder     = $file.DirectoryName.Substring($rootLength).Replace('\', '/') + '/'
-            References = @($definition.references)
+            References = @($definition.references | Where-Object { $_ })
             IsTest     = $definition.name -match '(EditMode|PlayMode)Tests$'
         }
     }

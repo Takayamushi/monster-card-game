@@ -72,6 +72,7 @@ namespace Game.MainMenu.View
             layer.RegisterCallback<GeometryChangedEvent>(changed => FitToScreen());
             column.RegisterCallback<GeometryChangedEvent>(changed => ReportBoardArea());
             QuitQuestionView = new QuitQuestionView(layer);
+            DeckMessageView = new DeckMessageView(layer);
         }
 
         /// <summary>A button was clicked or tapped.</summary>
@@ -86,6 +87,8 @@ namespace Game.MainMenu.View
         public event Action<float, float> BoardAreaChanged;
 
         public QuitQuestionView QuitQuestionView { get; }
+
+        public DeckMessageView DeckMessageView { get; }
 
         public bool IsQuitShown => !rings[MainMenuButton.Quit].ClassListContains(HiddenClass);
 

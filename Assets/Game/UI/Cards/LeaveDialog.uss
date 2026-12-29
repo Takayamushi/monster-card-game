@@ -49,6 +49,11 @@
     font-size: 20px;
 }
 
+/* Two buttons share the row, in the question before saving. */
+.leave-dialog__button--half {
+    width: 320px;
+}
+
 .outline-button.leave-dialog__button--save {
     background-color: var(--color-text);
     color: var(--color-text-on-light);

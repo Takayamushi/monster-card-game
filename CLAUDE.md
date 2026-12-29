@@ -60,6 +60,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting, and the player hero's stat set |
 | `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
+| `Assets/Game/Scripts/Runtime/Data/SaveFolder.cs` | Where saved files go; tests point it elsewhere |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number and stats |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardPiles.cs` | A side's deck, hand and discard pile; drawing and reshuffling |
 | `Assets/Game/Scripts/Runtime/Cards/Model/ShuffleRandom.cs` | Seeded random order that can be copied |
@@ -69,7 +70,12 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/Model/DeckDraft.cs` | A deck being built: adding, removing, the starting hand, saving and unsaved changes |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardSorting.cs` | Cards listed by mana cost, then name |
 | `Assets/Game/Scripts/Runtime/Cards/Model/PrototypeDeck.cs` | The player's deck until they save their own |
-| `Assets/Game/Scripts/Runtime/Cards/Model/SavedDeck.cs` | The deck the player saved, or the prototype deck, shared by the main menu and the fight |
+| `Assets/Game/Scripts/Runtime/Cards/Model/EncounterPickerDeck.cs` | The deck saved for the Encounter picker, or the prototype deck; read from its file when first needed, written on Save |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckFile.cs` | What a saved deck file holds |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckFileCard.cs` | A card in that file, by ID and name |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckStore.cs` | Writes and reads one deck file, given its name |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckRepair.cs` | Fits a saved deck to the current cards and rules |
+| `Assets/Game/Scripts/Runtime/Cards/Model/DeckChanges.cs` | What that removed, added to the hand or moved out of it |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardTypeLook.cs` | Name, shape and colours of each card type |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardIcon.cs` | Paints card type shapes, the heart and swords |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardIconShape.cs` | Those shapes |
@@ -81,6 +87,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/View/CardPreviewView.cs` | The selected card in full, with add and remove |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckPanelView.cs` | The deck, starting hand, Clear and Save |
 | `Assets/Game/Scripts/Runtime/Cards/View/LeaveDialogView.cs` | The "Save your changes?" prompt |
+| `Assets/Game/Scripts/Runtime/Cards/View/SaveDialogView.cs` | The "Save your deck?" question before saving and leaving |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardTypeFilter.cs` | The tabs |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckTarget.cs` | Something that can be pressed in the deck panel |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckTargetType.cs` | Those kinds |
@@ -268,6 +275,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera angle, distance and view settings |
 | `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
 | `Assets/Game/Tests/PlayMode/Combat/CombatHudTests.cs` | The interface, selection and ending turns on every line-up |
+| `Assets/Game/Tests/PlayMode/Combat/SavedDeckFightTests.cs` | A fight uses the deck read from the file |
 | `Assets/Game/Tests/PlayMode/Combat/EncounterMenuTests.cs` | Opening the menu and going back, the fight waiting, Settings, speed and quitting |
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
 | `Assets/Game/Tests/PlayMode/Combat/CombatControlsTests.cs` | A whole fight with each input, and dragging cards |
@@ -281,11 +289,12 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/PlayMode/EncounterPicker/EncounterPickerTests.cs` | Listing, preview, leaving, playing again and the Combat scene on its own |
 | `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuView.cs` | Title and buttons, which one is chosen, and the room left for the board |
 | `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuButton.cs` | Encounters, Deck builder, Settings or Quit |
+| `Assets/Game/Scripts/Runtime/MainMenu/View/DeckMessageView.cs` | Tells how the saved deck was changed; its layout is `UI/MainMenu/DeckMessage.uxml` |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuController.cs` | Opens what is chosen, asks before quitting, remembers the last button and shows the decoration board |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuKeys.cs` | Keys and gamepad buttons of the main menu |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Editor/MainMenu/MainMenuSceneBuilder.cs` | Creates the main menu scene, puts it first in the build and gives the picker its way back; Game menu |
-| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, the deck builder and a deck saved from it, Settings, quitting and the board |
+| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, the deck builder and a deck saved from it, the changed deck message, Settings, quitting and the board |
 | `Assets/Game/Scripts/Runtime/Settings/Model/PlayerPreferences.cs` | The player's choices: loads, saves and tells when one changes |
 | `Assets/Game/Scripts/Runtime/Settings/Model/AnimationSpeed.cs` | Slow, Normal, Fast or Very fast |
 | `Assets/Game/Scripts/Runtime/Settings/View/SettingsView.cs` | The Settings screen shared by every menu: rows, choices and the cursor; layouts in `UI/Settings` |
@@ -352,6 +361,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Cards/CardPilesTests.cs` | Reshuffling and seeded order |
 | `Assets/Game/Tests/EditMode/Cards/DeckRulesTests.cs` | Deck size, copy limits and starting hand |
 | `Assets/Game/Tests/EditMode/Cards/DeckDraftTests.cs` | Limits, the starting hand, saving and unsaved changes |
+| `Assets/Game/Tests/EditMode/Cards/DeckRepairTests.cs` | A saved deck after cards or rules changed |
+| `Assets/Game/Tests/EditMode/Cards/DeckStoreTests.cs` | The deck file: writing, reading and failures |
 | `Assets/Game/Tests/EditMode/Enemy/EnemyTestData.cs` | AI templates and fights made for the enemy tests |
 | `Assets/Game/Tests/EditMode/Enemy/WinNowTests.cs` | Wins when it can, with and without cards |
 | `Assets/Game/Tests/EditMode/Enemy/StayAliveTests.cs` | Backs off only in danger, and each card that helps |
@@ -374,7 +385,9 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestJson.cs` | Writes a result as the dashboard's file |
 | `Assets/Game/Scripts/Editor/Simulation/PlaytestRunner.cs` | Runs a session and saves it in `Playtests/`; Game menu |
 | `Assets/Game/Tests/EditMode/Simulation/PlaytestSessionTests.cs` | Same seeds same results, totals, stopping, the file |
+| `Assets/Game/Tests/Support/PrepareTestRun.cs` | The one test run callback: passes each run on to the two below |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
+| `Assets/Game/Tests/Support/UseTemporarySaveFolderDuringTests.cs` | Keeps test runs away from the player's saved files |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
 | `Assets/SharedEngine/PRViewer/Editor/GitCheckout.cs` | Reads the checked-out branch, default branch, commit and GitHub repository from Git's files |
