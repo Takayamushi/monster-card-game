@@ -1,0 +1,160 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="ControlsList.uss" />
+    <ui:VisualElement name="controls-page" class="controls-list overlay--hidden">
+        <ui:Label text="Controls" class="controls-list__title" />
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action" />
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Mouse" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="Keyboard" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="Gamepad" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Touch" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="Choose a card" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Click it" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="Q" class="controls-list__key" />
+                    <ui:Label text="E" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="LB" class="controls-list__key" />
+                    <ui:Label text="RB" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Tap it" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="Aim" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Point" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="Arrow keys" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="D-pad" class="controls-list__key" />
+                    <ui:Label text="or" class="controls-list__word" />
+                    <ui:Label text="Left stick" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Tap once" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="Confirm" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Click" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="Enter" class="controls-list__key" />
+                    <ui:Label text="or" class="controls-list__word" />
+                    <ui:Label text="Space" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="A" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Tap again" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="Play a card by dragging" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Drag it to a target" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard" />
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad" />
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Drag it to a target" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="Go back" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Right click" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="Esc" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="B" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Tap off the board" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="End your turn" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Click End turn" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="T" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="Y" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Tap End turn" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="Open this menu" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Click ≡" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="Esc" class="controls-list__key" />
+                    <ui:Label text="with nothing open" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="Menu" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Tap ≡" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="controls-list__row">
+                <ui:VisualElement class="controls-list__cell controls-list__cell--action">
+                    <ui:Label text="Back to the Encounters" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--mouse">
+                    <ui:Label text="Click ‹ Encounters" class="controls-list__word" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--keyboard">
+                    <ui:Label text="Backspace" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--gamepad">
+                    <ui:Label text="View" class="controls-list__key" />
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-list__cell controls-list__cell--touch">
+                    <ui:Label text="Tap ‹ Encounters" class="controls-list__word" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

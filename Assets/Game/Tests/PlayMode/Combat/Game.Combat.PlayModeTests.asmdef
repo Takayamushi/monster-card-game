@@ -7,11 +7,13 @@
         "Game.Data",
         "SharedEngine.Abilities.Model",
         "Game.Cards.Model",
-        "Game.Cards.View",
-        "Game.Cards.Controller",
         "Game.Combat.Model",
         "Game.Combat.View",
-        "Game.Combat.Controller"
+        "Game.Combat.Controller",
+        "Game.Settings.Model",
+        "Game.Settings.View",
+        "Game.Settings.Controller",
+        "Game.Interface.View"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

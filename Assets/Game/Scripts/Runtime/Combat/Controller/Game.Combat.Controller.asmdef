@@ -6,10 +6,14 @@
         "SharedEngine.Abilities.Model",
         "Game.Cards.Model",
         "Game.Cards.View",
-        "Game.Cards.Controller",
         "Game.Combat.Model",
         "Game.Combat.View",
         "Game.Enemy.Model",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Game.Settings.Model",
+        "Game.Settings.View",
+        "Game.Settings.Controller",
+        "Game.Interface.View",
+        "Game.Interface.Controller"
     ]
 }

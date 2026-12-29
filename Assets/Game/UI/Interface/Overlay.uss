@@ -1,0 +1,48 @@
+@import url("../Combat/Theme.uss");
+
+/* A screen that covers what opened it: dimmed, with its content in the middle and Back top left. */
+.overlay-layer,
+.overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.overlay {
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-overlay);
+    color: var(--color-text);
+    -unity-font-definition: var(--font-bold);
+}
+
+.overlay Label {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.overlay__back,
+.overlay__button {
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.overlay__back {
+    position: absolute;
+    left: var(--screen-margin);
+    top: var(--screen-margin);
+    width: var(--back-width);
+    height: var(--back-height);
+    font-size: var(--font-size-preview);
+}
+
+.overlay--hidden {
+    display: none;
+}

@@ -1,0 +1,5 @@
+{
+    "name": "Game.Settings.Model",
+    "rootNamespace": "Game.Settings",
+    "references": []
+}

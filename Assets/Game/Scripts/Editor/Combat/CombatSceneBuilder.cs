@@ -1,9 +1,9 @@
 using System.IO;
 using System.Linq;
-using Game.Cards.Controller;
 using Game.Combat.Controller;
 using Game.Combat.View;
 using Game.Data;
+using Game.Settings.Controller;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -29,11 +29,7 @@ namespace Game.Combat.Editor
         private const string HudPath = "Assets/Game/UI/Combat/CombatHud.uxml";
         private const string HandCardPath = "Assets/Game/UI/Combat/HandCard.uxml";
         private const string MonsterPreviewPath = "Assets/Game/UI/Combat/MonsterPreview.uxml";
-
-        private const string DeckBuilderPanelSettingsPath = "Assets/Game/UI/Cards/DeckBuilderPanelSettings.asset";
-        private const string DeckBuilderPath = "Assets/Game/UI/Cards/DeckBuilder.uxml";
-        private const string DeckCardPath = "Assets/Game/UI/Cards/DeckCard.uxml";
-        private const string DeckRowPath = "Assets/Game/UI/Cards/DeckRow.uxml";
+        private const string SettingsScreenPath = "Assets/Game/UI/Settings/Settings.uxml";
 
         [MenuItem("Game/Build combat scene")]
         public static void Build()
@@ -72,24 +68,16 @@ namespace Game.Combat.Editor
             var combatSceneController = combatObject.AddComponent<CombatSceneController>();
             combatSceneController.Connect(firstLineUp, combatView);
             var combatHudController = combatObject.AddComponent<CombatHudController>();
+            var settingsController = combatObject.AddComponent<SettingsController>();
+            settingsController.Connect(Load<VisualTreeAsset>(SettingsScreenPath));
+            var encounterMenuController = combatObject.AddComponent<EncounterMenuController>();
+            encounterMenuController.Connect(combatSceneController, combatHudController, settingsController);
             combatHudController.Connect(combatSceneController, Load<VisualTreeAsset>(HudPath),
-                Load<VisualTreeAsset>(HandCardPath));
+                Load<VisualTreeAsset>(HandCardPath), encounterMenuController);
             var monsterPreviewView = combatObject.AddComponent<MonsterPreviewView>();
             monsterPreviewView.Connect(combatView, Load<VisualTreeAsset>(MonsterPreviewPath));
             combatObject.AddComponent<MonsterPreviewController>()
                 .Connect(combatSceneController, combatHudController, monsterPreviewView);
-
-            var deckBuilderObject = new GameObject("Deck builder");
-            var deckBuilderDocument = deckBuilderObject.AddComponent<UIDocument>();
-            deckBuilderDocument.panelSettings = Load<PanelSettings>(DeckBuilderPanelSettingsPath);
-            deckBuilderDocument.visualTreeAsset = Load<VisualTreeAsset>(ScreenPath);
-            // On only while the screen is open.
-            deckBuilderObject.SetActive(false);
-            var deckBuilderController = combatObject.AddComponent<DeckBuilderController>();
-            deckBuilderController.Connect(deckBuilderDocument, Load<VisualTreeAsset>(DeckBuilderPath),
-                Load<VisualTreeAsset>(DeckCardPath), Load<VisualTreeAsset>(DeckRowPath));
-            combatObject.AddComponent<DeckBuilderEntry>()
-                .Connect(combatSceneController, combatHudController, deckBuilderController);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

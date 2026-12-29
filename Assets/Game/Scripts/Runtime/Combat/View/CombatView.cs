@@ -48,8 +48,15 @@ namespace Game.Combat.View
             set => runtimeSpeedMultiplier = Mathf.Clamp(value, 0.25f, 4f);
         }
 
+        /// <summary>Multiplies the playback speed by the speed the player chose.</summary>
+        public float ChosenSpeedMultiplier { get; set; } = 1f;
+
+        /// <summary>While true, what is being played stands still and goes on from there afterwards.</summary>
+        public bool IsPlaybackPaused { get; set; }
+
         /// <summary>The speed the playback runs at.</summary>
-        public float ActualPlaybackSpeed => boardViewSettings.playbackSpeed * runtimeSpeedMultiplier;
+        public float ActualPlaybackSpeed =>
+            boardViewSettings.playbackSpeed * runtimeSpeedMultiplier * ChosenSpeedMultiplier;
 
         private Vector2Int gridSize;
 

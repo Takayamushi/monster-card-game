@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`.
 
 ## Code map
 
@@ -216,6 +216,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/HeroPanelState.cs` | What that panel shows |
 | `Assets/Game/Scripts/Runtime/Combat/View/TurnPanelView.cs` | Deck and discard counts, the End turn button and the result panel |
 | `Assets/Game/Scripts/Runtime/Combat/View/LeaveFightView.cs` | The Encounters button and the question before leaving a fight |
+| `Assets/Game/Scripts/Runtime/Combat/View/EncounterMenuView.cs` | The menu button top right and the menu it opens over the fight |
+| `Assets/Game/Scripts/Runtime/Combat/View/EncounterMenuButton.cs` | Settings or Quit game |
 | `Assets/Game/Scripts/Runtime/Combat/View/TurnStripView.cs` | The steps of a round and its number |
 | `Assets/Game/Scripts/Runtime/Combat/View/PieceName.cs` | What a piece is called on screen |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPip.cs` | Paints one mana pip |
@@ -232,12 +234,13 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimMarksView.cs` | Draws the amounts, words, arrows and walk over the board |
 | `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimGroundView.cs` | Draws the lit squares, brackets and outlines on the board |
 | `Assets/Game/Scripts/Runtime/Combat/View/Aiming/CardDragView.cs` | The dotted line and ring while a card is dragged |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the requested fight, or the Inspector's, and goes back to the scene that asked |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSceneController.cs` | Starts the requested fight, or the Inspector's, at the player's chosen speed, and goes back to the scene that asked |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/FightRequest.cs` | What another scene starts a fight with, and the scene to go back to |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatHudController.cs` | Keeps the interface in step with the fight, turns every input into opening, aiming, confirming and going back, ends the turn and leaves the fight |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatTurnLoop.cs` | The next action nobody has to choose: monsters and the enemy hero |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatSelection.cs` | The one card or piece that is open |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatKeys.cs` | Keys and gamepad buttons |
+| `Assets/Game/Scripts/Runtime/Combat/Controller/EncounterMenuController.cs` | The Encounter menu: opens and closes it, makes the fight wait, opens Settings and asks before quitting |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatAiming.cs` | What is open for aiming: its targets, the aimed one and the first of two choices |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/AimingSourceType.cs` | Nothing, placement, hero or card |
@@ -245,7 +248,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Controller/InputDeviceTracker.cs` | Which input was used last, for the button names |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatAimPresenter.cs` | Turns what is aimed at into the board marks and the panel |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CardReason.cs` | The line that says why a card cannot be played |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/DeckBuilderEntry.cs` | Opens the deck builder over the fight and saves the deck for the next one; T-45 takes this over |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewReader.cs` | Turns the preview of the monster turns into the selected monster's marks and words |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewContribution.cs` | One expected hit or heal while they are read |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewPicture.cs` | Everything the preview shows now |
@@ -263,11 +265,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewMarkShape.cs` | Paints a dashed burst, circle or box |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/MonsterPreviewController.cs` | Redraws the preview after each action and selection, and hides it while turns play |
 | `Assets/Game/Scripts/Editor/Combat/CombatSceneBuilder.cs` | Creates the Combat scene and its assets; Game menu |
-| `Assets/Game/Scripts/Editor/Combat/DeckBuilderMenu.cs` | Temporary Game menu items to open the deck builder and start the fight again; remove with T-45 |
 | `Assets/Game/Tests/EditMode/Combat/BoardCameraTests.cs` | Camera angle, distance and view settings |
 | `Assets/Game/Tests/PlayMode/Combat/CombatSceneTests.cs` | Every line-up in the Combat scene; live camera edits |
 | `Assets/Game/Tests/PlayMode/Combat/CombatHudTests.cs` | The interface, selection and ending turns on every line-up |
-| `Assets/Game/Tests/PlayMode/Combat/DeckBuilderTests.cs` | Saving a deck for the next fight, and leaving with changes |
+| `Assets/Game/Tests/PlayMode/Combat/EncounterMenuTests.cs` | Opening the menu and going back, the fight waiting, Settings, speed and quitting |
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
 | `Assets/Game/Tests/PlayMode/Combat/CombatControlsTests.cs` | A whole fight with each input, and dragging cards |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/Model/MonsterLimitChoice.cs` | Usual, the fewest or the most monsters |
@@ -279,13 +280,23 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/EncounterPicker/EncounterPickerSceneBuilder.cs` | Creates the picker scene and puts it first in the build; Game menu |
 | `Assets/Game/Tests/PlayMode/EncounterPicker/EncounterPickerTests.cs` | Listing, preview, leaving, playing again and the Combat scene on its own |
 | `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuView.cs` | Title and buttons, which one is chosen, and the room left for the board |
-| `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuButton.cs` | Encounters, Deck builder or Quit |
-| `Assets/Game/Scripts/Runtime/MainMenu/View/QuitQuestionView.cs` | The question before quitting |
+| `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuButton.cs` | Encounters, Deck builder, Settings or Quit |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuController.cs` | Opens what is chosen, asks before quitting, remembers the last button and shows the decoration board |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuKeys.cs` | Keys and gamepad buttons of the main menu |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Editor/MainMenu/MainMenuSceneBuilder.cs` | Creates the main menu scene, puts it first in the build and gives the picker its way back; Game menu |
-| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, a deck saved from the menu, quitting and the board |
+| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, the deck builder and a deck saved from it, Settings, quitting and the board |
+| `Assets/Game/Scripts/Runtime/Settings/Model/PlayerPreferences.cs` | The player's choices: loads, saves and tells when one changes |
+| `Assets/Game/Scripts/Runtime/Settings/Model/AnimationSpeed.cs` | Slow, Normal, Fast or Very fast |
+| `Assets/Game/Scripts/Runtime/Settings/View/SettingsView.cs` | The Settings screen shared by every menu: rows, choices and the cursor; layouts in `UI/Settings` |
+| `Assets/Game/Scripts/Runtime/Settings/View/SettingsRow.cs` | Its rows |
+| `Assets/Game/Scripts/Runtime/Settings/View/ControlsListView.cs` | The list of what every button does |
+| `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsController.cs` | Opens Settings over a menu, closes it and changes a setting |
+| `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsKeys.cs` | Its keys and gamepad buttons |
+| `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Runtime/Interface/View/QuitQuestionView.cs` | The question before quitting, shared by the main menu and the Encounter menu |
+| `Assets/Game/Scripts/Runtime/Interface/Controller/GameQuit.cs` | Closes the game, or stops Play mode in Unity |
+| `Assets/Game/Tests/EditMode/Settings/PlayerPreferencesTests.cs` | Choices are kept, bad values and notices |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry and reports all bad ones |
 | `Assets/Game/Scripts/Editor/Data/SheetRow.cs` | One row of a tab and its problems |

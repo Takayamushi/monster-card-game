@@ -1,0 +1,56 @@
+@import url("../Combat/Theme.uss");
+
+.controls-list {
+    width: var(--controls-width);
+    font-size: var(--font-size-preview);
+}
+
+.controls-list__title {
+    margin-bottom: 8px;
+    font-size: var(--font-size-panel-title);
+}
+
+.controls-list__row {
+    flex-direction: row;
+    height: var(--controls-row-height);
+    border-bottom-width: 2px;
+    border-bottom-color: var(--color-card);
+}
+
+.controls-list__cell {
+    flex-direction: row;
+    align-items: center;
+}
+
+.controls-list__cell--action {
+    width: 20%;
+}
+
+.controls-list__cell--mouse {
+    width: 18%;
+}
+
+.controls-list__cell--keyboard {
+    width: 23%;
+}
+
+.controls-list__cell--gamepad {
+    width: 20%;
+}
+
+.controls-list__cell--touch {
+    width: 19%;
+}
+
+.controls-list__word {
+    margin-right: 6px;
+}
+
+.controls-list .controls-list__key {
+    margin-right: 6px;
+    padding: 3px 10px;
+    border-width: 2px;
+    border-radius: var(--radius-tiny);
+    border-color: var(--color-text-second);
+    background-color: var(--color-card);
+}

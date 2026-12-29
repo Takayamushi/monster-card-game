@@ -9,7 +9,8 @@
         "Game.Combat.Editor",
         "Game.EncounterPicker.Controller",
         "Game.EncounterPicker.Editor",
-        "Game.MainMenu.Controller"
+        "Game.MainMenu.Controller",
+        "Game.Settings.Controller"
     ],
     "includePlatforms": [
         "Editor"

@@ -29,6 +29,15 @@ namespace Game.Combat.View
         [Range(0.25f, 4f), Tooltip("How fast moves, attacks and defeats play. 1 is normal speed")]
         public float playbackSpeed = 1f;
 
+        [Range(0.25f, 1f), Tooltip("Times the playback speed when the player chooses Slow")]
+        public float slowSpeedMultiplier = 0.5f;
+
+        [Range(1f, 8f), Tooltip("Times the playback speed when the player chooses Fast")]
+        public float fastSpeedMultiplier = 2f;
+
+        [Range(1f, 8f), Tooltip("Times the playback speed when the player chooses Very fast")]
+        public float veryFastSpeedMultiplier = 4f;
+
         [Header("Board")]
         [Tooltip("The lit material every plain shape is a coloured copy of")]
         public Material shapeMaterial;

@@ -1,27 +1,33 @@
 using System;
 using UnityEngine.UIElements;
 
-namespace Game.MainMenu.View
+namespace Game.Interface.View
 {
-    /// <summary>The question asked before the game is quit.</summary>
+    /// <summary>The question asked before the game is quit, shared by every menu that can quit.</summary>
     public class QuitQuestionView
     {
-        private const string HiddenClass = "main-menu--hidden";
-        private const string FocusedClass = "main-menu__ring--focused";
+        private const string HiddenClass = "quit-question--hidden";
+        private const string FocusedClass = "quit-question__ring--focused";
 
         private readonly VisualElement question;
-        private readonly VisualElement savedDeckLine;
+        private readonly Label line;
         private readonly VisualElement stayRing;
         private readonly VisualElement quitRing;
 
-        internal QuitQuestionView(VisualElement root)
+        public QuitQuestionView(VisualElement root)
         {
             question = root.Q("quit-question");
-            savedDeckLine = question.Q("saved-deck-line");
+            line = question.Q<Label>("quit-question-line");
             stayRing = question.Q("stay-ring");
             quitRing = question.Q("confirm-quit-ring");
             question.Q("stay").RegisterCallback<ClickEvent>(click => StayPressed?.Invoke());
             question.Q("confirm-quit").RegisterCallback<ClickEvent>(click => QuitPressed?.Invoke());
+            // A right click goes one step back.
+            question.RegisterCallback<PointerDownEvent>(pointer =>
+            {
+                if (pointer.button == 1)
+                    StayPressed?.Invoke();
+            });
         }
 
         public event Action StayPressed;
@@ -29,12 +35,13 @@ namespace Game.MainMenu.View
 
         public bool IsAsking => !question.ClassListContains(HiddenClass);
         public bool IsStayFocused => stayRing.ClassListContains(FocusedClass);
-        public bool IsSavedDeckLineShown => !savedDeckLine.ClassListContains(HiddenClass);
+        public bool IsLineShown => !line.ClassListContains(HiddenClass);
 
-        /// <summary>Opens the question with Stay focused.</summary>
-        public void Ask(bool hasSavedDeck)
+        /// <summary>Opens the question with Stay focused, and what is lost by quitting when something is.</summary>
+        public void Ask(string whatIsLost = null)
         {
-            savedDeckLine.EnableInClassList(HiddenClass, !hasSavedDeck);
+            line.text = whatIsLost ?? "";
+            line.EnableInClassList(HiddenClass, whatIsLost == null);
             question.RemoveFromClassList(HiddenClass);
             FocusStay();
         }

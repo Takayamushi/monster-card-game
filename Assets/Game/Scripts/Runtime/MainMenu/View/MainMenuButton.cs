@@ -5,6 +5,7 @@ namespace Game.MainMenu.View
     {
         Encounters,
         DeckBuilder,
+        Settings,
         Quit
     }
 }

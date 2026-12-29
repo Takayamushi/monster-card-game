@@ -2,10 +2,14 @@ using System.Collections;
 using System.Linq;
 using Game.Cards;
 using Game.Cards.Controller;
+using Game.Cards.View;
 using Game.Combat.Controller;
+using Game.Data;
 using Game.EncounterPicker.Controller;
+using Game.Interface.View;
 using Game.MainMenu.Controller;
 using Game.MainMenu.View;
+using Game.Settings.Controller;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -84,7 +88,7 @@ namespace Game.MainMenu.PlayTests
             mainMenuController.Perform(MainMenuCommand.Back);
             Assert.That(QuitQuestionView.IsAsking, Is.True);
             Assert.That(QuitQuestionView.IsStayFocused, Is.True);
-            Assert.That(QuitQuestionView.IsSavedDeckLineShown, Is.False);
+            Assert.That(QuitQuestionView.IsLineShown, Is.False);
 
             mainMenuController.Perform(MainMenuCommand.Down);
             mainMenuController.Press(MainMenuButton.DeckBuilder);
@@ -112,13 +116,74 @@ namespace Game.MainMenu.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator SettingsOpensAndReturnsWithItsButtonStillChosen()
+        {
+            mainMenuController.Press(MainMenuButton.Settings);
+            var settingsController = mainMenuController.SettingsController;
+            Assert.That(settingsController.IsOpen, Is.True);
+            yield return null;
+
+            mainMenuController.Perform(MainMenuCommand.Down);
+            settingsController.Perform(SettingsCommand.Back);
+
+            Assert.That(settingsController.IsOpen, Is.False);
+            Assert.That(mainMenuController.ChosenButton, Is.EqualTo(MainMenuButton.Settings));
+        }
+
+        [UnityTest]
+        public IEnumerator TheStartingHandHasASlotPerCardAndScrollsPastFour()
+        {
+            var settings = GameDatabase.Load().settings;
+            var startingHandBefore = settings.startingHand;
+            try
+            {
+                foreach (var startingHandSize in new[] { 2, 4, 6 })
+                {
+                    settings.startingHand = startingHandSize;
+                    mainMenuController.Press(MainMenuButton.DeckBuilder);
+                    yield return null;
+                    yield return null;
+                    var deckPanelView = DeckBuilderController.DeckBuilderView.DeckPanelView;
+
+                    Assert.That(deckPanelView.SlotCount, Is.EqualTo(startingHandSize));
+                    Assert.That(deckPanelView.IsHandScrolling, Is.EqualTo(startingHandSize > 4),
+                        $"{startingHandSize} cards");
+                    // Nothing was changed, so this leaves without asking.
+                    DeckBuilderController.Back();
+                }
+            }
+            finally
+            {
+                settings.startingHand = startingHandBefore;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator LeavingTheDeckBuilderWithChangesAsksFirst()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+            var view = DeckBuilderController.DeckBuilderView;
+            view.DeckPanelView.Press(view.DeckPanelView.Targets.Count - 2);
+
+            DeckBuilderController.Back();
+            Assert.That(view.LeaveDialogView.IsShown, Is.True);
+            view.LeaveDialogView.Press(LeaveChoice.Save);
+            Assert.That(DeckBuilderController.IsOpen, Is.True, "An empty deck cannot be saved.");
+
+            view.LeaveDialogView.Press(LeaveChoice.Discard);
+            Assert.That(DeckBuilderController.IsOpen, Is.False);
+            Assert.That(SavedDeck.Saved, Is.Null);
+        }
+
+        [UnityTest]
         public IEnumerator WithoutQuitThereIsNoWayToAsk()
         {
             mainMenuController.HasQuit = false;
 
-            mainMenuController.Perform(MainMenuCommand.Down);
-            mainMenuController.Perform(MainMenuCommand.Down);
-            Assert.That(mainMenuController.ChosenButton, Is.EqualTo(MainMenuButton.DeckBuilder));
+            for (var step = 0; step < 3; step++)
+                mainMenuController.Perform(MainMenuCommand.Down);
+            Assert.That(mainMenuController.ChosenButton, Is.EqualTo(MainMenuButton.Settings));
             mainMenuController.Perform(MainMenuCommand.Back);
 
             Assert.That(mainMenuController.MainMenuView.IsQuitShown, Is.False);

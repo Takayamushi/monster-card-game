@@ -1,0 +1,44 @@
+@import url("Theme.uss");
+
+.encounter-menu__open {
+    position: absolute;
+    right: var(--screen-margin);
+    top: var(--screen-margin);
+    width: var(--menu-open-width);
+    height: var(--back-height);
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.encounter-menu__bar {
+    width: 26px;
+    height: 4px;
+    margin: 2px 0;
+    background-color: var(--color-text);
+}
+
+.encounter-menu__buttons {
+    width: var(--encounter-menu-width);
+}
+
+/* Room round a button for the outline that marks the chosen one. */
+.encounter-menu__ring {
+    margin: 1px -8px;
+    padding: 3px;
+    border-width: 5px;
+    border-radius: 17px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.encounter-menu__ring--focused {
+    border-color: var(--color-text);
+}
+
+.encounter-menu__button {
+    min-height: var(--button-height);
+    font-size: var(--font-size-menu-button);
+}

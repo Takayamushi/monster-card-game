@@ -129,6 +129,8 @@ namespace Game.Combat.PlayTests
         public void TheRuntimeMultiplierScalesTheSettingsSpeed()
         {
             var combatView = combatSceneController.CombatView;
+            // Whatever speed this computer's player has chosen.
+            combatView.ChosenSpeedMultiplier = 1f;
             boardViewSettings.playbackSpeed = 1f;
             Assert.That(combatView.ActualPlaybackSpeed, Is.EqualTo(1f));
 

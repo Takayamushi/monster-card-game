@@ -192,6 +192,23 @@ Its own scene, approved 2026-12-29. Sizes are at 1920 by 1080; colours are those
 | Quit question | 720 px panel over a dimmed screen. Stay is focused first; buttons 72 px high, 22 px text. The line about losing the saved deck shows only when one is saved |
 | Phones and tablets | No Quit button |
 
+### Encounter menu and Settings
+
+Approved 2026-12-29. Sizes are at 1920 by 1080. Colours are those of the deck builder.
+
+| Parameter | Value |
+| --- | --- |
+| Menu button | Three bars, 56 by 48 px, top right. "Round N" ends 96 px and "‹ Encounters" (168 px wide) 222 px from the right |
+| Full screen overlay | Menu, Settings and Controls fill the screen over what opened them, dimmed to `rgba(12, 13, 24, 0.9)`, with no panel |
+| Back | "‹ Back" top left, 112 by 48 px, 20 px text. Esc, B and right click also go one step back |
+| Menu buttons | 480 by 84 px, 18 px apart, centred 26 px text. No title |
+| Settings | 960 px wide, fits 1280 by 980 px. Title 34 px, setting names 24 px, notes and choices 20 px, choices 56 px high |
+| Chosen choice | Filled `#FDF4DC`, dark text and a tick |
+| Chosen row or button | 5 px `#FDF4DC` outline |
+| Controls list | 1280 px wide, rows 62 px, 20 px text, keys in bordered caps |
+| Quit question | The only small panel, 720 px wide, like "Leave this fight?", with Stay chosen |
+| Animation speed | Slow, Normal, Fast, Very fast: 0.5, 1, 2 and 4 times the view settings speed (adjustable in Unity) |
+
 ## Not agreed yet
 
 Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.

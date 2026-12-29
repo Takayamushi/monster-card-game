@@ -7,6 +7,7 @@ using Game.Data;
 using Game.EncounterPicker.Controller;
 using Game.EncounterPicker.Editor;
 using Game.MainMenu.Controller;
+using Game.Settings.Controller;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -28,6 +29,7 @@ namespace Game.MainMenu.Editor
         private const string BadgePath = "Assets/Game/UI/Combat/PieceBadge.uxml";
         private const string EffectLabelPath = "Assets/Game/UI/Combat/EffectLabel.uxml";
         private const string MenuPath = "Assets/Game/UI/MainMenu/MainMenu.uxml";
+        private const string SettingsScreenPath = "Assets/Game/UI/Settings/Settings.uxml";
         private const string DeckBuilderPanelSettingsPath = "Assets/Game/UI/Cards/DeckBuilderPanelSettings.asset";
         private const string DeckBuilderPath = "Assets/Game/UI/Cards/DeckBuilder.uxml";
         private const string DeckCardPath = "Assets/Game/UI/Cards/DeckCard.uxml";
@@ -93,11 +95,14 @@ namespace Game.MainMenu.Editor
             deckBuilderController.Connect(deckBuilderDocument, Load<VisualTreeAsset>(DeckBuilderPath),
                 Load<VisualTreeAsset>(DeckCardPath), Load<VisualTreeAsset>(DeckRowPath));
 
+            var settingsController = menuObject.AddComponent<SettingsController>();
+            settingsController.Connect(Load<VisualTreeAsset>(SettingsScreenPath));
+
             var encounters = GameDatabase.Load().encounters;
             var decorationEncounter = encounters.FirstOrDefault(encounter => encounter.id == DecorationEncounterId)
                                       ?? encounters.First();
             menuObject.AddComponent<MainMenuController>().Connect(combatView, decorationEncounter,
-                Load<VisualTreeAsset>(MenuPath), deckBuilderController);
+                Load<VisualTreeAsset>(MenuPath), deckBuilderController, settingsController);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
         }
