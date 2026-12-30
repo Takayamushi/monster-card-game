@@ -1,0 +1,13 @@
+{
+  "name": "monster-card-game",
+  "owner": {
+    "name": "Takayamushi"
+  },
+  "plugins": [
+    {
+      "name": "unity-game-builds",
+      "source": "./Tools/Plugins/unity-game-builds",
+      "description": "Checks the Unity game, then builds it for Windows or Android."
+    }
+  ]
+}

@@ -8,6 +8,8 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+# Native code cache of an Android build
+/.utmp/
 
 # Asset meta files must always be committed
 !/[Aa]ssets/**/*.meta

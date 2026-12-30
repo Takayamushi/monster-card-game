@@ -1,0 +1,4 @@
+{
+  "name": "unity-game-builds",
+  "description": "Checks the Unity game, then builds it for Windows or Android."
+}

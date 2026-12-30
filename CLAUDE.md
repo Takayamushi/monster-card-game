@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `Builds`.
 
 ## Code map
 
@@ -385,6 +385,11 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Simulation/Model/PlaytestJson.cs` | Writes a result as the dashboard's file |
 | `Assets/Game/Scripts/Editor/Simulation/PlaytestRunner.cs` | Runs a session and saves it in `Playtests/`; Game menu |
 | `Assets/Game/Tests/EditMode/Simulation/PlaytestSessionTests.cs` | Same seeds same results, totals, stopping, the file |
+| `Assets/Game/Tests/EditMode/Builds/BuildCheckTests.cs` | Each build check on made-up builds: good passes, each bad part reported |
+| `Assets/Game/Tests/EditMode/Builds/BuildCheckRunnerTests.cs` | Report lines, stop and note results, skipped checks, long lists cut short |
+| `Assets/Game/Tests/EditMode/Builds/BuildContextFactory.cs` | A made-up build that passes every check |
+| `Assets/Game/Tests/EditMode/Builds/FakeBuildCheck.cs` | A check that reports the problems it is given |
+| `Assets/Game/Tests/EditMode/Builds/FakeBuildPlatform.cs` | A made-up platform with missing or present Build Support |
 | `Assets/Game/Tests/Support/PrepareTestRun.cs` | The one test run callback: passes each run on to the two below |
 | `Assets/Game/Tests/Support/MuteAudioDuringTests.cs` | Sets the game volume to zero while tests run, then restores it |
 | `Assets/Game/Tests/Support/UseTemporarySaveFolderDuringTests.cs` | Keeps test runs away from the player's saved files |
@@ -417,6 +422,31 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/PRViewer/Tests/EditMode/TestRepository.cs` | The temporary repositories |
 | `Tools/run-tests.ps1` | The testing step: tests and playtest comparison for what changed; `run-tests.cmd` runs it |
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
+| `Assets/Game/Scripts/Editor/Builds/BuildCommand.cs` | What the build script runs in Unity: the checks, the build and a check of the result |
+| `Assets/Game/Scripts/Editor/Builds/BuildCheck.cs` | Base of every check: its id, its fix and whether it stops the build |
+| `Assets/Game/Scripts/Editor/Builds/BuildCheckRunner.cs` | Runs checks and writes their lines of the report |
+| `Assets/Game/Scripts/Editor/Builds/BuildContext.cs` | What the checks look at, and which assemblies the game reaches |
+| `Assets/Game/Scripts/Editor/Builds/BuildAssembly.cs` | One of the project's assemblies as the checks see it |
+| `Assets/Game/Scripts/Editor/Builds/ProjectReader.cs` | Fills that from the open project |
+| `Assets/Game/Scripts/Editor/Builds/SceneRecorder.cs` | Notes the scenes Unity puts into a build |
+| `Assets/Game/Scripts/Editor/Builds/AssemblyList.cs` | Reads a finished build's list of assemblies |
+| `Assets/Game/Scripts/Editor/Builds/BuildPlatform.cs` | Base of a platform: its target, file name and own checks; a new one is also added to `BuildCommand` and the script |
+| `Assets/Game/Scripts/Editor/Builds/WindowsPlatform.cs` | 64-bit Windows |
+| `Assets/Game/Scripts/Editor/Builds/AndroidPlatform.cs` | An APK for 64-bit phones |
+| `Assets/Game/Scripts/Editor/Builds/Checks/SceneCheck.cs` | Only game scenes, MainMenu first |
+| `Assets/Game/Scripts/Editor/Builds/Checks/TestCodeCheck.cs` | No test code, no development build |
+| `Assets/Game/Scripts/Editor/Builds/Checks/EditorOnlyCodeCheck.cs` | No game assembly that nothing reaches |
+| `Assets/Game/Scripts/Editor/Builds/Checks/LooseScriptCheck.cs` | No script outside an assembly |
+| `Assets/Game/Scripts/Editor/Builds/Checks/TemplateNameCheck.cs` | No Unity template names |
+| `Assets/Game/Scripts/Editor/Builds/Checks/PlatformSupportCheck.cs` | Unity has what the platform needs |
+| `Assets/Game/Scripts/Editor/Builds/Checks/AndroidArchitectureCheck.cs` | The APK is 64-bit only |
+| `Assets/Game/Scripts/Editor/Builds/Checks/MissingSceneCheck.cs` | Reports a game scene left out |
+| `Assets/Game/Scripts/Editor/Builds/Checks/UnusedSharedCodeCheck.cs` | Reports unused shared systems |
+| `Assets/Game/Scripts/Editor/Builds/Checks/UncommittedFilesCheck.cs` | Reports uncommitted files |
+| `Assets/Game/Scripts/Editor/Builds/Checks/BuildContentCheck.cs` | The finished build holds the expected scenes and no editor, test or remote control code |
+| `Tools/build-game.ps1` | Checks and builds the game with the editor closed, and prints a short report |
+| `Tools/copy-old-saves.ps1` | One-off: copies saves from the folder of the template names |
+| `Tools/Plugins/unity-game-builds/` | The Claude plugin with the skills Build for Windows and Build for Android; listed in `.claude-plugin/marketplace.json` |
 | `Assets/URP/TutorialInfo/Scripts/Editor/Readme.cs` | URP template readme asset; editor only (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
 | `Assets/SharedEngine/Items/Model/ItemData.cs` | One kind of item as an asset: name, description, icon and maximum stack; makes its items |
@@ -488,6 +518,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingComponentTests.cs` | Known recipes and notices |
 | `Assets/SharedEngine/Crafting/Tests/Scene/TestSceneContainer.cs` | The stand-in inventory of the test scene `CraftingTest.unity` beside it |
 | `Assets/SharedEngine/Crafting/Tests/Scene/CraftingTestDriver.cs` | Tries crafting in that scene from its component menu and logs the results |
+
+## Builds
+
+Builds are made with `Tools/build-game.ps1`, through the `unity-game-builds` plugin's skills, into `Builds/`. Always ask before closing Unity for a build. A failed check stops the build; checks are skipped only when the person says to build anyway.
 
 ## UI
 
