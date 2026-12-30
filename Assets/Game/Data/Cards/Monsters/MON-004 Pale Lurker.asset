@@ -44,11 +44,16 @@ MonoBehaviour:
   cardStatSet: {fileID: 4408039989593515785}
   cardAbilities:
   - {fileID: 7518927631203585555}
+  defaultCopies: 0
   behaviour: {fileID: 11400000, guid: fec622088b86c134690a4a744e83d726, type: 2}
   keyword: {fileID: 0}
   creatureAbilities: []
   creatureStatSet: {fileID: -1048786724997951745}
-  defeatsToEarnCard: 3
+  drops:
+  - itemData: {fileID: 11400000, guid: 2a8d20d834c281a4ba54e1d4ba9c42c5, type: 2}
+    count: 1
+  - itemData: {fileID: 11400000, guid: 2f519dd50f110b14fb6fa0781d809070, type: 2}
+    count: 1
   balancePoints: 19.5
 --- !u!114 &4408039989593515785
 MonoBehaviour:

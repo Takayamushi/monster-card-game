@@ -17,6 +17,7 @@ MonoBehaviour:
   cardStatSet: {fileID: 1995383300643807862}
   cardAbilities:
   - {fileID: 3125938876721699776}
+  defaultCopies: 0
   abilityCategory: Control
   allowedTarget: 5
 --- !u!114 &1995383300643807862

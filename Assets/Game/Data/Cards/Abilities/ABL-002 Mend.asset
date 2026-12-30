@@ -52,6 +52,7 @@ MonoBehaviour:
   cardStatSet: {fileID: -8874225998416525420}
   cardAbilities:
   - {fileID: 3662348962179110869}
+  defaultCopies: 2
   abilityCategory: Healing
   allowedTarget: 1
 --- !u!114 &3662348962179110869

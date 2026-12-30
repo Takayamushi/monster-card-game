@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1537369861444812437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f06e5a161a1a40b48545051d8d643dbb, type: 3}
+  m_Name: REC-MON-003 card
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardItemData
+  displayName: Hollow Owl
+  description: 
+  icon: {fileID: 0}
+  maximumStack: 0
+  card: {fileID: 11400000, guid: 3f44e411b54129a4fa920fa487b1563b, type: 2}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 550c264d41ea418995ad156f451a5e58, type: 3}
+  m_Name: REC-MON-003 Hollow Owl
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardRecipe
+  displayName: Hollow Owl
+  description: 
+  icon: {fileID: 0}
+  inputItems:
+  - itemData: {fileID: 11400000, guid: 602ee498875451e4aa2d73c783941055, type: 2}
+    count: 3
+  outputItems:
+  - itemData: {fileID: -1537369861444812437}
+    count: 1
+  id: REC-MON-003
+  card: {fileID: 11400000, guid: 3f44e411b54129a4fa920fa487b1563b, type: 2}

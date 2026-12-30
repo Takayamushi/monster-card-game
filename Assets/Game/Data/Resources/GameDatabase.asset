@@ -59,4 +59,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9301507430da6264f96f1e5282c8d965, type: 2}
   - {fileID: 11400000, guid: 8b069b8a8b3acd14d83d882b3e13e693, type: 2}
   - {fileID: 11400000, guid: 30bdeaf7b1315244cb1e784409520e49, type: 2}
+  items:
+  - {fileID: 11400000, guid: 602ee498875451e4aa2d73c783941055, type: 2}
+  - {fileID: 11400000, guid: 2a8d20d834c281a4ba54e1d4ba9c42c5, type: 2}
+  - {fileID: 11400000, guid: f8eb1360552fc1049adefc4b450f6598, type: 2}
+  - {fileID: 11400000, guid: 4629c7e8cd8a74c45bc605d24fb96632, type: 2}
+  - {fileID: 11400000, guid: 2f519dd50f110b14fb6fa0781d809070, type: 2}
+  - {fileID: 11400000, guid: 76406efe76ac66a47951964fbb2d3b7f, type: 2}
+  - {fileID: 11400000, guid: 961f6aa016925174a96a31b8a9e7a688, type: 2}
+  recipes:
+  - {fileID: 11400000, guid: 31c03bc7db04c4c408534e0ace16c3bb, type: 2}
+  - {fileID: 11400000, guid: 85c179968dbcdb045ad71fefa0cc5463, type: 2}
+  - {fileID: 11400000, guid: 7625ba1fe26a5f04bb5e71fd2055268a, type: 2}
+  - {fileID: 11400000, guid: 655e19eacf56b2a42934b4daec7b2c49, type: 2}
+  - {fileID: 11400000, guid: df4fa0c71f698d04f992f8837452109f, type: 2}
   settings: {fileID: 11400000, guid: a7b0d615a77360c4cb1569f8a481e5bb, type: 2}

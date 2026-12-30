@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3467139391989178434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f06e5a161a1a40b48545051d8d643dbb, type: 3}
+  m_Name: REC-EQP-004 card
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardItemData
+  displayName: Long Thorn
+  description: 
+  icon: {fileID: 0}
+  maximumStack: 0
+  card: {fileID: 11400000, guid: e2b2eab51e9e21a4c80b039374c1ffa2, type: 2}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 550c264d41ea418995ad156f451a5e58, type: 3}
+  m_Name: REC-EQP-004 Long Thorn
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardRecipe
+  displayName: Long Thorn
+  description: 
+  icon: {fileID: 0}
+  inputItems:
+  - itemData: {fileID: 11400000, guid: 76406efe76ac66a47951964fbb2d3b7f, type: 2}
+    count: 1
+  - itemData: {fileID: 11400000, guid: 961f6aa016925174a96a31b8a9e7a688, type: 2}
+    count: 2
+  outputItems:
+  - itemData: {fileID: -3467139391989178434}
+    count: 1
+  id: REC-EQP-004
+  card: {fileID: 11400000, guid: e2b2eab51e9e21a4c80b039374c1ffa2, type: 2}

@@ -35,6 +35,7 @@ MonoBehaviour:
   cardStatSet: {fileID: 384555021236741727}
   cardAbilities:
   - {fileID: 7665026612236198653}
+  defaultCopies: 2
   abilityCategory: Damage
   allowedTarget: 0
 --- !u!114 &384555021236741727

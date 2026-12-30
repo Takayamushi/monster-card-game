@@ -17,6 +17,7 @@ MonoBehaviour:
   cardStatSet: {fileID: 8217319238231121067}
   cardAbilities:
   - {fileID: 2693090631480103187}
+  defaultCopies: 2
   abilityCategory: Movement
   allowedTarget: 3
 --- !u!114 &2693090631480103187
