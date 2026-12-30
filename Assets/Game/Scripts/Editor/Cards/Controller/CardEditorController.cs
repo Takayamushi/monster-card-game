@@ -39,12 +39,12 @@ namespace Game.Cards.Editor
         private CardEffectDefinition selectedEffect;
         private bool isRefreshQueued;
 
-        public CardEditorController(VisualElement root)
+        public CardEditorController(VisualElement root, CreationHistory creationHistory)
         {
             this.root = root;
             catalog = new CardCatalog();
             edits = new CardEdits(catalog);
-            commands = new CardAssetCommands(catalog);
+            commands = new CardAssetCommands(catalog, creationHistory);
 
             CardEditorLayouts.CloneInto(root, "CardEditorWindow");
             cardsTab = root.Q<Button>("cards-tab");
@@ -112,9 +112,13 @@ namespace Game.Cards.Editor
             QueueRefresh();
         }
 
-        /// <summary>An undo brings back a card's values, but its abilities have to be built from them again.</summary>
+        /// <summary>
+        /// An undo brings back a card's values, but its abilities have to be built from them again. Undoing a new
+        /// card or effect also deletes its file.
+        /// </summary>
         public void AfterUndo()
         {
+            commands.DeleteUndone();
             foreach (var card in catalog.Cards)
             {
                 catalog.Refresh(card);

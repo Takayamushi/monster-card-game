@@ -56,6 +56,26 @@ namespace Game.Cards.Tests
         public void TearDown() => AssetDatabase.DeleteAsset(Folder);
 
         [Test]
+        public void UndoingANewCardOrEffectDeletesItsFile()
+        {
+            var card = commands.CreateCard(CardType.Ability);
+            var effect = commands.CreateEffect(CardType.Ability);
+            var cardPath = AssetDatabase.GetAssetPath(card);
+            var effectPath = AssetDatabase.GetAssetPath(effect);
+
+            Undo.PerformUndo();
+            commands.DeleteUndone();
+
+            Assert.IsNull(AssetDatabase.LoadAssetAtPath<CardEffectDefinition>(effectPath));
+            Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<CardDefinition>(cardPath));
+
+            Undo.PerformUndo();
+            commands.DeleteUndone();
+
+            Assert.IsNull(AssetDatabase.LoadAssetAtPath<CardDefinition>(cardPath));
+        }
+
+        [Test]
         public void EveryCardAndEffectInTheProjectIsFinished() =>
             Assert.That(CardProblems.All(new CardCatalog()), Is.Empty);
 

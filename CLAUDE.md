@@ -337,6 +337,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
 | `Assets/Game/Scripts/Editor/Cards/Model/CardCatalog.cs` | Every card and effect, their IDs and file names; rebuilds a card after a change |
 | `Assets/Game/Scripts/Editor/Cards/Model/CardAssetCommands.cs` | Creates, duplicates and deletes cards and effects |
+| `Assets/Game/Scripts/Editor/Cards/Model/CreationHistory.cs` | What the window has made, so that undo can delete it |
 | `Assets/Game/Scripts/Editor/Cards/Model/CardEdits.cs` | Changes to cards and effects, with undo and values kept in range |
 | `Assets/Game/Scripts/Editor/Cards/Model/CardEffectRules.cs` | Which scripts, stats, changes and lengths each card type's effects can use |
 | `Assets/Game/Scripts/Editor/Cards/Model/CardProblems.cs` | What is half finished about a card or effect; used by the window, a test and a build check |

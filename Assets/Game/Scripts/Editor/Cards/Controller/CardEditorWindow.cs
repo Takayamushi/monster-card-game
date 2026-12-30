@@ -11,6 +11,9 @@ namespace Game.Cards.Editor
     {
         private const string ShortcutFolder = "Game/Card Editor/";
 
+        // Kept by the window, so a recompile does not forget what it has made.
+        [SerializeField] private CreationHistory creationHistory;
+
         private CardEditorController controller;
 
         [MenuItem("Game/Card editor")]
@@ -38,7 +41,16 @@ namespace Game.Cards.Editor
             return true;
         }
 
-        private void CreateGUI() => controller = new CardEditorController(rootVisualElement);
+        private void CreateGUI()
+        {
+            if (creationHistory == null)
+            {
+                creationHistory = CreateInstance<CreationHistory>();
+                creationHistory.hideFlags = HideFlags.DontSave;
+            }
+
+            controller = new CardEditorController(rootVisualElement, creationHistory);
+        }
 
         private void OnEnable() => Undo.undoRedoPerformed += OnUndoRedo;
 

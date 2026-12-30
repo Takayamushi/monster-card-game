@@ -13,7 +13,33 @@ namespace Game.Cards.Editor
     {
         private readonly CardCatalog catalog;
 
-        public CardAssetCommands(CardCatalog catalog) => this.catalog = catalog;
+        private readonly CreationHistory history;
+        private readonly HashSet<string> createdGuids;
+
+        public CardAssetCommands(CardCatalog catalog, CreationHistory history = null)
+        {
+            this.catalog = catalog;
+            this.history = history != null ? history : ScriptableObject.CreateInstance<CreationHistory>();
+            createdGuids = new HashSet<string>(this.history.AssetGuids);
+        }
+
+        /// <summary>Deletes the files of the cards and effects whose creation has been undone.</summary>
+        public void DeleteUndone()
+        {
+            foreach (var assetGuid in createdGuids.Except(history.AssetGuids).ToList())
+            {
+                createdGuids.Remove(assetGuid);
+                var asset = AssetDatabase.LoadAssetAtPath<DataDefinition>(AssetDatabase.GUIDToAssetPath(assetGuid));
+                if (asset is CardDefinition card)
+                {
+                    Delete(card);
+                }
+                else if (asset is CardEffectDefinition effect)
+                {
+                    Delete(effect);
+                }
+            }
+        }
 
         public CardDefinition CreateCard(CardType cardType)
         {
@@ -42,6 +68,7 @@ namespace Game.Cards.Editor
             var folder = Folder($"{CardAssets.CardFolder(catalog.Root)}/{CardNames.Cards(cardType)}");
             AssetDatabase.CreateAsset(card, $"{folder}/{CardCatalog.FileName(card)}.asset");
             Added(card);
+            Record(card);
             return card;
         }
 
@@ -57,6 +84,7 @@ namespace Game.Cards.Editor
             }
 
             Added(copy);
+            Record(copy);
             return copy;
         }
 
@@ -85,6 +113,7 @@ namespace Game.Cards.Editor
             var folder = Folder(CardAssets.EffectFolder(catalog.Root));
             AssetDatabase.CreateAsset(effect, $"{folder}/{CardCatalog.FileName(effect)}.asset");
             List(effect);
+            Record(effect);
             return effect;
         }
 
@@ -94,6 +123,7 @@ namespace Game.Cards.Editor
             var name = Unused($"{effect.displayName} copy", catalog.Effects.Select(other => other.displayName));
             var copy = Copy(effect, id, name);
             List(copy);
+            Record(copy);
             return copy;
         }
 
@@ -108,6 +138,13 @@ namespace Game.Cards.Editor
             catalog.Effects.Remove(effect);
             AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(effect));
             return true;
+        }
+
+        private void Record(DataDefinition definition)
+        {
+            var assetGuid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(definition));
+            createdGuids.Add(assetGuid);
+            history.Add(assetGuid);
         }
 
         private void Added(CardDefinition card)
