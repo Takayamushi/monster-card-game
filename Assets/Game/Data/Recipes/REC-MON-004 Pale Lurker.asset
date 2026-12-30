@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71f673232e84e0cafee14e7dcbc02af, type: 3}
+  m_Name: REC-MON-004 Pale Lurker
+  m_EditorClassIdentifier: SharedEngine.Crafting.Model::SharedEngine.Crafting.CraftingRecipe
+  displayName: Pale Lurker
+  description: 
+  icon: {fileID: 0}
+  inputItems:
+  - itemData: {fileID: 11400000, guid: 2a8d20d834c281a4ba54e1d4ba9c42c5, type: 2}
+    count: 3
+  outputItems:
+  - itemData: {fileID: 6251652918718141502}
+    count: 1
+--- !u!114 &6251652918718141502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f06e5a161a1a40b48545051d8d643dbb, type: 3}
+  m_Name: REC-MON-004 card
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardGameItemData
+  displayName: Pale Lurker
+  description: 
+  icon: {fileID: 0}
+  maximumStack: 0
+  card: {fileID: 11400000, guid: 090c9de2b6ddb574599b12ff1c138270, type: 2}

@@ -11,10 +11,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac2c723f772d49b68623e058db10db9e, type: 3}
   m_Name: ITM-003 Ash
-  m_EditorClassIdentifier: Game.Data::Game.Data.ItemDefinition
+  m_EditorClassIdentifier: Game.Data::Game.Data.GameItemDefinition
   displayName: Ash
   description: Grey ash that stays warm
   icon: {fileID: 0}
   maximumStack: 0
   id: ITM-003
-  itemCategory: 1
+  gameItemCategory: 1
