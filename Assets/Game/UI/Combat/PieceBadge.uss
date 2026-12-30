@@ -8,9 +8,18 @@
     bottom: 0;
 }
 
-.piece-badge {
+/* A fixed width around the point under the piece. The layout centres the badge in it, so the badge stays centred when
+   the name is added or taken away. */
+.piece-badge-anchor {
     position: absolute;
-    translate: -50% -30%;
+    width: 600px;
+    margin-left: -300px;
+    align-items: center;
+}
+
+.piece-badge {
+    flex-shrink: 0;
+    translate: 0 -30%;
     flex-direction: row;
     justify-content: center;
     align-items: center;

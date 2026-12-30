@@ -10,6 +10,7 @@ namespace Game.Combat.View
         private const string EnemyClass = "piece-badge--enemy";
 
         private readonly VisualElement layer;
+        private readonly VisualElement anchor;
         private readonly BadgeShape badge;
         private readonly Label healthLabel;
         private readonly Label detailLabel;
@@ -20,6 +21,7 @@ namespace Game.Combat.View
             layer = badgeTemplate.Instantiate();
             layer.AddToClassList(LayerClass);
             layer.pickingMode = PickingMode.Ignore;
+            anchor = layer.Q<VisualElement>("anchor");
             badge = layer.Q<BadgeShape>();
             healthLabel = layer.Q<Label>("health");
             detailLabel = layer.Q<Label>("detail");
@@ -33,13 +35,17 @@ namespace Game.Combat.View
         public bool IsShown => layer.parent != null;
         public bool IsPointed => badge.EndPointWidth > 0f;
         public float OutlineWidth => badge.OutlineWidth;
+
+        /// <summary>How far the badge is to the side of the point it belongs to, in panel pixels.</summary>
+        public float CentreOffset => badge.worldBound.center.x - anchor.worldBound.center.x;
+
         public string FontName => healthLabel.resolvedStyle.unityFontDefinition.font?.name;
 
         /// <summary>Moves the badge to a point given as a share of the panel, from its top left corner.</summary>
         internal void MoveTo(Vector2 panelShare)
         {
-            badge.style.left = Length.Percent(panelShare.x * 100f);
-            badge.style.top = Length.Percent(panelShare.y * 100f);
+            anchor.style.left = Length.Percent(panelShare.x * 100f);
+            anchor.style.top = Length.Percent(panelShare.y * 100f);
         }
 
         internal void SetHealth(int health) => healthLabel.text = health.ToString();

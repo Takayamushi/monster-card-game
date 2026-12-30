@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Data;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Game.Cards.View
@@ -104,6 +105,8 @@ namespace Game.Cards.View
             if (cardView != null && ShownCards.Contains(cardView))
                 grid.ScrollTo(cardView.Element);
         }
+
+        public void ScrollToTop() => grid.scrollOffset = Vector2.zero;
 
         public void ShowLeaveDialog(string reason, LeaveChoice focused) => LeaveDialogView.Show(reason, focused);
 

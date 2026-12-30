@@ -125,6 +125,26 @@ namespace Game.Combat.PlayTests
             Assert.That(badge.DetailText, Is.Empty);
         }
 
+        [UnityTest]
+        public IEnumerator ABadgeStaysCentredWhenItsNameIsTakenAway()
+        {
+            yield return PlaceHero();
+            var hero = combatSceneController.Encounter.FindHero(CombatSide.Player);
+            var badge = combatSceneController.CombatView.PieceBadgeViews.Single(
+                view => view.PieceView.PieceNumber == hero.PieceNumber);
+
+            combatHudController.PressSquare(hero.Square);
+            yield return null;
+            yield return null;
+            Assert.That(badge.CentreOffset, Is.EqualTo(0f).Within(1f));
+
+            combatHudController.PressSquare(hero.Square);
+            yield return null;
+            yield return null;
+            Assert.That(badge.DetailText, Is.Empty);
+            Assert.That(badge.CentreOffset, Is.EqualTo(0f).Within(1f));
+        }
+
         [Test]
         public void TheRuntimeMultiplierScalesTheSettingsSpeed()
         {
