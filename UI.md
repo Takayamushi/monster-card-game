@@ -162,7 +162,7 @@ The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
 
 ### Button hints in menus
 
-Deck builder and Encounter picker, approved 2026-12-29. Sizes are at 1920 by 1080. A hint looks like the button names of a fight (`UI/Interface/InputGlyph.uss`).
+Deck builder and Encounter picker, approved 2026-12-29; main menu, approved 2026-12-30. Sizes are at 1920 by 1080. A hint looks like the button names of a fight (`UI/Interface/InputGlyph.uss`).
 
 | Parameter | Value |
 | --- | --- |
@@ -172,6 +172,7 @@ Deck builder and Encounter picker, approved 2026-12-29. Sizes are at 1920 by 108
 | Outside | Left and right of the filter tabs and of the monster limit buttons |
 | Switch hint | Above the card preview, ending at its right edge: "Go to your deck" or "Go to the cards" |
 | Unavailable button | Its hint is at 55%. Add loses its light background |
+| Main menu | Enter or A in the chosen button only, ending 28 px from its right edge. None while the quit question or the changed deck message is open |
 
 ### Encounter picker and leaving a fight
 
@@ -200,8 +201,8 @@ Its own scene, approved 2026-12-29. Sizes are at 1920 by 1080; colours are those
 | --- | --- |
 | Title | "Monster Card Game" on two lines, 72 px bold, 40 px above the buttons |
 | Column | 96 px from the left and 420 px wide; 72 and 400 px on screens narrower than 1.5:1. Centred top to bottom |
-| Buttons | Encounters, Deck builder, Quit. 84 px high, 18 px apart, 26 px text on the left, 28 px in. Encounters is the main action button |
-| Chosen button | 5 px `#FDF4DC` ring, 3 px off the button. Hidden after a touch |
+| Buttons | Encounters, Deck builder, Settings, Quit. 84 px high, 18 px apart, 26 px text on the left, 28 px in. All look alike, as other buttons |
+| Chosen button | 5 px `#FDF4DC` ring, 3 px off the button. Hidden after a touch. With the keyboard or gamepad it also holds its button hint |
 | Board | The real board with the enemies of one Encounter and no badges, in the room right of the buttons |
 | Quit question | 720 px panel over a dimmed screen. Stay is focused first; buttons 72 px high, 22 px text. |
 | Phones and tablets | No Quit button |

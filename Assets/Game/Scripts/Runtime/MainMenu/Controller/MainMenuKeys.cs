@@ -1,11 +1,23 @@
+using Game.Interface.View;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
 namespace Game.MainMenu.Controller
 {
-    /// <summary>Reads the keys and gamepad buttons of the main menu.</summary>
+    /// <summary>Reads the keys and gamepad buttons of the main menu, and names them.</summary>
     public static class MainMenuKeys
     {
+        /// <summary>
+        /// The name of what presses the chosen button on this input. Null for the mouse and touch, which press the
+        /// button itself.
+        /// </summary>
+        public static string PressName(InputDeviceType inputDeviceType) => inputDeviceType switch
+        {
+            InputDeviceType.Keyboard => "Enter",
+            InputDeviceType.Gamepad => "A",
+            _ => null
+        };
+
         /// <summary>The command pressed this frame.</summary>
         public static MainMenuCommand Read()
         {

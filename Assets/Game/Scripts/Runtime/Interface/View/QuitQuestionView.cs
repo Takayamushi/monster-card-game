@@ -33,6 +33,9 @@ namespace Game.Interface.View
         public event Action StayPressed;
         public event Action QuitPressed;
 
+        /// <summary>The question opened or closed.</summary>
+        public event Action ShownChanged;
+
         public bool IsAsking => !question.ClassListContains(HiddenClass);
         public bool IsStayFocused => stayRing.ClassListContains(FocusedClass);
         public bool IsLineShown => !line.ClassListContains(HiddenClass);
@@ -44,9 +47,14 @@ namespace Game.Interface.View
             line.EnableInClassList(HiddenClass, whatIsLost == null);
             question.RemoveFromClassList(HiddenClass);
             FocusStay();
+            ShownChanged?.Invoke();
         }
 
-        public void Close() => question.AddToClassList(HiddenClass);
+        public void Close()
+        {
+            question.AddToClassList(HiddenClass);
+            ShownChanged?.Invoke();
+        }
 
         public void FocusStay() => Focus(true);
 

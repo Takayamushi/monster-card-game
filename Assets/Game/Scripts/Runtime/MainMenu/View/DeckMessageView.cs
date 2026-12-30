@@ -50,6 +50,9 @@ namespace Game.MainMenu.View
         public event Action OkPressed;
         public event Action DeckBuilderPressed;
 
+        /// <summary>The message opened or closed.</summary>
+        public event Action ShownChanged;
+
         public bool IsShown => !message.ClassListContains(HiddenClass);
         public bool IsOkFocused => okRing.ClassListContains(FocusedClass);
         public string Title => title.text;
@@ -64,9 +67,14 @@ namespace Game.MainMenu.View
             ShowList("deck-message-moved", deckChanges.MovedOutOfHand);
             message.RemoveFromClassList(HiddenClass);
             FocusOk();
+            ShownChanged?.Invoke();
         }
 
-        public void Close() => message.AddToClassList(HiddenClass);
+        public void Close()
+        {
+            message.AddToClassList(HiddenClass);
+            ShownChanged?.Invoke();
+        }
 
         public void FocusOk() => Focus(true);
 

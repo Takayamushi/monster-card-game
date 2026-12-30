@@ -4,6 +4,7 @@ using Game.Combat;
 using Game.Combat.View;
 using Game.Data;
 using Game.Interface.Controller;
+using Game.Interface.View;
 using Game.MainMenu.View;
 using Game.Settings.Controller;
 using UnityEngine;
@@ -32,6 +33,10 @@ namespace Game.MainMenu.Controller
         [SerializeField] private SettingsController settingsController;
 
         private readonly InputDeviceTracker inputDeviceTracker = new InputDeviceTracker();
+
+        /// <summary>The input whose button name is on screen.</summary>
+        private InputDeviceType hintDevice;
+
         private GameSettings settings;
         private bool hasQuit;
         private int deckBuilderClosedFrame = -1;
@@ -69,6 +74,14 @@ namespace Game.MainMenu.Controller
         {
             ChosenButton = mainMenuButton;
             MainMenuView.ShowChosen(mainMenuButton);
+        }
+
+        /// <summary>Notes that this input was used, and shows its button name.</summary>
+        public void UseInputDevice(InputDeviceType inputDeviceType)
+        {
+            inputDeviceTracker.Use(inputDeviceType);
+            hintDevice = inputDeviceType;
+            MainMenuView?.ShowHint(MainMenuKeys.PressName(hintDevice));
         }
 
         /// <summary>What a press on a button does, for any input.</summary>
@@ -208,6 +221,8 @@ namespace Game.MainMenu.Controller
 
             HasQuit = !Application.isMobilePlatform;
             Choose(rememberedButton);
+            inputDeviceTracker.Poll();
+            UseInputDevice(inputDeviceTracker.InputDeviceType);
             if (EncounterPickerDeck.Changes != null)
                 MainMenuView.DeckMessageView.Show(EncounterPickerDeck.Changes);
         }
@@ -224,6 +239,8 @@ namespace Game.MainMenu.Controller
         {
             // So that a screen opened from here names the buttons of this input at once.
             inputDeviceTracker.Poll();
+            if (hintDevice != inputDeviceTracker.InputDeviceType && !InputDeviceTracker.IsPointerBusy)
+                UseInputDevice(inputDeviceTracker.InputDeviceType);
             // The key that closed the deck builder must not also ask to quit.
             if (Time.frameCount != deckBuilderClosedFrame)
                 Perform(MainMenuKeys.Read());

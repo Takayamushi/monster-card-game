@@ -78,6 +78,69 @@ namespace Game.MainMenu.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator OnlyTheChosenButtonNamesWhatPressesIt()
+        {
+            var mainMenuView = mainMenuController.MainMenuView;
+            // Read before a frame passes, so that no real device can change it.
+            mainMenuController.UseInputDevice(InputDeviceType.Keyboard);
+            Assert.That(mainMenuView.HintOn(MainMenuButton.Encounters), Is.EqualTo("Enter"));
+            Assert.That(mainMenuView.HintOn(MainMenuButton.DeckBuilder), Is.Empty);
+
+            mainMenuController.UseInputDevice(InputDeviceType.Gamepad);
+            mainMenuController.Perform(MainMenuCommand.Down);
+            Assert.That(mainMenuView.HintOn(MainMenuButton.Encounters), Is.Empty);
+            Assert.That(mainMenuView.HintOn(MainMenuButton.DeckBuilder), Is.EqualTo("A"));
+
+            foreach (var inputDeviceType in new[] { InputDeviceType.Mouse, InputDeviceType.Touch })
+            {
+                mainMenuController.UseInputDevice(inputDeviceType);
+                Assert.That(mainMenuView.HintOn(MainMenuButton.DeckBuilder), Is.Empty, inputDeviceType.ToString());
+            }
+
+            yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator TheHintHidesWhileTheQuitQuestionIsOpen()
+        {
+            var mainMenuView = mainMenuController.MainMenuView;
+            mainMenuController.UseInputDevice(InputDeviceType.Keyboard);
+
+            mainMenuController.Perform(MainMenuCommand.Back);
+            Assert.That(mainMenuView.HintOn(MainMenuButton.Encounters), Is.Empty);
+
+            mainMenuController.Perform(MainMenuCommand.Back);
+            Assert.That(mainMenuView.HintOn(MainMenuButton.Encounters), Is.EqualTo("Enter"));
+            yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator TheHintHidesWhileTheDeckMessageIsOpen()
+        {
+            yield return StartWithADeckThatLostACard();
+            var mainMenuView = mainMenuController.MainMenuView;
+            var chosenButton = mainMenuController.ChosenButton;
+            mainMenuController.UseInputDevice(InputDeviceType.Keyboard);
+            Assert.That(mainMenuView.HintOn(chosenButton), Is.Empty);
+
+            mainMenuController.Perform(MainMenuCommand.Back);
+
+            Assert.That(mainMenuView.HintOn(chosenButton), Is.EqualTo("Enter"));
+        }
+
+        [UnityTest]
+        public IEnumerator EveryButtonHasTheSameColour()
+        {
+            yield return null;
+            var root = Object.FindFirstObjectByType<Game.Combat.View.CombatView>().UiDocument.rootVisualElement;
+
+            var colours = new[] { "encounters", "deck-builder", "settings", "quit" }
+                .Select(buttonName => root.Q(buttonName).resolvedStyle.backgroundColor);
+
+            Assert.That(colours.Distinct().Count(), Is.EqualTo(1));
+        }
+
+        [UnityTest]
         public IEnumerator BackFromThePickerReturnsWithEncountersChosen()
         {
             mainMenuController.Perform(MainMenuCommand.Press);
