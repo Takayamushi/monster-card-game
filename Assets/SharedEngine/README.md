@@ -7,3 +7,4 @@ Systems that several games can use. Copying a system's folder into another Unity
 - Each of those folders has its own assembly and namespace starting with `SharedEngine.<System>`.
 - A system's tests use data they make themselves, make no sound, and never use the game's test support.
 - A system may use another SharedEngine system only when its design document says so.
+- Each system folder has a `README.md` with what the system does, what it uses, its assemblies and its code map. Everything about one system goes there, not in the project's CLAUDE.md, so that it moves with the folder.
