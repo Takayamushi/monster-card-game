@@ -12,7 +12,9 @@
         "Game.Combat.Controller",
         "Game.EncounterPicker.Model",
         "Game.EncounterPicker.View",
-        "Game.EncounterPicker.Controller"
+        "Game.EncounterPicker.Controller",
+        "Game.Interface.View",
+        "Game.Interface.Controller"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

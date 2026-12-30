@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Data;
+using Game.Interface.View;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -11,10 +12,21 @@ namespace Game.Cards.View
     public class DeckBuilderView
     {
         private const string SelectedTabClass = "deck-builder__tab--selected";
+        private const string HiddenClass = "deck-builder__hidden";
+
+        /// <summary>Screens narrower than this, such as 4:3, have no room for the whole line beside the tabs.</summary>
+        private const float NarrowAspect = 1.5f;
 
         private readonly VisualElement layer;
         private readonly ScrollView grid;
         private readonly Label sortingLabel;
+        private readonly OutlineButton backButton;
+        private readonly InputHint previousFilterHint;
+        private readonly InputHint nextFilterHint;
+        private readonly VisualElement switchArea;
+        private readonly InputHint switchHint;
+        private readonly Label switchLabel;
+        private bool isNarrow;
         private readonly OutlineButton[] tabs;
         private readonly List<DeckCardView> cardViews = new List<DeckCardView>();
         private readonly VisualTreeAsset deckCardTemplate;
@@ -48,7 +60,14 @@ namespace Game.Cards.View
                 tabs[index].Pressed += () => FilterPressed?.Invoke(cardTypeFilter);
             }
 
-            layer.Q<OutlineButton>("back").Pressed += () => BackPressed?.Invoke();
+            backButton = layer.Q<OutlineButton>("back");
+            backButton.Pressed += () => BackPressed?.Invoke();
+            previousFilterHint = layer.Q<InputHint>("hint-previous");
+            nextFilterHint = layer.Q<InputHint>("hint-next");
+            switchArea = layer.Q("switch");
+            switchHint = layer.Q<InputHint>("hint-switch");
+            switchLabel = layer.Q<Label>("switch-text");
+            layer.RegisterCallback<GeometryChangedEvent>(changed => FitSortingLine());
             CardPreviewView = new CardPreviewView(layer);
             DeckPanelView = new DeckPanelView(layer, rowTemplate);
             LeaveDialogView = new LeaveDialogView(layer);
@@ -87,8 +106,7 @@ namespace Game.Cards.View
                 tabs[index].EnableInClassList(SelectedTabClass, index == (int)cardTypeFilter);
 
             ShownCards = cardViews.Where(cardView => IsListed(cardView.Card, cardTypeFilter)).ToList();
-            sortingLabel.text =
-                $"{ShownCards.Count} card{(ShownCards.Count == 1 ? "" : "s")}, sorted by mana cost";
+            ShowSortingLine();
             foreach (var cardView in cardViews)
             {
                 cardView.Element.style.display = ShownCards.Contains(cardView) ? DisplayStyle.Flex : DisplayStyle.None;
@@ -97,6 +115,27 @@ namespace Game.Cards.View
 
             CardPreviewView.Show(deckDraft, selectedCard);
             DeckPanelView.Show(deckDraft, focusedDeckTarget);
+        }
+
+        /// <summary>The button names on screen, from the top left.</summary>
+        public IReadOnlyList<string> ShownHints => layer.Query<InputHint>().ToList()
+            .Select(inputHint => inputHint.ButtonName)
+            .Where(buttonName => buttonName.Length > 0)
+            .ToList();
+
+        public string SwitchText => switchLabel.text;
+
+        /// <summary>Puts each button name by what it does. A null name shows nothing.</summary>
+        public void ShowHints(string previousFilter, string nextFilter, string back, string add, string remove,
+            string switchButton, bool isCursorInDeck)
+        {
+            previousFilterHint.ButtonName = previousFilter;
+            nextFilterHint.ButtonName = nextFilter;
+            backButton.ShowHint(back, isAfterText: true);
+            CardPreviewView.ShowHints(add, remove);
+            switchHint.ButtonName = switchButton;
+            switchLabel.text = isCursorInDeck ? "Go to the cards" : "Go to your deck";
+            switchArea.EnableInClassList(HiddenClass, string.IsNullOrEmpty(switchButton));
         }
 
         public void ScrollTo(CardDefinition card)
@@ -117,6 +156,23 @@ namespace Game.Cards.View
         public void HideSaveDialog() => SaveDialogView.Hide();
 
         public void Remove() => layer.RemoveFromHierarchy();
+
+        private void FitSortingLine()
+        {
+            var size = layer.layout.size;
+            if (!(size.x > 0f && size.y > 0f))
+                return;
+            isNarrow = size.x / size.y < NarrowAspect;
+            ShowSortingLine();
+        }
+
+        private void ShowSortingLine()
+        {
+            if (ShownCards == null)
+                return;
+            var count = $"{ShownCards.Count} card{(ShownCards.Count == 1 ? "" : "s")}";
+            sortingLabel.text = isNarrow ? count : $"{count}, sorted by mana cost";
+        }
 
         private static bool IsListed(CardDefinition card, CardTypeFilter cardTypeFilter) => cardTypeFilter switch
         {

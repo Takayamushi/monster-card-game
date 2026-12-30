@@ -4,6 +4,7 @@ using System.Linq;
 using Game.Cards;
 using Game.Combat;
 using Game.Data;
+using Game.Interface.View;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -16,6 +17,7 @@ namespace Game.EncounterPicker.View
         private const string PickedClass = "encounter-entry__ring--picked";
         private const string ChosenClass = "encounter-picker__limit--chosen";
         private const string HiddenClass = "encounter-picker--hidden";
+        private const string HintedBackClass = "encounter-picker__back--hinted";
 
         /// <summary>How far the mouse moves before a press on the list drags it instead of picking.</summary>
         private const float DragThreshold = 8f;
@@ -34,6 +36,11 @@ namespace Game.EncounterPicker.View
         private readonly VisualElement enemies;
         private readonly List<VisualElement> entries = new List<VisualElement>();
         private readonly Dictionary<MonsterLimitChoice, VisualElement> limitButtons;
+
+        private readonly InputHint lowerLimitHint;
+        private readonly InputHint higherLimitHint;
+        private readonly InputHint backHint;
+        private readonly InputHint startHint;
 
         private bool isPressed;
         private bool isDragging;
@@ -70,6 +77,11 @@ namespace Game.EncounterPicker.View
                 limitButton.Value.RegisterCallback<ClickEvent>(click => LimitPressed?.Invoke(monsterLimitChoice));
             }
 
+            lowerLimitHint = layer.Q<InputHint>("hint-lower-limit");
+            higherLimitHint = layer.Q<InputHint>("hint-higher-limit");
+            backHint = layer.Q<InputHint>("hint-back");
+            startHint = layer.Q<InputHint>("hint-start");
+
             layer.Q("start").RegisterCallback<ClickEvent>(click => StartPressed?.Invoke());
             listPanel.RegisterCallback<GeometryChangedEvent>(changed => ReportBoardArea());
             detailsPanel.RegisterCallback<GeometryChangedEvent>(changed => ReportBoardArea());
@@ -99,6 +111,22 @@ namespace Game.EncounterPicker.View
             limitButtons[monsterLimitChoice].Q<Label>().text;
 
         public void SetBackShown(bool isShown) => backButton.EnableInClassList(HiddenClass, !isShown);
+
+        /// <summary>The button names on screen: Back, the two limit buttons and Start.</summary>
+        public IReadOnlyList<string> ShownHints => layer.Query<InputHint>().ToList()
+            .Select(inputHint => inputHint.ButtonName)
+            .Where(buttonName => buttonName.Length > 0)
+            .ToList();
+
+        /// <summary>Puts each button name by what it does. A null name shows nothing.</summary>
+        public void ShowHints(string lowerLimit, string higherLimit, string back, string start)
+        {
+            lowerLimitHint.ButtonName = lowerLimit;
+            higherLimitHint.ButtonName = higherLimit;
+            backHint.ButtonName = back;
+            backButton.EnableInClassList(HintedBackClass, !string.IsNullOrEmpty(back));
+            startHint.ButtonName = start;
+        }
 
         public void ShowList(IReadOnlyList<EncounterDefinition> encounterDefinitions)
         {

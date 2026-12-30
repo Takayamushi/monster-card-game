@@ -1,5 +1,8 @@
 {
     "name": "Game.Interface.Controller",
     "rootNamespace": "Game.Interface.Controller",
-    "references": []
+    "references": [
+        "Game.Interface.View",
+        "Unity.InputSystem"
+    ]
 }

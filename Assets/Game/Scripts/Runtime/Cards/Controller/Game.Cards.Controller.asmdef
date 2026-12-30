@@ -7,6 +7,8 @@
         "SharedEngine.Stats.Model",
         "Game.Cards.Model",
         "Game.Cards.View",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
         "Unity.InputSystem"
     ]
 }

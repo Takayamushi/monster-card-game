@@ -154,11 +154,24 @@ The first visual pass, approved 2026-12-27. Sizes are at 1920 by 1080.
 | Amber | Not used on this screen |
 | Save | Asks "Save your deck?" whenever the deck can be saved, then leaves the deck builder. Same panel as the leave prompt, one line "Saving closes the deck builder.", two buttons 320 px wide: Save (main, focused first) and Keep editing. Esc, B and right click keep editing |
 | Card in the list | 195 by 232 px, rows 276 px apart so that a further row peeks in |
-| Line by the tabs | How many cards the tab lists, then "sorted by mana cost" |
+| Line by the tabs | How many cards the tab lists, then "sorted by mana cost"; only the count on screens narrower than 1.5:1 |
 | Preview buttons | "+ Add" and "− Remove" side by side, each 184 by 60 px |
 | Starting hand | One column of 50 px rows, 8 px apart, one per starting card. Past 4 rows it scrolls |
 | Empty starting hand slot | "Empty", dashed |
 | Scroll bar | 8 px, `#B0C4E0` thumb on a `#11131F` track, only when something is out of view |
+
+### Button hints in menus
+
+Deck builder and Encounter picker, approved 2026-12-29. Sizes are at 1920 by 1080. A hint looks like the button names of a fight (`UI/Interface/InputGlyph.uss`).
+
+| Parameter | Value |
+| --- | --- |
+| Hint | 34 px high, at least 44 px wide, 18 px bold, 2 px `#FDF4DC` border, 7 px corners on `#17192B`. A, B, X and Y are round, at least 34 px wide |
+| When | Only when the keyboard or gamepad was used last. Mouse and touch show none, and the buttons take the free room. Hints do not change while a finger or the left mouse button is down |
+| In a button | Add, Remove and Start: before the text. Back: after the text, and the button grows. 10 px from the text |
+| Outside | Left and right of the filter tabs and of the monster limit buttons |
+| Switch hint | Above the card preview, ending at its right edge: "Go to your deck" or "Go to the cards" |
+| Unavailable button | Its hint is at 55%. Add loses its light background |
 
 ### Encounter picker and leaving a fight
 

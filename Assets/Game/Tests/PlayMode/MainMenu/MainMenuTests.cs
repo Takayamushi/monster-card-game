@@ -6,6 +6,7 @@ using Game.Cards.View;
 using Game.Combat.Controller;
 using Game.Data;
 using Game.EncounterPicker.Controller;
+using Game.Interface.Controller;
 using Game.Interface.View;
 using Game.MainMenu.Controller;
 using Game.MainMenu.View;
@@ -41,6 +42,39 @@ namespace Game.MainMenu.PlayTests
         {
             EncounterPickerDeck.Store.Delete();
             EncounterPickerDeck.Forget();
+        }
+
+        /// <summary>The last input is remembered between scenes, so other tests would get it.</summary>
+        [TearDown]
+        public void RestoreInput() => new InputDeviceTracker().Use(InputDeviceType.Mouse);
+
+        [UnityTest]
+        public IEnumerator TheDeckBuilderNamesTheButtonsOfTheInputUsedLast()
+        {
+            DeckBuilderController.UseInputDevice(InputDeviceType.Gamepad);
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            var deckBuilderView = DeckBuilderController.DeckBuilderView;
+            // Read before a frame passes, so that no real device can change it.
+            DeckBuilderController.PressCard(deckBuilderView.ShownCards.First().Card);
+            Assert.That(deckBuilderView.ShownHints, Is.EqualTo(new[] { "B", "LB", "RB", "A", "X", "RS" }));
+
+            DeckBuilderController.UseInputDevice(InputDeviceType.Keyboard);
+            Assert.That(deckBuilderView.ShownHints,
+                Is.EqualTo(new[] { "Esc", "Q", "E", "Enter", "Del", "Tab" }));
+            Assert.That(deckBuilderView.SwitchText, Is.EqualTo("Go to your deck"));
+
+            DeckBuilderController.Perform(DeckBuilderCommand.SwitchArea);
+            Assert.That(deckBuilderView.ShownHints, Is.EqualTo(new[] { "Esc", "Q", "E", "Del", "Tab" }));
+            Assert.That(deckBuilderView.SwitchText, Is.EqualTo("Go to the cards"));
+
+            foreach (var inputDeviceType in new[] { InputDeviceType.Mouse, InputDeviceType.Touch })
+            {
+                DeckBuilderController.UseInputDevice(inputDeviceType);
+                Assert.That(deckBuilderView.ShownHints, Is.Empty, inputDeviceType.ToString());
+            }
+
+            DeckBuilderController.Back();
+            yield break;
         }
 
         [UnityTest]

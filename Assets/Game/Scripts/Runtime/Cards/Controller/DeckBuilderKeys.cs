@@ -1,9 +1,10 @@
+using Game.Interface.View;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
 namespace Game.Cards.Controller
 {
-    /// <summary>Reads the keys and gamepad buttons of the deck builder.</summary>
+    /// <summary>The keys and gamepad buttons of the deck builder: reads them and names them.</summary>
     public static class DeckBuilderKeys
     {
         /// <summary>The command pressed this frame.</summary>
@@ -36,6 +37,26 @@ namespace Game.Cards.Controller
             return Pressed(keyboard?.escapeKey, gamepad?.buttonEast)
                 ? DeckBuilderCommand.Back
                 : DeckBuilderCommand.None;
+        }
+
+        /// <summary>
+        /// What to call the button of a command on screen. Null for mouse and touch, and for commands with no hint.
+        /// </summary>
+        public static string Name(DeckBuilderCommand command, InputDeviceType inputDeviceType)
+        {
+            if (inputDeviceType != InputDeviceType.Keyboard && inputDeviceType != InputDeviceType.Gamepad)
+                return null;
+            var isGamepad = inputDeviceType == InputDeviceType.Gamepad;
+            return command switch
+            {
+                DeckBuilderCommand.PreviousFilter => isGamepad ? "LB" : "Q",
+                DeckBuilderCommand.NextFilter => isGamepad ? "RB" : "E",
+                DeckBuilderCommand.Back => isGamepad ? "B" : "Esc",
+                DeckBuilderCommand.Press => isGamepad ? "A" : "Enter",
+                DeckBuilderCommand.RemoveCopy => isGamepad ? "X" : "Del",
+                DeckBuilderCommand.SwitchArea => isGamepad ? "RS" : "Tab",
+                _ => null
+            };
         }
 
         private static bool Pressed(params ButtonControl[] buttons)

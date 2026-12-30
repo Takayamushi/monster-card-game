@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="Hand.uss" />
-    <Style src="InputGlyph.uss" />
+    <Style src="../Interface/InputGlyph.uss" />
     <ui:VisualElement name="hand" class="hand" picking-mode="Ignore">
         <ui:VisualElement name="hand-cards" class="hand__cards" picking-mode="Ignore" />
         <ui:VisualElement name="hand-left" class="hand__arrow hand__arrow--left hand__hidden">

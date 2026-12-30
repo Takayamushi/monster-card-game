@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="TurnPanel.uss" />
-    <Style src="InputGlyph.uss" />
+    <Style src="../Interface/InputGlyph.uss" />
     <ui:VisualElement name="turn-panel" class="turn-panel">
         <ui:VisualElement class="turn-panel__counts">
             <ui:VisualElement class="turn-panel__count">

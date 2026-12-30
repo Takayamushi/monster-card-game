@@ -1,23 +1,36 @@
 using System.Linq;
-using Game.Combat.View;
+using Game.Interface.View;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
-namespace Game.Combat.Controller
+namespace Game.Interface.Controller
 {
-    /// <summary>Remembers which input was used last, for the button names on screen.</summary>
+    /// <summary>
+    /// Remembers which input was used last, for the button names on screen. One memory for the whole game, so that a
+    /// screen knows it as soon as it opens.
+    /// </summary>
     public class InputDeviceTracker
     {
         private const float MouseMoveSquared = 4f;
 
-        public InputDeviceType InputDeviceType { get; private set; } = InputDeviceType.Mouse;
+        private static InputDeviceType lastUsed = InputDeviceType.Mouse;
+
+        public InputDeviceType InputDeviceType => lastUsed;
+
+        /// <summary>
+        /// A finger or the left mouse button is down or was just lifted. Buttons must not move then, or the press
+        /// would miss.
+        /// </summary>
+        public static bool IsPointerBusy =>
+            IsBusy(Touchscreen.current?.primaryTouch.press) || IsBusy(Mouse.current?.leftButton);
 
         /// <summary>Notes that a device was used. True when it is another one than before.</summary>
         public bool Use(InputDeviceType inputDeviceType)
         {
             if (inputDeviceType == InputDeviceType)
                 return false;
-            InputDeviceType = inputDeviceType;
+            lastUsed = inputDeviceType;
             return true;
         }
 
@@ -44,5 +57,12 @@ namespace Game.Combat.Controller
                 return Use(InputDeviceType.Mouse);
             return mouse != null && mouse.rightButton.wasPressedThisFrame && Use(InputDeviceType.Mouse);
         }
+
+        private static bool IsBusy(ButtonControl button) =>
+            button != null && (button.isPressed || button.wasReleasedThisFrame);
+
+        /// <summary>Entering Play mode can keep static fields, so the last input is dropped then.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Forget() => lastUsed = InputDeviceType.Mouse;
     }
 }

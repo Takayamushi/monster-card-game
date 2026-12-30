@@ -44,6 +44,12 @@ namespace Game.Cards.View
 
         public CardDefinition ShownCard => shownCard;
 
+        internal void ShowHints(string add, string remove)
+        {
+            addButton.ShowHint(add);
+            removeButton.ShowHint(remove);
+        }
+
         /// <summary>A null card shows the line that asks for one.</summary>
         internal void Show(DeckDraft deckDraft, CardDefinition card)
         {

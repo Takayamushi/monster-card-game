@@ -10,6 +10,8 @@
         "Game.Combat.Controller",
         "Game.EncounterPicker.Model",
         "Game.EncounterPicker.View",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
         "Unity.InputSystem"
     ]
 }

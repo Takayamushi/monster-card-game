@@ -5,6 +5,8 @@ using Game.Combat.Controller;
 using Game.Combat.View;
 using Game.Data;
 using Game.EncounterPicker.View;
+using Game.Interface.Controller;
+using Game.Interface.View;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -29,6 +31,11 @@ namespace Game.EncounterPicker.Controller
 
         [SerializeField, Tooltip("The scene Back opens, such as a main menu. Empty hides the button")]
         private string backSceneName = "";
+
+        private readonly InputDeviceTracker inputDeviceTracker = new InputDeviceTracker();
+
+        /// <summary>The input whose button names are on screen.</summary>
+        private InputDeviceType hintDevice;
 
         private EncounterDefinition[] encounterDefinitions;
         private GameSettings settings;
@@ -58,6 +65,7 @@ namespace Game.EncounterPicker.Controller
             {
                 backSceneName = value;
                 EncounterPickerView?.SetBackShown(CanGoBack);
+                ShowHints();
             }
         }
 
@@ -91,6 +99,14 @@ namespace Game.EncounterPicker.Controller
             ShowLimit();
         }
 
+        /// <summary>Notes that this input was used, and shows its button names.</summary>
+        public void UseInputDevice(InputDeviceType inputDeviceType)
+        {
+            inputDeviceTracker.Use(inputDeviceType);
+            hintDevice = inputDeviceType;
+            ShowHints();
+        }
+
         public void StartFight()
         {
             FightRequest.Send(new FightRequest(Picked, MonsterLimit, returnScene: gameObject.scene.name));
@@ -121,6 +137,8 @@ namespace Game.EncounterPicker.Controller
             EncounterPickerView.BoardAreaChanged += FitBoard;
             EncounterPickerView.SetBackShown(CanGoBack);
             EncounterPickerView.ShowList(encounterDefinitions);
+            inputDeviceTracker.Poll();
+            UseInputDevice(inputDeviceTracker.InputDeviceType);
 
             MonsterLimitChoice = rememberedLimit;
             Pick(Array.FindIndex(encounterDefinitions, encounterDefinition => encounterDefinition.id == rememberedId));
@@ -130,6 +148,9 @@ namespace Game.EncounterPicker.Controller
         {
             if (encounterDefinitions == null)
                 return;
+            inputDeviceTracker.Poll();
+            if (hintDevice != inputDeviceTracker.InputDeviceType && !InputDeviceTracker.IsPointerBusy)
+                UseInputDevice(inputDeviceTracker.InputDeviceType);
             switch (EncounterPickerKeys.Read())
             {
                 case EncounterPickerCommand.Previous:
@@ -152,6 +173,14 @@ namespace Game.EncounterPicker.Controller
                     break;
             }
         }
+
+        private void ShowHints() => EncounterPickerView?.ShowHints(
+            NameOf(EncounterPickerCommand.LowerLimit),
+            NameOf(EncounterPickerCommand.HigherLimit),
+            CanGoBack ? NameOf(EncounterPickerCommand.Back) : null,
+            NameOf(EncounterPickerCommand.Start));
+
+        private string NameOf(EncounterPickerCommand command) => EncounterPickerKeys.Name(command, hintDevice);
 
         private void StepThroughLimits(int step) => ChooseLimit((MonsterLimitChoice)Mathf.Clamp(
             (int)MonsterLimitChoice + step, (int)MonsterLimitChoice.Usual, (int)MonsterLimitChoice.Most));

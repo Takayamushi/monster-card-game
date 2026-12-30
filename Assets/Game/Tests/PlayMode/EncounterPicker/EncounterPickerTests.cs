@@ -3,6 +3,8 @@ using System.Linq;
 using Game.Combat.Controller;
 using Game.Data;
 using Game.EncounterPicker.Controller;
+using Game.Interface.Controller;
+using Game.Interface.View;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -23,6 +25,33 @@ namespace Game.EncounterPicker.PlayTests
             encounterPickerController = Object.FindFirstObjectByType<EncounterPickerController>();
             encounterPickerController.ChooseLimit(MonsterLimitChoice.Usual);
             encounterPickerController.Pick(0);
+        }
+
+        /// <summary>The last input is remembered between scenes, so other tests would get it.</summary>
+        [TearDown]
+        public void RestoreInput() => new InputDeviceTracker().Use(InputDeviceType.Mouse);
+
+        [UnityTest]
+        public IEnumerator ButtonsAreNamedForKeyboardAndGamepadOnly()
+        {
+            encounterPickerController.BackSceneName = "Combat";
+            var view = encounterPickerController.EncounterPickerView;
+
+            encounterPickerController.UseInputDevice(InputDeviceType.Keyboard);
+            Assert.That(view.ShownHints, Is.EqualTo(new[] { "Esc", "Q", "E", "Enter" }));
+            encounterPickerController.UseInputDevice(InputDeviceType.Gamepad);
+            Assert.That(view.ShownHints, Is.EqualTo(new[] { "B", "LB", "RB", "A" }));
+
+            encounterPickerController.BackSceneName = "";
+            Assert.That(view.ShownHints, Is.EqualTo(new[] { "LB", "RB", "A" }));
+
+            foreach (var inputDeviceType in new[] { InputDeviceType.Mouse, InputDeviceType.Touch })
+            {
+                encounterPickerController.UseInputDevice(inputDeviceType);
+                Assert.That(view.ShownHints, Is.Empty, inputDeviceType.ToString());
+            }
+
+            yield break;
         }
 
         [UnityTest]

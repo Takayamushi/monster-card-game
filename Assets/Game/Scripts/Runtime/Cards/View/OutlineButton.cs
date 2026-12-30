@@ -1,4 +1,5 @@
 using System;
+using Game.Interface.View;
 using UnityEngine.UIElements;
 
 namespace Game.Cards.View
@@ -15,6 +16,7 @@ namespace Game.Cards.View
         private const string FocusedClass = "outline-button--focused";
 
         private readonly Label label;
+        private InputHint inputHint;
 
         public OutlineButton()
         {
@@ -50,6 +52,23 @@ namespace Game.Cards.View
         {
             get => ClassListContains(FocusedClass);
             set => EnableInClassList(FocusedClass, value);
+        }
+
+        /// <summary>
+        /// Shows the key or gamepad button that presses this, inside it, before the text or after it. Null hides it.
+        /// </summary>
+        public void ShowHint(string buttonName, bool isAfterText = false)
+        {
+            if (inputHint == null)
+            {
+                if (string.IsNullOrEmpty(buttonName))
+                    return;
+                inputHint = new InputHint();
+                inputHint.AddToClassList(isAfterText ? "input-hint--after-text" : "input-hint--before-text");
+                Insert(IndexOf(label) + (isAfterText ? 1 : 0), inputHint);
+            }
+
+            inputHint.ButtonName = buttonName;
         }
 
         /// <summary>What a press does, for any input. Nothing while unavailable.</summary>
