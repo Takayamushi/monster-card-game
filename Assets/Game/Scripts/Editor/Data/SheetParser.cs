@@ -35,14 +35,14 @@ namespace Game.Data.Editor
             var behaviours = ParseBehaviours(data);
             var keywords = ParseKeywords(data);
             var effects = ParseEffects();
-            var items = ParseItems(data);
+            var gameItems = ParseGameItems(data);
             var monsters = ParseMonsters(data, behaviours, keywords);
             ParseEquipment(data);
             ParseAbilities(data);
             ParseCardEffects(effects);
             ParseSettings(data);
-            ParseMonsterDrops(items);
-            ParseRecipes(data, items);
+            ParseMonsterDrops(gameItems);
+            ParseRecipes(data, gameItems);
             var decks = ParseEnemyDecks(data);
             var aiTemplates = ParseEnemyAiTemplates(data);
             ParseEncounters(data, monsters, decks, aiTemplates);
@@ -304,7 +304,7 @@ namespace Game.Data.Editor
                     asset.creatureStatSet =
                         CombatStatSets.Creature(asset.creatureStatSet, health, attack, move, range, speed);
                     asset.defaultCopies = defaultCopies;
-                    asset.drops = ItemCounts(dropRows, links);
+                    asset.drops = GameItemCounts(dropRows, links);
                     asset.balancePoints = worth;
                     asset.cardAbilities = CardAbilityAssets.Summon(asset.cardAbilities, asset.id, links);
                     asset.creatureAbilities =
@@ -395,9 +395,9 @@ namespace Game.Data.Editor
             return card;
         }
 
-        private Dictionary<string, ItemInSheet> ParseItems(SheetData data)
+        private Dictionary<string, GameItemInSheet> ParseGameItems(SheetData data)
         {
-            var items = new Dictionary<string, ItemInSheet>();
+            var gameItems = new Dictionary<string, GameItemInSheet>();
             foreach (var row in Entries("Items", "ITM", "Name", "Category", "Description"))
             {
                 var categoryName = row.Text("Category");
@@ -407,34 +407,34 @@ namespace Game.Data.Editor
                     row.Problem($"category must be Monster part, Magical item or Material item, not '{categoryName}'");
                 }
 
-                var itemCategory = category ?? default;
+                var gameItemCategory = category ?? default;
                 var description = row.Text("Description");
-                items[row.Name] = new ItemInSheet { Id = row.Id, Category = itemCategory };
-                data.Items.Add(row.Entry<ItemDefinition>((asset, _) =>
+                gameItems[row.Name] = new GameItemInSheet { Id = row.Id, Category = gameItemCategory };
+                data.GameItems.Add(row.Entry<GameItemDefinition>((asset, _) =>
                 {
-                    asset.itemCategory = itemCategory;
+                    asset.gameItemCategory = gameItemCategory;
                     asset.description = description;
                 }));
             }
 
-            return items;
+            return gameItems;
         }
 
-        private static ItemCategory? Category(string categoryName) => categoryName switch
+        private static GameItemCategory? Category(string categoryName) => categoryName switch
         {
-            "Monster part" => ItemCategory.MonsterPart,
-            "Magical item" => ItemCategory.MagicalItem,
-            "Material item" => ItemCategory.MaterialItem,
+            "Monster part" => GameItemCategory.MonsterPart,
+            "Magical item" => GameItemCategory.MagicalItem,
+            "Material item" => GameItemCategory.MaterialItem,
             _ => null
         };
 
         /// <summary>Reads the Monster drops tab, whose rows each give a monster an item it drops.</summary>
-        private void ParseMonsterDrops(Dictionary<string, ItemInSheet> items)
+        private void ParseMonsterDrops(Dictionary<string, GameItemInSheet> gameItems)
         {
             foreach (var row in Table("Monster drops", "Monster", "Item", "Count"))
             {
                 var monsterName = row.Text("Monster");
-                var itemName = row.Text("Item");
+                var gameItemName = row.Text("Item");
                 var count = row.Whole("Count", minimum: 1);
                 if (!cards.TryGetValue(monsterName, out var card) || card.CardType != SheetCardType.Monster)
                 {
@@ -446,19 +446,19 @@ namespace Game.Data.Editor
                     card = null;
                 }
 
-                if (!items.TryGetValue(itemName, out var item))
+                if (!gameItems.TryGetValue(gameItemName, out var item))
                 {
-                    if (itemName != "")
+                    if (gameItemName != "")
                     {
-                        row.Problem($"unknown item '{itemName}'");
+                        row.Problem($"unknown item '{gameItemName}'");
                     }
 
                     continue;
                 }
 
-                if (item.Category == ItemCategory.MaterialItem)
+                if (item.Category == GameItemCategory.MaterialItem)
                 {
-                    row.Problem($"a monster cannot drop the material item '{itemName}'");
+                    row.Problem($"a monster cannot drop the material item '{gameItemName}'");
                 }
 
                 if (card == null)
@@ -466,13 +466,13 @@ namespace Game.Data.Editor
                     continue;
                 }
 
-                if (card.Drops.Any(drop => drop.ItemId == item.Id))
+                if (card.Drops.Any(drop => drop.GameItemId == item.Id))
                 {
-                    row.Problem($"'{itemName}' is listed twice for '{monsterName}'");
+                    row.Problem($"'{gameItemName}' is listed twice for '{monsterName}'");
                     continue;
                 }
 
-                card.Drops.Add(new ItemCountRow { ItemId = item.Id, Count = count });
+                card.Drops.Add(new GameItemCountRow { GameItemId = item.Id, Count = count });
             }
         }
 
@@ -480,12 +480,12 @@ namespace Game.Data.Editor
         /// Reads the Recipes tab, whose rows each give a card an item it needs, and makes one recipe for each card
         /// with rows. Also checks each card's default copies.
         /// </summary>
-        private void ParseRecipes(SheetData data, Dictionary<string, ItemInSheet> items)
+        private void ParseRecipes(SheetData data, Dictionary<string, GameItemInSheet> gameItems)
         {
             foreach (var row in Table("Recipes", "Card", "Item", "Count"))
             {
                 var cardName = row.Text("Card");
-                var itemName = row.Text("Item");
+                var gameItemName = row.Text("Item");
                 var problemsBefore = problems.Count;
                 var count = row.Whole("Count", minimum: 1);
                 if (!cards.TryGetValue(cardName, out var card))
@@ -498,11 +498,11 @@ namespace Game.Data.Editor
                     continue;
                 }
 
-                if (!items.TryGetValue(itemName, out var item))
+                if (!gameItems.TryGetValue(gameItemName, out var item))
                 {
-                    if (itemName != "")
+                    if (gameItemName != "")
                     {
-                        row.Problem($"unknown item '{itemName}'");
+                        row.Problem($"unknown item '{gameItemName}'");
                     }
 
                     card.HasBadRecipeRow = true;
@@ -512,12 +512,12 @@ namespace Game.Data.Editor
                 var category = CategoryFor(card.CardType);
                 if (item.Category != category)
                 {
-                    row.Problem($"'{itemName}' is of the wrong category for the {card.CardType} card '{cardName}'");
+                    row.Problem($"'{gameItemName}' is of the wrong category for the {card.CardType} card '{cardName}'");
                 }
 
-                if (card.RecipeItems.Any(recipeItem => recipeItem.ItemId == item.Id))
+                if (card.RecipeGameItems.Any(recipeGameItem => recipeGameItem.GameItemId == item.Id))
                 {
-                    row.Problem($"'{itemName}' is listed twice for '{cardName}'");
+                    row.Problem($"'{gameItemName}' is listed twice for '{cardName}'");
                 }
 
                 if (problems.Count > problemsBefore)
@@ -526,7 +526,7 @@ namespace Game.Data.Editor
                     continue;
                 }
 
-                card.RecipeItems.Add(new ItemCountRow { ItemId = item.Id, Count = count });
+                card.RecipeGameItems.Add(new GameItemCountRow { GameItemId = item.Id, Count = count });
             }
 
             foreach (var (cardName, card) in cards)
@@ -537,7 +537,7 @@ namespace Game.Data.Editor
                     card.Row.Problem($"has {card.DefaultCopies} default copies, at most {copyLimit}");
                 }
 
-                if (card.RecipeItems.Count > 0)
+                if (card.RecipeGameItems.Count > 0)
                 {
                     data.Recipes.Add(Recipe(cardName, card));
                 }
@@ -548,44 +548,43 @@ namespace Game.Data.Editor
             }
         }
 
-        private static ItemCategory CategoryFor(SheetCardType cardType) => cardType switch
+        private static GameItemCategory CategoryFor(SheetCardType cardType) => cardType switch
         {
-            SheetCardType.Monster => ItemCategory.MonsterPart,
-            SheetCardType.Equipment => ItemCategory.MaterialItem,
-            _ => ItemCategory.MagicalItem
+            SheetCardType.Monster => GameItemCategory.MonsterPart,
+            SheetCardType.Equipment => GameItemCategory.MaterialItem,
+            _ => GameItemCategory.MagicalItem
         };
 
         /// <summary>A recipe takes its ID and name from its card.</summary>
-        private static SheetEntry<CardRecipe> Recipe(string cardName, CardInSheet card)
+        private static SheetEntry<CraftingRecipe> Recipe(string cardName, CardInSheet card)
         {
             var recipeId = $"REC-{card.Row.Id}";
             var cardId = card.Row.Id;
-            var recipeItems = card.RecipeItems;
-            return new SheetEntry<CardRecipe>
+            var recipeGameItems = card.RecipeGameItems;
+            return new SheetEntry<CraftingRecipe>
             {
                 Id = recipeId,
                 Name = cardName,
                 Apply = (asset, links) =>
                 {
-                    asset.card = links.Get<CardDefinition>(cardId);
-                    asset.inputItems = ItemCounts(recipeItems, links)
+                    asset.inputItems = GameItemCounts(recipeGameItems, links)
                         .Select(itemCount => new CraftingItem(itemCount.itemData, itemCount.count))
                         .ToList();
 
                     // Filled again when it exists, so an unchanged recipe keeps the same object.
-                    var existing = asset.outputItems.Select(output => output.itemData).OfType<CardItemData>()
+                    var existing = asset.outputItems.Select(output => output.itemData).OfType<CardGameItemData>()
                         .FirstOrDefault();
-                    var cardItem = existing != null ? existing : ScriptableObject.CreateInstance<CardItemData>();
-                    cardItem.name = $"{recipeId} card";
-                    cardItem.displayName = cardName;
-                    cardItem.card = asset.card;
-                    asset.outputItems = new List<CraftingItem> { new(cardItem, 1) };
+                    var cardGameItem = existing != null ? existing : ScriptableObject.CreateInstance<CardGameItemData>();
+                    cardGameItem.name = $"{recipeId} card";
+                    cardGameItem.displayName = cardName;
+                    cardGameItem.card = links.Get<CardDefinition>(cardId);
+                    asset.outputItems = new List<CraftingItem> { new(cardGameItem, 1) };
                 }
             };
         }
 
-        private static ItemCount[] ItemCounts(List<ItemCountRow> rows, AssetLinks links) => rows
-            .Select(row => new ItemCount(links.Get<ItemDefinition>(row.ItemId), row.Count))
+        private static ItemCount[] GameItemCounts(List<GameItemCountRow> rows, AssetLinks links) => rows
+            .Select(row => new ItemCount(links.Get<GameItemDefinition>(row.GameItemId), row.Count))
             .ToArray();
 
         /// <summary>Reads the Card effects tab, whose rows give each card its effects in order.</summary>

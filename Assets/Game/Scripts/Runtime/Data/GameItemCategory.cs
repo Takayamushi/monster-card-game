@@ -1,7 +1,7 @@
 namespace Game.Data
 {
     /// <summary>What an item is, which decides the card type it crafts.</summary>
-    public enum ItemCategory
+    public enum GameItemCategory
     {
         /// <summary>Crafts monster cards.</summary>
         MonsterPart,

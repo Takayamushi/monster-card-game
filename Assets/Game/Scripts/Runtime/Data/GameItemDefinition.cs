@@ -1,12 +1,12 @@
-using SharedEngine.Crafting;
+using SharedEngine.Items;
 
 namespace Game.Data
 {
-    /// <summary>The items that craft one copy of a card, from the Recipes tab.</summary>
-    public class CardRecipe : CraftingRecipe, ISheetAsset
+    /// <summary>An item from the Items tab. Written by the import; edit the sheet instead.</summary>
+    public class GameItemDefinition : ItemData, ISheetAsset
     {
         public string id;
-        public CardDefinition card;
+        public GameItemCategory gameItemCategory;
 
         string ISheetAsset.SheetId
         {

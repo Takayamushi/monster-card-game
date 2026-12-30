@@ -13,9 +13,9 @@ namespace Game.Data.Editor
         public readonly List<CardEffectRow> Effects = new();
 
         /// <summary>Only for a monster.</summary>
-        public readonly List<ItemCountRow> Drops = new();
+        public readonly List<GameItemCountRow> Drops = new();
 
-        public readonly List<ItemCountRow> RecipeItems = new();
+        public readonly List<GameItemCountRow> RecipeGameItems = new();
 
         public bool HasBadRecipeRow;
     }

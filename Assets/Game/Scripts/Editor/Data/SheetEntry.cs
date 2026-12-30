@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Data.Editor
 {
     /// <summary>One row: its ID and name, and how to copy its values onto its asset.</summary>
-    public class SheetEntry<T> where T : ScriptableObject, ISheetAsset
+    public class SheetEntry<T> where T : ScriptableObject
     {
         public string Id;
         public string Name;

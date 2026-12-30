@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using SharedEngine.Abilities;
+using SharedEngine.Crafting;
 using SharedEngine.Stats;
 using UnityEditor;
 using UnityEngine;
@@ -23,7 +24,7 @@ namespace Game.Data.Editor
             var owned = Owned(asset).ToList();
             var unused = AssetDatabase.LoadAllAssetsAtPath(path)
                 .Where(subAsset => subAsset is StatSet || subAsset is CardAbilityDefinition
-                    || subAsset is AbilityEffect || subAsset is CardItemData)
+                    || subAsset is AbilityEffect || subAsset is CardGameItemData)
                 .Where(subAsset => !owned.Contains(subAsset))
                 .ToList();
             foreach (var subAsset in unused)
@@ -54,11 +55,12 @@ namespace Game.Data.Editor
                 }
             }
 
-            if (asset is CardRecipe cardRecipe)
+            if (asset is CraftingRecipe recipe)
             {
-                foreach (var cardItem in cardRecipe.outputItems.Select(output => output.itemData).OfType<CardItemData>())
+                var cardGameItems = recipe.outputItems.Select(output => output.itemData).OfType<CardGameItemData>();
+                foreach (var cardGameItem in cardGameItems)
                 {
-                    yield return cardItem;
+                    yield return cardGameItem;
                 }
             }
 

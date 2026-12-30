@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using SharedEngine.Crafting;
 using UnityEditor;
 using UnityEngine;
 
@@ -33,17 +34,17 @@ namespace Game.Data.Editor
 
         private void Build(SheetData data)
         {
-            var behaviours = BuildAll("Behaviours", data.Behaviours);
-            var keywords = BuildAll("Keywords", data.Keywords);
+            var behaviours = BuildSheetAssets("Behaviours", data.Behaviours);
+            var keywords = BuildSheetAssets("Keywords", data.Keywords);
             var abilityScripts = BuildAbilityScripts();
-            var items = BuildAll("Items", data.Items);
-            var monsters = BuildAll("Cards/Monsters", data.Monsters);
-            var equipment = BuildAll("Cards/Equipment", data.Equipment);
-            var abilities = BuildAll("Cards/Abilities", data.Abilities);
-            var recipes = BuildAll("Recipes", data.Recipes);
-            var enemyDecks = BuildAll("Enemies/Decks", data.EnemyDecks);
-            var enemyAiTemplates = BuildAll("Enemies/AI", data.EnemyAiTemplates);
-            var encounters = BuildAll("Encounters", data.Encounters);
+            var gameItems = BuildSheetAssets("GameItems", data.GameItems);
+            var monsters = BuildSheetAssets("Cards/Monsters", data.Monsters);
+            var equipment = BuildSheetAssets("Cards/Equipment", data.Equipment);
+            var abilities = BuildSheetAssets("Cards/Abilities", data.Abilities);
+            var recipes = BuildRecipes(data.Recipes);
+            var enemyDecks = BuildSheetAssets("Enemies/Decks", data.EnemyDecks);
+            var enemyAiTemplates = BuildSheetAssets("Enemies/AI", data.EnemyAiTemplates);
+            var encounters = BuildSheetAssets("Encounters", data.Encounters);
 
             var settings = Write<GameSettings>($"{root}/GameSettings.asset", "settings", settings =>
             {
@@ -71,7 +72,7 @@ namespace Game.Data.Editor
                 database.encounters = encounters;
                 database.enemyDecks = enemyDecks;
                 database.enemyAiTemplates = enemyAiTemplates;
-                database.items = items;
+                database.gameItems = gameItems;
                 database.recipes = recipes;
                 database.settings = settings;
             });
@@ -106,7 +107,21 @@ namespace Game.Data.Editor
             return abilityScripts.ToArray();
         }
 
-        private T[] BuildAll<T>(string folder, List<SheetEntry<T>> entries) where T : ScriptableObject, ISheetAsset
+        private T[] BuildSheetAssets<T>(string folder, List<SheetEntry<T>> entries)
+            where T : ScriptableObject, ISheetAsset =>
+            BuildAll(folder, entries, asset => asset.SheetId, (asset, id, displayName) =>
+            {
+                asset.SheetId = id;
+                asset.SheetName = displayName;
+            });
+
+        /// <summary>A recipe has no ID field, so its file name starts with it.</summary>
+        private CraftingRecipe[] BuildRecipes(List<SheetEntry<CraftingRecipe>> entries) =>
+            BuildAll("Recipes", entries, recipe => recipe.name.Split(' ')[0],
+                (recipe, _, displayName) => recipe.displayName = displayName);
+
+        private T[] BuildAll<T>(string folder, List<SheetEntry<T>> entries, System.Func<T, string> idOf,
+            System.Action<T, string, string> identify) where T : ScriptableObject
         {
             var path = $"{root}/{folder}";
             CreateFolder(path);
@@ -123,14 +138,14 @@ namespace Game.Data.Editor
                     continue;
                 }
 
-                if (wanted.TryGetValue(asset.SheetId, out var type) && asset.GetType() == type
-                    && !existing.ContainsKey(asset.SheetId))
+                if (wanted.TryGetValue(idOf(asset), out var type) && asset.GetType() == type
+                    && !existing.ContainsKey(idOf(asset)))
                 {
-                    existing.Add(asset.SheetId, asset);
+                    existing.Add(idOf(asset), asset);
                 }
                 else
                 {
-                    changes.Add($"removed {asset.SheetId} {asset.SheetName}");
+                    changes.Add($"removed {asset.name}");
                     AssetDatabase.DeleteAsset(assetPath);
                 }
             }
@@ -141,8 +156,7 @@ namespace Game.Data.Editor
                 var fileName = string.Concat($"{entry.Id} {entry.Name}".Split(Path.GetInvalidFileNameChars()));
                 void Apply(T target)
                 {
-                    target.SheetId = entry.Id;
-                    target.SheetName = entry.Name;
+                    identify(target, entry.Id, entry.Name);
                     entry.Apply(target, links);
                 }
 

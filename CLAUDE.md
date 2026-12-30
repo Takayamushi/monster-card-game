@@ -61,10 +61,9 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
 | `Assets/Game/Scripts/Runtime/Data/ISheetAsset.cs` | The ID and name of every imported asset |
-| `Assets/Game/Scripts/Runtime/Data/ItemDefinition.cs` | An item from the sheet, with its category |
-| `Assets/Game/Scripts/Runtime/Data/ItemCategory.cs` | Monster part, magical item or material item |
-| `Assets/Game/Scripts/Runtime/Data/CardRecipe.cs` | The items that craft one copy of a card |
-| `Assets/Game/Scripts/Runtime/Data/CardItemData.cs` | Stands for a card as a recipe's output; saved inside the recipe |
+| `Assets/Game/Scripts/Runtime/Data/GameItemDefinition.cs` | An item from the sheet, with its category |
+| `Assets/Game/Scripts/Runtime/Data/GameItemCategory.cs` | Monster part, magical item or material item |
+| `Assets/Game/Scripts/Runtime/Data/CardGameItemData.cs` | Stands for a card as a recipe's output; saved inside the recipe |
 | `Assets/Game/Scripts/Runtime/Data/SaveFolder.cs` | Where saved files go; tests point it elsewhere |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number and stats |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardPiles.cs` | A side's deck, hand and discard pile; drawing and reshuffling |
@@ -323,8 +322,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/EffectInSheet.cs` | A checked Effects row: script, stat, change and how long |
 | `Assets/Game/Scripts/Editor/Data/CardInSheet.cs` | A card and the effects the sheet gives it |
 | `Assets/Game/Scripts/Editor/Data/CardEffectRow.cs` | A checked Card effects row |
-| `Assets/Game/Scripts/Editor/Data/ItemInSheet.cs` | A checked Items row |
-| `Assets/Game/Scripts/Editor/Data/ItemCountRow.cs` | An item and how many, from a Monster drops or Recipes row |
+| `Assets/Game/Scripts/Editor/Data/GameItemInSheet.cs` | A checked Items row |
+| `Assets/Game/Scripts/Editor/Data/GameItemCountRow.cs` | An item and how many, from a Monster drops or Recipes row |
 | `Assets/Game/Scripts/Editor/Data/DeckInSheet.cs` | An enemy deck and the cards the sheet gives it |
 | `Assets/Game/Scripts/Editor/Data/DeckCardRow.cs` | A checked Enemy deck cards row |
 | `Assets/Game/Scripts/Editor/Data/AssetLinks.cs` | Built assets by ID, for links between them |

@@ -64,21 +64,20 @@ namespace Game.Data.Tests
             Build(new SampleSheet());
 
             var database = Database();
-            var ash = database.items[0];
-            Assert.AreEqual(("ITM-001", "Ash", ItemCategory.MagicalItem), (ash.id, ash.displayName, ash.itemCategory));
+            var ash = database.gameItems[0];
+            Assert.AreEqual(("ITM-001", "Ash", GameItemCategory.MagicalItem), (ash.id, ash.displayName, ash.gameItemCategory));
             var drop = database.monsters.Single().drops.Single();
             Assert.AreSame(ash, drop.itemData);
             Assert.AreEqual(1, drop.count);
             Assert.AreEqual(1, database.monsters.Single().defaultCopies);
             var recipe = database.recipes.Single();
             var snare = database.abilities.Single();
-            Assert.AreEqual(("REC-ABL-001", "Snare"), (recipe.id, recipe.displayName));
-            Assert.AreSame(snare, recipe.card);
+            Assert.AreEqual(("REC-ABL-001 Snare", "Snare"), (recipe.name, recipe.displayName));
             Assert.AreSame(ash, recipe.inputItems.Single().itemData);
             Assert.AreEqual(2, recipe.inputItems.Single().count);
-            var cardItem = (CardItemData)recipe.outputItems.Single().itemData;
-            Assert.AreSame(snare, cardItem.card);
-            Assert.AreEqual(AssetDatabase.GetAssetPath(recipe), AssetDatabase.GetAssetPath(cardItem));
+            var cardGameItem = (CardGameItemData)recipe.outputItems.Single().itemData;
+            Assert.AreSame(snare, cardGameItem.card);
+            Assert.AreEqual(AssetDatabase.GetAssetPath(recipe), AssetDatabase.GetAssetPath(cardGameItem));
         }
 
         [Test]
@@ -88,7 +87,7 @@ namespace Game.Data.Tests
             Assert.IsNotNull(database, "Run Game > Rebuild game data");
             var craftedCards = database.monsters.Cast<CardDefinition>().Concat(database.equipment)
                 .Concat(database.abilities).Where(card => card.defaultCopies == 0).ToArray();
-            CollectionAssert.AreEquivalent(craftedCards, database.recipes.Select(recipe => recipe.card));
+            CollectionAssert.AreEquivalent(craftedCards, database.recipes.Select(CraftedCard));
 
             foreach (var recipe in database.recipes)
             {
@@ -99,9 +98,8 @@ namespace Game.Data.Tests
                 }
 
                 Assert.AreEqual(CraftingRefusal.None, recipe.Craft(inventory), recipe.displayName);
-                var cardItem = (CardItemData)recipe.outputItems.Single().itemData;
-                Assert.AreSame(recipe.card, cardItem.card);
-                Assert.AreEqual(1, inventory.CountOf(cardItem));
+                var cardGameItem = (CardGameItemData)recipe.outputItems.Single().itemData;
+                Assert.AreEqual(1, inventory.CountOf(cardGameItem));
                 Assert.IsTrue(recipe.inputItems.All(input => inventory.CountOf(input.itemData) == 0));
             }
         }
@@ -324,10 +322,10 @@ namespace Game.Data.Tests
 
         [TestCase("Recipes", "Snare", "Ash", "'Ash' is listed twice for 'Snare'")]
         [TestCase("Monster drops", "Hound", "Ash", "'Ash' is listed twice for 'Hound'")]
-        public void AnItemListedTwiceIsReported(string tab, string cardName, string itemName, string expected)
+        public void AnItemListedTwiceIsReported(string tab, string cardName, string gameItemName, string expected)
         {
             var sheet = new SampleSheet();
-            sheet.Tabs[tab].Add(new object[] { cardName, itemName, 1 });
+            sheet.Tabs[tab].Add(new object[] { cardName, gameItemName, 1 });
 
             var error = Assert.Throws<SheetException>(() => Build(sheet));
 
@@ -391,8 +389,8 @@ namespace Game.Data.Tests
             CollectionAssert.AreEqual(sheet.EnemyDecks.Select(entry => entry.Id), database.enemyDecks.Select(d => d.id));
             CollectionAssert.AreEqual(
                 sheet.EnemyAiTemplates.Select(entry => entry.Id), database.enemyAiTemplates.Select(a => a.id));
-            CollectionAssert.AreEqual(sheet.Items.Select(entry => entry.Id), database.items.Select(item => item.id));
-            CollectionAssert.AreEqual(sheet.Recipes.Select(entry => entry.Id), database.recipes.Select(r => r.id));
+            CollectionAssert.AreEqual(sheet.GameItems.Select(entry => entry.Id), database.gameItems.Select(item => item.id));
+            CollectionAssert.AreEqual(sheet.Recipes.Select(entry => entry.Id), database.recipes.Select(r => r.name.Split(' ')[0]));
             Assert.AreEqual(sheet.Settings["SET-001"], database.settings.heroHealth);
 
             // A rebuild into a scratch folder gives the same values as the committed assets.
@@ -414,20 +412,23 @@ namespace Game.Data.Tests
             CollectionAssert.AreEqual(
                 rebuilt.enemyAiTemplates.Select(Decisions), database.enemyAiTemplates.Select(Decisions));
             CollectionAssert.AreEqual(rebuilt.encounters.Select(EnemyIds), database.encounters.Select(EnemyIds));
-            CollectionAssert.AreEqual(rebuilt.items.Select(ItemValues), database.items.Select(ItemValues));
+            CollectionAssert.AreEqual(rebuilt.gameItems.Select(GameItemValues), database.gameItems.Select(GameItemValues));
             CollectionAssert.AreEqual(rebuilt.monsters.Select(Drops), database.monsters.Select(Drops));
             CollectionAssert.AreEqual(rebuilt.recipes.Select(RecipeValues), database.recipes.Select(RecipeValues));
         }
 
-        private static string ItemValues(ItemDefinition item) =>
-            $"{item.id} {item.displayName} {item.itemCategory} {item.description}";
+        private static string GameItemValues(GameItemDefinition item) =>
+            $"{item.id} {item.displayName} {item.gameItemCategory} {item.description}";
 
         private static string Drops(MonsterCard monster) => string.Join(",",
-            monster.drops.Select(drop => $"{((ItemDefinition)drop.itemData).id} {drop.count}"));
+            monster.drops.Select(drop => $"{((GameItemDefinition)drop.itemData).id} {drop.count}"));
 
-        private static string RecipeValues(CardRecipe recipe) => $"{recipe.id} {recipe.card.id} "
+        private static CardDefinition CraftedCard(CraftingRecipe recipe) =>
+            ((CardGameItemData)recipe.outputItems.Single().itemData).card;
+
+        private static string RecipeValues(CraftingRecipe recipe) => $"{recipe.name} {CraftedCard(recipe).id} "
             + string.Join(",", recipe.inputItems.Select(input =>
-                $"{((ItemDefinition)input.itemData).id} {input.count}"));
+                $"{((GameItemDefinition)input.itemData).id} {input.count}"));
 
         private static string DeckCards(EnemyDeck deck) => string.Join(",",
             deck.cards.Select(entry => $"{entry.card.id} {entry.copiesInDeck} {entry.copiesInStartingHand}"));
