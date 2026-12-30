@@ -8,6 +8,15 @@ namespace Game.Data.Editor
         public SheetRow Row;
         public SheetCardType CardType;
 
+        public int DefaultCopies;
+
         public readonly List<CardEffectRow> Effects = new();
+
+        /// <summary>Only for a monster.</summary>
+        public readonly List<ItemCountRow> Drops = new();
+
+        public readonly List<ItemCountRow> RecipeItems = new();
+
+        public bool HasBadRecipeRow;
     }
 }

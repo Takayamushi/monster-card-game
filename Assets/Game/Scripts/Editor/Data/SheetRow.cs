@@ -98,7 +98,7 @@ namespace Game.Data.Editor
             return null;
         }
 
-        public SheetEntry<T> Entry<T>(Action<T, AssetLinks> apply) where T : DataDefinition =>
+        public SheetEntry<T> Entry<T>(Action<T, AssetLinks> apply) where T : ScriptableObject, ISheetAsset =>
             new() { Id = Id, Name = Name, Apply = apply };
     }
 }

@@ -7,6 +7,9 @@
         "Game.Data",
         "SharedEngine.Abilities.Model",
         "SharedEngine.Stats.Model",
+        "SharedEngine.Items.Model",
+        "SharedEngine.Crafting.Model",
+        "SharedEngine.Inventories.Model",
         "Game.Data.Editor",
         "UnityEditor.TestRunner"
     ],

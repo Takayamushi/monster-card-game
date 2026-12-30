@@ -16,6 +16,8 @@ namespace Game.Data
         public BehaviourDefinition[] behaviours;
         public KeywordDefinition[] keywords;
         public CardAbilityScript[] abilityScripts;
+        public ItemDefinition[] items;
+        public CardRecipe[] recipes;
         public GameSettings settings;
 
         public static GameDatabase Load() => Resources.Load<GameDatabase>(ResourceName);

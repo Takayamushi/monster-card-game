@@ -35,11 +35,11 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | Script | Role |
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/Data/DataDefinition.cs` | What every data asset shares |
-| `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every card shares, with its card stat set |
+| `Assets/Game/Scripts/Runtime/Data/CardDefinition.cs` | What every card shares, with its card stat set and default copies |
 | `Assets/Game/Scripts/Runtime/Data/StatReferences.cs` | Names each stat of heroes, creatures and cards for code; its asset and the stats are in `Data/Stats` |
 | `Assets/Game/Scripts/Runtime/Data/CombatStatSets.cs` | Which stats a hero, creature and card stat set has; fills and reads them |
 | `Assets/Game/Scripts/Runtime/Data/IStatSetOwner.cs` | An asset with stat sets saved inside it |
-| `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card, with the creature stat set |
+| `Assets/Game/Scripts/Runtime/Data/MonsterCard.cs` | A monster card, with the creature stat set and the items it drops |
 | `Assets/Game/Scripts/Runtime/Data/EquipmentCard.cs` | An equipment card |
 | `Assets/Game/Scripts/Runtime/Data/AbilityCard.cs` | An ability card |
 | `Assets/Game/Scripts/Runtime/Data/CardAbilityDefinition.cs` | One ability of one card, with its text; saved inside the card with its effects |
@@ -60,6 +60,11 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Data/GameSettings.cs` | The Settings tab, one field per setting, and the player hero's stat set |
 | `Assets/Game/Scripts/Runtime/Data/SheetSettingAttribute.cs` | Links a settings field to its sheet row |
 | `Assets/Game/Scripts/Runtime/Data/GameDatabase.cs` | Lists every data asset; `GameDatabase.Load()` is the way in |
+| `Assets/Game/Scripts/Runtime/Data/ISheetAsset.cs` | The ID and name of every imported asset |
+| `Assets/Game/Scripts/Runtime/Data/ItemDefinition.cs` | An item from the sheet, with its category |
+| `Assets/Game/Scripts/Runtime/Data/ItemCategory.cs` | Monster part, magical item or material item |
+| `Assets/Game/Scripts/Runtime/Data/CardRecipe.cs` | The items that craft one copy of a card |
+| `Assets/Game/Scripts/Runtime/Data/CardItemData.cs` | Stands for a card as a recipe's output; saved inside the recipe |
 | `Assets/Game/Scripts/Runtime/Data/SaveFolder.cs` | Where saved files go; tests point it elsewhere |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardInstance.cs` | One copy of a card in a fight, with its own number and stats |
 | `Assets/Game/Scripts/Runtime/Cards/Model/CardPiles.cs` | A side's deck, hand and discard pile; drawing and reshuffling |
@@ -318,13 +323,15 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Data/EffectInSheet.cs` | A checked Effects row: script, stat, change and how long |
 | `Assets/Game/Scripts/Editor/Data/CardInSheet.cs` | A card and the effects the sheet gives it |
 | `Assets/Game/Scripts/Editor/Data/CardEffectRow.cs` | A checked Card effects row |
+| `Assets/Game/Scripts/Editor/Data/ItemInSheet.cs` | A checked Items row |
+| `Assets/Game/Scripts/Editor/Data/ItemCountRow.cs` | An item and how many, from a Monster drops or Recipes row |
 | `Assets/Game/Scripts/Editor/Data/DeckInSheet.cs` | An enemy deck and the cards the sheet gives it |
 | `Assets/Game/Scripts/Editor/Data/DeckCardRow.cs` | A checked Enemy deck cards row |
 | `Assets/Game/Scripts/Editor/Data/AssetLinks.cs` | Built assets by ID, for links between them |
 | `Assets/Game/Scripts/Editor/Data/GameDataBuilder.cs` | Creates, updates and removes assets, matched by ID |
-| `Assets/Game/Scripts/Editor/Data/OwnedSubAssets.cs` | Keeps each asset's stat sets, abilities and effects inside its file |
+| `Assets/Game/Scripts/Editor/Data/OwnedSubAssets.cs` | Keeps each asset's stat sets, abilities, effects and card item inside its file |
 | `Assets/Game/Scripts/Editor/Data/GameDataImport.cs` | Rebuilds when the sheet file changes; Game menu |
-| `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Building assets, bad entries, committed assets match the sheet |
+| `Assets/Game/Tests/EditMode/Data/GameDataTests.cs` | Building assets, bad entries, committed assets match the sheet, each recipe crafts its card |
 | `Assets/Game/Tests/EditMode/Data/SampleSheet.cs` | A small sheet the tests write and change |
 | `Assets/Game/Tests/EditMode/Combat/CombatTestData.cs` | Settings, cards and fights made for the combat tests |
 | `Assets/Game/Tests/EditMode/Combat/CombatGridTests.cs` | Grid size, neighbours, distance, one piece per square |
@@ -540,7 +547,7 @@ The [balancing sheet](https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq) is the 
 Unity -batchmode -quit -projectPath . -executeMethod Game.Data.Editor.GameDataImport.RebuildFromCommandLine -logFile ClaudeTests/import.log
 ```
 
-Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, script, priority or setting also needs code. Cards get their effects on the Card effects tab, and the Effects tab says what each one is made of (card type, script, stat, change, how long it lasts), so a new stat effect needs no code unless the rival must value it in a new way. A Leader starts without monsters and names an enemy deck (Enemy decks and Enemy deck cards tabs) and an AI (Enemy AI tab).
+Commit the sheet file and the assets together. Nothing changes if any entry is bad. A new behaviour, keyword, script, priority or setting also needs code. Cards get their effects on the Card effects tab, and the Effects tab says what each one is made of (card type, script, stat, change, how long it lasts), so a new stat effect needs no code unless the rival must value it in a new way. A card with 0 default copies is crafted and needs rows on the Recipes tab; monsters drop the items of the Monster drops tab, listed on the Items tab. A Leader starts without monsters and names an enemy deck (Enemy decks and Enemy deck cards tabs) and an AI (Enemy AI tab).
 
 ## Code best practices
 

@@ -14,6 +14,9 @@ namespace Game.Data
         /// <summary>What playing the card does, in the order it happens.</summary>
         public CardAbilityDefinition[] cardAbilities = Array.Empty<CardAbilityDefinition>();
 
+        /// <summary>Copies the player owns at the start of the story. A card with 0 is crafted.</summary>
+        public int defaultCopies;
+
         /// <summary>How far from the hero the card can be used. 0 for cards without such a range.</summary>
         public int RangeFromHero => cardStatSet.StartingValueOf(StatReferences.Load().rangeFromHero);
 

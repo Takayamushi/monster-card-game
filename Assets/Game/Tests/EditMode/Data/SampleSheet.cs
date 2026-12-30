@@ -30,18 +30,29 @@ namespace Game.Data.Tests
                     "At once")),
             ["Monsters"] = Rows(
                 Row("Name", "Behaviour", "Cost", "Health", "Attack", "Move", "Range", "Speed", "Keyword",
-                    "Defeats to earn", "ID"),
-                Row("Hound", "Hunter", 3, 5, 3, 3, 1, 4, "Watchful", 3, "MON-001")),
+                    "Default copies", "ID"),
+                Row("Hound", "Hunter", 3, 5, 3, 3, 1, 4, "Watchful", 1, "MON-001")),
             ["Monster checks"] = Rows(
                 Row("Average", 6),
                 Row("Monster", "Points"),
                 Row("Hound", 18.5)),
             ["Equipment"] = Rows(
-                Row("Name", "Cost", "ID"),
-                Row("Blade", 1, "EQP-001")),
+                Row("Name", "Cost", "Default copies", "ID"),
+                Row("Blade", 1, 1, "EQP-001")),
             ["Abilities"] = Rows(
-                Row("Name", "Cost", "Type", "Target", "Reach", "ID"),
-                Row("Snare", 2, "Control", "Enemy monster", 3, "ABL-001")),
+                Row("Name", "Cost", "Type", "Target", "Reach", "Default copies", "ID"),
+                Row("Snare", 2, "Control", "Enemy monster", 3, 0, "ABL-001")),
+            ["Items"] = Rows(
+                Row("Name", "Category", "Description", "ID"),
+                Row("Ash", "Magical item", "Warm ash", "ITM-001"),
+                Row("Claw", "Monster part", "A claw", "ITM-002"),
+                Row("Bone", "Material item", "Old bone", "ITM-003")),
+            ["Monster drops"] = Rows(
+                Row("Monster", "Item", "Count"),
+                Row("Hound", "Ash", 1)),
+            ["Recipes"] = Rows(
+                Row("Card", "Item", "Count"),
+                Row("Snare", "Ash", 2)),
             ["Card effects"] = Rows(
                 Row("Card", "Effect", "Amount", "Turns"),
                 Row("Blade", "Attack bonus", 1, null),
