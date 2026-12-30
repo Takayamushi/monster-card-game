@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:hints="Game.Interface.View">
     <Style src="MainMenu.uss" />
     <Style src="../Interface/QuitQuestion.uss" />
     <ui:Template name="DeckMessage" src="DeckMessage.uxml" />
@@ -6,23 +6,27 @@
     <ui:VisualElement name="column" class="main-menu__column" picking-mode="Ignore">
         <ui:Label text="Monster&#10;Card Game" class="main-menu__title" />
             <ui:VisualElement name="encounters-ring" class="main-menu__ring">
-                <ui:VisualElement name="encounters" class="main-menu__button main-menu__button--main">
+                <ui:VisualElement name="encounters" class="main-menu__button">
                     <ui:Label text="Encounters" picking-mode="Ignore" />
+                    <hints:InputHint name="hint-encounters" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="deck-builder-ring" class="main-menu__ring">
                 <ui:VisualElement name="deck-builder" class="main-menu__button">
                     <ui:Label text="Deck builder" picking-mode="Ignore" />
+                    <hints:InputHint name="hint-deck-builder" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="settings-ring" class="main-menu__ring">
                 <ui:VisualElement name="settings" class="main-menu__button">
                     <ui:Label text="Settings" picking-mode="Ignore" />
+                    <hints:InputHint name="hint-settings" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="quit-ring" class="main-menu__ring">
                 <ui:VisualElement name="quit" class="main-menu__button">
                     <ui:Label text="Quit" picking-mode="Ignore" />
+                    <hints:InputHint name="hint-quit" />
                 </ui:VisualElement>
             </ui:VisualElement>
     </ui:VisualElement>

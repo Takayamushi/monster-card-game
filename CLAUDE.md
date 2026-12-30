@@ -285,14 +285,14 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Editor/EncounterPicker/EncounterPickerSceneBuilder.cs` | Creates the picker scene and puts it first in the build; Game menu |
 | `Assets/Game/Tests/PlayMode/EncounterPicker/EncounterPickerTests.cs` | Listing, preview, leaving, playing again and the Combat scene on its own |
-| `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuView.cs` | Title and buttons, which one is chosen, and the room left for the board |
+| `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuView.cs` | Title and buttons, which one is chosen, its Enter or A hint, and the room left for the board |
 | `Assets/Game/Scripts/Runtime/MainMenu/View/MainMenuButton.cs` | Encounters, Deck builder, Settings or Quit |
 | `Assets/Game/Scripts/Runtime/MainMenu/View/DeckMessageView.cs` | Tells how the saved deck was changed; its layout is `UI/MainMenu/DeckMessage.uxml` |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuController.cs` | Opens what is chosen, asks before quitting, remembers the last button and shows the decoration board |
-| `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuKeys.cs` | Keys and gamepad buttons of the main menu |
+| `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuKeys.cs` | Keys and gamepad buttons of the main menu, and the name of the one that presses |
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Editor/MainMenu/MainMenuSceneBuilder.cs` | Creates the main menu scene, puts it first in the build and gives the picker its way back; Game menu |
-| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, the deck builder and a deck saved from it, the changed deck message, Settings, quitting and the board |
+| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, the deck builder and a deck saved from it, the changed deck message, Settings, quitting, the board, the button hint and colours |
 | `Assets/Game/Scripts/Runtime/Settings/Model/PlayerPreferences.cs` | The player's choices: loads, saves and tells when one changes |
 | `Assets/Game/Scripts/Runtime/Settings/Model/AnimationSpeed.cs` | Slow, Normal, Fast or Very fast |
 | `Assets/Game/Scripts/Runtime/Settings/View/SettingsView.cs` | The Settings screen shared by every menu: rows, choices and the cursor; layouts in `UI/Settings` |

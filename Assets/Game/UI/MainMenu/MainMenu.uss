@@ -1,4 +1,5 @@
 @import url("../Combat/Theme.uss");
+@import url("../Interface/InputGlyph.uss");
 
 .main-menu-layer {
     position: absolute;
@@ -48,8 +49,11 @@
     border-color: var(--color-text);
 }
 
+/* The text on the left, and the hint of the chosen button on the right. */
 .main-menu__button {
-    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     border-width: 2px;
     border-radius: var(--radius-button);
     border-color: var(--color-player-border);
@@ -57,12 +61,6 @@
     min-height: var(--button-height);
     padding: 0 28px;
     font-size: var(--font-size-menu-button);
-}
-
-.main-menu__button--main {
-    border-color: var(--color-text);
-    background-color: var(--color-text);
-    color: var(--color-text-on-light);
 }
 
 .main-menu--hidden {

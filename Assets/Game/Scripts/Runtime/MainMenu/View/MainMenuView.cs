@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace Game.MainMenu.View
 {
-    /// <summary>The title and the buttons of the main menu, and which button is chosen.</summary>
+    /// <summary>The title and the buttons of the main menu, which button is chosen and what presses it.</summary>
     public class MainMenuView
     {
         private const string LayerClass = "main-menu-layer";
@@ -24,7 +24,10 @@ namespace Game.MainMenu.View
         private readonly Dictionary<MainMenuButton, VisualElement> buttons;
         private readonly Dictionary<MainMenuButton, VisualElement> rings;
 
+        private readonly Dictionary<MainMenuButton, InputHint> hints;
+
         private MainMenuButton chosenButton;
+        private string pressName;
         private bool isRingShown;
 
         public MainMenuView(VisualElement root, VisualTreeAsset screenTemplate, bool isRingShownAtFirst)
@@ -50,6 +53,13 @@ namespace Game.MainMenu.View
                 { MainMenuButton.Settings, layer.Q("settings-ring") },
                 { MainMenuButton.Quit, layer.Q("quit-ring") }
             };
+            hints = new Dictionary<MainMenuButton, InputHint>
+            {
+                { MainMenuButton.Encounters, layer.Q<InputHint>("hint-encounters") },
+                { MainMenuButton.DeckBuilder, layer.Q<InputHint>("hint-deck-builder") },
+                { MainMenuButton.Settings, layer.Q<InputHint>("hint-settings") },
+                { MainMenuButton.Quit, layer.Q<InputHint>("hint-quit") }
+            };
             foreach (var button in buttons)
             {
                 var mainMenuButton = button.Key;
@@ -73,6 +83,8 @@ namespace Game.MainMenu.View
             column.RegisterCallback<GeometryChangedEvent>(changed => ReportBoardArea());
             QuitQuestionView = new QuitQuestionView(layer);
             DeckMessageView = new DeckMessageView(layer);
+            QuitQuestionView.ShownChanged += RefreshHint;
+            DeckMessageView.ShownChanged += RefreshHint;
         }
 
         /// <summary>A button was clicked or tapped.</summary>
@@ -95,17 +107,38 @@ namespace Game.MainMenu.View
         public void SetQuitShown(bool isShown) =>
             rings[MainMenuButton.Quit].EnableInClassList(HiddenClass, !isShown);
 
+        /// <summary>The button name in this button, or empty while it shows none.</summary>
+        public string HintOn(MainMenuButton mainMenuButton) => hints[mainMenuButton].ButtonName;
+
+        /// <summary>
+        /// Names what presses the chosen button. A null name shows nothing, and so does a question or message over the
+        /// menu.
+        /// </summary>
+        public void ShowHint(string buttonName)
+        {
+            pressName = buttonName;
+            RefreshHint();
+        }
+
         public void ShowChosen(MainMenuButton mainMenuButton)
         {
             chosenButton = mainMenuButton;
             foreach (var ring in rings)
                 ring.Value.EnableInClassList(FocusedClass, isRingShown && ring.Key == chosenButton);
+            RefreshHint();
         }
 
         public void SetRingShown(bool isShown)
         {
             isRingShown = isShown;
             ShowChosen(chosenButton);
+        }
+
+        private void RefreshHint()
+        {
+            var isCovered = QuitQuestionView.IsAsking || DeckMessageView.IsShown;
+            foreach (var hint in hints)
+                hint.Value.ButtonName = !isCovered && hint.Key == chosenButton ? pressName : null;
         }
 
         private void FitToScreen()
