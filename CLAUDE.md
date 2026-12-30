@@ -519,16 +519,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingComponentTests.cs` | Known recipes and notices |
 | `Assets/SharedEngine/Crafting/Tests/Scene/TestSceneContainer.cs` | The stand-in inventory of the test scene `CraftingTest.unity` beside it |
 | `Assets/SharedEngine/Crafting/Tests/Scene/CraftingTestDriver.cs` | Tries crafting in that scene from its component menu and logs the results |
-| `Assets/SharedEngine/SimpleDialogueSystem/Model/Dialogue.cs` | What is said, as a list of entries, as an asset |
-| `Assets/SharedEngine/SimpleDialogueSystem/Model/DialogueEntry.cs` | One thing said: its speaker and text, with the speaker's name and icon |
-| `Assets/SharedEngine/SimpleDialogueSystem/Model/DialogueSpeaker.cs` | A speaker asset: name and icon |
-| `Assets/SharedEngine/SimpleDialogueSystem/Model/DialogueSystem.cs` | Shows one dialogue at a time, entry by entry, through events; no UI |
-| `Assets/SharedEngine/SimpleDialogueSystem/Model/AssemblyInfo.cs` | Lets the dialogue tests give the system a fresh start |
-| `Assets/SharedEngine/SimpleDialogueSystem/Tests/EditMode/DialogueTestData.cs` | Made-up speakers and dialogues |
-| `Assets/SharedEngine/SimpleDialogueSystem/Tests/EditMode/DialogueEntryTests.cs` | Names and icons with and without a speaker |
-| `Assets/SharedEngine/SimpleDialogueSystem/Tests/EditMode/DialogueSystemTests.cs` | Order, ending, cancelling, a second dialogue and the fresh start |
-| `Assets/SharedEngine/SimpleDialogueSystem/Tests/EditMode/MistakeTests.cs` | Each mistake is reported |
-| `Assets/SharedEngine/SimpleDialogueSystem/Tests/Scene/DialogueTester.cs` | Tries dialogue by hand in `DialogueTest.unity` beside it, from its component menu |
 
 ## Builds
 
