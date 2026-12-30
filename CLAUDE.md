@@ -2,7 +2,7 @@
 
 Unity 6000.3.11f1, Universal Render Pipeline. A tactical monster card game on a 7 by 7 grid.
 
-Read this file before the code. Update the code map in the same change that adds a script or changes what one does.
+Read this file before the code. Update the code map in the same change that adds a script or changes what one does. Scripts in `Assets/SharedEngine/` are mapped in the `README.md` of their system's folder, not here.
 
 ## Folder layout
 
@@ -396,31 +396,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/Support/UseTemporarySaveFolderDuringTests.cs` | Keeps test runs away from the player's saved files |
 | `Assets/Game/Tests/EditMode/Foundation/FoundationEditModeTests.cs` | Checks that sound is muted in Edit Mode tests |
 | `Assets/Game/Tests/PlayMode/Foundation/FoundationPlayModeTests.cs` | Checks that sound is muted in Play Mode tests |
-| `Assets/SharedEngine/PRViewer/Editor/GitCheckout.cs` | Reads the checked-out branch, default branch, commit and GitHub repository from Git's files |
-| `Assets/SharedEngine/PRViewer/Editor/PullRequest.cs` | A pull request from GitHub, reading lists of them, and which one a branch shows |
-| `Assets/SharedEngine/PRViewer/Editor/PullRequestBranch.cs` | One end of a pull request: branch and repository |
-| `Assets/SharedEngine/PRViewer/Editor/PullRequestRepository.cs` | A repository in GitHub's answer |
-| `Assets/SharedEngine/PRViewer/Editor/PullRequestList.cs` | Asks GitHub for the open pull requests and keeps them for a minute |
-| `Assets/SharedEngine/PRViewer/Editor/PullRequestToolbar.cs` | Editor toolbar button for the checked-out branch's pull request, and the arrow that opens the picker |
-| `Assets/SharedEngine/PRViewer/Editor/PullRequestPicker.cs` | The list of open pull requests and the default branch; its layout is the .uxml and .uss beside it |
-| `Assets/SharedEngine/PRViewer/Editor/BranchSwitchController.cs` | Stops for Play, offers to save or revert unsaved work, asks and reports in dialogs, and refreshes Unity |
-| `Assets/SharedEngine/PRViewer/Editor/BranchSwitch.cs` | The Git steps of switching; never resets, stashes or forces |
-| `Assets/SharedEngine/PRViewer/Editor/SwitchResult.cs` | The outcome of a switch and what Git said |
-| `Assets/SharedEngine/PRViewer/Editor/SwitchOutcome.cs` | Switched, cancelled, refused, diverged or not updated |
-| `Assets/SharedEngine/PRViewer/Editor/GitCommand.cs` | Runs the git program without freezing Unity |
-| `Assets/SharedEngine/PRViewer/Editor/GitResult.cs` | How one run of git ended |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedWork.cs` | Finds, saves and reverts what is unsaved in Unity |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedItem.cs` | Base of one thing with unsaved changes |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedScene.cs` | An unsaved open scene |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedPrefab.cs` | Unsaved changes in prefab mode |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedAsset.cs` | An unsaved asset or settings file |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedImportSettings.cs` | Unsaved import settings |
-| `Assets/SharedEngine/PRViewer/Editor/UnsavedWindow.cs` | An editor window with unsaved changes |
-| `Assets/SharedEngine/PRViewer/Editor/DialogList.cs` | A list of names that fits in a dialog |
-| `Assets/SharedEngine/PRViewer/Tests/EditMode/PullRequestToolbarTests.cs` | Branch reading, pull request lists and choice |
-| `Assets/SharedEngine/PRViewer/Tests/EditMode/BranchSwitchTests.cs` | Switching in temporary repositories |
-| `Assets/SharedEngine/PRViewer/Tests/EditMode/UnsavedWorkTests.cs` | What is listed, saving, reverting and the dialog list |
-| `Assets/SharedEngine/PRViewer/Tests/EditMode/TestRepository.cs` | The temporary repositories |
 | `Tools/run-tests.ps1` | The testing step: tests and playtest comparison for what changed; `run-tests.cmd` runs it |
 | `Tools/update-game-data.ps1` | Rebuilds the game data with the editor closed; `update-game-data.cmd` runs it |
 | `Assets/Game/Scripts/Editor/Builds/BuildCommand.cs` | What the build script runs in Unity: the checks, the build and a check of the result |
@@ -450,75 +425,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Tools/Plugins/unity-game-builds/` | The Claude plugin with the skills Build for Windows and Build for Android; listed in `.claude-plugin/marketplace.json` |
 | `Assets/URP/TutorialInfo/Scripts/Editor/Readme.cs` | URP template readme asset; editor only (not game code) |
 | `Assets/URP/TutorialInfo/Scripts/Editor/ReadmeEditor.cs` | URP template readme inspector (not game code) |
-| `Assets/SharedEngine/Items/Model/ItemData.cs` | One kind of item as an asset: name, description, icon and maximum stack; makes its items |
-| `Assets/SharedEngine/Items/Model/Item.cs` | The actual item, and which items stack |
-| `Assets/SharedEngine/Items/Model/ItemCount.cs` | A kind of item and how many |
-| `Assets/SharedEngine/Items/Model/IItemContainer.cs` | Anything that holds items: counting and all-or-nothing exchanges |
-| `Assets/SharedEngine/Items/Tests/EditMode/ItemTestData.cs` | Made-up items |
-| `Assets/SharedEngine/Items/Tests/EditMode/ItemTests.cs` | Which items stack, and items knowing their data |
-| `Assets/SharedEngine/Inventories/Model/Inventory.cs` | Items in slots: adding, removing, moving and exchanging, all or nothing, with change notices |
-| `Assets/SharedEngine/Inventories/Model/InventoryItem.cs` | One slot: an item and its count |
-| `Assets/SharedEngine/Inventories/Model/InventoryChange.cs` | What a change notice says |
-| `Assets/SharedEngine/Inventories/Model/InventorySystem.cs` | The global inventory and its helpers |
-| `Assets/SharedEngine/Inventories/Controller/InventoryComponent.cs` | An object's own inventory, with its slots and starting items |
-| `Assets/SharedEngine/Inventories/Tests/EditMode/InventoryTestData.cs` | Made-up items |
-| `Assets/SharedEngine/Inventories/Tests/EditMode/AddAndRemoveTests.cs` | Slots, stacks, order and what fits |
-| `Assets/SharedEngine/Inventories/Tests/EditMode/ExchangeAndMoveTests.cs` | Exchanges and moving, and refusals that change nothing |
-| `Assets/SharedEngine/Inventories/Tests/EditMode/NoticeTests.cs` | Notices after the whole change |
-| `Assets/SharedEngine/Inventories/Tests/EditMode/InventoryOwnerTests.cs` | Starting items and the global inventory |
-| `Assets/SharedEngine/Inventories/Tests/Scene/InventoryTester.cs` | Tries the inventory by hand in `InventoryTestScene.unity` beside it, from its component menu |
-| `Assets/SharedEngine/Stats/Model/StatDefinition.cs` | A kind of number, with its limits and rounding |
-| `Assets/SharedEngine/Stats/Model/StatRounding.cs` | Keep decimals, down, nearest or up |
-| `Assets/SharedEngine/Stats/Model/StatSet.cs` | The stats an owner has |
-| `Assets/SharedEngine/Stats/Model/StatSetEntry.cs` | One stat in a set, with its starting value |
-| `Assets/SharedEngine/Stats/Model/StatCollection.cs` | The stats of one owner: base and current values, modifiers, limits, copies and change notices |
-| `Assets/SharedEngine/Stats/Model/StatValue.cs` | The base and current value of one stat |
-| `Assets/SharedEngine/Stats/Model/StatModifier.cs` | One change to a stat, with its source |
-| `Assets/SharedEngine/Stats/Model/StatModifierOperation.cs` | Add, percentage or override |
-| `Assets/SharedEngine/Stats/Model/StatChange.cs` | What a change notice says |
-| `Assets/SharedEngine/Stats/Editor/StatSetEntryDrawer.cs` | Titles each stat set entry in the Inspector with its stat's name |
-| `Assets/SharedEngine/Stats/Tests/EditMode/StatTestData.cs` | Made-up stats for the tests |
-| `Assets/SharedEngine/Stats/Tests/EditMode/StatOrderTests.cs` | The order of add, percentage, override, rounding and limits |
-| `Assets/SharedEngine/Stats/Tests/EditMode/StatRemovalTests.cs` | Removing a source |
-| `Assets/SharedEngine/Stats/Tests/EditMode/StatLimitTests.cs` | Fixed limits and a limit set by another stat |
-| `Assets/SharedEngine/Stats/Tests/EditMode/StatCopyTests.cs` | Copies stay separate |
-| `Assets/SharedEngine/Stats/Tests/EditMode/StatNoticeTests.cs` | One notice per real change, none from copies |
-| `Assets/SharedEngine/Stats/Tests/EditMode/StatMistakeTests.cs` | Missing, repeated and circular stats are reported |
-| `Assets/SharedEngine/Abilities/Model/IAbilitySystemOwner.cs` | Anything that owns abilities and has effects put on it |
-| `Assets/SharedEngine/Abilities/Model/AbilitySystem.cs` | One owner's abilities and running effects: activation, costs, cooldowns, time and copies |
-| `Assets/SharedEngine/Abilities/Model/Ability.cs` | One ability of one owner, with its source and remaining cooldown |
-| `Assets/SharedEngine/Abilities/Model/ActiveAbilityEffect.cs` | A Timed or UntilRemoved effect now on an owner |
-| `Assets/SharedEngine/Abilities/Model/AbilityContext.cs` | One use of an ability: its owner and targets |
-| `Assets/SharedEngine/Abilities/Model/AbilityDefinition.cs` | An ability asset: script, effects, costs and cooldown |
-| `Assets/SharedEngine/Abilities/Model/AbilityScript.cs` | Base of what an ability does |
-| `Assets/SharedEngine/Abilities/Model/ApplyEffectsScript.cs` | Applies every effect to every target |
-| `Assets/SharedEngine/Abilities/Model/AbilityEffect.cs` | An effect asset: stat changes and how long they last |
-| `Assets/SharedEngine/Abilities/Model/AbilityEffectModifier.cs` | One stat change in an effect |
-| `Assets/SharedEngine/Abilities/Model/AbilityEffectDurationType.cs` | Instant, Timed or UntilRemoved |
-| `Assets/SharedEngine/Abilities/Model/AbilityCost.cs` | A stat and the amount to pay |
-| `Assets/SharedEngine/Abilities/Model/AbilityRefusal.cs` | Why an ability cannot be used |
-| `Assets/SharedEngine/Abilities/Model/StatBaseValueChanges.cs` | Changes base values for instant effects and costs, limiting stats first |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/AbilityTestData.cs` | Made-up stats, effects and abilities |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/TestOwner.cs` | A made-up owner |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/RefusingScript.cs` | A script that always refuses |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/ActivationTests.cs` | Each refusal changes nothing |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/CostAndCooldownTests.cs` | Paying once and counting down |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/EffectTests.cs` | Each duration type, the multiplier and several targets |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/RemovalTests.cs` | Removing by source |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/AbilityCopyTests.cs` | Copies stay separate |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/NoticeTests.cs` | Notices when lasting effects start and end |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/MistakeTests.cs` | Each mistake is reported |
-| `Assets/SharedEngine/Abilities/Tests/EditMode/StatAdditionTests.cs` | Adding several stat modifiers at once |
-| `Assets/SharedEngine/Crafting/Model/CraftingItem.cs` | One input or output of a recipe: item data and a count |
-| `Assets/SharedEngine/Crafting/Model/CraftingRefusal.cs` | Why a recipe cannot be crafted |
-| `Assets/SharedEngine/Crafting/Model/CraftingRecipe.cs` | A recipe asset with its name, description and icon; checks and crafts through `IItemContainer`, and reports mistakes in it |
-| `Assets/SharedEngine/Crafting/Controller/CraftingComponent.cs` | The recipes one object knows; crafts with them and tells when it did |
-| `Assets/SharedEngine/Crafting/Tests/EditMode/TestItemContainer.cs` | A made-up container, so Crafting is tested without Inventory |
-| `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingTestData.cs` | Made-up items and a recipe |
-| `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingRecipeTests.cs` | Crafting, refusals that change nothing and each mistake |
-| `Assets/SharedEngine/Crafting/Tests/EditMode/CraftingComponentTests.cs` | Known recipes and notices |
-| `Assets/SharedEngine/Crafting/Tests/Scene/TestSceneContainer.cs` | The stand-in inventory of the test scene `CraftingTest.unity` beside it |
-| `Assets/SharedEngine/Crafting/Tests/Scene/CraftingTestDriver.cs` | Tries crafting in that scene from its component menu and logs the results |
 
 ## Builds
 
@@ -550,10 +456,9 @@ One type per file, named after it. Names say what they hold (`monsterKeyword`, n
 
 ## Tests
 
-Each feature has its own test assembly, named `Game.<Feature>.EditModeTests` or `Game.<Feature>.PlayModeTests`. Each shared system has its own too, such as `SharedEngine.Stats.EditModeTests`.
+Each feature has its own test assembly, named `Game.<Feature>.EditModeTests` or `Game.<Feature>.PlayModeTests`. Each shared system has its own too, named in its README.
 
 - A new game test assembly references `Game.Tests.Support`, which mutes the game. SharedEngine tests make no sound and never reference it.
-- `Assets/SharedEngine/PRViewer` is editor-only and works in any project: keep it so. Its tests are in `SharedEngine.PRViewer.EditModeTests`.
 - Game code must not raise `AudioListener.volume` on its own during a test.
 - Run only the assemblies for the features a change touches and the features that use them. Run everything only when asked.
 
