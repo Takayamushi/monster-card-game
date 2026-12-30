@@ -116,6 +116,27 @@ namespace Game.MainMenu.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator AnotherDeckBuilderTabSelectsItsFirstCard()
+        {
+            mainMenuController.Press(MainMenuButton.DeckBuilder);
+            yield return null;
+            var deckBuilderView = DeckBuilderController.DeckBuilderView;
+
+            // Monsters, equipment, abilities and back to all.
+            for (var tab = 0; tab < 4; tab++)
+            {
+                DeckBuilderController.Perform(DeckBuilderCommand.NextFilter);
+
+                Assert.That(deckBuilderView.ShownCards.First().Element.ClassListContains("deck-card--selected"),
+                    Is.True);
+                Assert.That(deckBuilderView.ShownCards.Count(cardView =>
+                    cardView.Element.ClassListContains("deck-card--selected")), Is.EqualTo(1));
+            }
+
+            DeckBuilderController.Back();
+        }
+
+        [UnityTest]
         public IEnumerator ADeckTheRulesRefuseIsNotAskedAbout()
         {
             mainMenuController.Press(MainMenuButton.DeckBuilder);

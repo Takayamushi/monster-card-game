@@ -309,13 +309,17 @@ namespace Game.Cards.Controller
             Show();
         }
 
+        /// <summary>Another tab selects its first card. The open tab keeps the selection.</summary>
         private void ShowFilter(CardTypeFilter filter)
         {
+            var isAnotherTab = filter != cardTypeFilter;
             cardTypeFilter = filter;
             deckTarget = -1;
             Show();
-            if (DeckBuilderView.ShownCards.All(cardView => cardView.Card != selectedCard))
-                Select(null);
+            if (!isAnotherTab)
+                return;
+            Select(DeckBuilderView.ShownCards.FirstOrDefault()?.Card);
+            DeckBuilderView.ScrollToTop();
         }
 
         private void SwitchArea()
