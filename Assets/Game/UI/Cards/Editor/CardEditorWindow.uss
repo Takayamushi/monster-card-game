@@ -1,5 +1,32 @@
+.card-window__tabs {
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    padding: var(--card-editor-small-gap) var(--card-editor-gap);
+    border-bottom-width: var(--card-editor-border-width);
+    border-color: var(--unity-colors-default-border);
+    background-color: var(--unity-colors-toolbar-background);
+}
+
+.card-window__tab {
+    min-width: var(--card-editor-tab-width);
+    height: var(--card-editor-tab-height);
+    margin: 0 var(--card-editor-small-gap) 0 0;
+    border-width: var(--card-editor-border-width);
+    border-radius: var(--card-editor-radius);
+}
+
+/* The open tab is filled with the text colour, which stands out in both editor themes. */
+.card-window__tabs > .card-window__tab--selected,
+.card-window__tabs > .card-window__tab--selected:hover {
+    background-color: var(--unity-colors-default-text);
+    border-color: var(--unity-colors-default-text);
+    color: var(--unity-colors-window-background);
+    -unity-font-style: bold;
+}
+
 .card-window__title {
-    margin: 0 var(--card-editor-gap);
+    margin: 0 var(--card-editor-gap) 0 0;
     -unity-font-style: bold;
     -unity-text-align: middle-left;
 }

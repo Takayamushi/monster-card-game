@@ -60,5 +60,4 @@ MonoBehaviour:
   - effect: {fileID: 11400000, guid: 8a63ac3bfb42486985efe14b5974ae52, type: 2}
     effectAmount: 0
     durationInTurns: 1
-  abilityCategory: Steering
   allowedTarget: 4

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Game.Data;
 using UnityEditor;
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -18,6 +17,7 @@ namespace Game.Cards.Editor
         private const string SheetUrl = "https://claude.ai/artifact/WetuuFKKNQKN1d8TqCyfkq";
         private const string HiddenClass = "card-editor__hidden";
         private const string NarrowClass = "card-window__columns--narrow";
+        private const string SelectedTabClass = "card-window__tab--selected";
         private const float NarrowWidth = 760;
 
         private readonly CardCatalog catalog;
@@ -25,8 +25,8 @@ namespace Game.Cards.Editor
         private readonly CardAssetCommands commands;
 
         private readonly VisualElement root;
-        private readonly ToolbarToggle cardsTab;
-        private readonly ToolbarToggle effectsTab;
+        private readonly Button cardsTab;
+        private readonly Button effectsTab;
         private readonly CardListView list;
         private readonly CardHeaderView header;
         private readonly CardDetailView cardDetail;
@@ -47,10 +47,10 @@ namespace Game.Cards.Editor
             commands = new CardAssetCommands(catalog);
 
             CardEditorLayouts.CloneInto(root, "CardEditorWindow");
-            cardsTab = root.Q<ToolbarToggle>("cards-tab");
-            effectsTab = root.Q<ToolbarToggle>("effects-tab");
-            cardsTab.RegisterValueChangedCallback(_ => ShowTab(CardEditorTab.Cards));
-            effectsTab.RegisterValueChangedCallback(_ => ShowTab(CardEditorTab.Effects));
+            cardsTab = root.Q<Button>("cards-tab");
+            effectsTab = root.Q<Button>("effects-tab");
+            cardsTab.clicked += () => ShowTab(CardEditorTab.Cards);
+            effectsTab.clicked += () => ShowTab(CardEditorTab.Effects);
 
             list = new CardListView(root.Q("list"));
             list.SearchChanged += Refresh;
@@ -247,8 +247,8 @@ namespace Game.Cards.Editor
 
         private void Refresh()
         {
-            cardsTab.SetValueWithoutNotify(tab == CardEditorTab.Cards);
-            effectsTab.SetValueWithoutNotify(tab == CardEditorTab.Effects);
+            cardsTab.EnableInClassList(SelectedTabClass, tab == CardEditorTab.Cards);
+            effectsTab.EnableInClassList(SelectedTabClass, tab == CardEditorTab.Effects);
             ShowList();
 
             var selected = Selected;
@@ -334,13 +334,14 @@ namespace Game.Cards.Editor
         private void ConnectCardDetail()
         {
             cardDetail.NumberChanged += (field, value) => Edit(() => edits.SetNumber(selectedCard, field, value));
-            cardDetail.CategoryChanged += category =>
-                Edit(() => edits.SetCategory((AbilityCard)selectedCard, category));
             cardDetail.TargetChanged += target => Edit(() => edits.SetTarget((AbilityCard)selectedCard, target));
             cardDetail.StatusChanged += status => Edit(() => edits.SetStatus(selectedCard, status));
             cardDetail.BehaviourChanged += behaviour =>
                 Edit(() => edits.SetBehaviour((MonsterCard)selectedCard, behaviour));
-            cardDetail.KeywordChanged += keyword => Edit(() => edits.SetKeyword((MonsterCard)selectedCard, keyword));
+            cardDetail.KeywordAdded += keyword => Edit(() => edits.AddKeyword((MonsterCard)selectedCard, keyword));
+            cardDetail.KeywordChosen += (index, keyword) =>
+                Edit(() => edits.SetKeyword((MonsterCard)selectedCard, index, keyword));
+            cardDetail.KeywordRemoved += index => Edit(() => edits.RemoveKeyword((MonsterCard)selectedCard, index));
             cardDetail.EffectAdded += effect => Edit(() => edits.AddEffect(selectedCard, effect));
             cardDetail.EffectChosen += (index, effect) => Edit(() => edits.SetEffect(selectedCard, index, effect));
             cardDetail.AmountChanged += (index, amount) => Edit(() => edits.SetAmount(selectedCard, index, amount));

@@ -1,6 +1,8 @@
 /* Colours are Unity's own editor colours. Sizes are shared by every part of the Card Editor. */
 :root {
     --card-editor-gap: 8px;
+    --card-editor-tab-width: 80px;
+    --card-editor-tab-height: 26px;
     --card-editor-small-gap: 4px;
     --card-editor-label-width: 120px;
     --card-editor-number-width: 56px;

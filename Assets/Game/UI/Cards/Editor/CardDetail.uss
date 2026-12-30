@@ -11,3 +11,13 @@
     flex-basis: 0;
     margin-right: var(--card-editor-small-gap);
 }
+
+.card-detail__keywords-row {
+    align-items: flex-start;
+}
+
+.card-detail__keyword {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--card-editor-small-gap);
+}

@@ -1,11 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <Style src="CardEditorTheme.uss"/>
     <Style src="CardEditorWindow.uss"/>
-    <uie:Toolbar name="tabs">
+    <ui:VisualElement name="tabs" class="card-window__tabs">
         <ui:Label text="Card Editor" class="card-window__title"/>
-        <uie:ToolbarToggle name="cards-tab" text="Cards"/>
-        <uie:ToolbarToggle name="effects-tab" text="Effects"/>
-    </uie:Toolbar>
+        <ui:Button name="cards-tab" text="Cards" class="card-window__tab"/>
+        <ui:Button name="effects-tab" text="Effects" class="card-window__tab"/>
+    </ui:VisualElement>
     <ui:TwoPaneSplitView fixed-pane-initial-dimension="250" view-data-key="card-editor-split">
         <ui:VisualElement name="list"/>
         <ui:VisualElement class="card-window__detail">

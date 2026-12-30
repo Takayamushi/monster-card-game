@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Game.Cards;
 using Game.Data;
@@ -53,11 +54,10 @@ namespace Game.Combat
 
         public BehaviourDefinition Behaviour => MonsterCard.behaviour;
 
-        /// <summary>Null for a monster without a keyword.</summary>
-        public KeywordDefinition Keyword => MonsterCard.keyword;
+        public IReadOnlyList<KeywordDefinition> Keywords => MonsterCard.keywords;
 
         public bool HasKeyword(MonsterKeyword monsterKeyword) =>
-            Keyword != null && Keyword.monsterKeyword == monsterKeyword;
+            Keywords.Any(keyword => keyword.monsterKeyword == monsterKeyword);
 
         /// <summary>It takes turns from the round after it is placed. Battle-Ready lets it act at once.</summary>
         internal bool CanActInRound(int round) =>

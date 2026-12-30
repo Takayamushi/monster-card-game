@@ -48,7 +48,8 @@ MonoBehaviour:
   status: 2
   effects: []
   behaviour: {fileID: 11400000, guid: 8137acc629078e8428279fa40c150982, type: 2}
-  keyword: {fileID: 11400000, guid: 937035902ae78724198f2444b2b84a99, type: 2}
+  keywords:
+  - {fileID: 11400000, guid: 937035902ae78724198f2444b2b84a99, type: 2}
   creatureAbilities: []
   creatureStatSet: {fileID: -6520326370675229577}
   drops:

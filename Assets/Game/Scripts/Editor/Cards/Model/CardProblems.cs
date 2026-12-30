@@ -49,6 +49,11 @@ namespace Game.Cards.Editor
                 {
                     Problem(CardField.Behaviour, "It has no behaviour.");
                 }
+                else if (monster.behaviour.monsterBehaviour != MonsterBehaviour.Supporter && card.effects.Length > 0)
+                {
+                    Problem(CardField.Effects, "Only a Supporter heals, so its effect never happens. "
+                        + "Remove it or make the monster a Supporter.");
+                }
             }
             else if (card.effects.Length == 0)
             {

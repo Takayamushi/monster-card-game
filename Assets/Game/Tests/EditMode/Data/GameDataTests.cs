@@ -53,7 +53,7 @@ namespace Game.Data.Tests
             Build(sheet);
             var withoutKeyword = Database().monsters.Single().balancePoints;
 
-            hound.keyword = Database().keywords.Single();
+            hound.keywords = new[] { Database().keywords.Single() };
             UnityEditor.EditorUtility.SetDirty(hound);
             Build(sheet);
 
@@ -392,8 +392,8 @@ namespace Game.Data.Tests
 
         private static string WithoutLinks(Object asset) => System.Text.RegularExpressions.Regex.Replace(
             EditorJsonUtility.ToJson(asset),
-            "\"(behaviour|keyword|m_Script|cardStatSet|creatureStatSet|playerHeroStatSet)\":\\{[^}]*\\}"
-            + "|\"(cardAbilities|creatureAbilities|drops)\":\\[[^\\]]*\\]", "");
+            "\"(behaviour|m_Script|cardStatSet|creatureStatSet|playerHeroStatSet)\":\\{[^}]*\\}"
+            + "|\"(keywords|cardAbilities|creatureAbilities|drops)\":\\[[^\\]]*\\]", "");
 
         private System.Collections.Generic.List<string> Build(SampleSheet sheet)
         {

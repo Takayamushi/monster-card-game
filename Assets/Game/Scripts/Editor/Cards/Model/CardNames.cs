@@ -6,12 +6,7 @@ namespace Game.Cards.Editor
     /// <summary>What the window calls the values of cards and effects.</summary>
     public static class CardNames
     {
-        public static string Of(CardStatus status) => status switch
-        {
-            CardStatus.StartingValue => "Starting value",
-            CardStatus.CardAgreed => "Card agreed",
-            _ => status.ToString()
-        };
+        public static string Of(CardStatus status) => status.ToString();
 
         public static string Of(AllowedTarget target) => target switch
         {

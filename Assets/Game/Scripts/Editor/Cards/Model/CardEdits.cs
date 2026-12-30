@@ -43,17 +43,20 @@ namespace Game.Cards.Editor
 
         public void SetStatus(CardDefinition card, CardStatus status) => Change(card, () => card.status = status);
 
-        public void SetCategory(AbilityCard card, string category) =>
-            Change(card, () => card.abilityCategory = category);
-
         public void SetTarget(AbilityCard card, AllowedTarget target) =>
             Change(card, () => card.allowedTarget = target);
 
         public void SetBehaviour(MonsterCard card, BehaviourDefinition behaviour) =>
             Change(card, () => card.behaviour = behaviour);
 
-        public void SetKeyword(MonsterCard card, KeywordDefinition keyword) =>
-            Change(card, () => card.keyword = keyword);
+        public void AddKeyword(MonsterCard card, KeywordDefinition keyword) =>
+            Change(card, () => card.keywords = card.keywords.Append(keyword).ToArray());
+
+        public void SetKeyword(MonsterCard card, int index, KeywordDefinition keyword) =>
+            Change(card, () => card.keywords[index] = keyword);
+
+        public void RemoveKeyword(MonsterCard card, int index) => Change(card, () =>
+            card.keywords = card.keywords.Where((_, keywordIndex) => keywordIndex != index).ToArray());
 
         public void AddEffect(CardDefinition card, CardEffectDefinition effect) => Change(card, () =>
             card.effects = card.effects.Append(NewEntry(effect)).ToArray());

@@ -11,7 +11,6 @@ namespace Game.Cards.Editor
     {
         private const string HiddenClass = "card-editor__hidden";
 
-        private static readonly string[] KnownCategories = { "Damage", "Healing", "Movement", "Steering", "Control" };
         private static readonly CardStatus[] Statuses = (CardStatus[])Enum.GetValues(typeof(CardStatus));
         private static readonly AllowedTarget[] Targets = (AllowedTarget[])Enum.GetValues(typeof(AllowedTarget));
 
@@ -22,6 +21,9 @@ namespace Game.Cards.Editor
         private readonly Button addEffect;
         private readonly Label orderHint;
         private readonly List<CardEffectRowView> rows = new();
+        private readonly VisualElement keywordRows;
+        private readonly Button addKeyword;
+        private readonly List<CardKeywordRowView> shownKeywords = new();
         private CardCatalog catalog;
         private CardDefinition shown;
 
@@ -44,14 +46,21 @@ namespace Game.Cards.Editor
             effectRows = Root.Q("effects");
             orderHint = Root.Q<Label>("order-hint");
 
-            Choice(CardField.AbilityCategory, "category", field => CategoryChanged?.Invoke(field.value));
             Choice(CardField.Target, "target", field => TargetChanged?.Invoke(Targets[field.index]));
             Choice(CardField.Status, "status", field => StatusChanged?.Invoke(Statuses[field.index]));
             Choice(CardField.Behaviour, "behaviour",
                 field => BehaviourChanged?.Invoke(catalog.Database.behaviours[field.index]));
-            // The first choice is no keyword.
-            Choice(CardField.Keyword, "keyword", field =>
-                KeywordChanged?.Invoke(field.index == 0 ? null : catalog.Database.keywords[field.index - 1]));
+            keywordRows = Root.Q("keywords");
+            addKeyword = Root.Q<Button>("add-keyword");
+            fields[CardField.Keyword] = addKeyword;
+            addKeyword.clicked += () =>
+            {
+                var keyword = UnusedKeywords((MonsterCard)shown).FirstOrDefault();
+                if (keyword != null)
+                {
+                    KeywordAdded?.Invoke(keyword);
+                }
+            };
 
             addEffect = Root.Q<Button>("add-effect");
             fields[CardField.Effects] = addEffect;
@@ -66,11 +75,12 @@ namespace Game.Cards.Editor
         }
 
         public event Action<CardField, int> NumberChanged;
-        public event Action<string> CategoryChanged;
         public event Action<AllowedTarget> TargetChanged;
         public event Action<CardStatus> StatusChanged;
         public event Action<BehaviourDefinition> BehaviourChanged;
-        public event Action<KeywordDefinition> KeywordChanged;
+        public event Action<KeywordDefinition> KeywordAdded;
+        public event Action<int, KeywordDefinition> KeywordChosen;
+        public event Action<int> KeywordRemoved;
         public event Action<CardEffectDefinition> EffectAdded;
         public event Action<int, CardEffectDefinition> EffectChosen;
         public event Action<int, int> AmountChanged;
@@ -111,16 +121,10 @@ namespace Game.Cards.Editor
             copiesHint.text = $"0 {(copyLimit == 1 ? "or" : "to")} {copyLimit}. A card with 0 is crafted";
             SetChoice(CardField.Status, Statuses.Select(CardNames.Of), Array.IndexOf(Statuses, card.status));
 
-            Root.Q("category-row").EnableInClassList(HiddenClass, ability == null);
             Root.Q("target-row").EnableInClassList(HiddenClass, ability == null);
             Root.Q("creature").EnableInClassList(HiddenClass, monster == null);
             if (ability != null)
             {
-                var categories = KnownCategories
-                    .Concat(catalog.Cards.OfType<AbilityCard>().Select(other => other.abilityCategory))
-                    .Where(category => !string.IsNullOrEmpty(category))
-                    .Distinct().ToList();
-                SetChoice(CardField.AbilityCategory, categories, categories.IndexOf(ability.abilityCategory));
                 SetChoice(CardField.Target, Targets.Select(CardNames.Of),
                     Array.IndexOf(Targets, ability.allowedTarget));
                 SetNumber(CardField.RangeFromHero, card.RangeFromHero);
@@ -132,9 +136,7 @@ namespace Game.Cards.Editor
                 SetChoice(CardField.Behaviour, behaviours.Select(behaviour => behaviour.displayName),
                     Array.IndexOf(behaviours, monster.behaviour));
                 behaviourHint.text = monster.behaviour == null ? "" : monster.behaviour.description;
-                var keywords = catalog.Database.keywords;
-                SetChoice(CardField.Keyword, keywords.Select(keyword => keyword.displayName).Prepend("None"),
-                    Array.IndexOf(keywords, monster.keyword) + 1);
+                ShowKeywords(monster);
                 SetNumber(CardField.Health, monster.Health);
                 SetNumber(CardField.Attack, monster.AttackDamage);
                 SetNumber(CardField.Move, monster.MoveDistance);
@@ -143,6 +145,41 @@ namespace Game.Cards.Editor
             }
 
             ShowEffects(card);
+        }
+
+        private IEnumerable<KeywordDefinition> UnusedKeywords(MonsterCard monster) =>
+            catalog.Database.keywords.Except(monster.keywords);
+
+        private void ShowKeywords(MonsterCard monster)
+        {
+            addKeyword.SetEnabled(UnusedKeywords(monster).Any());
+            while (shownKeywords.Count > monster.keywords.Length)
+            {
+                shownKeywords[shownKeywords.Count - 1].Root.RemoveFromHierarchy();
+                shownKeywords.RemoveAt(shownKeywords.Count - 1);
+            }
+
+            while (shownKeywords.Count < monster.keywords.Length)
+            {
+                shownKeywords.Add(NewKeywordRow(shownKeywords.Count));
+                keywordRows.Add(shownKeywords[shownKeywords.Count - 1].Root);
+            }
+
+            for (var index = 0; index < shownKeywords.Count; index++)
+            {
+                // A monster has each keyword once, so a row offers its own and those the card lacks.
+                var keyword = monster.keywords[index];
+                shownKeywords[index].Show(keyword, catalog.Database.keywords
+                    .Where(other => other == keyword || !monster.keywords.Contains(other)).ToList());
+            }
+        }
+
+        private CardKeywordRowView NewKeywordRow(int index)
+        {
+            var row = new CardKeywordRowView();
+            row.KeywordChosen += keyword => KeywordChosen?.Invoke(index, keyword);
+            row.RemoveRequested += () => KeywordRemoved?.Invoke(index);
+            return row;
         }
 
         private List<CardEffectDefinition> EffectsFor(CardDefinition card) => catalog.Effects

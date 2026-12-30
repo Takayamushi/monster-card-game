@@ -352,6 +352,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Cards/View/CardHeaderView.cs` | Name, ID, buttons and problems |
 | `Assets/Game/Scripts/Editor/Cards/View/CardDetailView.cs` | The fields of the selected card |
 | `Assets/Game/Scripts/Editor/Cards/View/CardEffectRowView.cs` | One effect on that card |
+| `Assets/Game/Scripts/Editor/Cards/View/CardKeywordRowView.cs` | One keyword of that monster |
 | `Assets/Game/Scripts/Editor/Cards/View/CardFactsView.cs` | Its text, balance, sheet data and use |
 | `Assets/Game/Scripts/Editor/Cards/View/EffectDetailView.cs` | The fields of the selected effect |
 | `Assets/Game/Scripts/Editor/Cards/View/EffectFactsView.cs` | What a card sets for it, how it reads and which cards have it |

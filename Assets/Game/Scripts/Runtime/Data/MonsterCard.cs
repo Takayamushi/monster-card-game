@@ -10,7 +10,7 @@ namespace Game.Data
     public class MonsterCard : CardDefinition
     {
         public BehaviourDefinition behaviour;
-        public KeywordDefinition keyword;
+        public KeywordDefinition[] keywords = Array.Empty<KeywordDefinition>();
 
         /// <summary>What the creature can do on its own turns, such as healing an ally.</summary>
         public CardAbilityDefinition[] creatureAbilities = Array.Empty<CardAbilityDefinition>();

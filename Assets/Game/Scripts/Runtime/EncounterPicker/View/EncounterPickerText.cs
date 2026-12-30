@@ -1,3 +1,4 @@
+using System.Linq;
 using Game.Data;
 
 namespace Game.EncounterPicker.View
@@ -33,7 +34,8 @@ namespace Game.EncounterPicker.View
         public static string MonsterKind(MonsterCard monsterCard)
         {
             var behaviour = monsterCard.behaviour == null ? "" : monsterCard.behaviour.displayName;
-            return monsterCard.keyword == null ? behaviour : $"{behaviour} \u00B7 {monsterCard.keyword.displayName}";
+            var keywordNames = monsterCard.keywords.Select(keyword => keyword.displayName);
+            return string.Join(" \u00B7 ", keywordNames.Prepend(behaviour));
         }
 
         public static string HeroKind(int deckSize) => $"Hero \u00B7 deck of {deckSize} cards";

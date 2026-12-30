@@ -7,7 +7,6 @@ namespace Game.Cards.Editor
         ManaCost,
         DefaultCopies,
         Status,
-        AbilityCategory,
         Target,
         RangeFromHero,
         Behaviour,

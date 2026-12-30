@@ -23,7 +23,6 @@ MonoBehaviour:
   - effect: {fileID: 11400000, guid: 76365686a38d4ed5827b35630e23d458, type: 2}
     effectAmount: 0
     durationInTurns: 1
-  abilityCategory: Control
   allowedTarget: 5
 --- !u!114 &1995383300643807862
 MonoBehaviour:

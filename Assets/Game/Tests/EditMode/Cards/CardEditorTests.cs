@@ -105,6 +105,33 @@ namespace Game.Cards.Tests
         }
 
         [Test]
+        public void AHealOnAMonsterThatIsNoSupporterIsReported()
+        {
+            var card = (MonsterCard)commands.CreateCard(CardType.Monster);
+            edits.SetBehaviour(card, catalog.Database.behaviours
+                .First(behaviour => behaviour.monsterBehaviour == MonsterBehaviour.Hunter));
+
+            edits.AddEffect(card, catalog.Effects.Single(effect => effect.displayName == "Heal ally"));
+
+            Assert.AreEqual(CardField.Effects, CardProblems.Of(card, catalog).Single().Field);
+        }
+
+        [Test]
+        public void AMonsterCanHaveSeveralKeywords()
+        {
+            var card = (MonsterCard)commands.CreateCard(CardType.Monster);
+            var points = card.balancePoints;
+
+            foreach (var keyword in catalog.Database.keywords)
+            {
+                edits.AddKeyword(card, keyword);
+            }
+
+            Assert.AreEqual(catalog.Database.keywords, card.keywords);
+            Assert.AreEqual(points + catalog.Database.keywords.Sum(keyword => keyword.balancePoints), card.balancePoints);
+        }
+
+        [Test]
         public void ADuplicateHasItsOwnIdNameAndAbilities()
         {
             var original = catalog.Cards.OfType<EquipmentCard>().First();

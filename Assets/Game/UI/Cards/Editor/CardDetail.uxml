@@ -10,10 +10,6 @@
                 <ui:IntegerField name="copies" is-delayed="true" class="card-editor__number"/>
                 <ui:Label name="copies-hint" class="card-editor__hint"/>
             </ui:VisualElement>
-            <ui:VisualElement name="category-row" class="card-editor__row">
-                <ui:Label text="Type" class="card-editor__label"/>
-                <ui:DropdownField name="category" class="card-editor__choice"/>
-            </ui:VisualElement>
             <ui:VisualElement name="target-row" class="card-editor__row">
                 <ui:Label text="Target" class="card-editor__label"/>
                 <ui:DropdownField name="target" class="card-editor__choice"/>
@@ -34,9 +30,12 @@
                 <ui:DropdownField name="behaviour" class="card-editor__choice"/>
                 <ui:Label name="behaviour-hint" class="card-editor__hint"/>
             </ui:VisualElement>
-            <ui:VisualElement class="card-editor__row">
-                <ui:Label text="Keyword" class="card-editor__label"/>
-                <ui:DropdownField name="keyword" class="card-editor__choice"/>
+            <ui:VisualElement class="card-editor__row card-detail__keywords-row">
+                <ui:Label text="Keywords" class="card-editor__label"/>
+                <ui:VisualElement>
+                    <ui:VisualElement name="keywords"/>
+                    <ui:Button name="add-keyword" text="+ Add keyword"/>
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="card-detail__stats">
                 <ui:VisualElement class="card-detail__stat">

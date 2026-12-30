@@ -33,9 +33,8 @@ namespace Game.Cards.Editor
                 monster.behaviour = catalog.Database.behaviours.FirstOrDefault();
                 monster.creatureStatSet = CombatStatSets.Creature(null, 1, 1, 1, 1, 1);
             }
-            else if (card is AbilityCard ability)
+            else if (card is AbilityCard)
             {
-                ability.abilityCategory = "Damage";
                 rangeFromHero = 3;
             }
 
@@ -85,7 +84,7 @@ namespace Game.Cards.Editor
             CardEffectRules.Fit(effect, catalog.AbilityScripts.Values.OrderBy(script => script.name));
             var folder = Folder(CardAssets.EffectFolder(catalog.Root));
             AssetDatabase.CreateAsset(effect, $"{folder}/{CardCatalog.FileName(effect)}.asset");
-            catalog.Effects.Add(effect);
+            List(effect);
             return effect;
         }
 
@@ -94,7 +93,7 @@ namespace Game.Cards.Editor
             var id = catalog.NextEffectId();
             var name = Unused($"{effect.displayName} copy", catalog.Effects.Select(other => other.displayName));
             var copy = Copy(effect, id, name);
-            catalog.Effects.Add(copy);
+            List(copy);
             return copy;
         }
 
@@ -114,11 +113,24 @@ namespace Game.Cards.Editor
         private void Added(CardDefinition card)
         {
             OwnedSubAssets.Save(card);
-            catalog.Cards.Add(card);
+            // Creating the file can make the window read all cards again, which already lists this one.
+            if (!catalog.Cards.Contains(card))
+            {
+                catalog.Cards.Add(card);
+            }
+
             catalog.Cards.Sort((first, second) => string.CompareOrdinal(first.id, second.id));
             catalog.Refresh(card);
             catalog.ListCards();
             AssetDatabase.SaveAssets();
+        }
+
+        private void List(CardEffectDefinition effect)
+        {
+            if (!catalog.Effects.Contains(effect))
+            {
+                catalog.Effects.Add(effect);
+            }
         }
 
         private static T Copy<T>(T original, string id, string name) where T : DataDefinition

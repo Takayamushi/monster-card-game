@@ -65,8 +65,9 @@ namespace Game.Combat.Tests
         /// <summary>The same card, with a keyword.</summary>
         public static MonsterCard With(MonsterKeyword monsterKeyword, MonsterCard monsterCard)
         {
-            monsterCard.keyword = ScriptableObject.CreateInstance<KeywordDefinition>();
-            monsterCard.keyword.monsterKeyword = monsterKeyword;
+            var keyword = ScriptableObject.CreateInstance<KeywordDefinition>();
+            keyword.monsterKeyword = monsterKeyword;
+            monsterCard.keywords = new[] { keyword };
             return monsterCard;
         }
 

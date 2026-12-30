@@ -50,7 +50,7 @@ namespace Game.Cards.Editor
                 : card.defaultCopies == 0 ? "⚠ None yet" : "None, it is a default card";
 
             var uses = CardUsage.Of(card, catalog.Database);
-            Root.Q<Label>("used-in").text = uses.Count == 0 ? "Nothing yet" : string.Join(" · ", uses);
+            Root.Q<Label>("used-in").text = uses.Count == 0 ? "Nothing yet" : string.Join("\n", uses);
             Root.Q("used-in-hint").EnableInClassList(HiddenClass, uses.Count == 0);
         }
 

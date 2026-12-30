@@ -14,7 +14,7 @@ namespace Game.Data.Editor
             + Mathf.Max(0, monster.AttackRange - 1) * settings.balancePointsPerExtraRange
             + monster.Speed * settings.balancePointsPerSpeed
             + monster.effects.Sum(entry => entry.effectAmount) * settings.balancePointsPerEffectAmount
-            + (monster.keyword == null ? 0 : monster.keyword.balancePoints);
+            + monster.keywords.Sum(keyword => keyword.balancePoints);
 
         /// <summary>0 for a monster that costs nothing.</summary>
         public static float PointsPerMana(MonsterCard monster, GameSettings settings) =>
