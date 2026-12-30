@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using SharedEngine.Items;
 using SharedEngine.Stats;
 
 namespace Game.Data
@@ -17,7 +18,9 @@ namespace Game.Data
         /// <summary>The stats of the creature it summons.</summary>
         public StatSet creatureStatSet;
 
-        public int defeatsToEarnCard;
+        /// <summary>The items it drops when a Wild Encounter with it is won.</summary>
+        public ItemCount[] drops = Array.Empty<ItemCount>();
+
         public float balancePoints;
 
         public int Health => CreatureValue(StatReferences.Load().maximumHealth);

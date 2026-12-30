@@ -54,5 +54,6 @@ MonoBehaviour:
   cardStatSet: {fileID: -2359065499100790208}
   cardAbilities:
   - {fileID: -2755221616846603341}
+  defaultCopies: 2
   abilityCategory: Steering
   allowedTarget: 4

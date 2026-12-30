@@ -1,3 +1,4 @@
+using SharedEngine.Crafting;
 using UnityEngine;
 
 namespace Game.Data
@@ -16,6 +17,8 @@ namespace Game.Data
         public BehaviourDefinition[] behaviours;
         public KeywordDefinition[] keywords;
         public CardAbilityScript[] abilityScripts;
+        public GameItemDefinition[] gameItems;
+        public CraftingRecipe[] recipes;
         public GameSettings settings;
 
         public static GameDatabase Load() => Resources.Load<GameDatabase>(ResourceName);

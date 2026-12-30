@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SharedEngine.Crafting;
 
 namespace Game.Data.Editor
 {
@@ -13,6 +14,8 @@ namespace Game.Data.Editor
         public readonly List<SheetEntry<EnemyDeck>> EnemyDecks = new();
         public readonly List<SheetEntry<EnemyAiTemplate>> EnemyAiTemplates = new();
         public readonly List<SheetEntry<EncounterDefinition>> Encounters = new();
+        public readonly List<SheetEntry<GameItemDefinition>> GameItems = new();
+        public readonly List<SheetEntry<CraftingRecipe>> Recipes = new();
         public readonly Dictionary<string, float> Settings = new();
     }
 }

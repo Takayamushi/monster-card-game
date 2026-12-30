@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using SharedEngine.Abilities;
+using SharedEngine.Crafting;
 using SharedEngine.Stats;
 using UnityEditor;
 using UnityEngine;
@@ -8,8 +9,8 @@ using UnityEngine;
 namespace Game.Data.Editor
 {
     /// <summary>
-    /// Keeps what an asset owns inside its file, so it moves and goes with it: stat sets, and a card's abilities and
-    /// their effects.
+    /// Keeps what an asset owns inside its file, so it moves and goes with it: stat sets, a card's abilities and
+    /// their effects, and the card item a recipe makes.
     /// </summary>
     public static class OwnedSubAssets
     {
@@ -23,7 +24,7 @@ namespace Game.Data.Editor
             var owned = Owned(asset).ToList();
             var unused = AssetDatabase.LoadAllAssetsAtPath(path)
                 .Where(subAsset => subAsset is StatSet || subAsset is CardAbilityDefinition
-                    || subAsset is AbilityEffect)
+                    || subAsset is AbilityEffect || subAsset is CardGameItemData)
                 .Where(subAsset => !owned.Contains(subAsset))
                 .ToList();
             foreach (var subAsset in unused)
@@ -51,6 +52,15 @@ namespace Game.Data.Editor
                 foreach (var statSet in statSetOwner.StatSets.Where(statSet => statSet != null))
                 {
                     yield return statSet;
+                }
+            }
+
+            if (asset is CraftingRecipe recipe)
+            {
+                var cardGameItems = recipe.outputItems.Select(output => output.itemData).OfType<CardGameItemData>();
+                foreach (var cardGameItem in cardGameItems)
+                {
+                    yield return cardGameItem;
                 }
             }
 

@@ -4,6 +4,8 @@
     "references": [
         "Game.Data",
         "SharedEngine.Abilities.Model",
+        "SharedEngine.Items.Model",
+        "SharedEngine.Crafting.Model",
         "SharedEngine.Stats.Model"
     ],
     "includePlatforms": [

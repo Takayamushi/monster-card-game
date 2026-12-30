@@ -3,6 +3,8 @@
     "rootNamespace": "Game.Data",
     "references": [
         "SharedEngine.Stats.Model",
-        "SharedEngine.Abilities.Model"
+        "SharedEngine.Abilities.Model",
+        "SharedEngine.Items.Model",
+        "SharedEngine.Crafting.Model"
     ]
 }

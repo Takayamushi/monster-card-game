@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71f673232e84e0cafee14e7dcbc02af, type: 3}
+  m_Name: REC-ABL-006 Snare
+  m_EditorClassIdentifier: SharedEngine.Crafting.Model::SharedEngine.Crafting.CraftingRecipe
+  displayName: Snare
+  description: 
+  icon: {fileID: 0}
+  inputItems:
+  - itemData: {fileID: 11400000, guid: 4629c7e8cd8a74c45bc605d24fb96632, type: 2}
+    count: 2
+  - itemData: {fileID: 11400000, guid: 2f519dd50f110b14fb6fa0781d809070, type: 2}
+    count: 1
+  outputItems:
+  - itemData: {fileID: 4796098407576363150}
+    count: 1
+--- !u!114 &4796098407576363150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f06e5a161a1a40b48545051d8d643dbb, type: 3}
+  m_Name: REC-ABL-006 card
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardGameItemData
+  displayName: Snare
+  description: 
+  icon: {fileID: 0}
+  maximumStack: 0
+  card: {fileID: 11400000, guid: b8fd515cb3a0c0b41be6912d4ebbdff0, type: 2}

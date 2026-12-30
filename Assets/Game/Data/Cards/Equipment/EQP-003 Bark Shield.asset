@@ -37,6 +37,7 @@ MonoBehaviour:
   cardStatSet: {fileID: 7637519115038481888}
   cardAbilities:
   - {fileID: -328736747548752869}
+  defaultCopies: 2
 --- !u!114 &7637519115038481888
 MonoBehaviour:
   m_ObjectHideFlags: 0
