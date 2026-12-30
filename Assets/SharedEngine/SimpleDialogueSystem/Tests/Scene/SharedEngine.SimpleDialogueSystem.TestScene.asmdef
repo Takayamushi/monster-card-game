@@ -1,0 +1,11 @@
+{
+    "name": "SharedEngine.SimpleDialogueSystem.TestScene",
+    "rootNamespace": "SharedEngine.SimpleDialogueSystem.Tests",
+    "references": [
+        "SharedEngine.SimpleDialogueSystem.Model"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR"
+    ]
+}
