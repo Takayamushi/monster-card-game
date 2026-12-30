@@ -92,3 +92,31 @@
     flex-direction: row;
     flex-wrap: wrap;
 }
+
+.input-hint.deck-builder__hint-previous {
+    margin-right: 10px;
+}
+
+.input-hint.deck-builder__hint-next {
+    margin-right: 16px;
+}
+
+/* Above the preview. */
+.deck-builder__switch {
+    position: absolute;
+    right: 436px;
+    top: 34px;
+    width: 380px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.deck-builder .deck-builder__switch-text {
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+.deck-builder .deck-builder__hidden {
+    display: none;
+}

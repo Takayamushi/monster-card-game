@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using Game.Cards.View;
 using Game.Data;
+using Game.Interface.Controller;
+using Game.Interface.View;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -22,6 +24,11 @@ namespace Game.Cards.Controller
         [SerializeField] private VisualTreeAsset screenTemplate;
         [SerializeField] private VisualTreeAsset deckCardTemplate;
         [SerializeField] private VisualTreeAsset deckRowTemplate;
+
+        private readonly InputDeviceTracker inputDeviceTracker = new InputDeviceTracker();
+
+        /// <summary>The input whose button names are on screen.</summary>
+        private InputDeviceType hintDevice;
 
         private CardTypeFilter cardTypeFilter;
         private CardDefinition selectedCard;
@@ -77,7 +84,18 @@ namespace Game.Cards.Controller
             cardTypeFilter = CardTypeFilter.All;
             selectedCard = null;
             deckTarget = -1;
+            inputDeviceTracker.Poll();
+            hintDevice = inputDeviceTracker.InputDeviceType;
             Show();
+        }
+
+        /// <summary>Notes that this input was used, and shows its button names.</summary>
+        public void UseInputDevice(InputDeviceType inputDeviceType)
+        {
+            inputDeviceTracker.Use(inputDeviceType);
+            hintDevice = inputDeviceType;
+            if (IsOpen)
+                ShowHints();
         }
 
         /// <summary>A first press on a card opens it, and a press on the open card adds a copy.</summary>
@@ -120,8 +138,12 @@ namespace Game.Cards.Controller
 
         private void Update()
         {
-            if (IsOpen)
-                Perform(DeckBuilderKeys.Read());
+            if (!IsOpen)
+                return;
+            inputDeviceTracker.Poll();
+            if (hintDevice != inputDeviceTracker.InputDeviceType && !InputDeviceTracker.IsPointerBusy)
+                UseInputDevice(inputDeviceTracker.InputDeviceType);
+            Perform(DeckBuilderKeys.Read());
         }
 
         /// <summary>What a key or gamepad button does.</summary>
@@ -359,13 +381,34 @@ namespace Game.Cards.Controller
         private void Show()
         {
             DeckBuilderView.Show(DeckDraft, cardTypeFilter, selectedCard, deckTarget);
-            if (deckTarget < 0)
-                return;
+            if (deckTarget >= 0)
+            {
+                var targets = DeckBuilderView.DeckPanelView.Targets;
+                deckTarget = Mathf.Clamp(deckTarget, 0, targets.Count - 1);
+                selectedCard = targets[deckTarget].Card != null ? targets[deckTarget].Card : selectedCard;
+                DeckBuilderView.Show(DeckDraft, cardTypeFilter, selectedCard, deckTarget);
+            }
 
-            var targets = DeckBuilderView.DeckPanelView.Targets;
-            deckTarget = Mathf.Clamp(deckTarget, 0, targets.Count - 1);
-            selectedCard = targets[deckTarget].Card != null ? targets[deckTarget].Card : selectedCard;
-            DeckBuilderView.Show(DeckDraft, cardTypeFilter, selectedCard, deckTarget);
+            ShowHints();
         }
+
+        /// <summary>
+        /// Names the buttons for the input in use. In the deck, Press is for the chosen row, so Add has no name there.
+        /// </summary>
+        private void ShowHints()
+        {
+            var isCursorInDeck = deckTarget >= 0;
+            var hasRemovableCard = !isCursorInDeck || DeckBuilderView.DeckPanelView.Targets[deckTarget].Card != null;
+            DeckBuilderView.ShowHints(
+                NameOf(DeckBuilderCommand.PreviousFilter),
+                NameOf(DeckBuilderCommand.NextFilter),
+                NameOf(DeckBuilderCommand.Back),
+                isCursorInDeck ? null : NameOf(DeckBuilderCommand.Press),
+                hasRemovableCard ? NameOf(DeckBuilderCommand.RemoveCopy) : null,
+                NameOf(DeckBuilderCommand.SwitchArea),
+                isCursorInDeck);
+        }
+
+        private string NameOf(DeckBuilderCommand command) => DeckBuilderKeys.Name(command, hintDevice);
     }
 }

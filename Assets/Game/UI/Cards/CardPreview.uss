@@ -179,6 +179,7 @@
 }
 
 .outline-button.card-preview__button--add.outline-button--unavailable {
+    background-color: rgba(0, 0, 0, 0);
     color: var(--color-text-second);
 }
 

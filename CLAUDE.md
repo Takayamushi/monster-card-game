@@ -81,7 +81,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/View/CardIconShape.cs` | Those shapes |
 | `Assets/Game/Scripts/Runtime/Cards/View/OutlineShape.cs` | Paints dashed and glowing outlines |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardText.cs` | A card's kind line, rules and monster values |
-| `Assets/Game/Scripts/Runtime/Cards/View/OutlineButton.cs` | A button that can be dashed and ringed, for screens that move their own cursor |
+| `Assets/Game/Scripts/Runtime/Cards/View/OutlineButton.cs` | A button that can be dashed, ringed and hold a button name, for screens that move their own cursor |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckBuilderView.cs` | The deck builder screen; its layouts are in `UI/Cards` |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckCardView.cs` | One card in the list of all cards |
 | `Assets/Game/Scripts/Runtime/Cards/View/CardPreviewView.cs` | The selected card in full, with add and remove |
@@ -92,8 +92,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckTarget.cs` | Something that can be pressed in the deck panel |
 | `Assets/Game/Scripts/Runtime/Cards/View/DeckTargetType.cs` | Those kinds |
 | `Assets/Game/Scripts/Runtime/Cards/View/LeaveChoice.cs` | The prompt's answers |
-| `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderController.cs` | Runs the deck builder: the cursor, the inputs and what was saved |
-| `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderKeys.cs` | Its keys and gamepad buttons |
+| `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderController.cs` | Runs the deck builder: the cursor, the inputs, the button names and what was saved |
+| `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderKeys.cs` | Its keys and gamepad buttons, and their names |
 | `Assets/Game/Scripts/Runtime/Cards/Controller/DeckBuilderCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Runtime/Combat/Model/CombatSide.cs` | Player or enemy |
 | `Assets/Game/Scripts/Runtime/Combat/Model/EncounterPhase.cs` | Placing the hero, fighting, won or lost |
@@ -229,7 +229,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/View/PieceName.cs` | What a piece is called on screen |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPip.cs` | Paints one mana pip |
 | `Assets/Game/Scripts/Runtime/Combat/View/ManaPipState.cs` | Available, would spend, spent or later |
-| `Assets/Game/Scripts/Runtime/Combat/View/InputDeviceType.cs` | Mouse, keyboard, gamepad or touch |
 | `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimPictureReader.cs` | Reads the result of the aimed action into marks and words |
 | `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimPicture.cs` | Everything shown on the board while aiming |
 | `Assets/Game/Scripts/Runtime/Combat/View/Aiming/AimAmountMark.cs` | Damage or healing on one square |
@@ -252,7 +251,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatAiming.cs` | What is open for aiming: its targets, the aimed one and the first of two choices |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/AimingSourceType.cs` | Nothing, placement, hero or card |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/TargetStepper.cs` | The next lit target in a direction |
-| `Assets/Game/Scripts/Runtime/Combat/Controller/InputDeviceTracker.cs` | Which input was used last, for the button names |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CombatAimPresenter.cs` | Turns what is aimed at into the board marks and the panel |
 | `Assets/Game/Scripts/Runtime/Combat/Controller/CardReason.cs` | The line that says why a card cannot be played |
 | `Assets/Game/Scripts/Runtime/Combat/View/MonsterPreview/MonsterPreviewReader.cs` | Turns the preview of the monster turns into the selected monster's marks and words |
@@ -280,10 +278,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/PlayMode/Combat/CombatScreenshotTests.cs` | Saves a picture of each line-up; run by name |
 | `Assets/Game/Tests/PlayMode/Combat/CombatControlsTests.cs` | A whole fight with each input, and dragging cards |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/Model/MonsterLimitChoice.cs` | Usual, the fewest or the most monsters |
-| `Assets/Game/Scripts/Runtime/EncounterPicker/View/EncounterPickerView.cs` | The list, details, monster limit and Start, and the room left for the board |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/View/EncounterPickerView.cs` | The list, details, monster limit, Start and button names, and the room left for the board |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/View/EncounterPickerText.cs` | Every word of the picker that depends on the Encounter |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerController.cs` | What is picked, its preview on the board and sending the fight; remembers the choices |
-| `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerKeys.cs` | Keys and gamepad buttons of the picker |
+| `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerKeys.cs` | Keys and gamepad buttons of the picker, and their names |
 | `Assets/Game/Scripts/Runtime/EncounterPicker/Controller/EncounterPickerCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Editor/EncounterPicker/EncounterPickerSceneBuilder.cs` | Creates the picker scene and puts it first in the build; Game menu |
 | `Assets/Game/Tests/PlayMode/EncounterPicker/EncounterPickerTests.cs` | Listing, preview, leaving, playing again and the Combat scene on its own |
@@ -303,6 +301,9 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsController.cs` | Opens Settings over a menu, closes it and changes a setting |
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsKeys.cs` | Its keys and gamepad buttons |
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Runtime/Interface/View/InputDeviceType.cs` | Mouse, keyboard, gamepad or touch |
+| `Assets/Game/Scripts/Runtime/Interface/View/InputHint.cs` | A key or gamepad button name shown by what it does |
+| `Assets/Game/Scripts/Runtime/Interface/Controller/InputDeviceTracker.cs` | Which input was used last, remembered between screens, for the button names |
 | `Assets/Game/Scripts/Runtime/Interface/View/QuitQuestionView.cs` | The question before quitting, shared by the main menu and the Encounter menu |
 | `Assets/Game/Scripts/Runtime/Interface/Controller/GameQuit.cs` | Closes the game, or stops Play mode in Unity |
 | `Assets/Game/Tests/EditMode/Settings/PlayerPreferencesTests.cs` | Choices are kept, bad values and notices |

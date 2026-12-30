@@ -31,6 +31,7 @@ namespace Game.MainMenu.Controller
         [SerializeField] private DeckBuilderController deckBuilderController;
         [SerializeField] private SettingsController settingsController;
 
+        private readonly InputDeviceTracker inputDeviceTracker = new InputDeviceTracker();
         private GameSettings settings;
         private bool hasQuit;
         private int deckBuilderClosedFrame = -1;
@@ -221,6 +222,8 @@ namespace Game.MainMenu.Controller
 
         private void Update()
         {
+            // So that a screen opened from here names the buttons of this input at once.
+            inputDeviceTracker.Poll();
             // The key that closed the deck builder must not also ask to quit.
             if (Time.frameCount != deckBuilderClosedFrame)
                 Perform(MainMenuKeys.Read());

@@ -19,7 +19,8 @@
         "Game.Settings.Model",
         "Game.Settings.View",
         "Game.Settings.Controller",
-        "Game.Interface.View"
+        "Game.Interface.View",
+        "Game.Interface.Controller"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

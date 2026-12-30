@@ -1,4 +1,4 @@
-@import url("Theme.uss");
+@import url("../Combat/Theme.uss");
 
 .input-glyph {
     position: absolute;
@@ -27,4 +27,20 @@
 
 .input-glyph--on-button {
     left: 20px;
+}
+
+/* A hint in the flow of a screen or a button, unlike the glyphs of a fight, which are placed by position. */
+.input-glyph.input-hint {
+    position: relative;
+    flex-shrink: 0;
+    padding: 0 9px;
+    white-space: nowrap;
+}
+
+.input-hint.input-hint--before-text {
+    margin-right: 10px;
+}
+
+.input-hint.input-hint--after-text {
+    margin-left: 10px;
 }

@@ -1,3 +1,5 @@
+using Game.Interface.Controller;
+using Game.Interface.View;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -48,6 +50,10 @@ namespace Game.Combat.PlayTests
 
         [TearDown]
         public void RestoreSpeed() => boardViewSettings.playbackSpeed = speedBefore;
+
+        /// <summary>The last input is remembered between scenes, so later tests would get it.</summary>
+        [TearDown]
+        public void RestoreInput() => new InputDeviceTracker().Use(InputDeviceType.Mouse);
 
         [UnityTest]
         public IEnumerator AFightCanBePlayedWithTheMouse() =>
