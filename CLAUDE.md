@@ -488,7 +488,7 @@ Commit the sheet file and the assets together. Nothing changes if any entry is b
 
 ## Cards
 
-Cards and the effects they are made of are made in Game > Card editor. An effect says what it is made of (card type, script, stat, change, how long it lasts), so a new stat effect needs no code unless the rival must value it in a new way. A new behaviour, keyword, script, priority or setting also needs code. A half finished card or effect stops a build and fails a test. Commit the card and effect assets like any other file.
+Cards and the effects they are made of are made in Game > Card editor. An effect says what it is made of (card type, script, stat, change, how long it lasts), so a new stat effect needs no code unless the rival must value it in a new way. A new behaviour, keyword, script, priority or setting also needs code. A half finished card or effect stops a build and fails a test. Commit the card and effect assets like any other file. A design change that concerns cards also updates the Card Editor, in the same change.
 
 ## Code best practices
 
