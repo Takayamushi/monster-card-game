@@ -5,5 +5,8 @@ namespace Game.Data
     {
         public MonsterKeyword monsterKeyword;
         public string description;
+
+        /// <summary>What the keyword is worth in the balance check.</summary>
+        public float balancePoints;
     }
 }

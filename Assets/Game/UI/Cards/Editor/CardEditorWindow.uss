@@ -1,0 +1,46 @@
+.card-window__title {
+    margin: 0 var(--card-editor-gap);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.card-window__detail {
+    flex-grow: 1;
+}
+
+.card-window__empty {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-window__columns {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: var(--card-editor-gap);
+}
+
+.card-window__main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: var(--card-editor-gap);
+}
+
+.card-window__side {
+    width: var(--card-editor-side-width);
+}
+
+/* A narrow window moves the right-hand column under the fields. */
+.card-window__columns--narrow {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.card-window__columns--narrow > .card-window__main {
+    margin-right: 0;
+}
+
+.card-window__columns--narrow > .card-window__side {
+    width: auto;
+}

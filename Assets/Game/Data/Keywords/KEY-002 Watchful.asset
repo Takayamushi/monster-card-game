@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: Watchful
   monsterKeyword: 1
   description: The monster hits the first enemy that moves next to it, once per round.
+  balancePoints: 2

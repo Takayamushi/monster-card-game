@@ -1,0 +1,39 @@
+.card-list__tools {
+    flex-direction: row;
+    padding: var(--card-editor-small-gap);
+}
+
+.card-list__search {
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: auto;
+}
+
+.card-list__no-result {
+    padding: var(--card-editor-gap);
+    align-items: flex-start;
+}
+
+.card-list__tree {
+    flex-grow: 1;
+}
+
+.card-list__item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--card-editor-list-row-height);
+}
+
+.card-list__item--group {
+    -unity-font-style: bold;
+}
+
+.card-list__problems {
+    margin-right: var(--card-editor-gap);
+}
+
+.card-list__count {
+    padding: var(--card-editor-gap);
+    opacity: 0.7;
+}

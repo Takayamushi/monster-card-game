@@ -17,3 +17,4 @@ MonoBehaviour:
   monsterKeyword: 0
   description: The monster can move and attack on the turn it is played. Others wait
     until the next round.
+  balancePoints: 2

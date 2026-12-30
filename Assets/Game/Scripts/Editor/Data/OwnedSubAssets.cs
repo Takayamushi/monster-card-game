@@ -17,6 +17,10 @@ namespace Game.Data.Editor
         /// <summary>The asset and everything it owns.</summary>
         public static IEnumerable<Object> With(Object asset) => Owned(asset).Prepend(asset);
 
+        /// <summary>An asset's values, with those of everything inside it, to tell whether it changed.</summary>
+        public static string Snapshot(Object asset) =>
+            string.Join("\n", With(asset).Select(EditorJsonUtility.ToJson));
+
         /// <summary>Adds what is new to the asset's file and removes what it no longer has.</summary>
         public static void Save(Object asset)
         {

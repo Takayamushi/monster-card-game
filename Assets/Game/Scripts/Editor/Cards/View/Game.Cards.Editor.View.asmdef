@@ -1,0 +1,16 @@
+{
+    "name": "Game.Cards.Editor.View",
+    "rootNamespace": "Game.Cards.Editor",
+    "references": [
+        "Game.Data",
+        "Game.Data.Editor",
+        "Game.Cards.Editor.Model",
+        "SharedEngine.Abilities.Model",
+        "SharedEngine.Stats.Model",
+        "SharedEngine.Items.Model",
+        "SharedEngine.Crafting.Model"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

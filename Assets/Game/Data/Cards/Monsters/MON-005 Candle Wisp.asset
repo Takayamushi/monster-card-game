@@ -55,6 +55,11 @@ MonoBehaviour:
   cardAbilities:
   - {fileID: 6590253697655167007}
   defaultCopies: 1
+  status: 2
+  effects:
+  - effect: {fileID: 11400000, guid: 01e378dd12d44fde9dfcc9ae65ee8af1, type: 2}
+    effectAmount: 2
+    durationInTurns: 0
   behaviour: {fileID: 11400000, guid: ccaaf3d1cfa68c34ea51802566776dc9, type: 2}
   keyword: {fileID: 0}
   creatureAbilities:

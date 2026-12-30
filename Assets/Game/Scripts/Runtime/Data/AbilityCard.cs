@@ -5,5 +5,7 @@ namespace Game.Data
     {
         public string abilityCategory;
         public AllowedTarget allowedTarget;
+
+        public override CardType CardType => CardType.Ability;
     }
 }

@@ -23,6 +23,8 @@ namespace Game.Data
 
         public float balancePoints;
 
+        public override CardType CardType => CardType.Monster;
+
         public int Health => CreatureValue(StatReferences.Load().maximumHealth);
         public int AttackDamage => CreatureValue(StatReferences.Load().attackDamage);
         public int MoveDistance => CreatureValue(StatReferences.Load().moveDistance);

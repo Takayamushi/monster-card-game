@@ -42,7 +42,7 @@ namespace Game.Data.Editor
         {
             try
             {
-                SheetParser.Parse(SheetPath);
+                SheetParser.Parse(SheetPath, CardAssets.Cards(DataFolder));
                 Debug.Log("Game data: the balancing sheet has no bad entries.");
             }
             catch (SheetException error)

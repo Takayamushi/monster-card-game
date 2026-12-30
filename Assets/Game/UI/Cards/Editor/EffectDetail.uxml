@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="EffectDetail.uss"/>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="What it does"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:VisualElement class="card-editor__row">
+                <ui:Label text="For" class="card-editor__label"/>
+                <ui:DropdownField name="card-type" class="card-editor__choice"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="card-editor__row">
+                <ui:Label text="Script" class="card-editor__label"/>
+                <ui:DropdownField name="script" class="card-editor__choice"/>
+                <ui:Label text="A new script needs code" class="card-editor__hint"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="stat-rows">
+                <ui:VisualElement class="card-editor__row">
+                    <ui:Label text="Stat" class="card-editor__label"/>
+                    <ui:DropdownField name="stat" class="card-editor__choice"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="card-editor__row">
+                    <ui:Label text="Change" class="card-editor__label"/>
+                    <ui:DropdownField name="change" class="card-editor__choice"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="card-editor__row">
+                    <ui:Label text="Lasts" class="card-editor__label"/>
+                    <ui:DropdownField name="lasts" class="card-editor__choice"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Text on the card"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:TextField name="text" multiline="true" is-delayed="true" class="effect-detail__text"/>
+            <ui:VisualElement name="inserts" class="card-editor__row">
+                <ui:Label text="Insert" class="effect-detail__insert"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

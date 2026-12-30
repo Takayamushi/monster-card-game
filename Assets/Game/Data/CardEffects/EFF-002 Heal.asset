@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9fd42129be44a98a476e16aeb615a93, type: 3}
+  m_Name: EFF-002 Heal
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardEffectDefinition
+  id: EFF-002
+  displayName: Heal
+  cardType: 2
+  abilityScript: {fileID: 11400000, guid: 727595b601b526b499faca7474399eef, type: 2}
+  statDefinition: {fileID: 11400000, guid: 2916795b576845f58dfba2280203e546, type: 2}
+  statChange: 0
+  durationType: 0
+  description: 'Restores {amount} health to the hero or a monster within {range} squares'

@@ -53,6 +53,11 @@ MonoBehaviour:
   cardAbilities:
   - {fileID: 3662348962179110869}
   defaultCopies: 2
+  status: 2
+  effects:
+  - effect: {fileID: 11400000, guid: 5e38907e000c488f8814a5274c9d42c6, type: 2}
+    effectAmount: 3
+    durationInTurns: 0
   abilityCategory: Healing
   allowedTarget: 1
 --- !u!114 &3662348962179110869

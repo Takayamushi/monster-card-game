@@ -10,7 +10,7 @@ namespace Game.Combat
     /// Pushes the target away from the hero, through any pieces. A target off the hero's row and column zig-zags:
     /// one step forwards or back, then one across. It stops on the furthest free square of the way.
     /// </summary>
-    [SheetScript("Push", UsesAmount = true)]
+    [CardScript("Push", UsesAmount = true)]
     public class PushScript : CombatAbilityScript
     {
         internal override ActionRefusal CheckUse(CardAbilityDefinition cardAbility, CombatAbilityContext context)

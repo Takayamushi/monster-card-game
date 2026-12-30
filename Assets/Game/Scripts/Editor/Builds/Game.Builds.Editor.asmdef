@@ -1,7 +1,9 @@
 {
     "name": "Game.Builds.Editor",
     "rootNamespace": "Game.Builds.Editor",
-    "references": [],
+    "references": [
+        "Game.Cards.Editor.Model"
+    ],
     "includePlatforms": [
         "Editor"
     ]

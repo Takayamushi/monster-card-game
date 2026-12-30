@@ -1,0 +1,13 @@
+.card-detail__second-label {
+    margin: 0 var(--card-editor-gap) 0 var(--card-editor-gap);
+}
+
+.card-detail__stats {
+    flex-direction: row;
+}
+
+.card-detail__stat {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: var(--card-editor-small-gap);
+}

@@ -1,0 +1,28 @@
+.card-facts__verdict {
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.card-facts__value {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.card-facts__table-row {
+    flex-direction: row;
+}
+
+.card-facts__cell {
+    width: 52px;
+    padding: var(--card-editor-small-gap) 0;
+    border-width: var(--card-editor-border-width);
+    border-color: var(--unity-colors-default-border);
+    font-size: var(--card-editor-hint-size);
+    -unity-text-align: middle-center;
+}
+
+.card-facts__cell--heading {
+    width: 100px;
+    padding-left: var(--card-editor-small-gap);
+    -unity-text-align: middle-left;
+}

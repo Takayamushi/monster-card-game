@@ -18,30 +18,8 @@ namespace Game.Data.Tests
                 Row("Behaviour", "What the monster does", "ID"),
                 Row("Hunter", "Attacks", "BEH-001")),
             ["Keywords"] = Rows(
-                Row("Keyword", "What it does", "ID"),
-                Row("Watchful", "Watches", "KEY-002")),
-            ["Effects"] = Rows(
-                Row("Effect", "Description", "ID", "Card type", "Script", "Stat", "Change", "Lasts"),
-                Row("Hold", "Holds for {turns} turn within {range} squares", "EFF-006", "Ability", "Change stats",
-                    "Move distance", "Set to 0", "Turns"),
-                Row("Attack bonus", "{bonus} attack", "EFF-008", "Equipment", "Equip item", "Attack damage", "Add",
-                    "While held"),
-                Row("Heal ally", "Heals an ally for {amount}", "EFF-012", "Monster", "Change stats", "Health", "Add",
-                    "At once")),
-            ["Monsters"] = Rows(
-                Row("Name", "Behaviour", "Cost", "Health", "Attack", "Move", "Range", "Speed", "Keyword",
-                    "Default copies", "ID"),
-                Row("Hound", "Hunter", 3, 5, 3, 3, 1, 4, "Watchful", 1, "MON-001")),
-            ["Monster checks"] = Rows(
-                Row("Average", 6),
-                Row("Monster", "Points"),
-                Row("Hound", 18.5)),
-            ["Equipment"] = Rows(
-                Row("Name", "Cost", "Default copies", "ID"),
-                Row("Blade", 1, 1, "EQP-001")),
-            ["Abilities"] = Rows(
-                Row("Name", "Cost", "Type", "Target", "Reach", "Default copies", "ID"),
-                Row("Snare", 2, "Control", "Enemy monster", 3, 0, "ABL-001")),
+                Row("Keyword", "What it does", "Points", "ID"),
+                Row("Watchful", "Watches", 2, "KEY-002")),
             ["Items"] = Rows(
                 Row("Name", "Category", "Description", "ID"),
                 Row("Ash", "Magical item", "Warm ash", "ITM-001"),
@@ -49,21 +27,16 @@ namespace Game.Data.Tests
                 Row("Bone", "Material item", "Old bone", "ITM-003")),
             ["Monster drops"] = Rows(
                 Row("Monster", "Item", "Count"),
-                Row("Hound", "Ash", 1)),
+                Row("MON-001 Hound", "Ash", 1)),
             ["Recipes"] = Rows(
                 Row("Card", "Item", "Count"),
-                Row("Snare", "Ash", 2)),
-            ["Card effects"] = Rows(
-                Row("Card", "Effect", "Amount", "Turns"),
-                Row("Blade", "Attack bonus", 1, null),
-                Row("Snare", "Hold", null, 1),
-                Row("Hound", "Heal ally", 2, null)),
+                Row("ABL-001 Snare", "Ash", 2)),
             ["Encounters"] = Rows(
                 Row("Name", "Type", "Player monster limit", "Monster 1", "Square 1", "Monster 2", "Square 2",
                     "Monster 3", "Square 3", "Enemy hero health", "Enemy hero square", "Enemy deck", "Enemy AI", "ID", "Enemy hero attack",
                     "Enemy hero move", "Enemy hero range", "Enemy hero starting mana", "Enemy hero mana per turn",
                     "Enemy hero maximum mana"),
-                Row("Lone", "Wild", 1, "Hound", "D6", null, null, null, null, null, null, null, null, "ENC-001", null, null, null, null, null, null),
+                Row("Lone", "Wild", 1, "MON-001 Hound", "D6", null, null, null, null, null, null, null, null, "ENC-001", null, null, null, null, null, null),
                 Row("Rival", "Leader", 1, null, null, null, null, null, null, 10, "D2", "Raiders", "Careful", "ENC-002",
                     2, 3, 1, 2, 1, 8)),
             ["Enemy decks"] = Rows(
@@ -71,9 +44,9 @@ namespace Game.Data.Tests
                 Row("Raiders", "DCK-001")),
             ["Enemy deck cards"] = Rows(
                 Row("Deck", "Card", "Copies", "In starting hand"),
-                Row("Raiders", "Hound", 1, 1),
-                Row("Raiders", "Blade", 1, 1),
-                Row("Raiders", "Snare", 1, 1)),
+                Row("Raiders", "MON-001 Hound", 1, 1),
+                Row("Raiders", "EQP-001 Blade", 1, 1),
+                Row("Raiders", "ABL-001 Snare", 1, 1)),
             ["Enemy AI"] = Rows(
                 Row("Name", "Priority 1", "Priority 2", "Priority 3", "Priority 4", "Priority 5", "Priority 6",
                     "Stops protecting itself from round", "ID"),
