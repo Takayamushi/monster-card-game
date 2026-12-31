@@ -9,10 +9,10 @@ using UnityEngine.TestTools;
 
 namespace Game.Zones.PlayTests
 {
-    /// <summary>The forest scene shows its rooms. It is loaded by path, as it is not in the build.</summary>
+    /// <summary>The zone scene shows the forest's rooms. It is loaded by path, as it is not in the build.</summary>
     public class ForestSceneTests
     {
-        private const string ScenePath = "Assets/Game/Scenes/Forest.unity";
+        private const string ScenePath = "Assets/Game/Scenes/Zone.unity";
 
         [UnityTest]
         public IEnumerator TheSceneShowsEachOfTheNineRoomsOnItsOwn()

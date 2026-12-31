@@ -327,7 +327,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Zones/View/ZoneCamera.cs` | Looks down on the room and shows all of it on every screen shape |
 | `Assets/Game/Scripts/Runtime/Zones/View/ZoneView.cs` | Shows one room and hides the others, with the hero at an exit |
 | `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneSceneController.cs` | Shows the room picked in the Inspector |
-| `Assets/Game/Scripts/Editor/Zones/ForestZoneBuilder.cs` | Creates the forest scene, zone asset and room prefabs, outside the build; never replaces one that exists; Game menu |
+| `Assets/Game/Scripts/Editor/Zones/ForestZoneBuilder.cs` | Creates the zone scene and the forest's zone asset and room prefabs, outside the build; never replaces one that exists; Game menu |
 | `Assets/Game/Scripts/Editor/Zones/ForestRoomBuilder.cs` | The starting layout of each of the nine forest rooms |
 | `Assets/Game/Scripts/Editor/Zones/RoomShapes.cs` | Puts plain shapes into a room and keeps their mesh and material assets |
 | `Assets/Game/Tests/EditMode/Zones/ForestZoneTests.cs` | Room IDs, connections and exit markers, reachability and the places the rooms hold |

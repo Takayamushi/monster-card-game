@@ -9,18 +9,18 @@ using UnityEngine.Rendering;
 namespace Game.Zones.Editor
 {
     /// <summary>
-    /// Creates the forest scene, its zone asset and its room prefabs. Assets that exist are kept, because rooms are
+    /// Creates the zone scene, the forest's zone asset and its room prefabs. Assets that exist are kept, because rooms are
     /// edited by hand afterwards. The scene is left out of the build until the game can open it.
     /// </summary>
     public static class ForestZoneBuilder
     {
-        public const string ScenePath = "Assets/Game/Scenes/Forest.unity";
+        public const string ScenePath = "Assets/Game/Scenes/Zone.unity";
         public const string ZoneAssetPath = "Assets/Game/Data/Zones/Forest.asset";
         private const string ViewSettingsPath = "Assets/Game/Data/Zones/ZoneViewSettings.asset";
         private const string RoomFolder = "Assets/Game/Prefabs/Zones/Forest";
         private const string HeroPrefabPath = "Assets/Game/Prefabs/Zones/ZoneHero.prefab";
 
-        [MenuItem("Game/Build forest scene")]
+        [MenuItem("Game/Build forest zone")]
         public static void Build()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
