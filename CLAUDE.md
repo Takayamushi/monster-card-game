@@ -12,7 +12,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/<Feature>/` | Game code |
 | `Assets/Game/Scripts/Editor/<Feature>/` | Editor-only tools |
-| `Assets/Game/Data/` | Scriptable Objects with modifiable data. Cards and card effects (`Cards/`, `CardEffects/`) are edited in the Card Editor. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings` and the world map in `WorldMap/` are edited in Unity |
+| `Assets/Game/Data/` | Scriptable Objects with modifiable data. Cards and card effects (`Cards/`, `CardEffects/`) are edited in the Card Editor. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings`, the world map in `WorldMap/` and the zones in `Zones/` are edited in Unity |
 | `Assets/Game/Data/Stats/` | Stat definitions, made by hand. Stat sets are inside the card, encounter and settings assets, filled by the Card Editor or the import |
 | `Assets/Game/Data/Source/` | The downloaded balancing sheet they are built from |
 | `Assets/Game/Scenes/` | Game scenes |
@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `WorldMap`, `Builds`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `WorldMap`, `Zones`, `Builds`.
 
 ## Code map
 
@@ -317,6 +317,21 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/WorldMap/WorldMapSceneBuilder.cs` | Creates the world map scene and its assets, outside the build; Game menu |
 | `Assets/Game/Tests/EditMode/WorldMap/WorldMapDefinitionTests.cs` | Node IDs, paths, what is reachable with the gate open or closed, and the 4:3 area |
 | `Assets/Game/Tests/PlayMode/WorldMap/WorldMapSceneTests.cs` | The scene shows its nodes, paths, closed gate and hero |
+| `Assets/Game/Scripts/Runtime/Zones/Model/ZoneDefinition.cs` | A zone asset: its rooms, how their exits connect and the entrance; what can be reached and where the player arrives |
+| `Assets/Game/Scripts/Runtime/Zones/Model/ZoneRoom.cs` | ID, name and prefab of a room |
+| `Assets/Game/Scripts/Runtime/Zones/Model/ZoneConnection.cs` | Two exits that lead to each other, or an exit to the world map |
+| `Assets/Game/Scripts/Runtime/Zones/Model/RoomExitSide.cs` | North, east, south or west |
+| `Assets/Game/Scripts/Runtime/Zones/Model/RoomMarkerType.cs` | Exit, person, fight, puzzle, chest or checkpoint |
+| `Assets/Game/Scripts/Runtime/Zones/View/RoomMarker.cs` | A place in a room prefab that later tasks put content on |
+| `Assets/Game/Scripts/Runtime/Zones/View/ZoneViewSettings.cs` | Camera angle, distance, field of view and background colour |
+| `Assets/Game/Scripts/Runtime/Zones/View/ZoneCamera.cs` | Looks down on the room and shows all of it on every screen shape |
+| `Assets/Game/Scripts/Runtime/Zones/View/ZoneView.cs` | Shows one room and hides the others, with the hero at an exit |
+| `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneSceneController.cs` | Shows the room picked in the Inspector |
+| `Assets/Game/Scripts/Editor/Zones/ForestZoneBuilder.cs` | Creates the zone scene and the forest's zone asset and room prefabs, outside the build; never replaces one that exists; Game menu |
+| `Assets/Game/Scripts/Editor/Zones/ForestRoomBuilder.cs` | The starting layout of each of the nine forest rooms |
+| `Assets/Game/Scripts/Editor/Zones/RoomShapes.cs` | Puts plain shapes into a room and keeps their mesh and material assets |
+| `Assets/Game/Tests/EditMode/Zones/ForestZoneTests.cs` | Room IDs, connections and exit markers, reachability and the places the rooms hold |
+| `Assets/Game/Tests/PlayMode/Zones/ZoneSceneTests.cs` | The scene shows each of the nine rooms on its own |
 | `Assets/Game/Scripts/Runtime/Settings/Model/PlayerPreferences.cs` | The player's choices: loads, saves and tells when one changes |
 | `Assets/Game/Scripts/Runtime/Settings/Model/AnimationSpeed.cs` | Slow, Normal, Fast or Very fast |
 | `Assets/Game/Scripts/Runtime/Settings/View/SettingsView.cs` | The Settings screen shared by every menu: rows, choices and the cursor; layouts in `UI/Settings` |

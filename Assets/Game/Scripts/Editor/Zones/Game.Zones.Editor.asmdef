@@ -1,0 +1,6 @@
+{
+    "name": "Game.Zones.Editor",
+    "rootNamespace": "Game.Zones.Editor",
+    "references": ["Game.Zones.Model", "Game.Zones.View", "Game.Zones.Controller", "Game.Combat.View"],
+    "includePlatforms": ["Editor"]
+}
