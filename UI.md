@@ -4,7 +4,7 @@ Read this before any UI work. It covers game screens, in-game interface and edit
 
 ## How UI work is approved
 
-1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how each input does every action (mouse, gamepad and touch in game). Takayamushi approves it.
+1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how each input does every action (mouse, gamepad and touch in game). For a game screen, also show it on a wide phone in landscape with its safe area drawn. Takayamushi approves it.
 2. **Build.** There is no separate visual pass. Take colours, fonts and sizes from the agreed values below and add any new one here. A change to layout or flow goes back to step 1.
 
 Editor windows work with mouse and keyboard only.
@@ -37,6 +37,7 @@ Every pass and its approval is recorded on a board: in-game UI in the [UI and UX
 - The board comes first. UI never covers a square or a piece in the resting view. The one exception is a health badge, which may cover part of a neighbouring piece.
 - Keep what is checked often (turn, mana, health) in fixed places.
 - Anchor to screen edges and let flex layout adapt. Check 16:9, 16:10, 21:9 and 4:3.
+- Every game screen respects the phone's safe area, the part of the screen clear of the camera, rounded corners and swipe bar (agreed). Text, buttons and anything else to read or press stay inside it, with the phone either way round. Only backgrounds, the board's surroundings and the dimming behind menus reach the screen edges.
 - Show detail on hover or selection, not all at once.
 
 ### Input and feedback
