@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36360226975c0e144b0d1a1101cd3ad1, type: 3}
+  m_Name: WorldMapViewSettings
+  m_EditorClassIdentifier: Game.WorldMap.View::Game.WorldMap.View.WorldMapViewSettings
+  alwaysShownArea: {x: 14.4, y: 10.8}
+  shapeMaterial: {fileID: 2100000, guid: e1bce09cc7f3950498594ce56fb86fef, type: 2}
+  pathWidth: 0.24
+  pathEdgeWidth: 0.34
+  pathColor: {r: 0.7254902, g: 0.68235296, b: 0.5921569, a: 1}
+  pathEdgeColor: {r: 0.13725491, g: 0.14901961, b: 0.22745098, a: 1}
+  outlineColor: {r: 0.09019608, g: 0.09803922, b: 0.16862746, a: 1}
+  lightColor: {r: 0.99215686, g: 0.95686275, b: 0.8627451, a: 1}
+  zoneNodeColor: {r: 0.6901961, g: 0.76862746, b: 0.8784314, a: 1}
+  gatePostColor: {r: 0.5529412, g: 0.5372549, b: 0.6117647, a: 1}
+  gateRoofColor: {r: 0.41568628, g: 0.4, b: 0.47058824, a: 1}
+  gateDoorColor: {r: 0.2901961, g: 0.23137255, b: 0.21176471, a: 1}
+  landColor: {r: 0.23137255, g: 0.25490198, b: 0.3137255, a: 1}
+  forestLandColor: {r: 0.18431373, g: 0.23137255, b: 0.25882354, a: 1}
+  eastLandColor: {r: 0.2901961, g: 0.27450982, b: 0.3372549, a: 1}
+  southLandColor: {r: 0.20392157, g: 0.22745098, b: 0.2901961, a: 1}
+  hillColor: {r: 0.3529412, g: 0.33333334, b: 0.40392157, a: 1}
+  forestTreeColor: {r: 0.29411766, g: 0.39215687, b: 0.3764706, a: 1}
+  forestTreeEdgeColor: {r: 0.12156863, g: 0.16470589, b: 0.1882353, a: 1}
+  eastTreeColor: {r: 0.37254903, g: 0.35686275, b: 0.42745098, a: 1}
+  eastTreeEdgeColor: {r: 0.16862746, g: 0.15686275, b: 0.21960784, a: 1}
+  mountainColor: {r: 0.41568628, g: 0.4, b: 0.47058824, a: 1}
+  mountainShadeColor: {r: 0.3372549, g: 0.32156864, b: 0.4, a: 1}
+  mountainEdgeColor: {r: 0.13725491, g: 0.14901961, b: 0.22745098, a: 1}
+  standingStoneColor: {r: 0.5882353, g: 0.5764706, b: 0.6392157, a: 1}
+  heroBaseColor: {r: 0.6901961, g: 0.76862746, b: 0.8784314, a: 1}
+  heroRobeColor: {r: 0.41960785, g: 0.33333334, b: 0.5254902, a: 1}
+  heroFaceColor: {r: 0.8901961, g: 0.8392157, b: 0.76862746, a: 1}
+  heroHatColor: {r: 0.24705882, g: 0.2, b: 0.32941177, a: 1}
