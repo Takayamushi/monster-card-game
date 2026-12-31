@@ -1,5 +1,13 @@
 @import url("../Combat/Theme.uss");
 
+.dialogue-host {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
 /* Covers the screen without a look, so that nothing under it is pressed. */
 .dialogue {
     position: absolute;

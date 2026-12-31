@@ -215,6 +215,19 @@ namespace Game.Dialogue.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator ThePanelIsStillThereAfterTheScreensRootIsReplaced()
+        {
+            var document = dialogueController.GetComponent<UIDocument>();
+            document.enabled = false;
+            document.enabled = true;
+            yield return null;
+
+            yield return Open();
+
+            Assert.That(Root.Q("dialogue-panel"), Is.Not.Null);
+        }
+
+        [UnityTest]
         public IEnumerator ThePanelStaysInAPhonesSafeArea()
         {
             SafeAreaTestScreen.UseIPhone();

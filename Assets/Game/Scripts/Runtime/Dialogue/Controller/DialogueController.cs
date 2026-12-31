@@ -68,6 +68,10 @@ namespace Game.Dialogue.Controller
 
         private void Update()
         {
+            var root = GetComponent<UIDocument>().rootVisualElement;
+            if (root != null)
+                DialogueView.AttachTo(root);
+
             // Names must not move under a finger or the mouse button.
             inputDeviceTracker.Poll();
             if (!InputDeviceTracker.IsPointerBusy)

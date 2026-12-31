@@ -11,12 +11,16 @@ namespace Game.Dialogue.View
     /// </summary>
     public class DialogueView
     {
+        private const string HostClass = "dialogue-host";
         private const string HiddenClass = "dialogue--hidden";
         private const string NoPictureClass = "dialogue__picture--hidden";
         private const string NextUnseenClass = "dialogue__next--unseen";
 
         private static readonly CustomStyleProperty<float> LineHeightProperty =
             new CustomStyleProperty<float>("--dialogue-line-height");
+
+        /// <summary>Holds the panel and its style sheets, so that both can be moved together.</summary>
+        private readonly VisualElement host;
 
         private readonly VisualElement cover;
         private readonly VisualElement picture;
@@ -34,8 +38,11 @@ namespace Game.Dialogue.View
 
         public DialogueView(VisualElement root, VisualTreeAsset template)
         {
-            template.CloneTree(root);
-            cover = root.Q("dialogue");
+            host = new VisualElement { pickingMode = PickingMode.Ignore };
+            host.AddToClassList(HostClass);
+            template.CloneTree(host);
+            root.Add(host);
+            cover = host.Q("dialogue");
             picture = cover.Q("dialogue-picture");
             speakerName = cover.Q<Label>("dialogue-name");
             text = cover.Q<Label>("dialogue-text");
@@ -77,6 +84,16 @@ namespace Game.Dialogue.View
         public float WheelFill => holdWheel.Fill;
 
         public void Hide() => cover.AddToClassList(HiddenClass);
+
+        /// <summary>
+        /// Puts the panel, as it is, under the screen's root. A UIDocument can replace its root with an empty one, as
+        /// happens in the editor while its object is open in the Inspector.
+        /// </summary>
+        public void AttachTo(VisualElement root)
+        {
+            if (host.parent != root)
+                root.Add(host);
+        }
 
         /// <summary>Opens the panel on a new line, none of it shown yet.</summary>
         /// <param name="name">Empty for a narrator.</param>
