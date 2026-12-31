@@ -10,7 +10,7 @@ using UnityEngine.TestTools;
 namespace Game.Zones.PlayTests
 {
     /// <summary>The zone scene shows the forest's rooms. It is loaded by path, as it is not in the build.</summary>
-    public class ForestSceneTests
+    public class ZoneSceneTests
     {
         private const string ScenePath = "Assets/Game/Scenes/Zone.unity";
 
