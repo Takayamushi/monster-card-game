@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c2eeedab766bd4aa0f25082555745a, type: 3}
+  m_Name: Forest
+  m_EditorClassIdentifier: Game.Zones.Model::Game.Zones.ZoneDefinition
+  entranceRoomId: forest-edge
+  rooms:
+  - id: forest-edge
+    displayName: Forest Edge
+    prefab: {fileID: 9155946041272107521, guid: aded699a7a35bb444a198d455bd95c5a, type: 3}
+  - id: stream-crossing
+    displayName: Stream Crossing
+    prefab: {fileID: 7664377276195463548, guid: 50f1c0289a802334f86127dc329a3a6f, type: 3}
+  - id: waystone-glade
+    displayName: Waystone Glade
+    prefab: {fileID: 3342375817491539477, guid: e1456ab857f5fae4193cf877d7230c5b, type: 3}
+  - id: owl-roost
+    displayName: Owl Roost
+    prefab: {fileID: 6949212645687516109, guid: 05f4363b0a7e1f044bdcd9a06fe3a4b9, type: 3}
+  - id: sunken-path
+    displayName: Sunken Path
+    prefab: {fileID: 1723318549319572533, guid: 78e763e5db2b06344b37572220b731df, type: 3}
+  - id: the-den
+    displayName: The Den
+    prefab: {fileID: 1944727807197659377, guid: 31126450646f2dc4188bc254dd767325, type: 3}
+  - id: pale-hollow
+    displayName: Pale Hollow
+    prefab: {fileID: 872310653879431866, guid: 4698cca0c4e7157468270c453c675f6d, type: 3}
+  - id: fog-barrow
+    displayName: Fog Barrow
+    prefab: {fileID: 4214577454465326837, guid: 9d85ddb3e7cdc124f8472e2585dd0116, type: 3}
+  - id: rivals-barrow
+    displayName: "Rival\u2019s Barrow"
+    prefab: {fileID: 3347713018759344441, guid: c4d43fade6d2e2e44826729b048da72c, type: 3}
+  connections:
+  - fromRoomId: forest-edge
+    fromSide: 1
+    toRoomId: 
+    toSide: 0
+  - fromRoomId: forest-edge
+    fromSide: 3
+    toRoomId: stream-crossing
+    toSide: 1
+  - fromRoomId: stream-crossing
+    fromSide: 0
+    toRoomId: waystone-glade
+    toSide: 2
+  - fromRoomId: waystone-glade
+    fromSide: 1
+    toRoomId: owl-roost
+    toSide: 3
+  - fromRoomId: waystone-glade
+    fromSide: 3
+    toRoomId: sunken-path
+    toSide: 1
+  - fromRoomId: sunken-path
+    fromSide: 0
+    toRoomId: the-den
+    toSide: 2
+  - fromRoomId: the-den
+    fromSide: 3
+    toRoomId: pale-hollow
+    toSide: 1
+  - fromRoomId: the-den
+    fromSide: 1
+    toRoomId: fog-barrow
+    toSide: 3
+  - fromRoomId: fog-barrow
+    fromSide: 2
+    toRoomId: waystone-glade
+    toSide: 0
+  - fromRoomId: fog-barrow
+    fromSide: 1
+    toRoomId: rivals-barrow
+    toSide: 3
+  - fromRoomId: rivals-barrow
+    fromSide: 1
+    toRoomId: 
+    toSide: 0
