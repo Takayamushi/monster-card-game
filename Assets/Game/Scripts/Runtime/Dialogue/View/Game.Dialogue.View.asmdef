@@ -1,0 +1,6 @@
+{
+    "name": "Game.Dialogue.View",
+    "rootNamespace": "Game.Dialogue.View",
+    "references": ["Game.Dialogue.Model", "Game.Interface.View"],
+    "includePlatforms": []
+}

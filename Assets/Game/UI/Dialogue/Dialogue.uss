@@ -1,0 +1,135 @@
+@import url("../Combat/Theme.uss");
+
+/* Covers the screen without a look, so that nothing under it is pressed. */
+.dialogue {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    justify-content: flex-end;
+    padding: 0 var(--screen-margin) var(--screen-margin) var(--screen-margin);
+    color: var(--color-text);
+    -unity-font-definition: var(--font-bold);
+}
+
+.dialogue--hidden {
+    display: none;
+}
+
+/* Keeps the panel in the middle of the room the safe area leaves. */
+.dialogue__frame {
+    align-items: center;
+}
+
+.dialogue__panel {
+    flex-direction: row;
+    width: 1480px;
+    max-width: 100%;
+    min-height: 234px;
+    padding: 28px;
+    background-color: var(--color-panel);
+    border-width: 2px;
+    border-color: var(--color-player-border);
+    border-radius: var(--radius-panel);
+}
+
+.dialogue__picture {
+    flex-shrink: 0;
+    width: 174px;
+    height: 174px;
+    margin-right: 28px;
+    border-width: 2px;
+    border-color: var(--color-player-border);
+    border-radius: 10px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.dialogue__picture--hidden {
+    display: none;
+}
+
+.dialogue__words {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dialogue__name {
+    height: 36px;
+    margin: 0 0 8px 0;
+    padding: 0;
+    font-size: 28px;
+    color: var(--color-player-border);
+    white-space: nowrap;
+}
+
+.dialogue__row {
+    flex-direction: row;
+    flex-grow: 1;
+    align-items: flex-end;
+}
+
+.dialogue__text {
+    --dialogue-line-height: 43;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    align-self: flex-start;
+    margin: 0 28px 0 0;
+    padding: 0;
+    font-size: 32px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.dialogue__side {
+    flex-shrink: 0;
+    min-width: 224px;
+    align-items: flex-end;
+}
+
+.dialogue__next {
+    flex-direction: row;
+    align-items: center;
+    height: 36px;
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.dialogue__next--unseen {
+    visibility: hidden;
+}
+
+.dialogue__next-word,
+.dialogue__skip-line {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.dialogue__mark {
+    width: 18px;
+    height: 18px;
+    margin-left: 10px;
+    color: var(--color-text);
+}
+
+.dialogue__skip {
+    flex-direction: row;
+    align-items: center;
+    height: 32px;
+    font-size: 20px;
+    color: var(--color-text-second);
+}
+
+.dialogue__wheel {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin-left: 10px;
+    border-width: 2px;
+    border-radius: 14px;
+    border-color: var(--color-text-second);
+    background-color: var(--color-screen);
+    color: var(--color-text);
+}

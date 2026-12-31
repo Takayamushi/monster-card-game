@@ -1,0 +1,10 @@
+{
+    "name": "Game.Dialogue.Editor",
+    "rootNamespace": "Game.Dialogue.Editor",
+    "references": [
+        "Game.Dialogue.View",
+        "Game.Dialogue.Controller",
+        "SharedEngine.SimpleDialogueSystem.Model"
+    ],
+    "includePlatforms": ["Editor"]
+}
