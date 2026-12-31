@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Combat/Theme.uss" />
+    <Style src="WorldMap.uss" />
+    <!-- The names of the nodes are added by code. -->
+    <ui:VisualElement name="names" class="world-map__names" picking-mode="Ignore" />
+</ui:UXML>

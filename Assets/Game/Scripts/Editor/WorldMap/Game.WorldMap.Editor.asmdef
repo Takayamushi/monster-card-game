@@ -1,0 +1,6 @@
+{
+    "name": "Game.WorldMap.Editor",
+    "rootNamespace": "Game.WorldMap.Editor",
+    "references": ["Game.WorldMap.Model", "Game.WorldMap.View", "Game.WorldMap.Controller"],
+    "includePlatforms": ["Editor"]
+}

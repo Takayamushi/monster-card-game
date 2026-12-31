@@ -243,6 +243,18 @@ Every game screen, approved 2026-12-30. Sizes are at 1920 by 1080. It works the 
 | LB and RB above a scrolling hand | 64 px in from the ends of the hand, only when there is a side gap |
 | Sizes to check with | iPhone 16 Pro: 874 by 402 points, insets 62 left and right, 21 bottom. A 20:9 Android phone with the camera on one side, both ways round |
 
+### World map
+
+One fixed screen seen straight on, approved 2026-12-30. Sizes are at 1920 by 1080; colours are in the world map's view settings.
+
+| Parameter | Value |
+| --- | --- |
+| Area always on screen | The middle 1440 by 1080, so a 4:3 screen shows every node. Wider screens show more land |
+| Node names | 24 px bold, main text colour with a 2 px `#17192B` outline |
+| Nodes | Round stops, a diamond with a tree for the zone, a flag on the last one |
+| Closed gate | Two posts and a door across the path, with a padlock beside it |
+| Top right corner | Kept free for the menu button |
+
 ## Not agreed yet
 
 Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.

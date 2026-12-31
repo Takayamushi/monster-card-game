@@ -1,0 +1,6 @@
+{
+    "name": "Game.WorldMap.Controller",
+    "rootNamespace": "Game.WorldMap.Controller",
+    "references": ["Game.WorldMap.Model", "Game.WorldMap.View"],
+    "includePlatforms": []
+}
