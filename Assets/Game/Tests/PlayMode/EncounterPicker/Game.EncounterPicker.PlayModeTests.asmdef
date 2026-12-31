@@ -4,6 +4,7 @@
     "references": [
         "UnityEngine.TestRunner",
         "Game.Tests.Support",
+        "Game.Tests.SafeArea",
         "Game.Data",
         "SharedEngine.Abilities.Model",
         "Game.Cards.Model",
