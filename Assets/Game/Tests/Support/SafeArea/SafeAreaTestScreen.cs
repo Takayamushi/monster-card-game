@@ -37,6 +37,10 @@ namespace Game.Tests.SafeArea
 
         public static Vector2 PanelSize(VisualElement element) => element.panel.visualTree.layout.size;
 
+        /// <summary>How far UI Toolkit may move an edge to put it on a whole screen pixel, in panel units.</summary>
+        public static float PixelRounding(VisualElement element) =>
+            0.5f * PanelSize(element).x / Screen.width + 0.01f;
+
         /// <summary>The element is on screen, clear of the iPhone's sides and swipe bar.</summary>
         public static void AssertInside(VisualElement element)
         {

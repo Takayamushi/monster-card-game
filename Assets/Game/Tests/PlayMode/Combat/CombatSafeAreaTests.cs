@@ -105,9 +105,10 @@ namespace Game.Combat.PlayTests
             yield return SafeAreaTestScreen.Settle();
 
             var heroPanel = Root.Q("hero-panel");
-            Assert.That(heroPanel.worldBound.xMin, Is.EqualTo(ScreenMargin).Within(0.5f));
+            var rounding = SafeAreaTestScreen.PixelRounding(heroPanel);
+            Assert.That(heroPanel.worldBound.xMin, Is.EqualTo(ScreenMargin).Within(rounding));
             Assert.That(SafeAreaTestScreen.PanelSize(heroPanel).y - heroPanel.worldBound.yMax,
-                Is.EqualTo(ScreenMargin).Within(0.5f));
+                Is.EqualTo(ScreenMargin).Within(rounding));
         }
 
         [UnityTest]

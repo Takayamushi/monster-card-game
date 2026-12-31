@@ -82,7 +82,8 @@ namespace Game.MainMenu.PlayTests
                 SafeAreaTestScreen.AssertInside(screen.Q(elementName));
             var grid = screen.Q("grid");
             Assert.That(SafeAreaTestScreen.PanelSize(grid).y - grid.worldBound.yMax,
-                Is.EqualTo(SafeAreaTestScreen.GapsOn(grid).Bottom + 24f).Within(0.5f));
+                Is.EqualTo(SafeAreaTestScreen.GapsOn(grid).Bottom + 24f)
+                    .Within(SafeAreaTestScreen.PixelRounding(grid)));
             mainMenuController.DeckBuilderController.Back();
         }
     }
