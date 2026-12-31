@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Interface.View;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -103,6 +104,7 @@ namespace Game.Combat.View
             // Above the health badges, and below the rest of the interface.
             var root = combatView.UiDocument.rootVisualElement;
             root.Insert(Mathf.Min(1, root.childCount), layer);
+            SafeAreaFitter.Fit(layer);
         }
 
         private void AddArrow(MonsterArrowMark arrowMark, bool startsOnEmptySquare)

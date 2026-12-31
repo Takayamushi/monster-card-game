@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="DeckPanel.uss" />
-    <ui:VisualElement name="deck-panel" class="deck-panel">
+    <ui:VisualElement name="deck-panel" class="deck-panel safe-right safe-bottom">
         <ui:VisualElement class="deck-panel__head">
             <ui:Label text="Your deck" />
             <ui:Label name="size" />

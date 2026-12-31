@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="QuitQuestion.uss" />
     <!-- Covers the screen, so that nothing behind the question takes the pointer. -->
-    <ui:VisualElement name="quit-question" class="quit-question quit-question--hidden">
+    <ui:VisualElement name="quit-question" class="quit-question quit-question--hidden safe-centre">
         <ui:VisualElement class="quit-question__panel">
             <ui:Label text="Quit the game?" class="quit-question__title" />
             <ui:Label name="quit-question-line" class="quit-question__line" />

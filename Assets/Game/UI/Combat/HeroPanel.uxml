@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="HeroPanel.uss" />
-    <ui:VisualElement name="hero-panel" class="hero-panel">
+    <ui:VisualElement name="hero-panel" class="hero-panel safe-left safe-bottom">
         <ui:VisualElement class="hero-panel__row">
             <ui:VisualElement class="hero-panel__title">
                 <cards:CardIcon shape="Heart" class="hero-panel__heart" />

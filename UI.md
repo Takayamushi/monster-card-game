@@ -4,7 +4,7 @@ Read this before any UI work. It covers game screens, in-game interface and edit
 
 ## How UI work is approved
 
-1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how each input does every action (mouse, gamepad and touch in game). Takayamushi approves it.
+1. **UX pass.** Plain grey layout: what is on screen, where it sits, the flow, every state (empty, disabled, selected, error) and how each input does every action (mouse, gamepad and touch in game). For a game screen, also show it on a wide phone in landscape with its safe area drawn. Takayamushi approves it.
 2. **Build.** There is no separate visual pass. Take colours, fonts and sizes from the agreed values below and add any new one here. A change to layout or flow goes back to step 1.
 
 Editor windows work with mouse and keyboard only.
@@ -37,6 +37,7 @@ Every pass and its approval is recorded on a board: in-game UI in the [UI and UX
 - The board comes first. UI never covers a square or a piece in the resting view. The one exception is a health badge, which may cover part of a neighbouring piece.
 - Keep what is checked often (turn, mana, health) in fixed places.
 - Anchor to screen edges and let flex layout adapt. Check 16:9, 16:10, 21:9 and 4:3.
+- Every game screen respects the phone's safe area, the part of the screen clear of the camera, rounded corners and swipe bar (agreed). Text, buttons and anything else to read or press stay inside it, with the phone either way round. Only backgrounds, the board's surroundings and the dimming behind menus reach the screen edges.
 - Show detail on hover or selection, not all at once.
 
 ### Input and feedback
@@ -225,6 +226,22 @@ Approved 2026-12-29. Sizes are at 1920 by 1080. Colours are those of the deck bu
 | Controls list | 1280 px wide, rows 62 px, 20 px text, keys in bordered caps |
 | Quit question | The only small panel, 720 px wide, like "Leave this fight?", with Stay chosen |
 | Animation speed | Slow, Normal, Fast, Very fast: 0.5, 1, 2 and 4 times the view settings speed (adjustable in Unity) |
+
+### Phone safe areas
+
+Every game screen, approved 2026-12-30. Sizes are at 1920 by 1080. It works the same on Android and iPhone, with no check for the platform: a computer reports its whole screen as safe, so its gaps are 0. A new screen calls `SafeAreaFitter.Fit` with its layer and gives each panel the classes `safe-left`, `safe-right`, `safe-bottom` or `safe-centre` (a dimmed cover with centred content) for the edges it keeps to.
+
+| Parameter | Value |
+| --- | --- |
+| Side gap | The larger of the left and right safe area insets, plus 8 px, minus the 24 px screen margin, never below 0. The same on both sides, so nothing moves when the phone is turned round |
+| Bottom gap | The same with the bottom inset |
+| Panels, text and buttons | Keep their own margin and add the gaps |
+| Full screen | Backgrounds, the board's surroundings, the dimming behind menus, and the layers that place badges and marks on the board |
+| Board in a fight | Moves up by the bottom gap, as the hand does |
+| Board in the main menu and Encounter picker | Fits the room between the moved panels |
+| Deck builder card list | Ends 24 px above the bottom gap instead of 8 px, only when there is a bottom gap |
+| LB and RB above a scrolling hand | 64 px in from the ends of the hand, only when there is a side gap |
+| Sizes to check with | iPhone 16 Pro: 874 by 402 points, insets 62 left and right, 21 bottom. A 20:9 Android phone with the camera on one side, both ways round |
 
 ### World map
 

@@ -325,12 +325,19 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsController.cs` | Opens Settings over a menu, closes it and changes a setting |
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsKeys.cs` | Its keys and gamepad buttons |
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Runtime/Interface/View/SafeAreaFitter.cs` | Keeps a screen's panels inside the phone's safe area; every new game screen calls it and marks its panels with the `safe-` classes |
+| `Assets/Game/Scripts/Runtime/Interface/View/SafeAreaGaps.cs` | The room a safe area asks for beside and below the panels |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputDeviceType.cs` | Mouse, keyboard, gamepad or touch |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputHint.cs` | A key or gamepad button name shown by what it does |
 | `Assets/Game/Scripts/Runtime/Interface/Controller/InputDeviceTracker.cs` | Which input was used last, remembered between screens, for the button names |
 | `Assets/Game/Scripts/Runtime/Interface/View/QuitQuestionView.cs` | The question before quitting, shared by the main menu and the Encounter menu |
 | `Assets/Game/Scripts/Runtime/Interface/Controller/GameQuit.cs` | Closes the game, or stops Play mode in Unity |
 | `Assets/Game/Tests/EditMode/Settings/PlayerPreferencesTests.cs` | Choices are kept, bad values and notices |
+| `Assets/Game/Tests/EditMode/Interface/SafeAreaGapsTests.cs` | Gap sizes on an iPhone, an Android phone either way round and a computer |
+| `Assets/Game/Tests/Support/SafeArea/SafeAreaTestScreen.cs` | Stands in an iPhone screen for tests and checks what is inside it |
+| `Assets/Game/Tests/PlayMode/Combat/CombatSafeAreaTests.cs` | A fight on a phone: panels, covers, the raised board and hand buttons |
+| `Assets/Game/Tests/PlayMode/EncounterPicker/EncounterPickerSafeAreaTests.cs` | The picker's panels and board on a phone |
+| `Assets/Game/Tests/PlayMode/MainMenu/MainMenuSafeAreaTests.cs` | The main menu, deck builder and Settings on a phone |
 | `Assets/Game/Scripts/Editor/Data/XlsxReader.cs` | Reads the cells of an .xlsx file |
 | `Assets/Game/Scripts/Editor/Data/SheetParser.cs` | Checks every entry against the sheet and the project's cards, and reports all bad ones |
 | `Assets/Game/Scripts/Editor/Data/SheetRow.cs` | One row of a tab and its problems |
@@ -529,7 +536,7 @@ powershell -ExecutionPolicy Bypass -File Tools/run-tests.ps1
 
 Add `-Base HEAD^` for work already merged into `main`, `-List` to see what would run, and `-All` only when asked to run everything. `Tools/run-tests.cmd` can be double-clicked.
 
-Tests are always run by Haiku: a testing thread runs on Haiku. Fixing what a run finds goes to Sonnet.
+Tests are written as part of the build, so that the testing step only runs them. Tests are always run by Haiku: a testing thread runs on Haiku. Fixing what a run finds goes to Sonnet.
 
 ## Git
 

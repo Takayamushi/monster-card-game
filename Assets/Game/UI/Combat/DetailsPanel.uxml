@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="DetailsPanel.uss" />
-    <ui:VisualElement name="details" class="details details__hidden" picking-mode="Ignore">
+    <ui:VisualElement name="details" class="details details__hidden safe-left" picking-mode="Ignore">
         <ui:VisualElement name="details-panel" class="details__panel">
             <ui:VisualElement class="details__head">
                 <ui:VisualElement class="details__cost">

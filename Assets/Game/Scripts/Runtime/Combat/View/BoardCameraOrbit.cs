@@ -14,9 +14,10 @@ namespace Game.Combat.View
         /// <summary>
         /// The distance is measured along the view. The camera is also slid down its own up direction, which puts
         /// the middle of the board at the set height on screen whatever the angles are.
+        /// The middle can be raised from that height by a share of the screen height.
         /// </summary>
-        public static Vector3 Position(BoardViewSettings boardViewSettings) =>
-            Position(boardViewSettings, boardViewSettings.cameraDistance, 0f);
+        public static Vector3 Position(BoardViewSettings boardViewSettings, float raisedShare = 0f) =>
+            Position(boardViewSettings, boardViewSettings.cameraDistance, 0f, raisedShare);
 
         /// <summary>
         /// Where the camera is so that the corners appear between two shares of the screen width: slid sideways to
@@ -43,13 +44,14 @@ namespace Game.Combat.View
             lowestSlide -= (rightShare - 0.5f) * widthPerDepth * stepBack;
             highestSlide -= (leftShare - 0.5f) * widthPerDepth * stepBack;
             return Position(boardViewSettings, boardViewSettings.cameraDistance + stepBack,
-                (lowestSlide + highestSlide) * 0.5f);
+                (lowestSlide + highestSlide) * 0.5f, 0f);
         }
 
-        private static Vector3 Position(BoardViewSettings boardViewSettings, float distance, float slide)
+        private static Vector3 Position(BoardViewSettings boardViewSettings, float distance, float slide,
+            float raisedShare)
         {
             var viewHeight = 2f * distance * Mathf.Tan(boardViewSettings.cameraFieldOfView * 0.5f * Mathf.Deg2Rad);
-            var down = (boardViewSettings.boardHeightOnScreen - 0.5f) * viewHeight;
+            var down = (boardViewSettings.boardHeightOnScreen + raisedShare - 0.5f) * viewHeight;
             return Rotation(boardViewSettings) * new Vector3(slide, -down, -distance);
         }
     }

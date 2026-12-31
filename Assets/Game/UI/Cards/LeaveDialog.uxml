@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="LeaveDialog.uss" />
-    <ui:VisualElement name="leave-dialog" class="leave-dialog leave-dialog--hidden">
+    <ui:VisualElement name="leave-dialog" class="leave-dialog leave-dialog--hidden safe-centre">
         <ui:VisualElement class="leave-dialog__box">
             <ui:Label text="Save your changes?" class="leave-dialog__title" />
             <ui:Label name="reason" class="leave-dialog__reason" />

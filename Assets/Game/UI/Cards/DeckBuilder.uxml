@@ -5,9 +5,9 @@
     <ui:Template name="LeaveDialog" src="LeaveDialog.uxml" />
     <ui:Template name="SaveDialog" src="SaveDialog.uxml" />
     <ui:VisualElement name="deck-builder" class="deck-builder">
-        <cards:OutlineButton name="back" text="‹ Back" class="deck-builder__back" />
-        <ui:Label text="Build your deck" class="deck-builder__title" />
-        <ui:VisualElement class="deck-builder__tabs">
+        <cards:OutlineButton name="back" text="‹ Back" class="deck-builder__back safe-left" />
+        <ui:Label text="Build your deck" class="deck-builder__title safe-left" />
+        <ui:VisualElement class="deck-builder__tabs safe-left">
             <hints:InputHint name="hint-previous" class="deck-builder__hint-previous" />
             <cards:OutlineButton name="tab-all" text="All" class="deck-builder__tab deck-builder__tab--all" />
             <cards:OutlineButton name="tab-monsters" text="Monsters" class="deck-builder__tab deck-builder__tab--monsters" />
@@ -16,10 +16,10 @@
             <hints:InputHint name="hint-next" class="deck-builder__hint-next" />
             <ui:Label name="sorting" class="deck-builder__sorting" />
         </ui:VisualElement>
-        <ui:ScrollView name="grid" class="deck-builder__grid" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+        <ui:ScrollView name="grid" class="deck-builder__grid safe-left safe-right" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
         <ui:Instance template="CardPreview" class="deck-builder__layer" picking-mode="Ignore" />
         <ui:Instance template="DeckPanel" class="deck-builder__layer" picking-mode="Ignore" />
-        <ui:VisualElement name="switch" class="deck-builder__switch deck-builder__hidden" picking-mode="Ignore">
+        <ui:VisualElement name="switch" class="deck-builder__switch deck-builder__hidden safe-right" picking-mode="Ignore">
             <hints:InputHint name="hint-switch" />
             <ui:Label name="switch-text" class="deck-builder__switch-text" />
         </ui:VisualElement>

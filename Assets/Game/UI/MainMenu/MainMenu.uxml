@@ -3,7 +3,7 @@
     <Style src="../Interface/QuitQuestion.uss" />
     <ui:Template name="DeckMessage" src="DeckMessage.uxml" />
     <ui:Template name="QuitQuestion" src="../Interface/QuitQuestion.uxml" />
-    <ui:VisualElement name="column" class="main-menu__column" picking-mode="Ignore">
+    <ui:VisualElement name="column" class="main-menu__column safe-left safe-bottom" picking-mode="Ignore">
         <ui:Label text="Monster&#10;Card Game" class="main-menu__title" />
             <ui:VisualElement name="encounters-ring" class="main-menu__ring">
                 <ui:VisualElement name="encounters" class="main-menu__button">
