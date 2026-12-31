@@ -76,6 +76,21 @@ namespace Game.Cards.Tests
         }
 
         [Test]
+        public void UndoingAnAddedEffectLeavesNothingInTheCardFile()
+        {
+            var card = commands.CreateCard(CardType.Ability);
+            var path = AssetDatabase.GetAssetPath(card);
+            var before = AssetDatabase.LoadAllAssetsAtPath(path).Length;
+            Undo.IncrementCurrentGroup();
+            edits.AddEffect(card, catalog.Effects.First(effect => effect.cardType == CardType.Ability));
+
+            Undo.PerformUndo();
+            catalog.Refresh(card);
+
+            Assert.AreEqual(before, AssetDatabase.LoadAllAssetsAtPath(path).Length);
+        }
+
+        [Test]
         public void EveryCardAndEffectInTheProjectIsFinished() =>
             Assert.That(CardProblems.All(new CardCatalog()), Is.Empty);
 
