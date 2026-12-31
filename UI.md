@@ -227,6 +227,22 @@ Approved 2026-12-29. Sizes are at 1920 by 1080. Colours are those of the deck bu
 | Quit question | The only small panel, 720 px wide, like "Leave this fight?", with Stay chosen |
 | Animation speed | Slow, Normal, Fast, Very fast: 0.5, 1, 2 and 4 times the view settings speed (adjustable in Unity) |
 
+### Phone safe areas
+
+Every game screen, approved 2026-12-30. Sizes are at 1920 by 1080. It works the same on Android and iPhone, with no check for the platform: a computer reports its whole screen as safe, so its gaps are 0.
+
+| Parameter | Value |
+| --- | --- |
+| Side gap | The larger of the left and right safe area insets, plus 8 px, minus the 24 px screen margin, never below 0. The same on both sides, so nothing moves when the phone is turned round |
+| Bottom gap | The same with the bottom inset |
+| Panels, text and buttons | Keep their own margin and add the gaps |
+| Full screen | Backgrounds, the board's surroundings, the dimming behind menus, and the layers that place badges and marks on the board |
+| Board in a fight | Moves up by the bottom gap, as the hand does |
+| Board in the main menu and Encounter picker | Fits the room between the moved panels |
+| Deck builder card list | Ends 24 px above the bottom gap instead of 8 px, only when there is a bottom gap |
+| LB and RB above a scrolling hand | 64 px in from the ends of the hand, only when there is a side gap |
+| Sizes to check with | iPhone 16 Pro: 874 by 402 points, insets 62 left and right, 21 bottom. A 20:9 Android phone with the camera on one side, both ways round |
+
 ## Not agreed yet
 
 Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.
