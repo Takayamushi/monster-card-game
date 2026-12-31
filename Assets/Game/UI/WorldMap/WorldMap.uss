@@ -1,0 +1,31 @@
+.world-map__names {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.world-map__name {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    font-size: var(--font-size-map-name);
+    -unity-font-definition: var(--font-bold);
+    color: var(--color-text);
+    -unity-text-outline-color: var(--color-screen);
+    -unity-text-outline-width: var(--map-name-outline);
+}
+
+.world-map__name--centre {
+    translate: -50% -50%;
+}
+
+.world-map__name--left {
+    translate: -100% -50%;
+}
+
+.world-map__name--right {
+    translate: 0 -50%;
+}

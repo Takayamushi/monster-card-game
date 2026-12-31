@@ -89,6 +89,9 @@
     --controls-row-height: 62px;
     --question-width: 720px;
 
+    --font-size-map-name: 24px;
+    --map-name-outline: 2px;
+
     /* No unit on the next two: BadgeShape reads them as plain numbers. */
     --badge-border: 2;
     --badge-point: 15;

@@ -12,7 +12,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 | --- | --- |
 | `Assets/Game/Scripts/Runtime/<Feature>/` | Game code |
 | `Assets/Game/Scripts/Editor/<Feature>/` | Editor-only tools |
-| `Assets/Game/Data/` | Scriptable Objects with modifiable data. Cards and card effects (`Cards/`, `CardEffects/`) are edited in the Card Editor. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings` are edited in Unity |
+| `Assets/Game/Data/` | Scriptable Objects with modifiable data. Cards and card effects (`Cards/`, `CardEffects/`) are edited in the Card Editor. Those built from the balancing sheet are never edited by hand; view settings such as `BoardViewSettings` and the world map in `WorldMap/` are edited in Unity |
 | `Assets/Game/Data/Stats/` | Stat definitions, made by hand. Stat sets are inside the card, encounter and settings assets, filled by the Card Editor or the import |
 | `Assets/Game/Data/Source/` | The downloaded balancing sheet they are built from |
 | `Assets/Game/Scenes/` | Game scenes |
@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `Builds`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `WorldMap`, `Builds`.
 
 ## Code map
 
@@ -302,6 +302,21 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/MainMenu/Controller/MainMenuCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Editor/MainMenu/MainMenuSceneBuilder.cs` | Creates the main menu scene, puts it first in the build and gives the picker its way back; Game menu |
 | `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, the deck builder and a deck saved from it, the changed deck message, Settings, quitting, the board, the button hint and colours |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapDefinition.cs` | The world map asset: nodes, paths, the start node and what can be reached |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNode.cs` | A node: ID, name, type, position and where its name is |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNodeType.cs` | Stop, zone, lore or end |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNameSide.cs` | Whether a name is centred on its point, ends there or starts there |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapPath.cs` | The two nodes a path joins, its curve points and its gate |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapCurve.cs` | Turns curve points into a line, and finds a point along it |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapViewSettings.cs` | Colours, path widths and the area the camera always shows |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/FlatMeshes.cs` | Makes the flat polygons, bands and outlines |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapLandView.cs` | The plain land: ground, trees, ridge, hills and standing stones |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapView.cs` | Draws paths, nodes, names, the closed gate and the hero from the data |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapCamera.cs` | Fits the map to the screen shape |
+| `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapSceneController.cs` | Shows the map with the hero on the starting node |
+| `Assets/Game/Scripts/Editor/WorldMap/WorldMapSceneBuilder.cs` | Creates the world map scene and its assets, outside the build; Game menu |
+| `Assets/Game/Tests/EditMode/WorldMap/WorldMapDefinitionTests.cs` | Node IDs, paths, what is reachable with the gate open or closed, and the 4:3 area |
+| `Assets/Game/Tests/PlayMode/WorldMap/WorldMapSceneTests.cs` | The scene shows its nodes, paths, closed gate and hero |
 | `Assets/Game/Scripts/Runtime/Settings/Model/PlayerPreferences.cs` | The player's choices: loads, saves and tells when one changes |
 | `Assets/Game/Scripts/Runtime/Settings/Model/AnimationSpeed.cs` | Slow, Normal, Fast or Very fast |
 | `Assets/Game/Scripts/Runtime/Settings/View/SettingsView.cs` | The Settings screen shared by every menu: rows, choices and the cursor; layouts in `UI/Settings` |

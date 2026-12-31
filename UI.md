@@ -226,6 +226,18 @@ Approved 2026-12-29. Sizes are at 1920 by 1080. Colours are those of the deck bu
 | Quit question | The only small panel, 720 px wide, like "Leave this fight?", with Stay chosen |
 | Animation speed | Slow, Normal, Fast, Very fast: 0.5, 1, 2 and 4 times the view settings speed (adjustable in Unity) |
 
+### World map
+
+One fixed screen seen straight on, approved 2026-12-30. Sizes are at 1920 by 1080; colours are in the world map's view settings.
+
+| Parameter | Value |
+| --- | --- |
+| Area always on screen | The middle 1440 by 1080, so a 4:3 screen shows every node. Wider screens show more land |
+| Node names | 24 px bold, main text colour with a 2 px `#17192B` outline |
+| Nodes | Round stops, a diamond with a tree for the zone, a flag on the last one |
+| Closed gate | Two posts and a door across the path, with a padlock beside it |
+| Top right corner | Kept free for the menu button |
+
 ## Not agreed yet
 
 Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.
