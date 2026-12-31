@@ -1,0 +1,23 @@
+.card-detail__second-label {
+    margin: 0 var(--card-editor-gap) 0 var(--card-editor-gap);
+}
+
+.card-detail__stats {
+    flex-direction: row;
+}
+
+.card-detail__stat {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: var(--card-editor-small-gap);
+}
+
+.card-detail__keywords-row {
+    align-items: flex-start;
+}
+
+.card-detail__keyword {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--card-editor-small-gap);
+}

@@ -1,0 +1,41 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="CardFacts.uss"/>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Card text"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:Label name="card-text" class="card-editor__text"/>
+            <ui:Label text="Written from its effects" class="card-editor__hint"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="balance" class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Balance"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:Label name="verdict" class="card-facts__verdict"/>
+            <ui:Label name="average" class="card-editor__hint"/>
+            <ui:ScrollView name="hits" mode="Horizontal"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title">
+            <ui:Label text="From the balancing sheet"/>
+            <ui:Button name="open-sheet" text="Open sheet"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:VisualElement name="drops-row" class="card-editor__row">
+                <ui:Label text="Drops" class="card-editor__label"/>
+                <ui:Label name="drops" class="card-facts__value"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="card-editor__row">
+                <ui:Label text="Recipe" class="card-editor__label"/>
+                <ui:Label name="recipe" class="card-facts__value"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Used in"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:Label name="used-in" class="card-editor__text"/>
+            <ui:Label name="used-in-hint" text="Can be deleted once nothing uses it" class="card-editor__hint"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

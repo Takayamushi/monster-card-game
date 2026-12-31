@@ -1,0 +1,74 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="CardDetail.uss"/>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Card"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:VisualElement class="card-editor__row">
+                <ui:Label text="Mana cost" class="card-editor__label"/>
+                <ui:IntegerField name="mana-cost" is-delayed="true" class="card-editor__number"/>
+                <ui:Label text="Copies at the start" class="card-detail__second-label"/>
+                <ui:IntegerField name="copies" is-delayed="true" class="card-editor__number"/>
+                <ui:Label name="copies-hint" class="card-editor__hint"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="target-row" class="card-editor__row">
+                <ui:Label text="Target" class="card-editor__label"/>
+                <ui:DropdownField name="target" class="card-editor__choice"/>
+                <ui:Label text="Range from hero" class="card-detail__second-label"/>
+                <ui:IntegerField name="range-from-hero" is-delayed="true" class="card-editor__number"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="card-editor__row">
+                <ui:Label text="Status" class="card-editor__label"/>
+                <ui:DropdownField name="status" class="card-editor__choice"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="creature" class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Creature"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:VisualElement class="card-editor__row">
+                <ui:Label text="Behaviour" class="card-editor__label"/>
+                <ui:DropdownField name="behaviour" class="card-editor__choice"/>
+                <ui:Label name="behaviour-hint" class="card-editor__hint"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="card-editor__row card-detail__keywords-row">
+                <ui:Label text="Keywords" class="card-editor__label"/>
+                <ui:VisualElement>
+                    <ui:VisualElement name="keywords"/>
+                    <ui:Button name="add-keyword" text="+ Add keyword"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="card-detail__stats">
+                <ui:VisualElement class="card-detail__stat">
+                    <ui:Label text="Health"/>
+                    <ui:IntegerField name="health" is-delayed="true"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="card-detail__stat">
+                    <ui:Label text="Attack"/>
+                    <ui:IntegerField name="attack" is-delayed="true"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="card-detail__stat">
+                    <ui:Label text="Move"/>
+                    <ui:IntegerField name="move" is-delayed="true"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="card-detail__stat">
+                    <ui:Label text="Range"/>
+                    <ui:IntegerField name="attack-range" is-delayed="true"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="card-detail__stat">
+                    <ui:Label text="Speed"/>
+                    <ui:IntegerField name="speed" is-delayed="true"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title">
+            <ui:Label text="What it does"/>
+            <ui:Button name="add-effect" text="+ Add effect"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:VisualElement name="effects"/>
+            <ui:Label name="order-hint" text="Happens from top to bottom. Drag ⠿ to change the order." class="card-editor__hint"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

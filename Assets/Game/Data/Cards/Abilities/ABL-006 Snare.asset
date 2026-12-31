@@ -18,7 +18,11 @@ MonoBehaviour:
   cardAbilities:
   - {fileID: 3125938876721699776}
   defaultCopies: 0
-  abilityCategory: Control
+  status: 2
+  effects:
+  - effect: {fileID: 11400000, guid: 76365686a38d4ed5827b35630e23d458, type: 2}
+    effectAmount: 0
+    durationInTurns: 1
   allowedTarget: 5
 --- !u!114 &1995383300643807862
 MonoBehaviour:

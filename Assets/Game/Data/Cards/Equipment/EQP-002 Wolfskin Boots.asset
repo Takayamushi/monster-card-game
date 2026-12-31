@@ -18,6 +18,11 @@ MonoBehaviour:
   cardAbilities:
   - {fileID: 1289787875380179081}
   defaultCopies: 2
+  status: 2
+  effects:
+  - effect: {fileID: 11400000, guid: 3a33994c20944ab18d0a54f2e0960033, type: 2}
+    effectAmount: 1
+    durationInTurns: 0
 --- !u!114 &1289787875380179081
 MonoBehaviour:
   m_ObjectHideFlags: 0

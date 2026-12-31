@@ -1,0 +1,8 @@
+.effect-detail__text {
+    min-height: 56px;
+    white-space: normal;
+}
+
+.effect-detail__insert {
+    margin-right: var(--card-editor-gap);
+}

@@ -20,6 +20,7 @@ namespace Game.Data.Tests
         {
             sheetPath = Path.Combine(Path.GetTempPath(), "monster-card-game-test.xlsx");
             AssetDatabase.DeleteAsset(Folder);
+            SampleCards.Create(Folder);
         }
 
         [TearDown]
@@ -36,26 +37,27 @@ namespace Game.Data.Tests
 
             var database = Database();
             var hound = database.monsters.Single();
-            Assert.AreEqual(("MON-001", "Hound", 5, 18.5f), (hound.id, hound.displayName, hound.Health, hound.balancePoints));
-            Assert.AreEqual(MonsterBehaviour.Hunter, hound.behaviour.monsterBehaviour);
-            Assert.AreEqual(MonsterKeyword.Watchful, hound.keyword.monsterKeyword);
-            var blade = database.equipment.Single().cardAbilities.Single();
-            Assert.AreEqual("Equip item", blade.abilityScript.name);
-            Assert.AreEqual(("Attack damage", 1f), Change(blade.abilityEffects.Single()));
-            var snare = database.abilities.Single().cardAbilities.Single();
-            Assert.AreEqual("Change stats", snare.abilityScript.name);
-            Assert.AreEqual(("Move distance", 0f), Change(snare.abilityEffects.Single()));
-            Assert.AreEqual(1f, snare.abilityEffects.Single().duration);
+            Assert.AreEqual(("MON-001", "Hound", 5), (hound.id, hound.displayName, hound.Health));
             Assert.AreEqual("Summon creature", hound.cardAbilities.Single().abilityScript.name);
-            Assert.AreEqual(("Health", 2f), Change(hound.creatureAbilities.Single().abilityEffects.Single()));
-            Assert.AreEqual(AssetDatabase.GetAssetPath(snare),
-                AssetDatabase.GetAssetPath(database.abilities.Single()));
-            Assert.AreEqual(AssetDatabase.GetAssetPath(snare),
-                AssetDatabase.GetAssetPath(snare.abilityEffects.Single()));
             var placed = database.encounters[0].monsters.Single();
             Assert.AreSame(hound, placed.monster);
             Assert.AreEqual(new Vector2Int(4, 6), placed.square);
             Assert.AreEqual(7, database.settings.gridWidth);
+        }
+
+        [Test]
+        public void AMonstersBalancePointsUseTheSettingsAndItsKeyword()
+        {
+            var hound = (MonsterCard)CardAssets.Cards(Folder).First(card => card is MonsterCard);
+            var sheet = new SampleSheet();
+            Build(sheet);
+            var withoutKeyword = Database().monsters.Single().balancePoints;
+
+            hound.keywords = new[] { Database().keywords.Single() };
+            UnityEditor.EditorUtility.SetDirty(hound);
+            Build(sheet);
+
+            Assert.AreEqual(withoutKeyword + 2, Database().monsters.Single().balancePoints);
         }
 
         [Test]
@@ -153,66 +155,17 @@ namespace Game.Data.Tests
         }
 
         [Test]
-        public void CardsBuildTheirTextFromTheirAbilities()
-        {
-            Build(new SampleSheet());
-
-            var database = Database();
-            Assert.AreEqual("+1 attack", database.equipment.Single().BuildDescription());
-            Assert.AreEqual("Holds for 1 turn within 3 squares", database.abilities.Single().BuildDescription());
-        }
-
-        [Test]
-        public void TwoCardsShareOneScriptWithTheirOwnAmounts()
-        {
-            var sheet = new SampleSheet();
-            sheet.Tabs["Equipment"].Add(new object[] { "Axe", 2, 1, "EQP-002" });
-            sheet.Tabs["Card effects"].Add(new object[] { "Axe", "Attack bonus", 2, null });
-            Build(sheet);
-
-            var equipment = Database().equipment.Select(card => card.cardAbilities.Single()).ToArray();
-            Assert.AreSame(equipment[0].abilityScript, equipment[1].abilityScript);
-            Assert.AreEqual((1f, 2f), (Change(equipment[0].abilityEffects.Single()).Item2,
-                Change(equipment[1].abilityEffects.Single()).Item2));
-        }
-
-        [Test]
-        public void ACardListsItsAbilitiesInSheetOrder()
-        {
-            var sheet = new SampleSheet();
-            sheet.Tabs["Effects"].Add(new object[]
-                { "Damage", "Deals {amount} damage", "EFF-001", "Ability", "Change stats", "Health", "Subtract",
-                    "At once" });
-            sheet.Tabs["Card effects"].Add(new object[] { "Snare", "Damage", 2, null });
-            Build(sheet);
-
-            var snare = Database().abilities.Single();
-            CollectionAssert.AreEqual(new[] { "ABL-001-A1 Hold", "ABL-001-A2 Damage" },
-                snare.cardAbilities.Select(ability => ability.name));
-            Assert.AreEqual("ABL-001-A2-E1 Damage", snare.cardAbilities[1].abilityEffects.Single().name);
-            Assert.AreEqual(("Health", -2f), Change(snare.cardAbilities[1].abilityEffects.Single()));
-        }
-
-        [Test]
-        public void BuildingAgainUpdatesTheSameAsset()
+        public void RenamingACardNeedsNoChangeToTheSheet()
         {
             var sheet = new SampleSheet();
             Build(sheet);
-            var path = AssetDatabase.GetAssetPath(Database().monsters.Single());
-            var guid = AssetDatabase.AssetPathToGUID(path);
-
-            sheet.Set("Monsters", "Health", 9);
-            sheet.Set("Monsters", "Name", "Old Hound");
-            sheet.Tabs["Monster checks"][2][0] = "Old Hound";
-            sheet.Set("Encounters", "Monster 1", "Old Hound");
-            sheet.Set("Card effects", "Card", "Old Hound", 3);
-            sheet.Set("Enemy deck cards", "Card", "Old Hound");
-            sheet.Set("Monster drops", "Monster", "Old Hound");
-            Build(sheet);
-
             var hound = Database().monsters.Single();
-            Assert.AreEqual(9, hound.Health);
-            Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(hound)));
+            hound.displayName = "Old Hound";
+            UnityEditor.EditorUtility.SetDirty(hound);
+
+            Build(sheet);
+
+            Assert.AreSame(hound, Database().encounters[0].monsters.Single().monster);
         }
 
         [Test]
@@ -229,47 +182,27 @@ namespace Game.Data.Tests
         {
             var sheet = new SampleSheet();
             Build(sheet);
-            var path = AssetDatabase.GetAssetPath(Database().equipment.Single());
+            var path = AssetDatabase.GetAssetPath(Database().recipes.Single());
 
-            sheet.Tabs["Equipment"].RemoveAt(1);
-            sheet.Tabs["Card effects"].RemoveAt(1);
-            sheet.Tabs["Enemy deck cards"].RemoveAt(2);
-            sheet.SetSetting("SET-014", 2);
+            sheet.Tabs["Recipes"].RemoveAt(1);
             Build(sheet);
 
-            Assert.IsEmpty(Database().equipment);
-            Assert.IsNull(AssetDatabase.LoadAssetAtPath<EquipmentCard>(path));
+            Assert.IsEmpty(Database().recipes);
+            Assert.IsNull(AssetDatabase.LoadAssetAtPath<CraftingRecipe>(path));
         }
 
-        [TestCase("Monsters", "Health", "lots", "must be a number")]
-        [TestCase("Monsters", "Health", null, "is empty")]
-        [TestCase("Monsters", "Health", 0, "at least")]
-        [TestCase("Monsters", "Behaviour", "Dancer", "unknown behaviour")]
-        [TestCase("Monsters", "Keyword", "Flying", "unknown keyword")]
-        [TestCase("Monsters", "ID", null, "'ID' is empty")]
-        [TestCase("Monsters", "Default copies", null, "'Default copies' is empty")]
-        [TestCase("Monsters", "Default copies", 2, "has 2 default copies, at most 1")]
+        [TestCase("Keywords", "Points", "lots", "must be a number")]
         [TestCase("Items", "Category", "Food", "category must be")]
-        [TestCase("Monster drops", "Monster", "Snare", "unknown monster")]
+        [TestCase("Monster drops", "Monster", "ABL-001 Snare", "unknown monster")]
+        [TestCase("Monster drops", "Monster", "MON-009 Dragon", "unknown monster")]
         [TestCase("Monster drops", "Item", "Gold", "unknown item")]
         [TestCase("Monster drops", "Item", "Bone", "cannot drop the material item")]
         [TestCase("Monster drops", "Count", 0, "'Count' must be at least 1")]
         [TestCase("Recipes", "Card", "Spoon", "unknown card")]
-        [TestCase("Recipes", "Card", "Spoon", "has 0 default copies and no recipe")]
         [TestCase("Recipes", "Item", "Gold", "unknown item")]
         [TestCase("Recipes", "Item", "Claw", "wrong category")]
         [TestCase("Recipes", "Count", 0, "'Count' must be at least 1")]
-        [TestCase("Card effects", "Effect", "Explode", "unknown effect")]
-        [TestCase("Card effects", "Card", "Spoon", "unknown card")]
-        [TestCase("Card effects", "Card", "Snare", "cannot have the effect")]
-        [TestCase("Card effects", "Card", "Snare", "has no effect on the Card effects tab")]
-        [TestCase("Card effects", "Amount", null, "'Amount' is empty")]
-        [TestCase("Card effects", "Amount", 0, "cannot be 0")]
-        [TestCase("Card effects", "Turns", 2, "takes no turns")]
-        [TestCase("Effects", "Description", "Holds for {amount}", "cannot use {amount}")]
-        [TestCase("Effects", "Script", "Explode", "no code yet")]
-        [TestCase("Effects", "Stat", "Luck", "unknown stat")]
-        [TestCase("Encounters", "Monster 1", "Dragon", "unknown monster")]
+        [TestCase("Encounters", "Monster 1", "MON-009 Dragon", "unknown monster")]
         [TestCase("Encounters", "Square 1", "H1", "not on the grid")]
         [TestCase("Encounters", "Enemy hero health", 20, "cannot have an enemy hero")]
         [TestCase("Encounters", "Enemy hero attack", 2, "cannot have an enemy hero")]
@@ -289,20 +222,20 @@ namespace Game.Data.Tests
         {
             var sheet = new SampleSheet();
             Build(sheet);
-            sheet.Set("Monsters", "Attack", 9);
+            sheet.SetSetting("SET-004", 9);
             sheet.Set(tab, column, value);
 
             var error = Assert.Throws<SheetException>(() => Build(sheet));
 
             Assert.That(error.Problems, Has.Some.Contains(expected));
-            Assert.AreEqual(3, Database().monsters.Single().AttackDamage);
+            Assert.AreEqual(1, Database().settings.heroAttackRange);
         }
 
-        [TestCase("Enemy deck cards", 2, "Card", "Hound", "is listed twice")]
+        [TestCase("Enemy deck cards", 2, "Card", "MON-001 Hound", "is listed twice")]
         [TestCase("Enemy deck cards", 1, "Copies", 2, "'Hound' has 2 copies, at most 1")]
         [TestCase("Enemy deck cards", 2, "Copies", 2, "'Blade' has 2 copies, at most 1")]
         [TestCase("Enemy deck cards", 3, "Copies", 2, "'Snare' has 2 copies, at most 1")]
-        [TestCase("Encounters", 2, "Monster 1", "Hound", "a Leader encounter starts without monsters")]
+        [TestCase("Encounters", 2, "Monster 1", "MON-001 Hound", "a Leader encounter starts without monsters")]
         [TestCase("Encounters", 2, "Enemy hero health", null, "needs an enemy hero")]
         [TestCase("Encounters", 2, "Enemy deck", null, "needs an enemy deck")]
         [TestCase("Encounters", 2, "Enemy hero maximum mana", null, "'Enemy hero maximum mana' is empty")]
@@ -320,8 +253,8 @@ namespace Game.Data.Tests
             Assert.That(error.Problems, Has.Some.Contains(expected));
         }
 
-        [TestCase("Recipes", "Snare", "Ash", "'Ash' is listed twice for 'Snare'")]
-        [TestCase("Monster drops", "Hound", "Ash", "'Ash' is listed twice for 'Hound'")]
+        [TestCase("Recipes", "ABL-001 Snare", "Ash", "'Ash' is listed twice for 'Snare'")]
+        [TestCase("Monster drops", "MON-001 Hound", "Ash", "'Ash' is listed twice for 'Hound'")]
         public void AnItemListedTwiceIsReported(string tab, string cardName, string gameItemName, string expected)
         {
             var sheet = new SampleSheet();
@@ -361,14 +294,14 @@ namespace Game.Data.Tests
         {
             var sheet = new SampleSheet();
             sheet.Tabs.Remove("Keywords");
-            sheet.Tabs["Equipment"][0][1] = "Price";
+            sheet.Tabs["Items"][0][1] = "Kind";
             sheet.Tabs["Settings"].RemoveAll(row => "SET-033".Equals(row[2]));
 
             var error = Assert.Throws<SheetException>(() => Build(sheet));
 
             var text = string.Join("\n", error.Problems);
             StringAssert.Contains("'Keywords' is missing", text);
-            StringAssert.Contains("missing column(s) Cost", text);
+            StringAssert.Contains("missing column(s) Category", text);
             StringAssert.Contains("SET-033 is missing", text);
         }
 
@@ -378,13 +311,13 @@ namespace Game.Data.Tests
             var database = GameDatabase.Load();
             Assert.IsNotNull(database, "Run Game > Rebuild game data");
 
-            var sheet = SheetParser.Parse(GameDataImport.SheetPath);
+            var cards = CardAssets.Cards(GameDataImport.DataFolder);
+            var sheet = SheetParser.Parse(GameDataImport.SheetPath, cards);
 
             Assert.IsTrue(database.monsters.Cast<CardDefinition>().Concat(database.equipment).Concat(database.abilities)
                 .All(card => card.cardAbilities.Length > 0));
-            CollectionAssert.AreEqual(sheet.Monsters.Select(entry => entry.Id), database.monsters.Select(card => card.id));
-            CollectionAssert.AreEqual(sheet.Equipment.Select(entry => entry.Id), database.equipment.Select(card => card.id));
-            CollectionAssert.AreEqual(sheet.Abilities.Select(entry => entry.Id), database.abilities.Select(card => card.id));
+            CollectionAssert.AreEqual(cards, database.monsters.Cast<CardDefinition>().Concat(database.equipment)
+                .Concat(database.abilities).OrderBy(card => card.id, System.StringComparer.Ordinal));
             CollectionAssert.AreEqual(sheet.Encounters.Select(entry => entry.Id), database.encounters.Select(e => e.id));
             CollectionAssert.AreEqual(sheet.EnemyDecks.Select(entry => entry.Id), database.enemyDecks.Select(d => d.id));
             CollectionAssert.AreEqual(
@@ -394,6 +327,9 @@ namespace Game.Data.Tests
             Assert.AreEqual(sheet.Settings["SET-001"], database.settings.heroHealth);
 
             // A rebuild into a scratch folder gives the same values as the committed assets.
+            AssetDatabase.DeleteAsset(Folder);
+            AssetDatabase.CreateFolder("Assets", Folder.Substring("Assets/".Length));
+            AssetDatabase.CopyAsset(CardAssets.CardFolder(GameDataImport.DataFolder), CardAssets.CardFolder(Folder));
             GameDataBuilder.Build(GameDataImport.SheetPath, Folder);
             var rebuilt = Database();
             CollectionAssert.AreEqual(rebuilt.monsters.Select(Values), database.monsters.Select(Values));
@@ -451,19 +387,13 @@ namespace Game.Data.Tests
                 + string.Join(" ", abilityEffect.modifiers.Select(modifier =>
                     $"{modifier.statDefinition.name} {modifier.operation} {modifier.amount}"))))));
 
-        private static (string, float) Change(AbilityEffect abilityEffect)
-        {
-            var modifier = abilityEffect.modifiers.Single();
-            return (modifier.statDefinition.name, modifier.amount);
-        }
-
         /// <summary>An asset's values without the links, which differ between two folders.</summary>
         private static string Values(CardDefinition card) => WithoutLinks(card);
 
         private static string WithoutLinks(Object asset) => System.Text.RegularExpressions.Regex.Replace(
             EditorJsonUtility.ToJson(asset),
-            "\"(behaviour|keyword|m_Script|cardStatSet|creatureStatSet|playerHeroStatSet)\":\\{[^}]*\\}"
-            + "|\"(cardAbilities|creatureAbilities|drops)\":\\[[^\\]]*\\]", "");
+            "\"(behaviour|m_Script|cardStatSet|creatureStatSet|playerHeroStatSet)\":\\{[^}]*\\}"
+            + "|\"(keywords|cardAbilities|creatureAbilities|drops)\":\\[[^\\]]*\\]", "");
 
         private System.Collections.Generic.List<string> Build(SampleSheet sheet)
         {

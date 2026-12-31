@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="card-detail__keyword">
+        <ui:DropdownField name="keyword" class="card-editor__choice"/>
+        <ui:Button name="remove" text="−" tooltip="Remove this keyword"/>
+    </ui:VisualElement>
+</ui:UXML>

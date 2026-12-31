@@ -4,11 +4,8 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
-using SharedEngine.Abilities;
 using SharedEngine.Crafting;
 using SharedEngine.Items;
-using SharedEngine.Stats;
-using UnityEditor;
 using UnityEngine;
 
 namespace Game.Data.Editor
@@ -19,33 +16,37 @@ namespace Game.Data.Editor
         private readonly Dictionary<string, SortedDictionary<int, Dictionary<string, string>>> tabs;
         private readonly List<string> problems = new();
 
-        // Every card of the three card tabs, by name, so the Card effects tab can point at any of them.
+        // Every card of the project, by ID. Cards are not on the sheet; other tabs only name them.
         private readonly Dictionary<string, CardInSheet> cards = new();
 
-        private SheetParser(Dictionary<string, SortedDictionary<int, Dictionary<string, string>>> tabs)
+        private SheetParser(Dictionary<string, SortedDictionary<int, Dictionary<string, string>>> tabs,
+            IEnumerable<CardDefinition> projectCards)
         {
             this.tabs = tabs;
+            foreach (var card in projectCards)
+            {
+                if (!cards.TryAdd(card.id, new CardInSheet { Card = card }))
+                {
+                    problems.Add($"Cards: two cards have the ID {card.id}");
+                }
+            }
         }
 
-        public static SheetData Parse(string path) => new SheetParser(XlsxReader.Read(path)).Parse();
+        public static SheetData Parse(string path, IEnumerable<CardDefinition> projectCards) =>
+            new SheetParser(XlsxReader.Read(path), projectCards).Parse();
 
         private SheetData Parse()
         {
             var data = new SheetData();
-            var behaviours = ParseBehaviours(data);
-            var keywords = ParseKeywords(data);
-            var effects = ParseEffects();
+            ParseBehaviours(data);
+            ParseKeywords(data);
             var gameItems = ParseGameItems(data);
-            var monsters = ParseMonsters(data, behaviours, keywords);
-            ParseEquipment(data);
-            ParseAbilities(data);
-            ParseCardEffects(effects);
             ParseSettings(data);
-            ParseMonsterDrops(gameItems);
+            ParseMonsterDrops(data, gameItems);
             ParseRecipes(data, gameItems);
             var decks = ParseEnemyDecks(data);
             var aiTemplates = ParseEnemyAiTemplates(data);
-            ParseEncounters(data, monsters, decks, aiTemplates);
+            ParseEncounters(data, decks, aiTemplates);
 
             if (problems.Count > 0)
             {
@@ -55,7 +56,7 @@ namespace Game.Data.Editor
             return data;
         }
 
-        private Dictionary<string, string> ParseBehaviours(SheetData data)
+        private void ParseBehaviours(SheetData data)
         {
             var rows = Entries("Behaviours", "BEH", "Behaviour", "What the monster does");
             foreach (var row in rows)
@@ -73,13 +74,11 @@ namespace Game.Data.Editor
                     asset.description = description;
                 }));
             }
-
-            return ByName(rows);
         }
 
-        private Dictionary<string, string> ParseKeywords(SheetData data)
+        private void ParseKeywords(SheetData data)
         {
-            var rows = Entries("Keywords", "KEY", "Keyword", "What it does");
+            var rows = Entries("Keywords", "KEY", "Keyword", "What it does", "Points");
             foreach (var row in rows)
             {
                 var index = Number(row.Id) - 1;
@@ -89,310 +88,14 @@ namespace Game.Data.Editor
                 }
 
                 var description = row.Text("What it does");
+                var points = row.Decimal("Points");
                 data.Keywords.Add(row.Entry<KeywordDefinition>((asset, _) =>
                 {
                     asset.monsterKeyword = (MonsterKeyword)index;
                     asset.description = description;
+                    asset.balancePoints = points;
                 }));
             }
-
-            return ByName(rows);
-        }
-
-        private Dictionary<string, EffectInSheet> ParseEffects()
-        {
-            // Scripts without the attribute, such as those made by tests, have no name on the sheet.
-            var scripts = TypeCache.GetTypesDerivedFrom<CardAbilityScript>()
-                .Select(type => type.GetCustomAttribute<SheetScriptAttribute>())
-                .Where(script => script != null)
-                .ToDictionary(script => script.ScriptName);
-            var effects = new Dictionary<string, EffectInSheet>();
-
-            foreach (var row in Entries("Effects", "EFF", "Effect", "Description", "Card type", "Script", "Stat",
-                         "Change", "Lasts"))
-            {
-                var effect = new EffectInSheet { Name = row.Name, Description = row.Text("Description") };
-                var cardTypeName = row.Text("Card type");
-                if (!Enum.TryParse(cardTypeName, out effect.CardType) && cardTypeName != "")
-                {
-                    row.Problem($"card type must be Monster, Equipment or Ability, not '{cardTypeName}'");
-                }
-
-                var scriptName = row.Text("Script");
-                if (!scripts.TryGetValue(scriptName, out effect.Script))
-                {
-                    if (scriptName != "")
-                    {
-                        row.Problem($"the script '{scriptName}' has no code yet");
-                    }
-
-                    continue;
-                }
-
-                ParseStatChange(row, effect);
-                CheckCardType(row, effect);
-                CheckBlanks(row, effect);
-                effects[row.Name] = effect;
-            }
-
-            return effects;
-        }
-
-        /// <summary>The Stat, Change and Lasts columns, and from them which numbers a card gives.</summary>
-        private static void ParseStatChange(SheetRow row, EffectInSheet effect)
-        {
-            var changesStats = effect.Script.ScriptName == "Change stats" || effect.Script.ScriptName == "Equip item";
-            if (!changesStats)
-            {
-                if (row.Has("Stat") || row.Has("Change") || row.Has("Lasts"))
-                {
-                    row.Problem($"'{effect.Script.ScriptName}' changes no stats");
-                }
-
-                effect.UsesAmount = effect.Script.UsesAmount;
-                effect.UsesDuration = effect.Script.UsesDuration;
-                return;
-            }
-
-            var statReferences = StatReferences.Load();
-            var statDefinitions = new[]
-            {
-                statReferences.maximumHealth, statReferences.health, statReferences.attackDamage,
-                statReferences.moveDistance, statReferences.attackRange, statReferences.blockedDamage
-            };
-            var statName = row.Text("Stat");
-            effect.StatDefinition = statDefinitions.FirstOrDefault(statDefinition => statDefinition.name == statName);
-            if (effect.StatDefinition == null && statName != "")
-            {
-                row.Problem($"unknown stat '{statName}'");
-            }
-
-            var change = row.Text("Change");
-            switch (change)
-            {
-                case "Add":
-                    effect.UsesAmount = true;
-                    break;
-                case "Subtract":
-                    effect.UsesAmount = true;
-                    effect.AmountSign = -1;
-                    break;
-                case "Set to 0":
-                    effect.Operation = StatModifierOperation.Override;
-                    break;
-                default:
-                    if (change != "")
-                    {
-                        row.Problem($"change must be Add, Subtract or Set to 0, not '{change}'");
-                    }
-
-                    break;
-            }
-
-            var lasts = row.Text("Lasts");
-            switch (lasts)
-            {
-                case "At once":
-                    effect.DurationType = AbilityEffectDurationType.Instant;
-                    break;
-                case "Turns":
-                    effect.DurationType = AbilityEffectDurationType.Timed;
-                    effect.UsesDuration = true;
-                    break;
-                case "While held":
-                    effect.DurationType = AbilityEffectDurationType.UntilRemoved;
-
-                    // A bonus can be a penalty, except for blocked damage.
-                    if (effect.StatDefinition != statReferences.blockedDamage)
-                    {
-                        effect.MinimumAmount = -99;
-                    }
-
-                    break;
-                default:
-                    if (lasts != "")
-                    {
-                        row.Problem($"lasts must be At once, Turns or While held, not '{lasts}'");
-                    }
-
-                    break;
-            }
-
-            if (effect.StatDefinition == statReferences.health && lasts != "At once")
-            {
-                row.Problem("health can only change at once");
-            }
-
-            if (lasts != "" && (effect.Script.ScriptName == "Equip item") != (lasts == "While held"))
-            {
-                row.Problem("only Equip item lasts while held");
-            }
-        }
-
-        private static void CheckCardType(SheetRow row, EffectInSheet effect)
-        {
-            var scriptName = effect.Script.ScriptName;
-            var isAllowed = effect.CardType switch
-            {
-                // A creature's own ability is only used to heal so far.
-                SheetCardType.Monster => scriptName == "Change stats" && effect.Operation == StatModifierOperation.Add
-                    && effect.AmountSign > 0 && effect.StatDefinition == StatReferences.Load().health,
-                SheetCardType.Equipment => scriptName == "Equip item",
-                _ => scriptName != "Equip item" && scriptName != "Summon creature"
-            };
-            if (!isAllowed)
-            {
-                row.Problem($"a {effect.CardType} card cannot use this effect");
-            }
-        }
-
-        private static void CheckBlanks(SheetRow row, EffectInSheet effect)
-        {
-            foreach (Match blank in Regex.Matches(effect.Description, @"\{[^}]*\}"))
-            {
-                var known = blank.Value switch
-                {
-                    "{amount}" or "{bonus}" => effect.UsesAmount,
-                    "{turns}" => effect.UsesDuration,
-                    "{range}" => true,
-                    _ => false
-                };
-                if (!known)
-                {
-                    row.Problem($"the description cannot use {blank.Value}");
-                }
-            }
-        }
-
-        private Dictionary<string, string> ParseMonsters(
-            SheetData data, Dictionary<string, string> behaviours, Dictionary<string, string> keywords)
-        {
-            var points = new Dictionary<string, SheetRow>();
-            foreach (var row in Table("Monster checks", "Monster", "Points"))
-            {
-                points[row.Text("Monster", false)] = row;
-            }
-
-            var rows = Entries("Monsters", "MON", "Name", "Behaviour", "Cost", "Health", "Attack", "Move", "Range",
-                "Speed", "Keyword", "Default copies");
-            foreach (var row in rows)
-            {
-                if (!points.TryGetValue(row.Name, out var check))
-                {
-                    row.Problem("has no row on the Monster checks tab");
-                }
-
-                var behaviour = row.Reference("Behaviour", behaviours, "behaviour");
-                var keyword = row.Reference("Keyword", keywords, "keyword", false);
-                var cost = row.Whole("Cost");
-                var health = row.Whole("Health", minimum: 1);
-                var attack = row.Whole("Attack");
-                var move = row.Whole("Move");
-                var range = row.Whole("Range", minimum: 1);
-                var speed = row.Whole("Speed");
-                var worth = check?.Decimal("Points") ?? 0f;
-                var card = AddCard(row, SheetCardType.Monster);
-                var defaultCopies = card.DefaultCopies;
-                var effectRows = card.Effects;
-                var dropRows = card.Drops;
-
-                data.Monsters.Add(row.Entry<MonsterCard>((asset, links) =>
-                {
-                    asset.behaviour = links.Get<BehaviourDefinition>(behaviour);
-                    asset.keyword = links.Get<KeywordDefinition>(keyword);
-                    asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, 0);
-                    asset.creatureStatSet =
-                        CombatStatSets.Creature(asset.creatureStatSet, health, attack, move, range, speed);
-                    asset.defaultCopies = defaultCopies;
-                    asset.drops = GameItemCounts(dropRows, links);
-                    asset.balancePoints = worth;
-                    asset.cardAbilities = CardAbilityAssets.Summon(asset.cardAbilities, asset.id, links);
-                    asset.creatureAbilities =
-                        CardAbilityAssets.OnePerRow(
-                            asset.creatureAbilities, effectRows, 0, asset.id, asset.cardAbilities.Length + 1, links);
-                }));
-            }
-
-            return ByName(rows);
-        }
-
-        private void ParseEquipment(SheetData data)
-        {
-            foreach (var row in Entries("Equipment", "EQP", "Name", "Cost", "Default copies"))
-            {
-                var cost = row.Whole("Cost");
-                var card = AddCard(row, SheetCardType.Equipment);
-                var defaultCopies = card.DefaultCopies;
-                var effectRows = card.Effects;
-
-                data.Equipment.Add(row.Entry<EquipmentCard>((asset, links) =>
-                {
-                    asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, 0);
-                    asset.defaultCopies = defaultCopies;
-                    asset.cardAbilities = CardAbilityAssets.Equip(asset.cardAbilities, effectRows, asset.id, links);
-                }));
-            }
-        }
-
-        private void ParseAbilities(SheetData data)
-        {
-            foreach (var row in Entries("Abilities", "ABL", "Name", "Cost", "Type", "Target", "Reach",
-                         "Default copies"))
-            {
-                var cost = row.Whole("Cost");
-                var type = row.Text("Type");
-                var target = Target(row);
-                var reach = row.Whole("Reach", false);
-                var card = AddCard(row, SheetCardType.Ability);
-                var defaultCopies = card.DefaultCopies;
-                var effectRows = card.Effects;
-
-                data.Abilities.Add(row.Entry<AbilityCard>((asset, links) =>
-                {
-                    asset.cardStatSet = CombatStatSets.Card(asset.cardStatSet, cost, reach);
-                    asset.defaultCopies = defaultCopies;
-                    asset.abilityCategory = type;
-                    asset.allowedTarget = target;
-                    asset.cardAbilities =
-                        CardAbilityAssets.OnePerRow(
-                            asset.cardAbilities, effectRows, reach, asset.id, 1, links);
-                }));
-            }
-        }
-
-        private static AllowedTarget Target(SheetRow row)
-        {
-            var targetName = row.Text("Target");
-            switch (targetName)
-            {
-                case "Any enemy": return AllowedTarget.AnyEnemy;
-                case "Hero or own monster": return AllowedTarget.HeroOrOwnMonster;
-                case "Hero": return AllowedTarget.Hero;
-                case "Any piece": return AllowedTarget.AnyPiece;
-                case "Own monster": return AllowedTarget.OwnMonster;
-                case "Enemy monster": return AllowedTarget.EnemyMonster;
-                default:
-                    if (targetName != "")
-                    {
-                        row.Problem($"unknown target '{targetName}'");
-                    }
-
-                    return default;
-            }
-        }
-
-        private CardInSheet AddCard(SheetRow row, SheetCardType cardType)
-        {
-            var card = new CardInSheet
-            {
-                Row = row, CardType = cardType, DefaultCopies = row.Whole("Default copies")
-            };
-            if (row.Name != "" && !cards.TryAdd(row.Name, card))
-            {
-                row.Problem($"another card is also called '{row.Name}'");
-            }
-
-            return card;
         }
 
         private Dictionary<string, GameItemInSheet> ParseGameItems(SheetData data)
@@ -428,21 +131,38 @@ namespace Game.Data.Editor
             _ => null
         };
 
+        /// <summary>
+        /// A card written as "MON-001 Gravehound". Only the ID counts, so renaming a card breaks nothing. Null, and
+        /// reported, when there is no such card.
+        /// </summary>
+        private CardInSheet Card(SheetRow row, string column, string what, bool required = true)
+        {
+            var text = row.Text(column, required);
+            if (text == "")
+            {
+                return null;
+            }
+
+            if (cards.TryGetValue(text.Split(' ')[0], out var card))
+            {
+                return card;
+            }
+
+            row.Problem($"unknown {what} '{text}'");
+            return null;
+        }
+
         /// <summary>Reads the Monster drops tab, whose rows each give a monster an item it drops.</summary>
-        private void ParseMonsterDrops(Dictionary<string, GameItemInSheet> gameItems)
+        private void ParseMonsterDrops(SheetData data, Dictionary<string, GameItemInSheet> gameItems)
         {
             foreach (var row in Table("Monster drops", "Monster", "Item", "Count"))
             {
-                var monsterName = row.Text("Monster");
                 var gameItemName = row.Text("Item");
                 var count = row.Whole("Count", minimum: 1);
-                if (!cards.TryGetValue(monsterName, out var card) || card.CardType != SheetCardType.Monster)
+                var card = Card(row, "Monster", "monster");
+                if (card != null && card.Card is not MonsterCard)
                 {
-                    if (monsterName != "")
-                    {
-                        row.Problem($"unknown monster '{monsterName}'");
-                    }
-
+                    row.Problem($"unknown monster '{row.Text("Monster")}'");
                     card = null;
                 }
 
@@ -468,33 +188,29 @@ namespace Game.Data.Editor
 
                 if (card.Drops.Any(drop => drop.GameItemId == item.Id))
                 {
-                    row.Problem($"'{gameItemName}' is listed twice for '{monsterName}'");
+                    row.Problem($"'{gameItemName}' is listed twice for '{card.Card.displayName}'");
                     continue;
                 }
 
                 card.Drops.Add(new GameItemCountRow { GameItemId = item.Id, Count = count });
+                data.MonsterDrops[card.Card.id] = card.Drops;
             }
         }
 
         /// <summary>
         /// Reads the Recipes tab, whose rows each give a card an item it needs, and makes one recipe for each card
-        /// with rows. Also checks each card's default copies.
+        /// with rows. A crafted card without rows is allowed: the Card Editor and the build check report it.
         /// </summary>
         private void ParseRecipes(SheetData data, Dictionary<string, GameItemInSheet> gameItems)
         {
             foreach (var row in Table("Recipes", "Card", "Item", "Count"))
             {
-                var cardName = row.Text("Card");
                 var gameItemName = row.Text("Item");
                 var problemsBefore = problems.Count;
                 var count = row.Whole("Count", minimum: 1);
-                if (!cards.TryGetValue(cardName, out var card))
+                var card = Card(row, "Card", "card");
+                if (card == null)
                 {
-                    if (cardName != "")
-                    {
-                        row.Problem($"unknown card '{cardName}'");
-                    }
-
                     continue;
                 }
 
@@ -505,14 +221,14 @@ namespace Game.Data.Editor
                         row.Problem($"unknown item '{gameItemName}'");
                     }
 
-                    card.HasBadRecipeRow = true;
                     continue;
                 }
 
-                var category = CategoryFor(card.CardType);
-                if (item.Category != category)
+                var cardName = card.Card.displayName;
+                var cardType = card.Card.CardType;
+                if (item.Category != CategoryFor(cardType))
                 {
-                    row.Problem($"'{gameItemName}' is of the wrong category for the {card.CardType} card '{cardName}'");
+                    row.Problem($"'{gameItemName}' is of the wrong category for the {cardType} card '{cardName}'");
                 }
 
                 if (card.RecipeGameItems.Any(recipeGameItem => recipeGameItem.GameItemId == item.Id))
@@ -522,44 +238,32 @@ namespace Game.Data.Editor
 
                 if (problems.Count > problemsBefore)
                 {
-                    card.HasBadRecipeRow = true;
                     continue;
                 }
 
                 card.RecipeGameItems.Add(new GameItemCountRow { GameItemId = item.Id, Count = count });
             }
 
-            foreach (var (cardName, card) in cards)
+            foreach (var card in cards.Values.Where(card => card.RecipeGameItems.Count > 0)
+                         .OrderBy(card => card.Card.id, StringComparer.Ordinal))
             {
-                var copyLimit = CopyLimit(data, card);
-                if (card.DefaultCopies > copyLimit)
-                {
-                    card.Row.Problem($"has {card.DefaultCopies} default copies, at most {copyLimit}");
-                }
-
-                if (card.RecipeGameItems.Count > 0)
-                {
-                    data.Recipes.Add(Recipe(cardName, card));
-                }
-                else if (card.DefaultCopies == 0 && !card.HasBadRecipeRow && card.Row.Has("Default copies"))
-                {
-                    card.Row.Problem("has 0 default copies and no recipe");
-                }
+                data.Recipes.Add(Recipe(card));
             }
         }
 
-        private static GameItemCategory CategoryFor(SheetCardType cardType) => cardType switch
+        private static GameItemCategory CategoryFor(CardType cardType) => cardType switch
         {
-            SheetCardType.Monster => GameItemCategory.MonsterPart,
-            SheetCardType.Equipment => GameItemCategory.MaterialItem,
+            CardType.Monster => GameItemCategory.MonsterPart,
+            CardType.Equipment => GameItemCategory.MaterialItem,
             _ => GameItemCategory.MagicalItem
         };
 
         /// <summary>A recipe takes its ID and name from its card.</summary>
-        private static SheetEntry<CraftingRecipe> Recipe(string cardName, CardInSheet card)
+        private static SheetEntry<CraftingRecipe> Recipe(CardInSheet card)
         {
-            var recipeId = $"REC-{card.Row.Id}";
-            var cardId = card.Row.Id;
+            var cardId = card.Card.id;
+            var cardName = card.Card.displayName;
+            var recipeId = $"REC-{cardId}";
             var recipeGameItems = card.RecipeGameItems;
             return new SheetEntry<CraftingRecipe>
             {
@@ -586,74 +290,6 @@ namespace Game.Data.Editor
         private static ItemCount[] GameItemCounts(List<GameItemCountRow> rows, AssetLinks links) => rows
             .Select(row => new ItemCount(links.Get<GameItemDefinition>(row.GameItemId), row.Count))
             .ToArray();
-
-        /// <summary>Reads the Card effects tab, whose rows give each card its effects in order.</summary>
-        private void ParseCardEffects(Dictionary<string, EffectInSheet> effects)
-        {
-            foreach (var row in Table("Card effects", "Card", "Effect", "Amount", "Turns"))
-            {
-                var cardName = row.Text("Card");
-                var effectName = row.Text("Effect");
-                if (!cards.TryGetValue(cardName, out var card))
-                {
-                    if (cardName != "")
-                    {
-                        row.Problem($"unknown card '{cardName}'");
-                    }
-
-                    continue;
-                }
-
-                if (!effects.TryGetValue(effectName, out var effect))
-                {
-                    if (effectName != "")
-                    {
-                        row.Problem($"unknown effect '{effectName}'");
-                    }
-
-                    continue;
-                }
-
-                if (card.CardType != effect.CardType)
-                {
-                    row.Problem($"'{cardName}' cannot have the effect '{effectName}'");
-                }
-
-                var amount = 0;
-                if (effect.UsesAmount)
-                {
-                    amount = row.Whole("Amount", minimum: effect.MinimumAmount);
-                    if (row.Has("Amount") && amount == 0)
-                    {
-                        row.Problem("'Amount' cannot be 0");
-                    }
-                }
-                else if (row.Has("Amount"))
-                {
-                    row.Problem($"'{effectName}' takes no amount");
-                }
-
-                var turns = 0;
-                if (effect.UsesDuration)
-                {
-                    turns = row.Whole("Turns", minimum: 1);
-                }
-                else if (row.Has("Turns"))
-                {
-                    row.Problem($"'{effectName}' takes no turns");
-                }
-
-                card.Effects.Add(new CardEffectRow { Effect = effect, EffectAmount = amount, DurationInTurns = turns });
-            }
-
-            foreach (var card in cards.Values.Where(card => card.CardType != SheetCardType.Monster))
-            {
-                if (card.Effects.Count == 0)
-                {
-                    card.Row.Problem("has no effect on the Card effects tab");
-                }
-            }
-        }
 
         private void ParseSettings(SheetData data)
         {
@@ -720,7 +356,6 @@ namespace Game.Data.Editor
             foreach (var row in Table("Enemy deck cards", "Deck", "Card", "Copies", "In starting hand"))
             {
                 var deckName = row.Text("Deck");
-                var cardName = row.Text("Card");
                 if (!decks.TryGetValue(deckName, out var deck))
                 {
                     if (deckName != "")
@@ -731,11 +366,7 @@ namespace Game.Data.Editor
                     hasUnknownDeck = true;
                 }
 
-                if (!cards.TryGetValue(cardName, out var card) && cardName != "")
-                {
-                    row.Problem($"unknown card '{cardName}'");
-                }
-
+                var card = Card(row, "Card", "card");
                 var problemsBefore = problems.Count;
                 var copiesInDeck = row.Whole("Copies", minimum: 1);
                 var copiesAreValid = problems.Count == problemsBefore;
@@ -751,9 +382,9 @@ namespace Game.Data.Editor
                     continue;
                 }
 
-                if (card != null && deck.Cards.Any(entry => entry.CardId == card.Row.Id))
+                if (card != null && deck.Cards.Any(entry => entry.CardId == card.Card.id))
                 {
-                    row.Problem($"'{cardName}' is listed twice for '{deckName}'");
+                    row.Problem($"'{card.Card.displayName}' is listed twice for '{deckName}'");
                     isBadRow = true;
                 }
 
@@ -766,12 +397,12 @@ namespace Game.Data.Editor
                 var copyLimit = CopyLimit(data, card);
                 if (copiesInDeck > copyLimit)
                 {
-                    row.Problem($"'{cardName}' has {copiesInDeck} copies, at most {copyLimit}");
+                    row.Problem($"'{card.Card.displayName}' has {copiesInDeck} copies, at most {copyLimit}");
                 }
 
                 deck.Cards.Add(new DeckCardRow
                 {
-                    CardId = card.Row.Id,
+                    CardId = card.Card.id,
                     CopiesInDeck = copiesInDeck,
                     CopiesInStartingHand = copiesInStartingHand
                 });
@@ -783,12 +414,12 @@ namespace Game.Data.Editor
         /// <summary>The most copies a deck may have of this card. Null when the setting is missing.</summary>
         private static int? CopyLimit(SheetData data, CardInSheet card)
         {
-            if (card.CardType == SheetCardType.Monster)
+            if (card.Card.CardType == CardType.Monster)
             {
                 return Setting(data, "SET-033");
             }
 
-            return Setting(data, card.CardType == SheetCardType.Equipment ? "SET-034" : "SET-035");
+            return Setting(data, card.Card.CardType == CardType.Equipment ? "SET-034" : "SET-035");
         }
 
         private static void CheckDeckSize(SheetData data, DeckInSheet deck)
@@ -867,7 +498,6 @@ namespace Game.Data.Editor
 
         private void ParseEncounters(
             SheetData data,
-            Dictionary<string, string> monsters,
             Dictionary<string, string> decks,
             Dictionary<string, string> aiTemplates)
         {
@@ -909,7 +539,14 @@ namespace Game.Data.Editor
                         }
 
                         var square = hasSquare ? Square(row, $"Square {slot}", width, height, used) : default;
-                        var monster = row.Reference($"Monster {slot}", monsters, "monster", false);
+                        var card = Card(row, $"Monster {slot}", "monster", false);
+                        if (card != null && card.Card is not MonsterCard)
+                        {
+                            row.Problem($"unknown monster '{row.Text($"Monster {slot}")}'");
+                            card = null;
+                        }
+
+                        var monster = card?.Card.id;
                         named += hasMonster ? 1 : 0;
                         if (monster != null)
                         {

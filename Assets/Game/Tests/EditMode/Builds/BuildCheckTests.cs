@@ -187,6 +187,16 @@ namespace Game.Builds.Editor
         }
 
         [Test]
+        public void CardProblemCheck_StopsOnAHalfFinishedCard()
+        {
+            var context = BuildContextFactory.Good();
+            context.CardProblems.Add("ABL-007 New ability: has no effect.");
+            var check = new CardProblemCheck();
+            Assert.That(Problems(check, context), Is.EqualTo(new[] { "ABL-007 New ability: has no effect." }));
+            Assert.That(check.Stops, Is.True);
+        }
+
+        [Test]
         public void UnusedSharedCodeCheck_ReportsSharedAssemblyNoSceneReaches()
         {
             var context = BuildContextFactory.Good();

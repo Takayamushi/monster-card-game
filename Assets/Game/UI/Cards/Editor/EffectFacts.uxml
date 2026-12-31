@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Each card sets"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body"><ui:Label name="each-card-sets"/></ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="reads" class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label name="reads-title"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body"><ui:Label name="reads-text" class="card-editor__text"/></ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="card-editor__section">
+        <ui:VisualElement class="card-editor__section-title"><ui:Label text="Used by"/></ui:VisualElement>
+        <ui:VisualElement class="card-editor__section-body">
+            <ui:Label name="used-by" class="card-editor__text"/>
+            <ui:Label name="used-by-hint" text="A change here changes every card that uses it" class="card-editor__hint"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

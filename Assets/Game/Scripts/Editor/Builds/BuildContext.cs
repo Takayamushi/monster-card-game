@@ -29,6 +29,9 @@ namespace Game.Builds.Editor
         /// <summary>The assemblies of the scripts that a build scene or a loaded asset holds.</summary>
         public HashSet<string> UsedAssemblies = new HashSet<string>();
 
+        /// <summary>What is wrong with the cards and effects, one line each.</summary>
+        public List<string> CardProblems = new List<string>();
+
         public string CompanyName;
         public string ProductName;
         public string AndroidId;

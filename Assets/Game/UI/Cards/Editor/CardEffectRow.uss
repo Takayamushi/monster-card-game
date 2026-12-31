@@ -1,0 +1,17 @@
+.card-effect-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--card-editor-small-gap);
+}
+
+.card-effect-row__handle {
+    padding: 0 var(--card-editor-gap) 0 0;
+}
+
+.card-effect-row__label {
+    margin: 0 var(--card-editor-small-gap) 0 var(--card-editor-gap);
+}
+
+.card-effect-row__space {
+    flex-grow: 1;
+}

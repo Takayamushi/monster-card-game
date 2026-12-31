@@ -8,7 +8,11 @@
         "Game.Data",
         "SharedEngine.Abilities.Model",
         "SharedEngine.Stats.Model",
-        "Game.Cards.Model"
+        "Game.Cards.Model",
+        "Game.Cards.Editor.Model",
+        "Game.Data.Editor",
+        "SharedEngine.Items.Model",
+        "SharedEngine.Crafting.Model"
     ],
     "includePlatforms": [
         "Editor"

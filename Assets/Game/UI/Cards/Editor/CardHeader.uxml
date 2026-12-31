@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="CardHeader.uss"/>
+    <ui:VisualElement class="card-header">
+        <ui:TextField name="name" is-delayed="true" class="card-header__name"/>
+        <ui:Label name="id" class="card-header__id"/>
+        <ui:Button name="show" text="Show in Project"/>
+        <ui:Button name="duplicate" text="Duplicate"/>
+        <ui:Button name="delete" text="Delete"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="problems" class="card-problems">
+        <ui:Label name="problems-title" class="card-problems__title"/>
+        <ui:VisualElement name="problem-rows"/>
+    </ui:VisualElement>
+</ui:UXML>

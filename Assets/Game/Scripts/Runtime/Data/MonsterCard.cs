@@ -10,7 +10,7 @@ namespace Game.Data
     public class MonsterCard : CardDefinition
     {
         public BehaviourDefinition behaviour;
-        public KeywordDefinition keyword;
+        public KeywordDefinition[] keywords = Array.Empty<KeywordDefinition>();
 
         /// <summary>What the creature can do on its own turns, such as healing an ally.</summary>
         public CardAbilityDefinition[] creatureAbilities = Array.Empty<CardAbilityDefinition>();
@@ -22,6 +22,8 @@ namespace Game.Data
         public ItemCount[] drops = Array.Empty<ItemCount>();
 
         public float balancePoints;
+
+        public override CardType CardType => CardType.Monster;
 
         public int Health => CreatureValue(StatReferences.Load().maximumHealth);
         public int AttackDamage => CreatureValue(StatReferences.Load().attackDamage);

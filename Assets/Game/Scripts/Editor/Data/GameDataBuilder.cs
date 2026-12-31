@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using SharedEngine.Crafting;
+using SharedEngine.Items;
 using UnityEditor;
 using UnityEngine;
 
@@ -26,26 +27,19 @@ namespace Game.Data.Editor
         /// <summary>Returns what changed. Throws SheetException, changing nothing, if the sheet has bad entries.</summary>
         public static List<string> Build(string sheetPath, string root)
         {
-            var data = SheetParser.Parse(sheetPath);
+            var cards = CardAssets.Cards(root);
+            var data = SheetParser.Parse(sheetPath, cards);
             var builder = new GameDataBuilder(root);
-            builder.Build(data);
+            builder.Build(data, cards);
             return builder.changes;
         }
 
-        private void Build(SheetData data)
+        private void Build(SheetData data, List<CardDefinition> cards)
         {
             var behaviours = BuildSheetAssets("Behaviours", data.Behaviours);
             var keywords = BuildSheetAssets("Keywords", data.Keywords);
             var abilityScripts = BuildAbilityScripts();
             var gameItems = BuildSheetAssets("GameItems", data.GameItems);
-            var monsters = BuildSheetAssets("Cards/Monsters", data.Monsters);
-            var equipment = BuildSheetAssets("Cards/Equipment", data.Equipment);
-            var abilities = BuildSheetAssets("Cards/Abilities", data.Abilities);
-            var recipes = BuildRecipes(data.Recipes);
-            var enemyDecks = BuildSheetAssets("Enemies/Decks", data.EnemyDecks);
-            var enemyAiTemplates = BuildSheetAssets("Enemies/AI", data.EnemyAiTemplates);
-            var encounters = BuildSheetAssets("Encounters", data.Encounters);
-
             var settings = Write<GameSettings>($"{root}/GameSettings.asset", "settings", settings =>
             {
                 foreach (var field in typeof(GameSettings).GetFields()
@@ -61,14 +55,18 @@ namespace Game.Data.Editor
                     settings.startingMana, settings.manaPerTurn, settings.maximumMana);
             });
 
+            UpdateCards(data, cards, settings);
+            var recipes = BuildRecipes(data.Recipes);
+            var enemyDecks = BuildSheetAssets("Enemies/Decks", data.EnemyDecks);
+            var enemyAiTemplates = BuildSheetAssets("Enemies/AI", data.EnemyAiTemplates);
+            var encounters = BuildSheetAssets("Encounters", data.Encounters);
+
             Write<GameDatabase>($"{root}/Resources/{GameDatabase.ResourceName}.asset", "database", database =>
             {
                 database.behaviours = behaviours;
                 database.keywords = keywords;
                 database.abilityScripts = abilityScripts;
-                database.monsters = monsters;
-                database.equipment = equipment;
-                database.abilities = abilities;
+                CardAssets.List(database, cards);
                 database.encounters = encounters;
                 database.enemyDecks = enemyDecks;
                 database.enemyAiTemplates = enemyAiTemplates;
@@ -85,7 +83,7 @@ namespace Game.Data.Editor
         {
             var abilityScripts = new List<CardAbilityScript>();
             var scriptTypes = TypeCache.GetTypesDerivedFrom<CardAbilityScript>()
-                .Select(type => (type, script: type.GetCustomAttribute<SheetScriptAttribute>()))
+                .Select(type => (type, script: type.GetCustomAttribute<CardScriptAttribute>()))
                 .Where(entry => entry.script != null)
                 .OrderBy(entry => entry.script.ScriptName);
             foreach (var (type, script) in scriptTypes)
@@ -105,6 +103,35 @@ namespace Game.Data.Editor
             }
 
             return abilityScripts.ToArray();
+        }
+
+        /// <summary>
+        /// Cards are made in the Card Editor. The import only gives a monster its drops and balance points, and
+        /// builds each card's abilities again, which completes a card changed outside the window.
+        /// </summary>
+        private void UpdateCards(SheetData data, List<CardDefinition> cards, GameSettings settings)
+        {
+            foreach (var card in cards)
+            {
+                links.Assets[card.id] = card;
+            }
+
+            foreach (var card in cards)
+            {
+                Update(card, $"{card.id} {card.displayName}", () =>
+                {
+                    if (card is MonsterCard monster)
+                    {
+                        monster.drops = data.MonsterDrops.TryGetValue(card.id, out var drops)
+                            ? drops.Select(drop => new ItemCount(
+                                links.Get<GameItemDefinition>(drop.GameItemId), drop.Count)).ToArray()
+                            : System.Array.Empty<ItemCount>();
+                        monster.balancePoints = MonsterBalance.Points(monster, settings);
+                    }
+
+                    CardAbilityAssets.Rebuild(card, links.AbilityScripts);
+                });
+            }
         }
 
         private T[] BuildSheetAssets<T>(string folder, List<SheetEntry<T>> entries)
@@ -184,10 +211,10 @@ namespace Game.Data.Editor
 
         private void Update(Object asset, string label, System.Action apply)
         {
-            var before = Snapshot(asset);
+            var before = OwnedSubAssets.Snapshot(asset);
             apply();
             OwnedSubAssets.Save(asset);
-            if (Snapshot(asset) != before)
+            if (OwnedSubAssets.Snapshot(asset) != before)
             {
                 EditorUtility.SetDirty(asset);
                 // Saved at once: creating later assets can reload this one and drop unsaved values.
@@ -195,10 +222,6 @@ namespace Game.Data.Editor
                 changes.Add($"updated {label}");
             }
         }
-
-        /// <summary>An asset's values, with those of the stat sets inside it.</summary>
-        private static string Snapshot(Object asset) => string.Join("\n",
-            OwnedSubAssets.With(asset).Select(EditorJsonUtility.ToJson));
 
         private T Write<T>(string path, string label, System.Action<T> apply) where T : ScriptableObject
         {

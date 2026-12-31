@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="CardList.uss"/>
+    <ui:VisualElement class="card-list__tools">
+        <uie:ToolbarSearchField name="search" class="card-list__search"/>
+        <ui:Button name="new" text="+ New ▾"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="no-result" class="card-list__no-result">
+        <ui:Label name="no-result-text" class="card-editor__text"/>
+        <ui:Button name="clear-search" text="Clear search"/>
+    </ui:VisualElement>
+    <ui:TreeView name="tree" fixed-item-height="24" class="card-list__tree"/>
+    <ui:Label name="count" class="card-list__count"/>
+</ui:UXML>

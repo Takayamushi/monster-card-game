@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="CardEffectRow.uss"/>
+    <ui:VisualElement name="row" class="card-effect-row">
+        <ui:Label name="handle" text="⠿" tooltip="Drag to change the order, or press Alt and Up or Down" class="card-effect-row__handle"/>
+        <ui:DropdownField name="effect" class="card-editor__choice"/>
+        <ui:Label name="amount-label" text="Amount" class="card-effect-row__label"/>
+        <ui:IntegerField name="amount" is-delayed="true" class="card-editor__number"/>
+        <ui:Label name="turns-label" text="Turns" class="card-effect-row__label"/>
+        <ui:IntegerField name="turns" is-delayed="true" class="card-editor__number"/>
+        <ui:VisualElement class="card-effect-row__space"/>
+        <ui:Button name="remove" text="−" tooltip="Remove this effect"/>
+    </ui:VisualElement>
+</ui:UXML>

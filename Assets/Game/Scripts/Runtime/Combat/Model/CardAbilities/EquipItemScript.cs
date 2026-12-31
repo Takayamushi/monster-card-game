@@ -4,7 +4,7 @@ using SharedEngine.Abilities;
 namespace Game.Combat
 {
     /// <summary>Gives the card to the hero or one of their monsters, at any distance.</summary>
-    [SheetScript("Equip item")]
+    [CardScript("Equip item", ChangesStats = true)]
     public class EquipItemScript : CombatAbilityScript
     {
         internal override ActionRefusal CheckUse(CardAbilityDefinition cardAbility, CombatAbilityContext context)

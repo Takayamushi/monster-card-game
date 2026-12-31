@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using Game.Cards.Editor;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Compilation;
@@ -37,7 +38,8 @@ namespace Game.Builds.Editor
                 AndroidId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android),
                 ProjectFolderName = new DirectoryInfo(Path.GetDirectoryName(Application.dataPath)).Name,
                 UsedAssemblies = UsedAssemblies(buildScenes),
-                UncommittedFiles = UncommittedFiles()
+                UncommittedFiles = UncommittedFiles(),
+                CardProblems = Game.Cards.Editor.CardProblems.All(new CardCatalog())
             };
 
             context.EditorOnlyAssemblies = new HashSet<string>(

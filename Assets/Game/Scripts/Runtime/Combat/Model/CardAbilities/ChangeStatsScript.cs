@@ -8,7 +8,7 @@ namespace Game.Combat
     /// <summary>
     /// Applies the ability's effects. A script that splashes or bounces derives from it and finds more pieces.
     /// </summary>
-    [SheetScript("Change stats")]
+    [CardScript("Change stats", ChangesStats = true)]
     public class ChangeStatsScript : CombatAbilityScript
     {
         internal override ActionRefusal CheckUse(CardAbilityDefinition cardAbility, CombatAbilityContext context)

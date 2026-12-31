@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="CardEditorTheme.uss"/>
+    <Style src="CardEditorWindow.uss"/>
+    <ui:VisualElement name="tabs" class="card-window__tabs">
+        <ui:Label text="Card Editor" class="card-window__title"/>
+        <ui:Button name="cards-tab" text="Cards" class="card-window__tab"/>
+        <ui:Button name="effects-tab" text="Effects" class="card-window__tab"/>
+    </ui:VisualElement>
+    <ui:TwoPaneSplitView fixed-pane-initial-dimension="250" view-data-key="card-editor-split">
+        <ui:VisualElement name="list"/>
+        <ui:VisualElement class="card-window__detail">
+            <ui:VisualElement name="empty" class="card-window__empty">
+                <ui:Label name="empty-text"/>
+                <ui:Button name="empty-new" text="+ New ▾"/>
+            </ui:VisualElement>
+            <ui:ScrollView name="scroll">
+                <ui:VisualElement name="columns" class="card-window__columns">
+                    <ui:VisualElement name="main" class="card-window__main"/>
+                    <ui:VisualElement name="side" class="card-window__side"/>
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:TwoPaneSplitView>
+</ui:UXML>

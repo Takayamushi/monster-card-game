@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9fd42129be44a98a476e16aeb615a93, type: 3}
+  m_Name: EFF-005 Choose target
+  m_EditorClassIdentifier: Game.Data::Game.Data.CardEffectDefinition
+  id: EFF-005
+  displayName: Choose target
+  cardType: 2
+  abilityScript: {fileID: 11400000, guid: 19e19859082d7b54aa16557a1071dbc4, type: 2}
+  statDefinition: {fileID: 0}
+  statChange: 0
+  durationType: 0
+  description: 'Choose the target that one of your monsters, within {range} squares of the hero, attacks this turn'

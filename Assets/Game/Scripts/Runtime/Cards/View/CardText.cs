@@ -14,8 +14,7 @@ namespace Game.Cards.View
             {
                 if (monsterCard.behaviour != null)
                     kinds.Add(monsterCard.behaviour.displayName);
-                if (monsterCard.keyword != null)
-                    kinds.Add(monsterCard.keyword.displayName);
+                kinds.AddRange(monsterCard.keywords.Select(keyword => keyword.displayName));
             }
 
             return string.Join(" \u00B7 ", kinds);
@@ -29,8 +28,8 @@ namespace Game.Cards.View
             {
                 if (monsterCard.behaviour != null)
                     rules.Add((monsterCard.behaviour.displayName, monsterCard.behaviour.description));
-                if (monsterCard.keyword != null)
-                    rules.Add((monsterCard.keyword.displayName, monsterCard.keyword.description));
+                rules.AddRange(monsterCard.keywords
+                    .Select(keyword => (keyword.displayName, keyword.description)));
                 rules.AddRange(monsterCard.creatureAbilities
                     .Select(cardAbility => ((string)null, cardAbility.description)));
             }

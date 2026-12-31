@@ -1,0 +1,77 @@
+/* Colours are Unity's own editor colours. Sizes are shared by every part of the Card Editor. */
+:root {
+    --card-editor-gap: 8px;
+    --card-editor-tab-width: 80px;
+    --card-editor-tab-height: 26px;
+    --card-editor-small-gap: 4px;
+    --card-editor-label-width: 120px;
+    --card-editor-number-width: 56px;
+    --card-editor-choice-width: 190px;
+    --card-editor-list-row-height: 24px;
+    --card-editor-title-size: 18px;
+    --card-editor-hint-size: 11px;
+    --card-editor-side-width: 340px;
+    --card-editor-border-width: 1px;
+    --card-editor-radius: 3px;
+}
+
+.card-editor__hidden {
+    display: none;
+}
+
+.card-editor__section {
+    margin-bottom: var(--card-editor-gap);
+    border-width: var(--card-editor-border-width);
+    border-color: var(--unity-colors-default-border);
+    border-radius: var(--card-editor-radius);
+    background-color: var(--unity-colors-helpbox-background);
+}
+
+.card-editor__section-title {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--card-editor-small-gap) var(--card-editor-gap);
+    border-bottom-width: var(--card-editor-border-width);
+    border-color: var(--unity-colors-default-border);
+    -unity-font-style: bold;
+}
+
+.card-editor__section-body {
+    padding: var(--card-editor-gap);
+}
+
+.card-editor__row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--card-editor-small-gap);
+}
+
+.card-editor__label {
+    width: var(--card-editor-label-width);
+}
+
+.card-editor__number {
+    width: var(--card-editor-number-width);
+}
+
+.card-editor__choice {
+    width: var(--card-editor-choice-width);
+}
+
+.card-editor__hint {
+    margin-left: var(--card-editor-gap);
+    font-size: var(--card-editor-hint-size);
+    white-space: normal;
+    opacity: 0.7;
+}
+
+.card-editor__text {
+    white-space: normal;
+}
+
+/* A button that does nothing now. It stays enabled so that its tooltip still shows. */
+.card-editor__off {
+    opacity: 0.5;
+}

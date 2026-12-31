@@ -8,14 +8,14 @@ namespace Game.Data.Editor
     {
         public readonly List<SheetEntry<BehaviourDefinition>> Behaviours = new();
         public readonly List<SheetEntry<KeywordDefinition>> Keywords = new();
-        public readonly List<SheetEntry<MonsterCard>> Monsters = new();
-        public readonly List<SheetEntry<EquipmentCard>> Equipment = new();
-        public readonly List<SheetEntry<AbilityCard>> Abilities = new();
         public readonly List<SheetEntry<EnemyDeck>> EnemyDecks = new();
         public readonly List<SheetEntry<EnemyAiTemplate>> EnemyAiTemplates = new();
         public readonly List<SheetEntry<EncounterDefinition>> Encounters = new();
         public readonly List<SheetEntry<GameItemDefinition>> GameItems = new();
         public readonly List<SheetEntry<CraftingRecipe>> Recipes = new();
         public readonly Dictionary<string, float> Settings = new();
+
+        /// <summary>By the ID of the monster card that drops them.</summary>
+        public readonly Dictionary<string, List<GameItemCountRow>> MonsterDrops = new();
     }
 }

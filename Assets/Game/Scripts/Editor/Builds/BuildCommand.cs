@@ -56,7 +56,7 @@ namespace Game.Builds.Editor
             var checks = new BuildCheck[]
                 {
                     new SceneCheck(), new TestCodeCheck(), new EditorOnlyCodeCheck(), new LooseScriptCheck(),
-                    new TemplateNameCheck(), new PlatformSupportCheck()
+                    new TemplateNameCheck(), new CardProblemCheck(), new PlatformSupportCheck()
                 }
                 .Concat(platform.OwnChecks)
                 .Concat(new BuildCheck[]

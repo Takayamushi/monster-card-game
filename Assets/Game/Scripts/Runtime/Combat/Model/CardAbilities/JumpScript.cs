@@ -4,7 +4,7 @@ using SharedEngine.Abilities;
 namespace Game.Combat
 {
     /// <summary>The hero jumps to a free square near them. It is not the hero's move.</summary>
-    [SheetScript("Jump")]
+    [CardScript("Jump")]
     public class JumpScript : CombatAbilityScript
     {
         internal override bool UsesSquare => true;

@@ -4,7 +4,7 @@ using SharedEngine.Abilities;
 namespace Game.Combat
 {
     /// <summary>Places the card's creature on a free square near the hero.</summary>
-    [SheetScript("Summon creature")]
+    [CardScript("Summon creature")]
     public class SummonCreatureScript : CombatAbilityScript
     {
         internal override ActionRefusal CheckUse(CardAbilityDefinition cardAbility, CombatAbilityContext context)

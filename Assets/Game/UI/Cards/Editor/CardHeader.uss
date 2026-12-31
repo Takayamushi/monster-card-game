@@ -1,0 +1,39 @@
+.card-header {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--card-editor-gap);
+}
+
+.card-header__name {
+    flex-grow: 1;
+    font-size: var(--card-editor-title-size);
+}
+
+.card-header__id {
+    margin: 0 var(--card-editor-gap);
+    opacity: 0.7;
+}
+
+.card-problems {
+    margin-bottom: var(--card-editor-gap);
+    padding: var(--card-editor-gap);
+    border-width: var(--card-editor-border-width);
+    border-color: var(--unity-colors-default-text);
+    border-radius: var(--card-editor-radius);
+}
+
+.card-problems__title {
+    -unity-font-style: bold;
+}
+
+.card-problems__row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.card-problems__message {
+    flex-shrink: 1;
+    margin-right: var(--card-editor-gap);
+    white-space: normal;
+}
