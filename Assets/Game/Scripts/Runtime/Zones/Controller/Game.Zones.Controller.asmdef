@@ -1,0 +1,6 @@
+{
+    "name": "Game.Zones.Controller",
+    "rootNamespace": "Game.Zones.Controller",
+    "references": ["Game.Zones.Model", "Game.Zones.View"],
+    "includePlatforms": []
+}

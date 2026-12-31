@@ -1,0 +1,6 @@
+{
+    "name": "Game.Zones.Model",
+    "rootNamespace": "Game.Zones",
+    "references": [],
+    "includePlatforms": []
+}
