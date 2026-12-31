@@ -21,17 +21,14 @@ namespace Game.Data.Editor
         public static string Snapshot(Object asset) =>
             string.Join("\n", With(asset).Select(EditorJsonUtility.ToJson));
 
+        /// <summary>Whether the file still holds something the asset no longer has.</summary>
+        public static bool HasUnused(Object asset) => Unused(asset).Any();
+
         /// <summary>Adds what is new to the asset's file and removes what it no longer has.</summary>
         public static void Save(Object asset)
         {
-            var path = AssetDatabase.GetAssetPath(asset);
             var owned = Owned(asset).ToList();
-            var unused = AssetDatabase.LoadAllAssetsAtPath(path)
-                .Where(subAsset => subAsset is StatSet || subAsset is CardAbilityDefinition
-                    || subAsset is AbilityEffect || subAsset is CardGameItemData)
-                .Where(subAsset => !owned.Contains(subAsset))
-                .ToList();
-            foreach (var subAsset in unused)
+            foreach (var subAsset in Unused(asset).ToList())
             {
                 Object.DestroyImmediate(subAsset, true);
                 EditorUtility.SetDirty(asset);
@@ -47,6 +44,15 @@ namespace Game.Data.Editor
 
                 EditorUtility.SetDirty(subAsset);
             }
+        }
+
+        private static IEnumerable<Object> Unused(Object asset)
+        {
+            var owned = Owned(asset).ToList();
+            return AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(asset))
+                .Where(subAsset => subAsset is StatSet || subAsset is CardAbilityDefinition
+                    || subAsset is AbilityEffect || subAsset is CardGameItemData)
+                .Where(subAsset => !owned.Contains(subAsset));
         }
 
         private static IEnumerable<Object> Owned(Object asset)

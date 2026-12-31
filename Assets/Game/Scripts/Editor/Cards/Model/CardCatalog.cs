@@ -70,8 +70,10 @@ namespace Game.Cards.Editor
             }
 
             CardAbilityAssets.Rebuild(card, AbilityScripts);
+            // An undo takes an added ability off the card, which leaves it in the file.
             if (OwnedSubAssets.Snapshot(card) != before
-                || OwnedSubAssets.With(card).Any(owned => !AssetDatabase.Contains(owned)))
+                || OwnedSubAssets.With(card).Any(owned => !AssetDatabase.Contains(owned))
+                || OwnedSubAssets.HasUnused(card))
             {
                 OwnedSubAssets.Save(card);
                 EditorUtility.SetDirty(card);
