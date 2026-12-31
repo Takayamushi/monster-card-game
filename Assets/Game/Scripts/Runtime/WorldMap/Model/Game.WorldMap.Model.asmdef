@@ -1,0 +1,6 @@
+{
+    "name": "Game.WorldMap.Model",
+    "rootNamespace": "Game.WorldMap",
+    "references": [],
+    "includePlatforms": []
+}

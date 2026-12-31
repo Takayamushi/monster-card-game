@@ -24,20 +24,21 @@ namespace Game.Builds.Editor
             var buildScenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path)
                 .ToArray();
             var playerAssemblies = OwnAssemblies(AssembliesType.PlayerWithoutTestAssemblies);
+            var gameScenes = AssetDatabase.FindAssets("t:Scene", new[] { SceneCheck.SceneFolder })
+                .Select(AssetDatabase.GUIDToAssetPath).ToArray();
             var context = new BuildContext
             {
                 Platform = platform,
                 Options = options,
                 BuildScenes = buildScenes,
-                GameScenes = AssetDatabase.FindAssets("t:Scene", new[] { SceneCheck.SceneFolder })
-                    .Select(AssetDatabase.GUIDToAssetPath).ToArray(),
+                GameScenes = gameScenes,
                 ExistingScenes = new HashSet<string>(buildScenes.Where(File.Exists)),
                 PlayerAssemblies = playerAssemblies,
                 CompanyName = PlayerSettings.companyName,
                 ProductName = PlayerSettings.productName,
                 AndroidId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android),
                 ProjectFolderName = new DirectoryInfo(Path.GetDirectoryName(Application.dataPath)).Name,
-                UsedAssemblies = UsedAssemblies(buildScenes),
+                UsedAssemblies = UsedAssemblies(buildScenes.Union(gameScenes)),
                 UncommittedFiles = UncommittedFiles(),
                 CardProblems = Game.Cards.Editor.CardProblems.All(new CardCatalog())
             };
@@ -63,10 +64,13 @@ namespace Game.Builds.Editor
                 .ToList();
         }
 
-        /// <summary>A build holds what its scenes, Resources folders and settings refer to.</summary>
-        private static HashSet<string> UsedAssemblies(IEnumerable<string> buildScenes)
+        /// <summary>
+        /// What the scenes, Resources folders and settings refer to. A game scene left out of the build counts too: its
+        /// code is the game's, and the missing scene is reported on its own.
+        /// </summary>
+        private static HashSet<string> UsedAssemblies(IEnumerable<string> scenes)
         {
-            var loadedAssets = buildScenes
+            var loadedAssets = scenes
                 .Concat(AssetDatabase.GetAllAssetPaths().Where(path =>
                     path.StartsWith(AssetsFolder, StringComparison.Ordinal) && path.Contains("/Resources/")))
                 .Concat(PlayerSettings.GetPreloadedAssets().Where(asset => asset != null)

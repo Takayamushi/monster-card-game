@@ -26,7 +26,7 @@ namespace Game.Builds.Editor
         /// <summary>The project's assemblies that only the editor compiles.</summary>
         public HashSet<string> EditorOnlyAssemblies = new HashSet<string>();
 
-        /// <summary>The assemblies of the scripts that a build scene or a loaded asset holds.</summary>
+        /// <summary>The assemblies of the scripts that a scene or a loaded asset holds.</summary>
         public HashSet<string> UsedAssemblies = new HashSet<string>();
 
         /// <summary>What is wrong with the cards and effects, one line each.</summary>
