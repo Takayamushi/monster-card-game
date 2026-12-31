@@ -29,6 +29,7 @@ namespace Game.MainMenu.View
         private MainMenuButton chosenButton;
         private string pressName;
         private bool isRingShown;
+        private float sideGap;
 
         public MainMenuView(VisualElement root, VisualTreeAsset screenTemplate, bool isRingShownAtFirst)
         {
@@ -85,6 +86,11 @@ namespace Game.MainMenu.View
             DeckMessageView = new DeckMessageView(layer);
             QuitQuestionView.ShownChanged += RefreshHint;
             DeckMessageView.ShownChanged += RefreshHint;
+            SafeAreaFitter.Fit(layer, gaps =>
+            {
+                sideGap = gaps.Side;
+                ReportBoardArea();
+            });
         }
 
         /// <summary>A button was clicked or tapped.</summary>
@@ -154,7 +160,7 @@ namespace Game.MainMenu.View
             var width = layer.layout.width;
             if (!(width > 0f) || !(column.layout.width > 0f))
                 return;
-            BoardAreaChanged?.Invoke((column.layout.xMax + BoardMargin) / width, (width - BoardMargin) / width);
+            BoardAreaChanged?.Invoke((column.layout.xMax + BoardMargin) / width, (width - BoardMargin - sideGap) / width);
         }
     }
 }

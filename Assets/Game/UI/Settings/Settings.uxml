@@ -2,8 +2,8 @@
     <Style src="../Interface/Overlay.uss" />
     <Style src="Settings.uss" />
     <ui:Template name="ControlsList" src="ControlsList.uxml" />
-    <ui:VisualElement name="settings" class="overlay">
-        <ui:VisualElement name="settings-back" class="overlay__back">
+    <ui:VisualElement name="settings" class="overlay safe-centre">
+        <ui:VisualElement name="settings-back" class="overlay__back safe-left">
             <ui:Label text="‹ Back" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="settings-page" class="settings__page">

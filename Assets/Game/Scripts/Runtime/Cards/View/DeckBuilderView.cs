@@ -17,6 +17,9 @@ namespace Game.Cards.View
         /// <summary>Screens narrower than this, such as 4:3, have no room for the whole line beside the tabs.</summary>
         private const float NarrowAspect = 1.5f;
 
+        /// <summary>How far the list of cards ends above a bottom gap, where the style sheet has 8 px.</summary>
+        private const float GridBottomAboveGap = 24f;
+
         private readonly VisualElement layer;
         private readonly ScrollView grid;
         private readonly Label sortingLabel;
@@ -72,6 +75,9 @@ namespace Game.Cards.View
             DeckPanelView = new DeckPanelView(layer, rowTemplate);
             LeaveDialogView = new LeaveDialogView(layer);
             SaveDialogView = new SaveDialogView(layer);
+            SafeAreaFitter.Fit(layer, gaps => grid.style.bottom = gaps.Bottom > 0f
+                ? new StyleLength(gaps.Bottom + GridBottomAboveGap)
+                : new StyleLength(StyleKeyword.Null));
         }
 
         public event Action<CardDefinition> CardPressed;

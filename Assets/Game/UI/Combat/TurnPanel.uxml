@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="TurnPanel.uss" />
     <Style src="../Interface/InputGlyph.uss" />
-    <ui:VisualElement name="turn-panel" class="turn-panel">
+    <ui:VisualElement name="turn-panel" class="turn-panel safe-right safe-bottom">
         <ui:VisualElement class="turn-panel__counts">
             <ui:VisualElement class="turn-panel__count">
                 <ui:Label text="Deck" class="turn-panel__count-name" />
@@ -19,7 +19,7 @@
         </ui:VisualElement>
     </ui:VisualElement>
     <!-- In its place once a fight that can be gone back from is over. -->
-    <ui:VisualElement name="turn-result" class="turn-result turn-panel--hidden">
+    <ui:VisualElement name="turn-result" class="turn-result turn-panel--hidden safe-right safe-bottom">
         <ui:Label name="result-title" class="turn-result__title" />
         <ui:VisualElement name="play-again-ring" class="turn-result__ring">
             <ui:VisualElement name="play-again" class="turn-result__button turn-result__button--other">

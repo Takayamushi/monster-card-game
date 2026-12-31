@@ -1,4 +1,5 @@
 using System;
+using Game.Interface.View;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -52,6 +53,11 @@ namespace Game.Combat.View
                     BoardPressed?.Invoke(Share(board, pointer.position),
                         pointer.pointerType != UnityEngine.UIElements.PointerType.mouse);
             });
+            SafeAreaFitter.Fit(layer, gaps =>
+            {
+                BottomGapShare = gaps.BottomShare;
+                HandView.SetSideGap(gaps.Side);
+            });
         }
 
         public HandView HandView { get; }
@@ -66,6 +72,9 @@ namespace Game.Combat.View
         public CardDragView CardDragView { get; }
 
         internal VisualElement Layer { get; }
+
+        /// <summary>How far the bottom panels are raised for the safe area, as a share of the screen's height.</summary>
+        public float BottomGapShare { get; private set; }
 
         /// <summary>Makes the view of the marks drawn while aiming, over the board of this view.</summary>
         public AimMarksView CreateAimMarksView(CombatView combatView) => new AimMarksView(Layer, combatView);

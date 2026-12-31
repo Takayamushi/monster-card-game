@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="LeaveDialog.uss" />
     <!-- Looks like the leave prompt, with two buttons of equal width. -->
-    <ui:VisualElement name="save-dialog" class="leave-dialog leave-dialog--hidden">
+    <ui:VisualElement name="save-dialog" class="leave-dialog leave-dialog--hidden safe-centre">
         <ui:VisualElement class="leave-dialog__box">
             <ui:Label text="Save your deck?" class="leave-dialog__title" />
             <ui:Label text="Saving closes the deck builder." class="leave-dialog__reason" />

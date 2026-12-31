@@ -229,7 +229,7 @@ Approved 2026-12-29. Sizes are at 1920 by 1080. Colours are those of the deck bu
 
 ### Phone safe areas
 
-Every game screen, approved 2026-12-30. Sizes are at 1920 by 1080. It works the same on Android and iPhone, with no check for the platform: a computer reports its whole screen as safe, so its gaps are 0.
+Every game screen, approved 2026-12-30. Sizes are at 1920 by 1080. It works the same on Android and iPhone, with no check for the platform: a computer reports its whole screen as safe, so its gaps are 0. A new screen calls `SafeAreaFitter.Fit` with its layer and gives each panel the classes `safe-left`, `safe-right`, `safe-bottom` or `safe-centre` (a dimmed cover with centred content) for the edges it keeps to.
 
 | Parameter | Value |
 | --- | --- |

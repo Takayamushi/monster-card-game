@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Interface.View;
 using UnityEngine.UIElements;
 
 namespace Game.Settings.View
@@ -31,6 +32,7 @@ namespace Game.Settings.View
             layer = settingsTemplate.Instantiate();
             layer.AddToClassList(LayerClass);
             root.Add(layer);
+            SafeAreaFitter.Fit(layer);
             isRingShown = isRingShownAtFirst;
             settingsPage = layer.Q("settings-page");
             ControlsListView = new ControlsListView(layer);

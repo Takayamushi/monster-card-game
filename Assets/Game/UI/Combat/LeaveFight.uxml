@@ -1,10 +1,10 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="LeaveFight.uss" />
-    <ui:VisualElement name="leave-back" class="leave-fight__back leave-fight--hidden">
+    <ui:VisualElement name="leave-back" class="leave-fight__back leave-fight--hidden safe-right">
         <ui:Label text="‹ Encounters" picking-mode="Ignore" />
     </ui:VisualElement>
     <!-- Covers the screen, so that nothing behind the question takes the pointer. -->
-    <ui:VisualElement name="leave-question" class="leave-fight__shade leave-fight--hidden">
+    <ui:VisualElement name="leave-question" class="leave-fight__shade leave-fight--hidden safe-centre">
         <ui:VisualElement class="leave-fight__panel">
             <ui:Label text="Leave this fight?" class="leave-fight__title" />
             <ui:Label text="It will not be kept. You can start it again from the beginning." class="leave-fight__text" />

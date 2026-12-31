@@ -2,7 +2,7 @@
     <Style src="../Interface/QuitQuestion.uss" />
     <Style src="DeckMessage.uss" />
     <!-- Looks like the quit question, and covers the screen in the same way. -->
-    <ui:VisualElement name="deck-message" class="quit-question quit-question--hidden">
+    <ui:VisualElement name="deck-message" class="quit-question quit-question--hidden safe-centre">
         <ui:VisualElement class="quit-question__panel">
             <ui:Label name="deck-message-title" class="quit-question__title" />
             <ui:Label name="deck-message-line" class="quit-question__line" />

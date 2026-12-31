@@ -310,6 +310,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsController.cs` | Opens Settings over a menu, closes it and changes a setting |
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsKeys.cs` | Its keys and gamepad buttons |
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Runtime/Interface/View/SafeAreaFitter.cs` | Keeps a screen's panels inside the phone's safe area; every new game screen calls it and marks its panels with the `safe-` classes |
+| `Assets/Game/Scripts/Runtime/Interface/View/SafeAreaGaps.cs` | The room a safe area asks for beside and below the panels |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputDeviceType.cs` | Mouse, keyboard, gamepad or touch |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputHint.cs` | A key or gamepad button name shown by what it does |
 | `Assets/Game/Scripts/Runtime/Interface/Controller/InputDeviceTracker.cs` | Which input was used last, remembered between screens, for the button names |

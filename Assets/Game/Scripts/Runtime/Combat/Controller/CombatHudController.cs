@@ -395,7 +395,12 @@ namespace Game.Combat.Controller
         }
 
         // After the camera has moved.
-        private void LateUpdate() => combatAimPresenter?.Place();
+        private void LateUpdate()
+        {
+            if (CombatHudView != null)
+                CombatView.BoardCamera.BottomGapShare = CombatHudView.BottomGapShare;
+            combatAimPresenter?.Place();
+        }
 
         /// <summary>While the question is open, nothing else on the screen takes keys.</summary>
         private void AnswerLeaveQuestion(CombatCommand combatCommand)

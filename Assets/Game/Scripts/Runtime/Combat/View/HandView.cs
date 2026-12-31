@@ -15,6 +15,9 @@ namespace Game.Combat.View
         private const float GlyphWidth = 44f;
         private const float GlyphBesideTop = 86f;
 
+        /// <summary>Keeps the buttons of a scrolling hand clear of the card details, which a side gap moves in.</summary>
+        private const float GlyphInset = 64f;
+
         private readonly VisualElement hand;
         private readonly VisualElement cards;
         private readonly Label emptyLabel;
@@ -29,6 +32,7 @@ namespace Game.Combat.View
         private int selectedCardNumber;
         private Vector2 pointerDownPosition;
         private bool hasShownCards;
+        private bool hasSideGap;
 
         internal HandView(VisualElement root, VisualTreeAsset handCardTemplate)
         {
@@ -71,6 +75,13 @@ namespace Game.Combat.View
         {
             ShowGlyph(previousGlyph, previousButtonName);
             ShowGlyph(nextGlyph, nextButtonName);
+            Arrange();
+        }
+
+        /// <summary>The room the hand is moved in from its usual place for the safe area.</summary>
+        internal void SetSideGap(float sideGap)
+        {
+            hasSideGap = sideGap > 0f;
             Arrange();
         }
 
@@ -196,8 +207,11 @@ namespace Game.Combat.View
         {
             var isBeside = !handLayout.IsScrolled && handLayout.Left >= GlyphRoom;
             var cardsRight = handWidth - handLayout.Left;
-            previousGlyph.style.left = isBeside ? handLayout.Left - GlyphRoom : 0f;
-            nextGlyph.style.left = isBeside ? cardsRight + GlyphRoom - GlyphWidth : handWidth - GlyphWidth;
+            var endInset = hasSideGap && handLayout.IsScrolled ? GlyphInset : 0f;
+            previousGlyph.style.left = isBeside ? handLayout.Left - GlyphRoom : endInset;
+            nextGlyph.style.left = isBeside
+                ? cardsRight + GlyphRoom - GlyphWidth
+                : handWidth - GlyphWidth - endInset;
             previousGlyph.style.top = nextGlyph.style.top = isBeside ? GlyphBesideTop : -GlyphRoom;
         }
 

@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:hints="Game.Interface.View">
     <Style src="EncounterPicker.uss" />
-    <ui:VisualElement name="list-panel" class="encounter-picker__list-panel">
+    <ui:VisualElement name="list-panel" class="encounter-picker__list-panel safe-left safe-bottom">
         <!-- Only shown once there is a scene to go back to. -->
         <ui:VisualElement name="back" class="encounter-picker__back encounter-picker--hidden">
             <ui:Label text="‹ Back" picking-mode="Ignore" />
@@ -9,7 +9,7 @@
         <ui:Label text="Choose an Encounter" class="encounter-picker__title" />
         <ui:ScrollView name="encounters" class="encounter-picker__list" horizontal-scroller-visibility="Hidden" />
     </ui:VisualElement>
-    <ui:VisualElement name="details-panel" class="encounter-picker__details-panel">
+    <ui:VisualElement name="details-panel" class="encounter-picker__details-panel safe-right safe-bottom">
         <ui:ScrollView name="details" class="encounter-picker__details" horizontal-scroller-visibility="Hidden">
             <ui:Label name="name" class="encounter-picker__name" />
             <ui:Label name="kind" class="encounter-picker__second encounter-picker__kind" />

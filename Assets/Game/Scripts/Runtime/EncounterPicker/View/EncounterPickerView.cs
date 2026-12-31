@@ -86,6 +86,7 @@ namespace Game.EncounterPicker.View
             listPanel.RegisterCallback<GeometryChangedEvent>(changed => ReportBoardArea());
             detailsPanel.RegisterCallback<GeometryChangedEvent>(changed => ReportBoardArea());
             DragListWithMouse();
+            SafeAreaFitter.Fit(layer);
         }
 
         /// <summary>An entry of the list was used, counted from 0.</summary>

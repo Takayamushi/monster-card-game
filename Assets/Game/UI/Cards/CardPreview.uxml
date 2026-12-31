@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:cards="Game.Cards.View">
     <Style src="CardPreview.uss" />
-    <ui:VisualElement name="card-preview" class="card-preview card-preview--empty" picking-mode="Ignore">
+    <ui:VisualElement name="card-preview" class="card-preview card-preview--empty safe-right safe-bottom" picking-mode="Ignore">
         <ui:VisualElement class="card-preview__placeholder">
             <ui:Label text="Select a card to see it here." class="card-preview__placeholder-text" />
             <cards:OutlineShape class="card-preview__placeholder-outline" />

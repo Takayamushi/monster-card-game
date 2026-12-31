@@ -2,6 +2,7 @@
     "name": "Game.Settings.View",
     "rootNamespace": "Game.Settings.View",
     "references": [
-        "Game.Settings.Model"
+        "Game.Settings.Model",
+        "Game.Interface.View"
     ]
 }

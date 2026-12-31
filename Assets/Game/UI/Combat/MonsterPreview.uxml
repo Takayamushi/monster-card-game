@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="MonsterPreview.uss" />
     <ui:VisualElement name="marks" class="monster-preview__marks" picking-mode="Ignore" />
-    <ui:VisualElement name="plan" class="monster-preview__plan monster-preview__plan--hidden" picking-mode="Ignore">
+    <ui:VisualElement name="plan" class="monster-preview__plan monster-preview__plan--hidden safe-right" picking-mode="Ignore">
         <ui:Label name="title" class="monster-preview__plan-title" picking-mode="Ignore" />
         <ui:VisualElement name="steps" class="monster-preview__plan-steps" picking-mode="Ignore" />
         <ui:Label name="reason" class="monster-preview__plan-reason" picking-mode="Ignore" />

@@ -3,14 +3,14 @@
     <Style src="../Interface/QuitQuestion.uss" />
     <Style src="EncounterMenu.uss" />
     <ui:Template name="QuitQuestion" src="../Interface/QuitQuestion.uxml" />
-    <ui:VisualElement name="encounter-menu-button" class="encounter-menu__open">
+    <ui:VisualElement name="encounter-menu-button" class="encounter-menu__open safe-right">
         <ui:VisualElement class="encounter-menu__bar" picking-mode="Ignore" />
         <ui:VisualElement class="encounter-menu__bar" picking-mode="Ignore" />
         <ui:VisualElement class="encounter-menu__bar" picking-mode="Ignore" />
     </ui:VisualElement>
     <!-- Covers the screen, so that nothing behind the menu takes the pointer. -->
-    <ui:VisualElement name="encounter-menu" class="overlay overlay--hidden">
-        <ui:VisualElement name="encounter-menu-back" class="overlay__back">
+    <ui:VisualElement name="encounter-menu" class="overlay overlay--hidden safe-centre">
+        <ui:VisualElement name="encounter-menu-back" class="overlay__back safe-left">
             <ui:Label text="‹ Back" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement class="encounter-menu__buttons">
