@@ -1,6 +1,6 @@
 {
     "name": "Game.Zones.View",
     "rootNamespace": "Game.Zones.View",
-    "references": ["Game.Zones.Model"],
+    "references": ["Game.Zones.Model", "Unity.AI.Navigation"],
     "includePlatforms": []
 }

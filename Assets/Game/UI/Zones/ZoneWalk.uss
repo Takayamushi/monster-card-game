@@ -1,0 +1,60 @@
+.zone-walk__target {
+    position: absolute;
+    color: var(--color-text);
+    --walk-target-edge-color: var(--color-badge-background);
+}
+
+/* Placed by the middle of its underside, over the banner. */
+.zone-walk__exit-name {
+    position: absolute;
+    height: var(--size-exit-name);
+    translate: -50% -100%;
+    justify-content: center;
+    padding-left: var(--padding-exit-name);
+    padding-right: var(--padding-exit-name);
+    border-radius: var(--radius-exit-name);
+    border-width: var(--border-exit-name);
+    border-color: var(--color-player-border);
+    background-color: var(--color-badge-background);
+}
+
+.zone-walk__exit-name-text {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-button);
+    -unity-font-definition: var(--font-bold);
+    white-space: nowrap;
+}
+
+/* Placed by its middle, where the thumb landed. */
+.zone-walk__thumbstick {
+    position: absolute;
+    width: var(--size-thumbstick);
+    height: var(--size-thumbstick);
+    translate: -50% -50%;
+    border-radius: 50%;
+    border-width: var(--border-thumbstick);
+    border-color: var(--color-text);
+    background-color: var(--color-thumbstick-fill);
+    align-items: center;
+    justify-content: center;
+}
+
+.zone-walk__knob {
+    width: var(--size-thumbstick-knob);
+    height: var(--size-thumbstick-knob);
+    border-radius: 50%;
+    border-width: var(--border-thumbstick-knob);
+    border-color: var(--color-badge-background);
+    background-color: var(--color-text);
+}
+
+.zone-walk__fade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-screen);
+}

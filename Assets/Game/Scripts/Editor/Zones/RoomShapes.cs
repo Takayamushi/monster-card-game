@@ -50,6 +50,12 @@ namespace Game.Zones.Editor
             Add(parent, name, MeshAsset("Ball", () => PlainMeshes.Ball(10, 6)), MaterialAsset(color), centre,
                 Vector3.one * (radius * 2f), Quaternion.identity);
 
+        /// <summary>A flat shape, its mesh made once under its name.</summary>
+        public GameObject Flat(Transform parent, string name, Color32 color, string meshName, System.Func<Mesh> create,
+            Vector3 position, float scale) =>
+            Add(parent, name, MeshAsset(meshName, create), MaterialAsset(color), position, Vector3.one * scale,
+                Quaternion.identity);
+
         /// <summary>A warm light around one point.</summary>
         public void AddLight(Transform parent, Vector3 position, float range, float intensity)
         {

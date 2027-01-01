@@ -44,6 +44,7 @@ namespace Game.Zones.Editor
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
+            RoomWalkSetup.Run();
         }
 
         private static void AddDaylight()

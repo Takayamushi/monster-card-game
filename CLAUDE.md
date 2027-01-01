@@ -325,21 +325,35 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/WorldMap/WorldMapTravelTests.cs` | Walking, stopping, turning round, the gate and what has a button |
 | `Assets/Game/Tests/EditMode/WorldMap/HeldScreenInputTests.cs` | The direction of a press on the screen |
 | `Assets/Game/Tests/PlayMode/WorldMap/WorldMapSceneTests.cs` | The map as shown, the hint, the gate's button and message, the padlock, the open gate and the safe area |
-| `Assets/Game/Scripts/Runtime/Zones/Model/ZoneDefinition.cs` | A zone asset: its rooms, how their exits connect and the entrance; what can be reached and where the player arrives |
-| `Assets/Game/Scripts/Runtime/Zones/Model/ZoneRoom.cs` | ID, name and prefab of a room |
+| `Assets/Game/Scripts/Runtime/Zones/Model/ZoneDefinition.cs` | A zone asset: its rooms, how their exits connect and the entrance; what can be reached, where an exit leads and where the player arrives |
+| `Assets/Game/Scripts/Runtime/Zones/Model/ZoneRoom.cs` | ID, name, prefab and size of a room, and whether a position walks off a side |
 | `Assets/Game/Scripts/Runtime/Zones/Model/ZoneConnection.cs` | Two exits that lead to each other, or an exit to the world map |
 | `Assets/Game/Scripts/Runtime/Zones/Model/RoomExitSide.cs` | North, east, south or west |
 | `Assets/Game/Scripts/Runtime/Zones/Model/RoomMarkerType.cs` | Exit, person, fight, puzzle, chest or checkpoint |
 | `Assets/Game/Scripts/Runtime/Zones/View/RoomMarker.cs` | A place in a room prefab that later tasks put content on |
-| `Assets/Game/Scripts/Runtime/Zones/View/ZoneViewSettings.cs` | Camera angle, distance, field of view and background colour |
-| `Assets/Game/Scripts/Runtime/Zones/View/ZoneCamera.cs` | Looks down on the room and shows all of it on every screen shape |
-| `Assets/Game/Scripts/Runtime/Zones/View/ZoneView.cs` | Shows one room and hides the others, with the hero at an exit |
-| `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneSceneController.cs` | Shows the room picked in the Inspector |
+| `Assets/Game/Scripts/Runtime/Zones/View/ZoneViewSettings.cs` | Camera angle, distance, field of view, framed area and following, walking speed, fade time and background colour |
+| `Assets/Game/Scripts/Runtime/Zones/View/ZoneCamera.cs` | Looks down on the room, follows the hero in a room larger than the framed area and stops at its edges |
+| `Assets/Game/Scripts/Runtime/Zones/View/ZoneView.cs` | Shows one room and hides the others, with the hero at an exit, and works out the walkable ground |
+| `Assets/Game/Scripts/Runtime/Zones/View/ZoneHeroView.cs` | Moves the hero on the walkable ground: steering that slides, walking to a spot, placing |
+| `Assets/Game/Scripts/Runtime/Zones/View/WalkTargetView.cs` | The ring on the clicked spot; its layout is in `UI/Zones` |
+| `Assets/Game/Scripts/Runtime/Zones/View/ThumbstickView.cs` | The ring and knob under the thumb |
+| `Assets/Game/Scripts/Runtime/Zones/View/WorldMapExitMark.cs` | Marks the banner of a way to the world map and where its name goes |
+| `Assets/Game/Scripts/Runtime/Zones/View/ExitNameView.cs` | The name over that banner, kept inside the safe area |
+| `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneSceneController.cs` | Shows a room with the camera on it: the entrance, the one walked to or the one picked in the Inspector |
+| `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneWalkController.cs` | Turns mouse, touch, keys and gamepad into walking, changes rooms with a fade; `IsPaused` for menus and fights |
+| `Assets/Game/Scripts/Runtime/Zones/Controller/TouchWalkInput.cs` | Tells what a finger does: thumbstick at the bottom left, aiming elsewhere |
 | `Assets/Game/Scripts/Editor/Zones/ForestZoneBuilder.cs` | Creates the zone scene and the forest's zone asset and room prefabs, outside the build; never replaces one that exists; Game menu |
 | `Assets/Game/Scripts/Editor/Zones/ForestRoomBuilder.cs` | The starting layout of each of the nine forest rooms |
 | `Assets/Game/Scripts/Editor/Zones/RoomShapes.cs` | Puts plain shapes into a room and keeps their mesh and material assets |
+| `Assets/Game/Scripts/Editor/Zones/RoomWalkSetup.cs` | Adds colliders and water areas to the room prefabs and the walking screen to the zone scene; run again after rebuilding that scene; Game menu |
+| `Assets/Game/Scripts/Editor/Zones/WorldMapExitMarkBuilder.cs` | The banner, star and arrow of a way to the world map; run through `RoomWalkSetup` |
 | `Assets/Game/Tests/EditMode/Zones/ForestZoneTests.cs` | Room IDs, connections and exit markers, reachability and the places the rooms hold |
+| `Assets/Game/Tests/EditMode/Zones/RoomExitTests.cs` | Where exits lead and when the hero walks off a path |
+| `Assets/Game/Tests/EditMode/Zones/ZoneCameraPanTests.cs` | How far the camera moves in a room that fits and in a larger one |
+| `Assets/Game/Tests/EditMode/Zones/TouchWalkInputTests.cs` | Tap, thumbstick and ignored presses |
+| `Assets/Game/Tests/EditMode/Zones/WorldMapExitMarkTests.cs` | Which rooms have the banner, that only its pole is in the way and that its name stays in an area |
 | `Assets/Game/Tests/PlayMode/Zones/ZoneSceneTests.cs` | The scene shows each of the nine rooms on its own |
+| `Assets/Game/Tests/PlayMode/Zones/ZoneWalkTests.cs` | Reaching every place, water, obstacles and edges, changing rooms and the camera |
 | `Assets/Game/Scripts/Runtime/Dialogue/Model/LetterReveal.cs` | How many letters of a line are shown after a time, at a speed, and showing them all |
 | `Assets/Game/Scripts/Runtime/Dialogue/Model/HoldToSkip.cs` | Tells from the time held whether to skip, when to go on and how full the wheel is |
 | `Assets/Game/Scripts/Runtime/Dialogue/View/DialogueViewSettings.cs` | An asset with the seconds per letter, the hold time and the time per skipped line |
@@ -362,6 +376,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsKeys.cs` | Its keys and gamepad buttons |
 | `Assets/Game/Scripts/Runtime/Settings/Controller/SettingsCommand.cs` | What they ask for |
 | `Assets/Game/Scripts/Runtime/Interface/View/SafeAreaFitter.cs` | Keeps a screen's panels inside the phone's safe area; every new game screen calls it and marks its panels with the `safe-` classes |
+| `Assets/Game/Scripts/Runtime/Interface/View/ScreenFadeView.cs` | Darkens the whole screen and clears it again |
 | `Assets/Game/Scripts/Runtime/Interface/View/SafeAreaGaps.cs` | The room a safe area asks for beside and below the panels |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputDeviceType.cs` | Mouse, keyboard, gamepad or touch |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputHint.cs` | A key or gamepad button name shown by what it does |

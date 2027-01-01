@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:zones="Game.Zones.View">
+    <Style src="../Combat/Theme.uss" />
+    <Style src="ZoneWalk.uss" />
+    <zones:WalkTargetView name="walk-target" class="zone-walk__target" />
+    <ui:VisualElement name="exit-name" class="zone-walk__exit-name" picking-mode="Ignore">
+        <ui:Label text="World map ›" class="zone-walk__exit-name-text" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="thumbstick" class="zone-walk__thumbstick" picking-mode="Ignore">
+        <ui:VisualElement name="thumbstick-knob" class="zone-walk__knob" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="fade" class="zone-walk__fade" picking-mode="Ignore" />
+</ui:UXML>

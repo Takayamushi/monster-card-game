@@ -4,7 +4,9 @@
     "references": [
         "UnityEngine.TestRunner",
         "Game.Tests.Support",
-        "Game.Zones.Model", "Game.Zones.View", "Game.Zones.Controller"
+        "Game.Zones.Model", "Game.Zones.View", "Game.Zones.Controller",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

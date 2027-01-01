@@ -1,6 +1,9 @@
 {
     "name": "Game.Zones.Controller",
     "rootNamespace": "Game.Zones.Controller",
-    "references": ["Game.Zones.Model", "Game.Zones.View"],
+    "references": [
+        "Game.Zones.Model", "Game.Zones.View", "Game.Interface.View", "Game.Interface.Controller",
+        "SharedEngine.SimpleDialogueSystem.Model", "Unity.InputSystem"
+    ],
     "includePlatforms": []
 }

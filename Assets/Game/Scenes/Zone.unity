@@ -119,6 +119,77 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &425613386
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 425613389}
+  - component: {fileID: 425613388}
+  - component: {fileID: 425613387}
+  m_Layer: 0
+  m_Name: Walking screen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &425613387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425613386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee9ae922254992e4b99fcad35b742deb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Zones.Controller::Game.Zones.Controller.ZoneWalkController
+  zoneSceneController: {fileID: 920851109}
+  zoneViewSettings: {fileID: 11400000, guid: a5fc6aa4d7647b64fa83b4584411aa70, type: 2}
+  zoneCamera: {fileID: 1765243986}
+--- !u!114 &425613388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425613386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: dc0cf5e58176c3b4195e030475ae5fa0, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: da4752afd2b95a440b501ddcd2d29d33, type: 3}
+  m_SortingOrder: 10
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &425613389
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425613386}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &920851108
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,6 +223,7 @@ MonoBehaviour:
   zone: {fileID: 11400000, guid: c1fa9bc56d1aa124183bfa30b16a9e4a, type: 2}
   zoneView: {fileID: 920851110}
   shownRoomNumber: 1
+  zoneCamera: {fileID: 1765243986}
 --- !u!114 &920851110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -475,3 +547,4 @@ SceneRoots:
   - {fileID: 1368355308}
   - {fileID: 920851111}
   - {fileID: 1618703421}
+  - {fileID: 425613389}
