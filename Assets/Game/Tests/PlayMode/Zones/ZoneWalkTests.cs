@@ -8,6 +8,7 @@ using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
@@ -25,6 +26,8 @@ namespace Game.Zones.PlayTests
         /// <summary>How near a marker the hero must get. A chest stands on its own marker.</summary>
         private const float MarkerReach = 2.5f;
 
+        private InputTestFixture input;
+        private Mouse mouse;
         private ZoneSceneController sceneController;
         private ZoneWalkController walkController;
 
@@ -34,11 +37,40 @@ namespace Game.Zones.PlayTests
         [UnitySetUp]
         public IEnumerator LoadTheScene()
         {
+            input = new InputTestFixture();
+            input.Setup();
+            mouse = InputSystem.AddDevice<Mouse>();
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath,
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             sceneController = Object.FindFirstObjectByType<ZoneSceneController>();
             walkController = Object.FindFirstObjectByType<ZoneWalkController>();
+        }
+
+        [TearDown]
+        public void RestoreInput() => input.TearDown();
+
+        [UnityTest]
+        public IEnumerator MovingTheHeldMouseMovesTheTarget()
+        {
+            yield return Enter(1);
+            ZoneView.Hero.Place(Vector3.zero);
+            var viewCamera = Object.FindFirstObjectByType<ZoneCamera>().GetComponent<Camera>();
+
+            input.Set(mouse.position, (Vector2)viewCamera.WorldToScreenPoint(new Vector3(-8f, 0f, 0f)),
+                queueEventOnly: true);
+            input.Press(mouse.leftButton, queueEventOnly: true);
+            yield return null;
+            Assert.That(ZoneView.Hero.Destination.x, Is.EqualTo(-8f).Within(1f));
+
+            input.Set(mouse.position, (Vector2)viewCamera.WorldToScreenPoint(new Vector3(8f, 0f, 0f)),
+                queueEventOnly: true);
+            yield return null;
+            Assert.That(ZoneView.Hero.Destination.x, Is.EqualTo(8f).Within(1f));
+
+            input.Release(mouse.leftButton, queueEventOnly: true);
+            yield return null;
+            Assert.That(ZoneView.Hero.IsWalkingToSpot, Is.True);
         }
 
         [UnityTest]

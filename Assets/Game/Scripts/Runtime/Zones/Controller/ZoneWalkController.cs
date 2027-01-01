@@ -32,6 +32,11 @@ namespace Game.Zones.Controller
         private ScreenFadeView screenFadeView;
         private bool isWaitingForRelease;
 
+        /// <summary>The left mouse button is held from a press that walks, so moving it moves the target.</summary>
+        private bool isMouseAiming;
+
+        private Vector2 aimedAt;
+
         public WalkTargetView WalkTargetView { get; private set; }
 
         /// <summary>Set for menus and fights.</summary>
@@ -123,11 +128,15 @@ namespace Game.Zones.Controller
         private void StopInput()
         {
             touchWalkInput.Cancel();
+            isMouseAiming = false;
             if (Hero != null)
                 Hero.Stop();
         }
 
-        /// <summary>A finger taps or drags; the left mouse button walks to where it clicks.</summary>
+        /// <summary>
+        /// A finger taps or drags; the left mouse button walks to where it clicks, and on to where it is moved while
+        /// held.
+        /// </summary>
         private void ReadPointer()
         {
             var screenSize = new Vector2(Screen.width, Screen.height);
@@ -151,14 +160,31 @@ namespace Game.Zones.Controller
             }
 
             touchWalkInput.Cancel();
+            ReadMouse(safeArea);
+        }
+
+        private void ReadMouse(Rect safeArea)
+        {
             var mouse = Mouse.current;
-            if (mouse == null || !mouse.leftButton.wasPressedThisFrame)
+            if (mouse == null || !mouse.leftButton.isPressed && !mouse.leftButton.wasPressedThisFrame)
+            {
+                isMouseAiming = false;
+                return;
+            }
+
+            var position = mouse.position.ReadValue();
+            if (mouse.leftButton.wasPressedThisFrame)
+                isMouseAiming = safeArea.Contains(position)
+                                && !ButtonPress.IsOnButton(GetComponent<UIDocument>().rootVisualElement, position,
+                                    ButtonClass);
+            else if ((position - aimedAt).sqrMagnitude < 1f)
                 return;
 
-            var clicked = mouse.position.ReadValue();
-            if (safeArea.Contains(clicked)
-                && !ButtonPress.IsOnButton(GetComponent<UIDocument>().rootVisualElement, clicked, ButtonClass))
-                Click(clicked);
+            if (!isMouseAiming)
+                return;
+
+            aimedAt = position;
+            Click(position);
         }
 
         /// <summary>Walks to what is under a screen position.</summary>
@@ -197,6 +223,7 @@ namespace Game.Zones.Controller
         private IEnumerator ChangeRoom(string roomId, RoomExitSide arrivalSide)
         {
             IsChangingRoom = true;
+            isMouseAiming = false;
             Hero.Stop();
             yield return Fade(1f);
             zoneSceneController.ShowRoom(roomId, arrivalSide);
