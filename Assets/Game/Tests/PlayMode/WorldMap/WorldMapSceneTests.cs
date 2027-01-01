@@ -131,6 +131,7 @@ namespace Game.WorldMap.PlayTests
             Assert.That(PromptView.IsButtonShown, Is.False);
             Assert.That(TravelController.ArrowsView.ShownArrowCount, Is.EqualTo(2));
             WalkTo("roads-end");
+            yield break;
         }
 
         [UnityTest]
