@@ -237,6 +237,8 @@ GameObject:
   - component: {fileID: 1177964790}
   - component: {fileID: 1177964789}
   - component: {fileID: 1177964788}
+  - component: {fileID: 1177964792}
+  - component: {fileID: 1177964793}
   m_Layer: 0
   m_Name: World map
   m_TagString: Untagged
@@ -257,7 +259,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.WorldMap.Controller::Game.WorldMap.Controller.WorldMapSceneController
   worldMap: {fileID: 11400000, guid: 336855816cf9d85428682f3d9206d857, type: 2}
+  worldMapViewSettings: {fileID: 11400000, guid: 144ddede5839ed545a031398e4ba9cf7, type: 2}
   worldMapView: {fileID: 1177964789}
+  worldMapTravelController: {fileID: 1177964793}
+  isGateOpen: 0
 --- !u!114 &1177964789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -296,6 +301,35 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &1177964792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1177964787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a6a33c3a1b54635b10914e46587227b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.WorldMap.View::Game.WorldMap.View.WorldMapArrowsView
+  worldMapViewSettings: {fileID: 11400000, guid: 144ddede5839ed545a031398e4ba9cf7, type: 2}
+--- !u!114 &1177964793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1177964787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 074eba81c4a94a9c8fcae11883d5096b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.WorldMap.Controller::Game.WorldMap.Controller.WorldMapTravelController
+  worldMapView: {fileID: 1177964789}
+  worldMapArrowsView: {fileID: 1177964792}
+  worldMapCamera: {fileID: 388060265}
+  uiDocument: {fileID: 1177964790}
 --- !u!4 &1177964791
 Transform:
   m_ObjectHideFlags: 0

@@ -92,6 +92,15 @@
     --font-size-map-name: 24px;
     --map-name-outline: 2px;
 
+    --map-button-height: 72px;
+    --map-button-rise: -105px;
+    --map-message-width: 430px;
+    --map-message-gap: 12px;
+    --map-hint-height: 56px;
+    --font-size-map-button: 22px;
+    --font-size-map-message: 24px;
+    --font-size-map-message-detail: 20px;
+
     /* No unit on the next two: BadgeShape reads them as plain numbers. */
     --badge-border: 2;
     --badge-point: 15;

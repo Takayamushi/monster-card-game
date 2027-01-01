@@ -255,6 +255,19 @@ One fixed screen seen straight on, approved 2026-12-30. Sizes are at 1920 by 108
 | Closed gate | Two posts and a door across the path, with a padlock beside it |
 | Top right corner | Kept free for the menu button |
 
+### World map travel
+
+Approved 2026-12-31. Sizes are at 1920 by 1080. Walking is by holding a direction: arrows or WASD, left stick or D-pad, or a finger or the left mouse button, whose direction is where it is, seen from the hero. The direction is taken when the press begins and when it moves, so a still finger keeps walking the same way. Enter, Space or A interact; Esc or B close a message.
+
+| Parameter | Value |
+| --- | --- |
+| Walking speed | 110 px a second (adjustable in Unity) |
+| Arrows | 34 by 40 px, main text colour with a 5 px `#17192B` outline, on each way open, clear of the hero. Hidden while walking |
+| Button | Above the hero's node: 72 px high, 22 px bold, main action colours, its bottom 105 px above the node. While the message is open it says "Close" and looks like other buttons |
+| Message | 430 px wide, `#22263C` with a 3 px `#B0C4E0` border, 24 and 20 px text, 12 px above the button |
+| Press and hold | No indicator: the hero walking shows the direction. A press within 60 px of the spot the hero stands on has no direction |
+| First hint | 56 px high, 20 px text, 24 px from the top, until the hero reaches a node |
+
 ### Dialogue screen
 
 A panel along the bottom that shows one speaker at a time, approved 2026-12-31. Sizes are at 1920 by 1080; colours are those of the deck builder. The times are in the dialogue view settings (adjustable in Unity).

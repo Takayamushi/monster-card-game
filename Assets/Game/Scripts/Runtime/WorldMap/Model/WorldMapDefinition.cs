@@ -33,7 +33,7 @@ namespace Game.WorldMap
                 var nodeId = waiting.Pop();
                 if (!reachable.Add(nodeId))
                     continue;
-                foreach (var path in paths.Where(path => isGateOpen || !path.hasGate))
+                foreach (var path in paths.Where(path => isGateOpen || !path.isBehindGate))
                 {
                     if (path.fromNodeId == nodeId)
                         waiting.Push(path.toNodeId);

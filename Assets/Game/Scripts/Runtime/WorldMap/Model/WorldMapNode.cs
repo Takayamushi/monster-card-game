@@ -18,5 +18,14 @@ namespace Game.WorldMap
         public Vector2 nameOffset;
 
         public WorldMapNameSide nameSide;
+
+        [Tooltip("What the button above the hero says here. Empty for a node with nothing to do")]
+        public string buttonText;
+
+        [Tooltip("The first line of the message the button shows")]
+        public string messageTitle;
+
+        [Tooltip("The second line of that message")]
+        public string messageText;
     }
 }

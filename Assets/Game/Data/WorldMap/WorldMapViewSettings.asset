@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.WorldMap.View::Game.WorldMap.View.WorldMapViewSettings
   alwaysShownArea: {x: 14.4, y: 10.8}
   shapeMaterial: {fileID: 2100000, guid: e1bce09cc7f3950498594ce56fb86fef, type: 2}
+  walkingSpeed: 1.1
+  arrowSize: 1
   pathWidth: 0.24
   pathEdgeWidth: 0.34
   pathColor: {r: 0.7254902, g: 0.68235296, b: 0.5921569, a: 1}

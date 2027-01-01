@@ -303,20 +303,28 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/MainMenu/MainMenuSceneBuilder.cs` | Creates the main menu scene, puts it first in the build and gives the picker its way back; Game menu |
 | `Assets/Game/Tests/PlayMode/MainMenu/MainMenuTests.cs` | The way to the picker and back, the deck builder and a deck saved from it, the changed deck message, Settings, quitting, the board, the button hint and colours |
 | `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapDefinition.cs` | The world map asset: nodes, paths, the start node and what can be reached |
-| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNode.cs` | A node: ID, name, type, position and where its name is |
-| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNodeType.cs` | Stop, zone, lore or end |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNode.cs` | A node: ID, name, type, position, where its name is, and its button and message |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNodeType.cs` | Stop, zone, lore, end or gate |
 | `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapNameSide.cs` | Whether a name is centred on its point, ends there or starts there |
-| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapPath.cs` | The two nodes a path joins, its curve points and its gate |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapPath.cs` | The two nodes a path joins, its curve points and whether the gate blocks it |
 | `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapCurve.cs` | Turns curve points into a line, and finds a point along it |
-| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapViewSettings.cs` | Colours, path widths and the area the camera always shows |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapTravel.cs` | Where the hero is, the ways open from there and what a held direction does |
+| `Assets/Game/Scripts/Runtime/WorldMap/Model/WorldMapExit.cs` | A way the hero can go from their place, and its direction |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapViewSettings.cs` | Colours, path widths, walking speed, arrow size and the area the camera always shows |
 | `Assets/Game/Scripts/Runtime/WorldMap/View/FlatMeshes.cs` | Makes the flat polygons, bands and outlines |
 | `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapLandView.cs` | The plain land: ground, trees, ridge, hills and standing stones |
-| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapView.cs` | Draws paths, nodes, names, the closed gate and the hero from the data |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapView.cs` | Draws paths, nodes, names, the gate and the hero from the data; moves the hero and shakes the padlock |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapArrowsView.cs` | An arrow on each way the hero can go |
+| `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapPromptView.cs` | The button above the hero, its message and the first hint |
 | `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapCamera.cs` | Fits the map to the screen shape |
-| `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapSceneController.cs` | Shows the map with the hero on the starting node |
+| `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapSceneController.cs` | Shows the map with the hero on the starting node and starts the travel; the Inspector's checkbox opens the gate |
+| `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapTravelController.cs` | Passes the held direction and Interact to the travel, and updates the views |
+| `Assets/Game/Scripts/Runtime/WorldMap/Controller/HeldScreenInput.cs` | The direction of a press held on the screen, seen from the hero |
 | `Assets/Game/Scripts/Editor/WorldMap/WorldMapSceneBuilder.cs` | Creates the world map scene and its assets, outside the build; Game menu |
 | `Assets/Game/Tests/EditMode/WorldMap/WorldMapDefinitionTests.cs` | Node IDs, paths, what is reachable with the gate open or closed, and the 4:3 area |
-| `Assets/Game/Tests/PlayMode/WorldMap/WorldMapSceneTests.cs` | The scene shows its nodes, paths, closed gate and hero |
+| `Assets/Game/Tests/EditMode/WorldMap/WorldMapTravelTests.cs` | Walking, stopping, turning round, the gate and what has a button |
+| `Assets/Game/Tests/EditMode/WorldMap/HeldScreenInputTests.cs` | The direction of a press on the screen |
+| `Assets/Game/Tests/PlayMode/WorldMap/WorldMapSceneTests.cs` | The map as shown, the hint, the gate's button and message, the padlock, the open gate and the safe area |
 | `Assets/Game/Scripts/Runtime/Zones/Model/ZoneDefinition.cs` | A zone asset: its rooms, how their exits connect and the entrance; what can be reached and where the player arrives |
 | `Assets/Game/Scripts/Runtime/Zones/Model/ZoneRoom.cs` | ID, name and prefab of a room |
 | `Assets/Game/Scripts/Runtime/Zones/Model/ZoneConnection.cs` | Two exits that lead to each other, or an exit to the world map |
@@ -357,7 +365,10 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Interface/View/SafeAreaGaps.cs` | The room a safe area asks for beside and below the panels |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputDeviceType.cs` | Mouse, keyboard, gamepad or touch |
 | `Assets/Game/Scripts/Runtime/Interface/View/InputHint.cs` | A key or gamepad button name shown by what it does |
+| `Assets/Game/Scripts/Runtime/Interface/View/ButtonPress.cs` | Whether a press is on a button, so that it does not walk |
 | `Assets/Game/Scripts/Runtime/Interface/Controller/InputDeviceTracker.cs` | Which input was used last, remembered between screens, for the button names |
+| `Assets/Game/Scripts/Runtime/Interface/Controller/WalkInput.cs` | The direction held on the keyboard or gamepad to walk |
+| `Assets/Game/Scripts/Runtime/Interface/Controller/InteractInput.cs` | The interact and back presses, and what to call the interact button |
 | `Assets/Game/Scripts/Runtime/Interface/View/QuitQuestionView.cs` | The question before quitting, shared by the main menu and the Encounter menu |
 | `Assets/Game/Scripts/Runtime/Interface/Controller/GameQuit.cs` | Closes the game, or stops Play mode in Unity |
 | `Assets/Game/Tests/EditMode/Settings/PlayerPreferencesTests.cs` | Choices are kept, bad values and notices |
