@@ -17,30 +17,39 @@ MonoBehaviour:
   - id: forest-edge
     displayName: Forest Edge
     prefab: {fileID: 9155946041272107521, guid: aded699a7a35bb444a198d455bd95c5a, type: 3}
+    size: {x: 40, y: 28}
   - id: stream-crossing
     displayName: Stream Crossing
     prefab: {fileID: 7664377276195463548, guid: 50f1c0289a802334f86127dc329a3a6f, type: 3}
+    size: {x: 40, y: 28}
   - id: waystone-glade
     displayName: Waystone Glade
     prefab: {fileID: 3342375817491539477, guid: e1456ab857f5fae4193cf877d7230c5b, type: 3}
+    size: {x: 40, y: 28}
   - id: owl-roost
     displayName: Owl Roost
     prefab: {fileID: 6949212645687516109, guid: 05f4363b0a7e1f044bdcd9a06fe3a4b9, type: 3}
+    size: {x: 40, y: 28}
   - id: sunken-path
     displayName: Sunken Path
     prefab: {fileID: 1723318549319572533, guid: 78e763e5db2b06344b37572220b731df, type: 3}
+    size: {x: 40, y: 28}
   - id: the-den
     displayName: The Den
     prefab: {fileID: 1944727807197659377, guid: 31126450646f2dc4188bc254dd767325, type: 3}
+    size: {x: 40, y: 28}
   - id: pale-hollow
     displayName: Pale Hollow
     prefab: {fileID: 872310653879431866, guid: 4698cca0c4e7157468270c453c675f6d, type: 3}
+    size: {x: 40, y: 28}
   - id: fog-barrow
     displayName: Fog Barrow
     prefab: {fileID: 4214577454465326837, guid: 9d85ddb3e7cdc124f8472e2585dd0116, type: 3}
+    size: {x: 40, y: 28}
   - id: rivals-barrow
     displayName: "Rival\u2019s Barrow"
     prefab: {fileID: 3347713018759344441, guid: c4d43fade6d2e2e44826729b048da72c, type: 3}
+    size: {x: 40, y: 28}
   connections:
   - fromRoomId: forest-edge
     fromSide: 1
