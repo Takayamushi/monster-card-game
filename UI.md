@@ -265,7 +265,7 @@ Approved 2026-12-31. Sizes are at 1920 by 1080. Walking is by holding a directio
 | Arrows | 34 by 40 px, main text colour with a 5 px `#17192B` outline, on each way open, clear of the hero. Hidden while walking |
 | Button | Above the hero's node: 72 px high, 22 px bold, main action colours, its bottom 105 px above the node. While the message is open it says "Close" and looks like other buttons |
 | Message | 430 px wide, `#22263C` with a 3 px `#B0C4E0` border, 24 and 20 px text, 12 px above the button |
-| Direction ring | 120 px across, around the spot the hero stands on, with a light fill, while a finger or the mouse button is held. A press within 60 px of that spot has no direction |
+| Press and hold | No indicator: the hero walking shows the direction. A press within 60 px of the spot the hero stands on has no direction |
 | First hint | 56 px high, 20 px text, 24 px from the top, until the hero reaches a node |
 
 ## Not agreed yet

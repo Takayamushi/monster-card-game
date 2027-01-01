@@ -126,12 +126,10 @@ namespace Game.WorldMap.Controller
 
             var viewCamera = worldMapCamera.Camera;
             var held = heldScreenInput.Read(viewCamera.WorldToScreenPoint(Travel.Position));
-            PromptView.WalkRingView.Direction = held;
             // Keys and the stick win over a finger or the mouse held at the same time.
             var keys = WalkInput.Read();
             var direction = keys != Vector2.zero ? keys : held;
             Walk(direction, Time.deltaTime);
-            PromptView.PlaceRing(viewCamera.WorldToViewportPoint(Travel.Position));
             if (InteractInput.IsPressed)
                 Interact();
             if (InteractInput.IsBackPressed)

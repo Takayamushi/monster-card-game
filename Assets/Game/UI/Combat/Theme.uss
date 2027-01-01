@@ -92,8 +92,6 @@
     --font-size-map-name: 24px;
     --map-name-outline: 2px;
 
-    --walk-ring-size: 120px;
-    --color-walk-ring: rgba(23, 25, 43, 0.25);
     --map-button-height: 72px;
     --map-button-rise: -105px;
     --map-message-width: 430px;

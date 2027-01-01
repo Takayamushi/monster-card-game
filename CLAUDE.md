@@ -316,7 +316,6 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapView.cs` | Draws paths, nodes, names, the gate and the hero from the data; moves the hero and shakes the padlock |
 | `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapArrowsView.cs` | An arrow on each way the hero can go |
 | `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapPromptView.cs` | The button above the hero, its message and the first hint |
-| `Assets/Game/Scripts/Runtime/WorldMap/View/WalkRingView.cs` | The ring that points where a held finger or mouse walks |
 | `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapCamera.cs` | Fits the map to the screen shape |
 | `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapSceneController.cs` | Shows the map with the hero on the starting node and starts the travel; the Inspector's checkbox opens the gate |
 | `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapTravelController.cs` | Passes the held direction and Interact to the travel, and updates the views |
