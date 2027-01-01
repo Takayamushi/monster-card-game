@@ -1,0 +1,7 @@
+{
+    "name": "Game.Dialogue.Model",
+    "rootNamespace": "Game.Dialogue",
+    "references": [],
+    "includePlatforms": [],
+    "noEngineReferences": true
+}

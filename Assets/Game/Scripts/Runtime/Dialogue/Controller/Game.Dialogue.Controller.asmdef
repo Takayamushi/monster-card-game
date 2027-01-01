@@ -1,0 +1,13 @@
+{
+    "name": "Game.Dialogue.Controller",
+    "rootNamespace": "Game.Dialogue.Controller",
+    "references": [
+        "Game.Dialogue.Model",
+        "Game.Dialogue.View",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
+        "SharedEngine.SimpleDialogueSystem.Model",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": []
+}
