@@ -320,7 +320,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/WorldMap/View/WorldMapCamera.cs` | Fits the map to the screen shape |
 | `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapSceneController.cs` | Shows the map with the hero on the starting node and starts the travel; the Inspector's checkbox opens the gate |
 | `Assets/Game/Scripts/Runtime/WorldMap/Controller/WorldMapTravelController.cs` | Passes the held direction and Interact to the travel, and updates the views |
-| `Assets/Game/Scripts/Runtime/WorldMap/Controller/HeldScreenInput.cs` | The direction of a press held on the screen, seen from its center |
+| `Assets/Game/Scripts/Runtime/WorldMap/Controller/HeldScreenInput.cs` | The direction of a press held on the screen, seen from the hero |
 | `Assets/Game/Scripts/Editor/WorldMap/WorldMapSceneBuilder.cs` | Creates the world map scene and its assets, outside the build; Game menu |
 | `Assets/Game/Tests/EditMode/WorldMap/WorldMapDefinitionTests.cs` | Node IDs, paths, what is reachable with the gate open or closed, and the 4:3 area |
 | `Assets/Game/Tests/EditMode/WorldMap/WorldMapTravelTests.cs` | Walking, stopping, turning round, the gate and what has a button |

@@ -107,6 +107,13 @@ namespace Game.WorldMap.View
             prompt.style.top = Length.Percent((1f - viewportPoint.y) * 100f);
         }
 
+        /// <summary>Puts the direction ring around the hero, given like the button's node.</summary>
+        public void PlaceRing(Vector2 viewportPoint)
+        {
+            WalkRingView.style.left = Length.Percent(viewportPoint.x * 100f);
+            WalkRingView.style.top = Length.Percent((1f - viewportPoint.y) * 100f);
+        }
+
         /// <summary>Names the key on the button and picks the words of the hint.</summary>
         public void ShowInput(InputDeviceType inputDeviceType, string buttonName)
         {

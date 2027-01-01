@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 namespace Game.WorldMap.View
 {
     /// <summary>
-    /// The ring in the center of the screen that points where a held finger or mouse button walks. Its looks are in
+    /// The ring around the hero that points where a held finger or mouse button walks. Its looks are in
     /// WalkRing.uss.
     /// </summary>
     [UxmlElement]
