@@ -4,8 +4,9 @@ using UnityEngine;
 namespace Game.Zones.Controller
 {
     /// <summary>
-    /// Tells a finger's tap from a drag, and gives the thumbstick's direction while it drags. Positions are in screen
-    /// pixels from the bottom left. A press on a button or outside the safe area does neither.
+    /// Tells what a finger does. A drag that starts at the bottom left is the thumbstick, and a short touch there a tap.
+    /// A press anywhere else aims at the spot under the finger, also while it moves. Positions are in screen pixels from
+    /// the bottom left. A press on a button or outside the safe area does nothing.
     /// </summary>
     public class TouchWalkInput
     {
@@ -17,9 +18,15 @@ namespace Game.Zones.Controller
         /// <summary>A stick this near its middle gives no direction, as a share of its radius.</summary>
         private const float DeadShare = 0.1f;
 
+        /// <summary>The part of the screen a thumbstick starts in, as shares of its width and height.</summary>
+        private const float StickAreaWidth = 0.35f;
+
+        private const float StickAreaHeight = 0.5f;
+
         private readonly Func<Vector2, bool> isOnButton;
 
         private bool isIgnored;
+        private bool isInStickArea;
         private float scale;
 
         /// <param name="isOnButton">Whether a button is at a screen position.</param>
@@ -36,6 +43,9 @@ namespace Game.Zones.Controller
         /// <summary>Where the press began.</summary>
         public Vector2 Start { get; private set; }
 
+        /// <summary>The finger walks to the spot under it.</summary>
+        public bool IsAiming => IsDown && !isIgnored && !isInStickArea;
+
         /// <summary>The stick's place, of length 1 at the ring.</summary>
         public Vector2 Stick { get; private set; }
 
@@ -50,11 +60,12 @@ namespace Game.Zones.Controller
             Start = position;
             scale = Mathf.Min(screenSize.x / 1920f, screenSize.y / 1080f);
             isIgnored = !safeArea.Contains(position) || isOnButton(position);
+            isInStickArea = position.x < screenSize.x * StickAreaWidth && position.y < screenSize.y * StickAreaHeight;
         }
 
         public void Move(Vector2 position)
         {
-            if (!IsDown || isIgnored)
+            if (!IsDown || isIgnored || !isInStickArea)
                 return;
 
             var fromStart = position - Start;
@@ -62,10 +73,10 @@ namespace Game.Zones.Controller
             Stick = IsStick ? Vector2.ClampMagnitude(fromStart / (StickRadius * scale), 1f) : Vector2.zero;
         }
 
-        /// <summary>Lifts the finger. True when the press was a tap.</summary>
+        /// <summary>Lifts the finger. True for a short touch where the thumbstick starts.</summary>
         public bool Release()
         {
-            var isTap = IsDown && !IsStick && !isIgnored;
+            var isTap = IsDown && isInStickArea && !IsStick && !isIgnored;
             Cancel();
             return isTap;
         }

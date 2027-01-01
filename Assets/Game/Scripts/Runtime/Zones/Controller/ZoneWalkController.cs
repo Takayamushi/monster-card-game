@@ -32,8 +32,10 @@ namespace Game.Zones.Controller
         private ScreenFadeView screenFadeView;
         private bool isWaitingForRelease;
 
-        /// <summary>The left mouse button is held from a press that walks, so moving it moves the target.</summary>
-        private bool isMouseAiming;
+        /// <summary>
+        /// The mouse button or the finger is held from a press that walks, so moving it moves the target.
+        /// </summary>
+        private bool isPointerAiming;
 
         private Vector2 aimedAt;
 
@@ -128,18 +130,17 @@ namespace Game.Zones.Controller
         private void StopInput()
         {
             touchWalkInput.Cancel();
-            isMouseAiming = false;
+            isPointerAiming = false;
             if (Hero != null)
                 Hero.Stop();
         }
 
         /// <summary>
-        /// A finger taps or drags; the left mouse button walks to where it clicks, and on to where it is moved while
-        /// held.
+        /// The left mouse button or a finger walks to where it presses, and on to where it is moved while held. A finger
+        /// that starts at the bottom left is the thumbstick instead.
         /// </summary>
         private void ReadPointer()
         {
-            var screenSize = new Vector2(Screen.width, Screen.height);
             var safeArea = SafeAreaFitter.SafeAreaOverride ?? Screen.safeArea;
 
             // A finger also moves the mouse the system makes of it, so touch is looked at first.
@@ -147,15 +148,7 @@ namespace Game.Zones.Controller
             if (touch != null && (touch.press.isPressed || touch.press.wasPressedThisFrame
                                                         || touch.press.wasReleasedThisFrame))
             {
-                if (touch.press.wasPressedThisFrame)
-                    touchWalkInput.Press(touch.startPosition.ReadValue(), screenSize, safeArea);
-                var position = touch.position.ReadValue();
-                touchWalkInput.Move(position);
-                // The thumbstick takes over from a walk to a spot at once, even before it gives a direction.
-                if (touchWalkInput.IsStick && Hero != null)
-                    Hero.Stop();
-                if (!touch.press.isPressed && touchWalkInput.Release())
-                    Click(position);
+                ReadTouch(touch, safeArea);
                 return;
             }
 
@@ -163,28 +156,53 @@ namespace Game.Zones.Controller
             ReadMouse(safeArea);
         }
 
+        private void ReadTouch(TouchControl touch, Rect safeArea)
+        {
+            var isNewPress = touch.press.wasPressedThisFrame;
+            if (isNewPress)
+            {
+                touchWalkInput.Press(touch.startPosition.ReadValue(), new Vector2(Screen.width, Screen.height),
+                    safeArea);
+                isPointerAiming = touchWalkInput.IsAiming;
+            }
+
+            var position = touch.position.ReadValue();
+            touchWalkInput.Move(position);
+            // The thumbstick takes over from a walk to a spot at once, even before it gives a direction.
+            if (touchWalkInput.IsStick && Hero != null)
+                Hero.Stop();
+            if (isPointerAiming)
+                Aim(position, isNewPress);
+            if (!touch.press.isPressed && touchWalkInput.Release())
+                Click(position);
+        }
+
+        /// <summary>Walks to the spot under a held press, again whenever it has moved.</summary>
+        private void Aim(Vector2 position, bool isNewPress)
+        {
+            if (!isNewPress && (position - aimedAt).sqrMagnitude < 1f)
+                return;
+            aimedAt = position;
+            Click(position);
+        }
+
         private void ReadMouse(Rect safeArea)
         {
             var mouse = Mouse.current;
             if (mouse == null || !mouse.leftButton.isPressed && !mouse.leftButton.wasPressedThisFrame)
             {
-                isMouseAiming = false;
+                isPointerAiming = false;
                 return;
             }
 
             var position = mouse.position.ReadValue();
-            if (mouse.leftButton.wasPressedThisFrame)
-                isMouseAiming = safeArea.Contains(position)
-                                && !ButtonPress.IsOnButton(GetComponent<UIDocument>().rootVisualElement, position,
-                                    ButtonClass);
-            else if ((position - aimedAt).sqrMagnitude < 1f)
-                return;
-
-            if (!isMouseAiming)
-                return;
-
-            aimedAt = position;
-            Click(position);
+            var isNewPress = mouse.leftButton.wasPressedThisFrame;
+            if (isNewPress)
+                isPointerAiming = safeArea.Contains(position)
+                                  && !ButtonPress.IsOnButton(GetComponent<UIDocument>().rootVisualElement, position,
+                                      ButtonClass);
+            if (isPointerAiming)
+                Aim(position, isNewPress);
         }
 
         /// <summary>Walks to what is under a screen position.</summary>
@@ -223,7 +241,7 @@ namespace Game.Zones.Controller
         private IEnumerator ChangeRoom(string roomId, RoomExitSide arrivalSide)
         {
             IsChangingRoom = true;
-            isMouseAiming = false;
+            isPointerAiming = false;
             Hero.Stop();
             yield return Fade(1f);
             zoneSceneController.ShowRoom(roomId, arrivalSide);

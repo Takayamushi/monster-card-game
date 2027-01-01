@@ -290,10 +290,11 @@ Agreed on 1 January 2027. Sizes are at 1920 by 1080.
 
 | Part | Value |
 | --- | --- |
-| Thumbstick ring | 360 px across, 6 px `#FDF4DC` border, filled `#1A1D2E` at 45%. It appears where the thumb landed, after a drag of 24 px |
+| Thumbstick ring | 360 px across, 6 px `#FDF4DC` border, filled `#1A1D2E` at 45%. Only a drag that starts at the bottom left (left 35%, lower 50% of the screen) brings it up, where the thumb landed, after 24 px |
 | Thumbstick knob | 150 px across, `#FDF4DC` with a 4 px `#1A1D2E` border |
 | Ring on a clicked spot | On the ground, 1.35 m radius, `#FDF4DC` with a `#1A1D2E` edge |
 | Fade between rooms | To `#17192B`, 0.25 s each way (set in the zone's view settings) |
+| Held press | The mouse button, or a finger away from the thumbstick's corner, walks to where it is and follows it while held |
 | Presses | A press that starts on a button or outside the phone's safe area does not walk. The stick's ring may reach past the safe area |
 
 ## Not agreed yet

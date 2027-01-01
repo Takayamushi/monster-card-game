@@ -339,7 +339,7 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Zones/View/ThumbstickView.cs` | The ring and knob under the thumb |
 | `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneSceneController.cs` | Shows a room with the camera on it: the entrance, the one walked to or the one picked in the Inspector |
 | `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneWalkController.cs` | Turns mouse, touch, keys and gamepad into walking, changes rooms with a fade; `IsPaused` for menus and fights |
-| `Assets/Game/Scripts/Runtime/Zones/Controller/TouchWalkInput.cs` | Tells a tap from a drag and gives the thumbstick's direction |
+| `Assets/Game/Scripts/Runtime/Zones/Controller/TouchWalkInput.cs` | Tells what a finger does: thumbstick at the bottom left, aiming elsewhere |
 | `Assets/Game/Scripts/Editor/Zones/ForestZoneBuilder.cs` | Creates the zone scene and the forest's zone asset and room prefabs, outside the build; never replaces one that exists; Game menu |
 | `Assets/Game/Scripts/Editor/Zones/ForestRoomBuilder.cs` | The starting layout of each of the nine forest rooms |
 | `Assets/Game/Scripts/Editor/Zones/RoomShapes.cs` | Puts plain shapes into a room and keeps their mesh and material assets |
