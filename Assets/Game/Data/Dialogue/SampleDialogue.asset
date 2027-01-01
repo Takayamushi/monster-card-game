@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 094f849bf0f348f989030f1d47fd6c87, type: 3}
+  m_Name: SampleDialogue
+  m_EditorClassIdentifier: SharedEngine.SimpleDialogueSystem.Model::SharedEngine.SimpleDialogueSystem.Dialogue
+  dialogueEntries:
+  - dialogueSpeaker: {fileID: 0}
+    dialogueText: A woodcutter waits beside the waystone, one hand on his axe.
+  - dialogueSpeaker: {fileID: 11400000, guid: b503a7cd5b55d074a9d8f05525a321b8, type: 2}
+    dialogueText: You came up the forest road on your own? Then you are braver than
+      most, or nobody warned you.
+  - dialogueSpeaker: {fileID: 11400000, guid: 466dab8c4ffa3dc44b5ab69c3bfff739, type: 2}
+    dialogueText: Both, I think. What is out there?
+  - dialogueSpeaker: {fileID: 11400000, guid: b503a7cd5b55d074a9d8f05525a321b8, type: 2}
+    dialogueText: Hounds by the stream, and worse past the sunken path. Rest here
+      before you go on. The stone keeps them away at night, and it will bring you
+      back if you fall.
+  - dialogueSpeaker: {fileID: 11400000, guid: 466dab8c4ffa3dc44b5ab69c3bfff739, type: 2}
+    dialogueText: Then I will come back in one piece. Thank you.

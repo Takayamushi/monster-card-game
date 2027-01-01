@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:interface="Game.Interface.View" xmlns:dialogue="Game.Dialogue.View">
+    <Style src="../Interface/InputGlyph.uss" />
+    <Style src="Dialogue.uss" />
+    <ui:VisualElement name="dialogue" class="dialogue dialogue--hidden">
+        <ui:VisualElement class="dialogue__frame safe-left safe-right safe-bottom" picking-mode="Ignore">
+            <ui:VisualElement name="dialogue-panel" class="dialogue__panel">
+                <ui:VisualElement name="dialogue-picture" class="dialogue__picture" />
+                <ui:VisualElement class="dialogue__words">
+                    <ui:Label name="dialogue-name" class="dialogue__name" />
+                    <ui:VisualElement class="dialogue__row">
+                        <ui:Label name="dialogue-text" class="dialogue__text" />
+                        <ui:VisualElement class="dialogue__side">
+                            <ui:VisualElement name="dialogue-next" class="dialogue__next">
+                                <interface:InputHint class="input-hint--before-text" />
+                                <ui:Label name="dialogue-next-word" class="dialogue__next-word" />
+                                <dialogue:NextMark class="dialogue__mark" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="dialogue__skip">
+                                <ui:Label name="dialogue-skip-line" class="dialogue__skip-line" />
+                                <dialogue:HoldWheel class="dialogue__wheel" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

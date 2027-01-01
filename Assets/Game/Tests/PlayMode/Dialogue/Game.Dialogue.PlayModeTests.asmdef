@@ -1,0 +1,30 @@
+{
+    "name": "Game.Dialogue.PlayModeTests",
+    "rootNamespace": "",
+    "references": [
+        "UnityEngine.TestRunner",
+        "Game.Tests.Support",
+        "Game.Tests.SafeArea",
+        "Game.Dialogue.Model",
+        "Game.Dialogue.View",
+        "Game.Dialogue.Controller",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
+        "SharedEngine.SimpleDialogueSystem.Model",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
