@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `WorldMap`, `Zones`, `Builds`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `WorldMap`, `Zones`, `Dialogue`, `Builds`.
 
 ## Code map
 
@@ -340,6 +340,19 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Zones/RoomShapes.cs` | Puts plain shapes into a room and keeps their mesh and material assets |
 | `Assets/Game/Tests/EditMode/Zones/ForestZoneTests.cs` | Room IDs, connections and exit markers, reachability and the places the rooms hold |
 | `Assets/Game/Tests/PlayMode/Zones/ZoneSceneTests.cs` | The scene shows each of the nine rooms on its own |
+| `Assets/Game/Scripts/Runtime/Dialogue/Model/LetterReveal.cs` | How many letters of a line are shown after a time, at a speed, and showing them all |
+| `Assets/Game/Scripts/Runtime/Dialogue/Model/HoldToSkip.cs` | Tells from the time held whether to skip, when to go on and how full the wheel is |
+| `Assets/Game/Scripts/Runtime/Dialogue/View/DialogueViewSettings.cs` | An asset with the seconds per letter, the hold time and the time per skipped line |
+| `Assets/Game/Scripts/Runtime/Dialogue/View/DialogueView.cs` | The dialogue panel: picture, name, text, Next and Hold to skip; its layout is in `UI/Dialogue` |
+| `Assets/Game/Scripts/Runtime/Dialogue/View/HoldWheel.cs` | Paints the wheel that fills while the input is held |
+| `Assets/Game/Scripts/Runtime/Dialogue/View/NextMark.cs` | Paints the shape after Next or Close |
+| `Assets/Game/Scripts/Runtime/Dialogue/Controller/DialogueKeys.cs` | The keys and buttons that are pressed or held in a dialogue, and their names |
+| `Assets/Game/Scripts/Runtime/Dialogue/Controller/DialogueController.cs` | The screen of `SimpleDialogueSystem` for any scene: runs the text and the skipping, asks for the next entry, and tells the game it holds the input |
+| `Assets/Game/Scripts/Runtime/Dialogue/Controller/DialogueSampleStarter.cs` | Shows a sample dialogue from its component menu |
+| `Assets/Game/Scripts/Editor/Dialogue/DialogueSceneBuilder.cs` | Adds the screen and a sample dialogue to the zone scene; run again after rebuilding that scene; Game menu |
+| `Assets/Game/Tests/EditMode/Dialogue/LetterRevealTests.cs` | Letters over time, a speed of 0 and showing all |
+| `Assets/Game/Tests/EditMode/Dialogue/HoldToSkipTests.cs` | The hold time, skipping, stopping and the wheel |
+| `Assets/Game/Tests/PlayMode/Dialogue/DialogueScreenTests.cs` | Reading with each input, skipping, the opening press, narrator and missing picture, hints, steady text and the phone safe area |
 | `Assets/Game/Scripts/Runtime/Settings/Model/PlayerPreferences.cs` | The player's choices: loads, saves and tells when one changes |
 | `Assets/Game/Scripts/Runtime/Settings/Model/AnimationSpeed.cs` | Slow, Normal, Fast or Very fast |
 | `Assets/Game/Scripts/Runtime/Settings/View/SettingsView.cs` | The Settings screen shared by every menu: rows, choices and the cursor; layouts in `UI/Settings` |

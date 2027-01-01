@@ -268,6 +268,22 @@ Approved 2026-12-31. Sizes are at 1920 by 1080. Walking is by holding a directio
 | Press and hold | No indicator: the hero walking shows the direction. A press within 60 px of the spot the hero stands on has no direction |
 | First hint | 56 px high, 20 px text, 24 px from the top, until the hero reaches a node |
 
+### Dialogue screen
+
+A panel along the bottom that shows one speaker at a time, approved 2026-12-31. Sizes are at 1920 by 1080; colours are those of the deck builder. The times are in the dialogue view settings (adjustable in Unity).
+
+| Parameter | Value |
+| --- | --- |
+| Panel | 1480 px wide or the screen less 24 px each side, at least 234 px high, 24 px from the bottom, plus the safe area gaps. A longer line makes it grow upwards |
+| Picture | 174 by 174 px, on the left. None for a narrator or a speaker without one |
+| Name | 28 px, `#B0C4E0` |
+| Text | 32 px with 43 px lines, room for three lines |
+| Appearing | Letter by letter, 0.03 seconds each; 0 shows the line at once. No word moves while it appears |
+| Next and Close | 22 px, bottom right, only once the whole line is shown, with a button hint for keyboard or gamepad |
+| Hold to skip | 20 px `#C7CADF` under Next, always shown. A 28 px wheel beside it fills from 0.15 to 0.5 seconds held, stays full while lines pass 0.2 seconds each and empties on letting go |
+| Inputs | Left click or tap anywhere, Enter or Space, A. Holding the same one skips. There is no other way out |
+| Opening press | Does nothing else; a hold that reached the end must be let go before it counts again |
+
 ## Not agreed yet
 
 Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.
