@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &821341927
+--- !u!1 &425613386
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,9 +127,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 821341930}
-  - component: {fileID: 821341929}
-  - component: {fileID: 821341928}
+  - component: {fileID: 425613389}
+  - component: {fileID: 425613388}
+  - component: {fileID: 425613387}
   m_Layer: 0
   m_Name: Walking screen
   m_TagString: Untagged
@@ -137,13 +137,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &821341928
+--- !u!114 &425613387
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 821341927}
+  m_GameObject: {fileID: 425613386}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ee9ae922254992e4b99fcad35b742deb, type: 3}
@@ -152,13 +152,13 @@ MonoBehaviour:
   zoneSceneController: {fileID: 920851109}
   zoneViewSettings: {fileID: 11400000, guid: a5fc6aa4d7647b64fa83b4584411aa70, type: 2}
   zoneCamera: {fileID: 1765243986}
---- !u!114 &821341929
+--- !u!114 &425613388
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 821341927}
+  m_GameObject: {fileID: 425613386}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
@@ -175,13 +175,13 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!4 &821341930
+--- !u!4 &425613389
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 821341927}
+  m_GameObject: {fileID: 425613386}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -547,4 +547,4 @@ SceneRoots:
   - {fileID: 1368355308}
   - {fileID: 920851111}
   - {fileID: 1618703421}
-  - {fileID: 821341930}
+  - {fileID: 425613389}
