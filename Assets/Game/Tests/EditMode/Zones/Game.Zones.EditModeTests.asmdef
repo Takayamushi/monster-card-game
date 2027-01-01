@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner", "Game.Tests.Support",
-        "Game.Zones.Model", "Game.Zones.View", "Game.Zones.Editor"
+        "Game.Zones.Model", "Game.Zones.View", "Game.Zones.Editor",
+        "Game.Zones.Controller"
     ],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],

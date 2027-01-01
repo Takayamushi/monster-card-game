@@ -284,6 +284,18 @@ A panel along the bottom that shows one speaker at a time, approved 2026-12-31. 
 | Inputs | Left click or tap anywhere, Enter or Space, A. Holding the same one skips. There is no other way out |
 | Opening press | Does nothing else; a hold that reached the end must be let go before it counts again |
 
+### Walking around a zone
+
+Agreed on 1 January 2027. Sizes are at 1920 by 1080.
+
+| Part | Value |
+| --- | --- |
+| Thumbstick ring | 360 px across, 6 px `#FDF4DC` border, filled `#1A1D2E` at 45%. It appears where the thumb landed, after a drag of 24 px |
+| Thumbstick knob | 150 px across, `#FDF4DC` with a 4 px `#1A1D2E` border |
+| Ring on a clicked spot | On the ground, 1.35 m radius, `#FDF4DC` with a `#1A1D2E` edge |
+| Fade between rooms | To `#17192B`, 0.25 s each way (set in the zone's view settings) |
+| Presses | A press that starts on a button or outside the phone's safe area does not walk. The stick's ring may reach past the safe area |
+
 ## Not agreed yet
 
 Only the values above are agreed. The values below are what the approved T-20.1 mock-up showed. They are a starting point for later UX passes.

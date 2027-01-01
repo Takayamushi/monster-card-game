@@ -14,6 +14,35 @@ namespace Game.Zones
 
         public ZoneRoom FindRoom(string roomId) => rooms.FirstOrDefault(room => room.id == roomId);
 
+        /// <summary>
+        /// Where an exit leads: the other room and the side the player arrives on. False for the way to the world map
+        /// and for a side without an exit.
+        /// </summary>
+        public bool TryFindDestination(string roomId, RoomExitSide exitSide, out string toRoomId,
+            out RoomExitSide toSide)
+        {
+            foreach (var connection in connections.Where(connection => !connection.LeadsToWorldMap))
+            {
+                if (connection.fromRoomId == roomId && connection.fromSide == exitSide)
+                {
+                    toRoomId = connection.toRoomId;
+                    toSide = connection.toSide;
+                    return true;
+                }
+
+                if (connection.toRoomId == roomId && connection.toSide == exitSide)
+                {
+                    toRoomId = connection.fromRoomId;
+                    toSide = connection.fromSide;
+                    return true;
+                }
+            }
+
+            toRoomId = null;
+            toSide = exitSide;
+            return false;
+        }
+
         /// <summary>The rooms that can be walked to from the entrance.</summary>
         public HashSet<string> ReachableRoomIds()
         {

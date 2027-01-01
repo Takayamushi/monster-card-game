@@ -1,0 +1,37 @@
+.zone-walk__target {
+    position: absolute;
+    color: var(--color-text);
+    --walk-target-edge-color: var(--color-badge-background);
+}
+
+/* Placed by its middle, where the thumb landed. */
+.zone-walk__thumbstick {
+    position: absolute;
+    width: var(--size-thumbstick);
+    height: var(--size-thumbstick);
+    translate: -50% -50%;
+    border-radius: 50%;
+    border-width: var(--border-thumbstick);
+    border-color: var(--color-text);
+    background-color: var(--color-thumbstick-fill);
+    align-items: center;
+    justify-content: center;
+}
+
+.zone-walk__knob {
+    width: var(--size-thumbstick-knob);
+    height: var(--size-thumbstick-knob);
+    border-radius: 50%;
+    border-width: var(--border-thumbstick-knob);
+    border-color: var(--color-badge-background);
+    background-color: var(--color-text);
+}
+
+.zone-walk__fade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-screen);
+}

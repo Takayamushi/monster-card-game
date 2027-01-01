@@ -18,6 +18,12 @@
     --font-size-effect-word: 24px;
     --font-size-button: 24px;
 
+    --size-thumbstick: 360px;
+    --size-thumbstick-knob: 150px;
+    --border-thumbstick: 6px;
+    --border-thumbstick-knob: 4px;
+    --color-thumbstick-fill: rgba(26, 29, 46, 0.45);
+
     --color-screen: #17192B;
     --color-card: #2C3150;
     --color-text-second: #C7CADF;

@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Game.Zones.Controller
 {
     /// <summary>
-    /// Shows the room picked in the Inspector, also while the game runs, so that each room can be looked at. Walking
-    /// from room to room comes with its own task.
+    /// Shows a room with the camera on it: the entrance at the start, then the one walked to, or the one picked in the
+    /// Inspector, also while the game runs, so that each room can be looked at.
     /// </summary>
     public class ZoneSceneController : MonoBehaviour
     {
@@ -14,6 +14,8 @@ namespace Game.Zones.Controller
 
         [Tooltip("The room on screen, counted from 1 in the order of the zone's list")]
         [SerializeField, Min(1)] private int shownRoomNumber = 1;
+
+        [SerializeField] private ZoneCamera zoneCamera;
 
         private int appliedRoomNumber;
 
@@ -28,6 +30,21 @@ namespace Game.Zones.Controller
                 shownRoomNumber = value;
                 ShowPickedRoom();
             }
+        }
+
+        /// <summary>Shows a room with the hero at one of its exits.</summary>
+        public void ShowRoom(string roomId, RoomExitSide arrivalSide)
+        {
+            var roomNumber = System.Array.FindIndex(zone.rooms, room => room.id == roomId) + 1;
+            shownRoomNumber = roomNumber;
+            appliedRoomNumber = roomNumber;
+            var shownRoom = zone.rooms[roomNumber - 1];
+            zoneView.Show(shownRoom, arrivalSide);
+
+            if (zoneCamera == null)
+                zoneCamera = FindFirstObjectByType<ZoneCamera>();
+            if (zoneCamera != null)
+                zoneCamera.Follow(zoneView.Hero.transform, shownRoom.size);
         }
 
         /// <summary>Set by the scene builder.</summary>
@@ -48,9 +65,8 @@ namespace Game.Zones.Controller
         private void ShowPickedRoom()
         {
             shownRoomNumber = Mathf.Clamp(shownRoomNumber, 1, zone.rooms.Length);
-            appliedRoomNumber = shownRoomNumber;
-            var room = zone.rooms[shownRoomNumber - 1];
-            zoneView.Show(room, zone.ArrivalSide(room.id));
+            var roomId = zone.rooms[shownRoomNumber - 1].id;
+            ShowRoom(roomId, zone.ArrivalSide(roomId));
         }
     }
 }
