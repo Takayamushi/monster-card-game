@@ -7,8 +7,7 @@ using UnityEngine.UIElements;
 namespace Game.WorldMap.View
 {
     /// <summary>
-    /// What lies over the map while travelling: the button above the hero with its message, the first hint and the
-    /// direction ring.
+    /// What lies over the map while travelling: the button above the hero with its message and the first hint.
     /// </summary>
     public class WorldMapPromptView
     {
@@ -39,7 +38,6 @@ namespace Game.WorldMap.View
             closeLabel = root.Q<Label>("close-text");
             messageTitleLabel = root.Q<Label>("message-title");
             messageTextLabel = root.Q<Label>("message-text");
-            WalkRingView = root.Q<WalkRingView>("walk-ring");
             hints = new Dictionary<InputDeviceType, Label>
             {
                 { InputDeviceType.Keyboard, root.Q<Label>("hint-keyboard") },
@@ -56,8 +54,6 @@ namespace Game.WorldMap.View
         public VisualElement Button { get; }
 
         public VisualElement Message => message;
-
-        public WalkRingView WalkRingView { get; }
 
         public bool IsButtonShown => !prompt.ClassListContains(HiddenClass);
 
@@ -105,13 +101,6 @@ namespace Game.WorldMap.View
         {
             prompt.style.left = Length.Percent(viewportPoint.x * 100f);
             prompt.style.top = Length.Percent((1f - viewportPoint.y) * 100f);
-        }
-
-        /// <summary>Puts the direction ring around the hero, given like the button's node.</summary>
-        public void PlaceRing(Vector2 viewportPoint)
-        {
-            WalkRingView.style.left = Length.Percent(viewportPoint.x * 100f);
-            WalkRingView.style.top = Length.Percent((1f - viewportPoint.y) * 100f);
         }
 
         /// <summary>Names the key on the button and picks the words of the hint.</summary>

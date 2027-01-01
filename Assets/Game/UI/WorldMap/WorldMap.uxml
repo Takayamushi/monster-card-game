@@ -1,7 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:hints="Game.Interface.View" xmlns:map="Game.WorldMap.View">
     <Style src="../Combat/Theme.uss" />
     <Style src="../Interface/InputGlyph.uss" />
-    <Style src="WalkRing.uss" />
     <Style src="WorldMap.uss" />
     <!-- The names of the nodes are added by code. -->
     <ui:VisualElement name="names" class="world-map__names" picking-mode="Ignore" />
@@ -21,9 +20,8 @@
         <ui:VisualElement name="hint" class="world-map__hint-row" picking-mode="Ignore">
             <ui:Label name="hint-keyboard" text="Hold the arrows or WASD to walk" class="world-map__hint" picking-mode="Ignore" />
             <ui:Label name="hint-gamepad" text="Hold the left stick or D-pad to walk" class="world-map__hint" picking-mode="Ignore" />
-            <ui:Label name="hint-touch" text="Press and hold to walk. The ring shows your direction" class="world-map__hint" picking-mode="Ignore" />
-            <ui:Label name="hint-mouse" text="Hold the left button to walk. The ring shows your direction" class="world-map__hint" picking-mode="Ignore" />
+            <ui:Label name="hint-touch" text="Press and hold to walk" class="world-map__hint" picking-mode="Ignore" />
+            <ui:Label name="hint-mouse" text="Hold the left button to walk" class="world-map__hint" picking-mode="Ignore" />
         </ui:VisualElement>
-        <map:WalkRingView name="walk-ring" />
     </ui:VisualElement>
 </ui:UXML>
