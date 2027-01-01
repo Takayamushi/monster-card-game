@@ -1,6 +1,12 @@
 {
     "name": "Game.WorldMap.Controller",
     "rootNamespace": "Game.WorldMap.Controller",
-    "references": ["Game.WorldMap.Model", "Game.WorldMap.View"],
+    "references": [
+        "Game.WorldMap.Model",
+        "Game.WorldMap.View",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
+        "Unity.InputSystem"
+    ],
     "includePlatforms": []
 }

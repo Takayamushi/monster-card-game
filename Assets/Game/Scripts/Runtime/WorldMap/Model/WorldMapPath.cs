@@ -14,9 +14,7 @@ namespace Game.WorldMap
                  + "the point where it starts and its two handles")]
         public Vector2[] curvePoints;
 
-        public bool hasGate;
-
-        [Range(0f, 1f), Tooltip("How far along the path the gate stands, from the first node")]
-        public float gatePosition;
+        [Tooltip("A closed gate blocks this path")]
+        public bool isBehindGate;
     }
 }

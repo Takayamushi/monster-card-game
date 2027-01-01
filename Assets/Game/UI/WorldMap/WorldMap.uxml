@@ -1,6 +1,29 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:hints="Game.Interface.View" xmlns:map="Game.WorldMap.View">
     <Style src="../Combat/Theme.uss" />
+    <Style src="../Interface/InputGlyph.uss" />
+    <Style src="WalkRing.uss" />
     <Style src="WorldMap.uss" />
     <!-- The names of the nodes are added by code. -->
     <ui:VisualElement name="names" class="world-map__names" picking-mode="Ignore" />
+    <ui:VisualElement name="overlay" class="world-map__overlay" picking-mode="Ignore">
+        <!-- Its place follows the hero's node. The message's words come from the node. -->
+        <ui:VisualElement name="prompt" class="world-map__prompt" picking-mode="Ignore">
+            <ui:VisualElement name="message" class="world-map__message">
+                <ui:Label name="message-title" class="world-map__message-title" />
+                <ui:Label name="message-text" class="world-map__message-text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="button" class="world-map__button">
+                <hints:InputHint name="button-hint" />
+                <ui:Label name="button-text" class="world-map__button-text" picking-mode="Ignore" />
+                <ui:Label name="close-text" text="Close" class="world-map__button-text world-map__close-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hint" class="world-map__hint-row" picking-mode="Ignore">
+            <ui:Label name="hint-keyboard" text="Hold the arrows or WASD to walk" class="world-map__hint" picking-mode="Ignore" />
+            <ui:Label name="hint-gamepad" text="Hold the left stick or D-pad to walk" class="world-map__hint" picking-mode="Ignore" />
+            <ui:Label name="hint-touch" text="Press and hold to walk. The ring shows your direction" class="world-map__hint" picking-mode="Ignore" />
+            <ui:Label name="hint-mouse" text="Hold the left button to walk. The ring shows your direction" class="world-map__hint" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <map:WalkRingView name="walk-ring" />
+    </ui:VisualElement>
 </ui:UXML>

@@ -15,6 +15,13 @@ namespace Game.WorldMap.View
         [Tooltip("The unlit material every flat shape is a coloured copy of")]
         public Material shapeMaterial;
 
+        [Header("Travel")]
+        [Range(0.2f, 5f), Tooltip("In metres a second: 1.1 is 110 pixels a second on a 1920 by 1080 screen")]
+        public float walkingSpeed = 1.1f;
+
+        [Range(0.5f, 2f), Tooltip("1 is 34 by 40 pixels on a 1920 by 1080 screen")]
+        public float arrowSize = 1f;
+
         [Header("Paths")]
         [Range(0.05f, 1f)] public float pathWidth = 0.24f;
         [Range(0.05f, 1f)] public float pathEdgeWidth = 0.34f;

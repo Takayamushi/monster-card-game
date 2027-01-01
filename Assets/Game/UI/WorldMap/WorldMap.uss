@@ -29,3 +29,111 @@
 .world-map__name--right {
     translate: 0 -50%;
 }
+
+.world-map__overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.world-map__prompt {
+    position: absolute;
+    align-items: center;
+    margin-top: var(--map-button-rise);
+    translate: -50% -100%;
+}
+
+.world-map__message {
+    width: var(--map-message-width);
+    margin-bottom: var(--map-message-gap);
+    padding: 16px;
+    border-width: 3px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+    -unity-text-align: middle-center;
+}
+
+.world-map__message-title {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: var(--font-size-map-message);
+    -unity-font-definition: var(--font-bold);
+    color: var(--color-text);
+}
+
+.world-map__message-text {
+    margin: 8px 0 0 0;
+    padding: 0;
+    white-space: normal;
+    font-size: var(--font-size-map-message-detail);
+    color: var(--color-text-second);
+}
+
+.world-map__button {
+    flex-direction: row;
+    align-items: center;
+    height: var(--map-button-height);
+    padding: 0 28px;
+    border-width: 3px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-screen);
+    background-color: var(--color-text);
+}
+
+.world-map__button-text {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    font-size: var(--font-size-map-button);
+    -unity-font-definition: var(--font-bold);
+    color: var(--color-text-on-light);
+}
+
+.world-map__close-text,
+.world-map__button--close .world-map__button-text {
+    display: none;
+}
+
+.world-map__button--close {
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+}
+
+.world-map__button--close .world-map__close-text {
+    display: flex;
+    color: var(--color-text);
+}
+
+.world-map__button > .input-hint {
+    margin-right: 10px;
+}
+
+.world-map__hint-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--screen-margin);
+    align-items: center;
+}
+
+.world-map__hint {
+    height: var(--map-hint-height);
+    margin: 0;
+    padding: 0 24px;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    font-size: var(--font-size-preview);
+    color: var(--color-text);
+}
+
+.world-map__hidden {
+    display: none;
+}

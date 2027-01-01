@@ -6,6 +6,7 @@ namespace Game.WorldMap
         Stop,
         Zone,
         Lore,
-        End
+        End,
+        Gate
     }
 }

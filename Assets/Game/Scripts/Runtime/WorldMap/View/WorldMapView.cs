@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -20,6 +21,13 @@ namespace Game.WorldMap.View
         /// <summary>How far each part of a small drawing is in front of the one before.</summary>
         private const float DepthStep = 0.01f;
 
+        /// <summary>The gate stands just past its node, across the path that leads on.</summary>
+        private const float GateOffset = 0.7f;
+
+        private const float ShakeSeconds = 0.4f;
+        private const float ShakeDistance = 0.08f;
+        private const float ShakeCount = 3f;
+
         [SerializeField] private WorldMapViewSettings worldMapViewSettings;
         [SerializeField] private WorldMapCamera worldMapCamera;
         [SerializeField] private UIDocument uiDocument;
@@ -29,12 +37,20 @@ namespace Game.WorldMap.View
 
         private FlatMeshes flatMeshes;
         private GameObject shown;
+        private Transform gate;
+        private Transform padlock;
+        private Transform hero;
+        private WorldMapDefinition shownWorldMap;
+        private float shakeTime = ShakeSeconds;
 
         public IReadOnlyList<string> ShownNodeIds => shownNodeIds;
         public int ShownPathCount { get; private set; }
         public int ShownClosedGateCount { get; private set; }
+        public int ShownOpenGateCount { get; private set; }
+        public bool IsPadlockShaking => shakeTime < ShakeSeconds;
 
-        /// <summary>The node the hero stands on, or null when there is no hero.</summary>
+
+        /// <summary>The node the hero stands on, or null on a path or when there is no hero.</summary>
         public string HeroNodeId { get; private set; }
 
         /// <summary>Set by the scene builder.</summary>
@@ -45,10 +61,11 @@ namespace Game.WorldMap.View
             uiDocument = document;
         }
 
-        /// <summary>Draws the map with its gate closed, in place of anything shown before.</summary>
-        public void Show(WorldMapDefinition worldMap, string heroNodeId)
+        /// <summary>Draws the map in place of anything shown before.</summary>
+        public void Show(WorldMapDefinition worldMap, string heroNodeId, bool isGateOpen = false)
         {
             Clear();
+            shownWorldMap = worldMap;
             flatMeshes = new FlatMeshes(worldMapViewSettings.shapeMaterial);
             shown = new GameObject("Shown map");
             shown.transform.SetParent(transform, false);
@@ -68,7 +85,40 @@ namespace Game.WorldMap.View
             if (heroNode != null)
                 BuildHero(heroNode.position);
             HeroNodeId = heroNode?.id;
+            SetGateOpen(isGateOpen);
             PlaceNames();
+        }
+
+        /// <summary>Moves the hero. The node is null on a path.</summary>
+        public void MoveHero(Vector2 position, string nodeId)
+        {
+            HeroNodeId = nodeId;
+            if (hero != null)
+                hero.localPosition = new Vector3(position.x, position.y, HeroDepth);
+        }
+
+        /// <summary>Draws the gate closed or open at its node, if the map has one.</summary>
+        public void SetGateOpen(bool isOpen)
+        {
+            if (gate != null)
+            {
+                gate.gameObject.SetActive(false);
+                Discard(gate.gameObject);
+                gate = null;
+                padlock = null;
+            }
+
+            ShownClosedGateCount = 0;
+            ShownOpenGateCount = 0;
+            var gateNode = shownWorldMap.nodes.FirstOrDefault(node => node.nodeType == WorldMapNodeType.Gate);
+            if (gateNode != null)
+                BuildGate(gateNode.position + new Vector2(GateOffset, 0f), isOpen);
+        }
+
+        public void ShakePadlock()
+        {
+            if (padlock != null)
+                shakeTime = 0f;
         }
 
         private void BuildPath(WorldMapDefinition worldMap, WorldMapPath path)
@@ -79,14 +129,11 @@ namespace Game.WorldMap.View
             flatMeshes.AddBand(shown.transform, "Path", worldMapViewSettings.pathColor, PathDepth,
                 worldMapViewSettings.pathWidth, points);
             ShownPathCount++;
-
-            if (path.hasGate)
-                BuildClosedGate(WorldMapCurve.PointAt(points, path.gatePosition));
         }
 
-        private void BuildClosedGate(Vector2 gatePoint)
+        private void BuildGate(Vector2 gatePoint, bool isOpen)
         {
-            var gate = NewGroup("Closed gate", gatePoint, GateDepth);
+            gate = NewGroup(isOpen ? "Open gate" : "Closed gate", gatePoint, GateDepth);
             var outline = worldMapViewSettings.outlineColor;
             var depth = 0f;
             foreach (var bottom in new[] { 0.26f, -0.82f })
@@ -102,24 +149,37 @@ namespace Game.WorldMap.View
                 depth -= DepthStep;
             }
 
+            if (isOpen)
+            {
+                flatMeshes.AddShape(gate, "Door", worldMapViewSettings.gateDoorColor, outline, 0.03f, depth, new[]
+                {
+                    new Vector2(0.06f, 0.26f), new Vector2(0.58f, 0.5f), new Vector2(0.58f, 0.34f),
+                    new Vector2(0.06f, 0.08f)
+                });
+                ShownOpenGateCount++;
+                return;
+            }
+
             flatMeshes.AddShape(gate, "Door", worldMapViewSettings.gateDoorColor, outline, 0.03f, depth,
                 FlatMeshes.Rectangle(-0.1f, -0.22f, 0.1f, 0.28f));
 
             // The padlock, beside the gate.
-            var shackle = new List<Vector2> { new Vector2(-0.61f, 0.1f) };
+            padlock = new GameObject("Padlock").transform;
+            padlock.SetParent(gate, false);
+            var shackle = new List<Vector2> { new Vector2(0.41f, 0.1f) };
             for (var step = 0; step <= 8; step++)
             {
                 var angle = Mathf.PI * (1f - step / 8f);
-                shackle.Add(new Vector2(-0.52f, 0.18f) + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 0.09f);
+                shackle.Add(new Vector2(0.5f, 0.18f) + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 0.09f);
             }
 
-            shackle.Add(new Vector2(-0.43f, 0.1f));
-            flatMeshes.AddBand(gate, "Shackle edge", outline, 0f, 0.1f, shackle);
-            flatMeshes.AddBand(gate, "Shackle", worldMapViewSettings.lightColor, -DepthStep, 0.05f, shackle);
-            flatMeshes.AddShape(gate, "Lock", worldMapViewSettings.lightColor, outline, 0.03f, -2f * DepthStep,
-                FlatMeshes.Rectangle(-0.67f, -0.13f, -0.37f, 0.11f));
-            flatMeshes.AddPolygon(gate, "Keyhole", outline, -3f * DepthStep,
-                FlatMeshes.Ellipse(new Vector2(-0.52f, -0.01f), new Vector2(0.04f, 0.04f)));
+            shackle.Add(new Vector2(0.59f, 0.1f));
+            flatMeshes.AddBand(padlock, "Shackle edge", outline, 0f, 0.1f, shackle);
+            flatMeshes.AddBand(padlock, "Shackle", worldMapViewSettings.lightColor, -DepthStep, 0.05f, shackle);
+            flatMeshes.AddShape(padlock, "Lock", worldMapViewSettings.lightColor, outline, 0.03f, -2f * DepthStep,
+                FlatMeshes.Rectangle(0.35f, -0.13f, 0.65f, 0.11f));
+            flatMeshes.AddPolygon(padlock, "Keyhole", outline, -3f * DepthStep,
+                FlatMeshes.Ellipse(new Vector2(0.5f, -0.01f), new Vector2(0.04f, 0.04f)));
             ShownClosedGateCount++;
         }
 
@@ -156,7 +216,7 @@ namespace Game.WorldMap.View
 
         private void BuildHero(Vector2 position)
         {
-            var hero = NewGroup("Hero", position, HeroDepth);
+            hero = NewGroup("Hero", position, HeroDepth);
             var outline = worldMapViewSettings.outlineColor;
             flatMeshes.AddShape(hero, "Base", worldMapViewSettings.heroBaseColor, outline, 0.04f, 0f,
                 FlatMeshes.Ellipse(Vector2.zero, new Vector2(0.26f, 0.11f)));
@@ -192,6 +252,18 @@ namespace Game.WorldMap.View
             nameLabels.Add((label, node.position + node.nameOffset));
         }
 
+        private void Update()
+        {
+            if (!IsPadlockShaking)
+                return;
+            shakeTime += Time.deltaTime;
+            if (padlock == null)
+                return;
+            var share = Mathf.Clamp01(shakeTime / ShakeSeconds);
+            padlock.localPosition = new Vector3(
+                Mathf.Sin(share * ShakeCount * 2f * Mathf.PI) * ShakeDistance * (1f - share), 0f, 0f);
+        }
+
         private void LateUpdate() => PlaceNames();
 
         private void PlaceNames()
@@ -215,19 +287,29 @@ namespace Game.WorldMap.View
             shownNodeIds.Clear();
             ShownPathCount = 0;
             ShownClosedGateCount = 0;
+            ShownOpenGateCount = 0;
             HeroNodeId = null;
+            gate = null;
+            padlock = null;
+            hero = null;
+            shakeTime = ShakeSeconds;
 
             if (shown != null)
             {
                 shown.SetActive(false);
-                if (Application.isPlaying)
-                    Destroy(shown);
-                else
-                    DestroyImmediate(shown);
+                Discard(shown);
             }
 
             flatMeshes?.Dispose();
             flatMeshes = null;
+        }
+
+        private static void Discard(GameObject discarded)
+        {
+            if (Application.isPlaying)
+                Destroy(discarded);
+            else
+                DestroyImmediate(discarded);
         }
     }
 }

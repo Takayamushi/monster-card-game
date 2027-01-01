@@ -1,6 +1,6 @@
 {
     "name": "Game.WorldMap.View",
     "rootNamespace": "Game.WorldMap.View",
-    "references": ["Game.WorldMap.Model"],
+    "references": ["Game.WorldMap.Model", "Game.Interface.View"],
     "includePlatforms": []
 }

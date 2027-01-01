@@ -6,7 +6,10 @@
         "Game.Tests.Support",
         "Game.WorldMap.Model",
         "Game.WorldMap.View",
-        "Game.WorldMap.Controller"
+        "Game.WorldMap.Controller",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
+        "Game.Tests.SafeArea"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -44,7 +44,12 @@ namespace Game.WorldMap.Editor
             uiDocument.visualTreeAsset = Load<VisualTreeAsset>(ScreenPath);
             var worldMapView = mapObject.AddComponent<WorldMapView>();
             worldMapView.Connect(worldMapViewSettings, worldMapCamera, uiDocument);
-            mapObject.AddComponent<WorldMapSceneController>().Connect(worldMap, worldMapView);
+            var arrowsView = mapObject.AddComponent<WorldMapArrowsView>();
+            arrowsView.Connect(worldMapViewSettings);
+            var travelController = mapObject.AddComponent<WorldMapTravelController>();
+            travelController.Connect(worldMapView, arrowsView, worldMapCamera, uiDocument);
+            mapObject.AddComponent<WorldMapSceneController>()
+                .Connect(worldMap, worldMapViewSettings, worldMapView, travelController);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
@@ -73,6 +78,8 @@ namespace Game.WorldMap.Editor
                     new Vector2(0f, -0.84f), WorldMapNameSide.Centre),
                 Node("standing-stones", "Standing Stones", WorldMapNodeType.Lore, new Vector2(0.5f, -3.75f),
                     new Vector2(0f, -0.51f), WorldMapNameSide.Centre),
+                Gate("old-gate", "Old Gate", new Vector2(2.2f, -0.2f), new Vector2(-0.12f, -0.54f),
+                    "Look at the gate", "The gate is locked.", "The key is somewhere in Old Forest."),
                 Node("roads-end", "Road’s End", WorldMapNodeType.End, new Vector2(5.3f, 2.1f),
                     new Vector2(0.5f, -0.04f), WorldMapNameSide.Right)
             };
@@ -82,12 +89,10 @@ namespace Game.WorldMap.Editor
                 Path("crossroads", "old-forest", new Vector2(-1.1f, 0.7f), new Vector2(0.5f, 0.7f),
                     new Vector2(0f, 1.8f), new Vector2(-0.5f, 2.9f), new Vector2(-1.7f, 2.1f)),
                 Path("crossroads", "standing-stones", new Vector2(-1.5f, -2.5f), new Vector2(-1f, -3.6f)),
-                Path("crossroads", "roads-end", new Vector2(0.2f, -1f), new Vector2(0.8f, -0.2f),
-                    new Vector2(2.2f, -0.2f), new Vector2(3.7f, -0.2f), new Vector2(3.7f, 1.7f))
+                Path("crossroads", "old-gate", new Vector2(0.2f, -1f), new Vector2(0.8f, -0.2f)),
+                Path("old-gate", "roads-end", new Vector2(3.7f, -0.2f), new Vector2(3.7f, 1.7f))
             };
-            var roadsEndPath = worldMap.paths[3];
-            roadsEndPath.hasGate = true;
-            roadsEndPath.gatePosition = 0.479f;
+            worldMap.paths[4].isBehindGate = true;
             return worldMap;
         }
 
@@ -97,6 +102,16 @@ namespace Game.WorldMap.Editor
             id = id, displayName = displayName, nodeType = nodeType, position = position, nameOffset = nameOffset,
             nameSide = nameSide
         };
+
+        private static WorldMapNode Gate(string id, string displayName, Vector2 position, Vector2 nameOffset,
+            string buttonText, string messageTitle, string messageText)
+        {
+            var gate = Node(id, displayName, WorldMapNodeType.Gate, position, nameOffset, WorldMapNameSide.Centre);
+            gate.buttonText = buttonText;
+            gate.messageTitle = messageTitle;
+            gate.messageText = messageText;
+            return gate;
+        }
 
         private static WorldMapPath Path(string fromNodeId, string toNodeId, params Vector2[] curvePoints) =>
             new WorldMapPath { fromNodeId = fromNodeId, toNodeId = toNodeId, curvePoints = curvePoints };
