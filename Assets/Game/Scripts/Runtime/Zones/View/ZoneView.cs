@@ -16,6 +16,9 @@ namespace Game.Zones.View
         /// <summary>The hero on screen, or null before a room was shown.</summary>
         public ZoneHeroView Hero { get; private set; }
 
+        /// <summary>The banner of the shown room's way to the world map, or null.</summary>
+        public WorldMapExitMark ShownExitMark { get; private set; }
+
         public string ShownRoomId { get; private set; }
 
         /// <summary>How many rooms are on screen.</summary>
@@ -41,6 +44,7 @@ namespace Game.Zones.View
             ShownRoomId = room.id;
             if (isNew)
                 RefreshWalkableGround();
+            ShownExitMark = shownRoom.GetComponentInChildren<WorldMapExitMark>();
 
             if (Hero == null)
                 Hero = Instantiate(heroPrefab, transform).AddComponent<ZoneHeroView>();

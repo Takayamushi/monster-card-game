@@ -13,8 +13,8 @@ namespace Game.Zones.Editor
 {
     /// <summary>
     /// Makes the forest's rooms walkable and adds walking to the zone scene. In the room prefabs it adds colliders to
-    /// the solid shapes, marks water as not walkable, lowers the bridge of the stream and joins the stepping stones,
-    /// and changes nothing else. What is already there is left alone, so it can be run again.
+    /// the solid shapes, marks water as not walkable, lowers the bridge of the stream joins the stepping stones and puts a
+    /// banner at each way to the world map, and changes nothing else. What is already there is left alone, so it can be run again.
     /// </summary>
     public static class RoomWalkSetup
     {
@@ -55,15 +55,16 @@ namespace Game.Zones.Editor
 
             var zone = Load<ZoneDefinition>(ForestZoneBuilder.ZoneAssetPath);
             foreach (var room in zone.rooms)
-                SetUpRoom(AssetDatabase.GetAssetPath(room.prefab));
+                SetUpRoom(zone, room);
             // Writes the rooms' sizes into the asset.
             EditorUtility.SetDirty(zone);
             AddWalkingToScene();
             AssetDatabase.SaveAssets();
         }
 
-        private static void SetUpRoom(string path)
+        private static void SetUpRoom(ZoneDefinition zone, ZoneRoom zoneRoom)
         {
+            var path = AssetDatabase.GetAssetPath(zoneRoom.prefab);
             var room = PrefabUtility.LoadPrefabContents(path);
             try
             {
@@ -75,6 +76,13 @@ namespace Game.Zones.Editor
                 {
                     AddPlate(room.transform);
                     isChanged = true;
+                }
+
+                foreach (var connection in zone.connections)
+                {
+                    if (connection.LeadsToWorldMap && connection.fromRoomId == zoneRoom.id)
+                        isChanged |= new WorldMapExitMarkBuilder().Add(room.transform, connection.fromSide,
+                            zoneRoom.size.x);
                 }
 
                 if (isChanged)

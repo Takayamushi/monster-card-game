@@ -30,6 +30,7 @@ namespace Game.Zones.Controller
         private TouchWalkInput touchWalkInput;
         private ThumbstickView thumbstickView;
         private ScreenFadeView screenFadeView;
+        private ExitNameView exitNameView;
         private bool isWaitingForRelease;
 
         /// <summary>
@@ -40,6 +41,8 @@ namespace Game.Zones.Controller
         private Vector2 aimedAt;
 
         public WalkTargetView WalkTargetView { get; private set; }
+
+        public ExitNameView ExitNameView => exitNameView;
 
         /// <summary>Set for menus and fights.</summary>
         public bool IsPaused { get; set; }
@@ -91,6 +94,7 @@ namespace Game.Zones.Controller
             thumbstickView = new ThumbstickView(root);
             screenFadeView = new ScreenFadeView(root.Q("fade"));
             WalkTargetView = root.Q<WalkTargetView>();
+            exitNameView = new ExitNameView(root);
         }
 
         private void Update()
@@ -125,6 +129,13 @@ namespace Game.Zones.Controller
                 WalkTargetView.Show(zoneCamera.GetComponent<Camera>(), Hero.Destination);
             else
                 WalkTargetView.Hide();
+
+            var exitMark = zoneSceneController.ZoneView.ShownExitMark;
+            if (exitMark != null && !IsChangingRoom)
+                exitNameView.Show(zoneCamera.GetComponent<Camera>(), exitMark.NamePosition,
+                    SafeAreaFitter.SafeAreaOverride ?? Screen.safeArea);
+            else
+                exitNameView.Hide();
         }
 
         private void StopInput()

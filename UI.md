@@ -293,6 +293,8 @@ Agreed on 1 January 2027. Sizes are at 1920 by 1080.
 | Thumbstick ring | 360 px across, 6 px `#FDF4DC` border, filled `#1A1D2E` at 45%. Only a drag that starts at the bottom left (left 35%, lower 50% of the screen) brings it up, where the thumb landed, after 24 px |
 | Thumbstick knob | 150 px across, `#FDF4DC` with a 4 px `#1A1D2E` border |
 | Ring on a clicked spot | On the ground, 1.35 m radius, `#FDF4DC` with a `#1A1D2E` edge |
+| Way to the world map | A `#B0C4E0` banner with a `#17192B` four-point star on a pole behind the path, and a `#FDF4DC` arrow with a `#17192B` edge on the path, pointing out. Ways to another room stay plain paths |
+| Name over that banner | "World map ›", 24 px bold in a 48 px box, `#1A1D2E` with a 3 px `#B0C4E0` border. Inside the safe area, takes no press, hidden during the fade |
 | Fade between rooms | To `#17192B`, 0.25 s each way (set in the zone's view settings) |
 | Held press | The mouse button, or a finger away from the thumbstick's corner, walks to where it is and follows it while held |
 | Presses | A press that starts on a button or outside the phone's safe area does not walk. The stick's ring may reach past the safe area |

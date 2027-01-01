@@ -337,6 +337,8 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Runtime/Zones/View/ZoneHeroView.cs` | Moves the hero on the walkable ground: steering that slides, walking to a spot, placing |
 | `Assets/Game/Scripts/Runtime/Zones/View/WalkTargetView.cs` | The ring on the clicked spot; its layout is in `UI/Zones` |
 | `Assets/Game/Scripts/Runtime/Zones/View/ThumbstickView.cs` | The ring and knob under the thumb |
+| `Assets/Game/Scripts/Runtime/Zones/View/WorldMapExitMark.cs` | Marks the banner of a way to the world map and where its name goes |
+| `Assets/Game/Scripts/Runtime/Zones/View/ExitNameView.cs` | The name over that banner, kept inside the safe area |
 | `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneSceneController.cs` | Shows a room with the camera on it: the entrance, the one walked to or the one picked in the Inspector |
 | `Assets/Game/Scripts/Runtime/Zones/Controller/ZoneWalkController.cs` | Turns mouse, touch, keys and gamepad into walking, changes rooms with a fade; `IsPaused` for menus and fights |
 | `Assets/Game/Scripts/Runtime/Zones/Controller/TouchWalkInput.cs` | Tells what a finger does: thumbstick at the bottom left, aiming elsewhere |
@@ -344,10 +346,12 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Scripts/Editor/Zones/ForestRoomBuilder.cs` | The starting layout of each of the nine forest rooms |
 | `Assets/Game/Scripts/Editor/Zones/RoomShapes.cs` | Puts plain shapes into a room and keeps their mesh and material assets |
 | `Assets/Game/Scripts/Editor/Zones/RoomWalkSetup.cs` | Adds colliders and water areas to the room prefabs and the walking screen to the zone scene; run again after rebuilding that scene; Game menu |
+| `Assets/Game/Scripts/Editor/Zones/WorldMapExitMarkBuilder.cs` | The banner, star and arrow of a way to the world map; run through `RoomWalkSetup` |
 | `Assets/Game/Tests/EditMode/Zones/ForestZoneTests.cs` | Room IDs, connections and exit markers, reachability and the places the rooms hold |
 | `Assets/Game/Tests/EditMode/Zones/RoomExitTests.cs` | Where exits lead and when the hero walks off a path |
 | `Assets/Game/Tests/EditMode/Zones/ZoneCameraPanTests.cs` | How far the camera moves in a room that fits and in a larger one |
 | `Assets/Game/Tests/EditMode/Zones/TouchWalkInputTests.cs` | Tap, thumbstick and ignored presses |
+| `Assets/Game/Tests/EditMode/Zones/WorldMapExitMarkTests.cs` | Which rooms have the banner, that only its pole is in the way and that its name stays in an area |
 | `Assets/Game/Tests/PlayMode/Zones/ZoneSceneTests.cs` | The scene shows each of the nine rooms on its own |
 | `Assets/Game/Tests/PlayMode/Zones/ZoneWalkTests.cs` | Reaching every place, water, obstacles and edges, changing rooms and the camera |
 | `Assets/Game/Scripts/Runtime/Dialogue/Model/LetterReveal.cs` | How many letters of a line are shown after a time, at a speed, and showing them all |

@@ -18,6 +18,11 @@
     --font-size-effect-word: 24px;
     --font-size-button: 24px;
 
+    --size-exit-name: 48px;
+    --padding-exit-name: 16px;
+    --radius-exit-name: 8px;
+    --border-exit-name: 3px;
+
     --size-thumbstick: 360px;
     --size-thumbstick-knob: 150px;
     --border-thumbstick: 6px;

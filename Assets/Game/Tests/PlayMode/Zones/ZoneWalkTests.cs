@@ -182,9 +182,29 @@ namespace Game.Zones.PlayTests
             ZoneView.Hero.Place(new Vector3(16f, 0f, 0f));
 
             Steer(Vector2.right, 2f, () => Assert.That(Hero.x, Is.LessThanOrEqualTo(20f)));
+            // The banner beside the path is not in the way.
+            Assert.That(Hero.x, Is.GreaterThan(18f));
 
             Assert.That(walkController.IsChangingRoom, Is.False);
             Assert.That(ZoneView.ShownRoomId, Is.EqualTo("forest-edge"));
+        }
+
+        [UnityTest]
+        public IEnumerator TheWorldMapIsNamedOnlyWhereThereIsAWayToItAndNotDuringTheFade()
+        {
+            yield return Enter(2);
+            yield return null;
+            Assert.That(walkController.ExitNameView.IsShown, Is.False);
+
+            yield return Enter(1);
+            yield return null;
+            Assert.That(walkController.ExitNameView.IsShown, Is.True);
+
+            ZoneView.Hero.Place(new Vector3(-16f, 0f, 0f));
+            Steer(Vector2.left, 1f, () => { });
+            yield return null;
+            Assert.That(walkController.IsChangingRoom, Is.True);
+            Assert.That(walkController.ExitNameView.IsShown, Is.False);
         }
 
         [UnityTest]
