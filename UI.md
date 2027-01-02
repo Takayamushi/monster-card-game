@@ -284,6 +284,21 @@ A panel along the bottom that shows one speaker at a time, approved 2026-12-31. 
 | Inputs | Left click or tap anywhere, Enter or Space, A. Holding the same one skips. There is no other way out |
 | Opening press | Does nothing else; a hold that reached the end must be let go before it counts again |
 
+### Overworld menu
+
+The menu over the zone and the world map, approved 2026-12-29. Sizes are at 1920 by 1080; colours are those of the deck builder.
+
+| Parameter | Value |
+| --- | --- |
+| Menu button | Top right, 56 px high, 20 px text, with the key name before "Menu" for keyboard (Esc) or gamepad (Start). Hidden while the menu is open |
+| Layout | The world dimmed to `rgba(23, 25, 43, 0.65)`. List 400 px wide, 48 px from the edges; on screens narrower than 1.5:1, 340 and 32 px. The chosen screen fills the right, 32 px from the list |
+| Title and Close | "Menu" 44 px; "× Close" 56 px high |
+| Entries | 76 px high, 12 px apart, 24 px text on the left. Settings and Quit game 16 px further from the screens above them. An entry appears only when its screen exists |
+| Chosen entry | Filled `#B0C4E0` with dark text; 5 px `#FDF4DC` ring while the keys are in the list, hidden after a touch |
+| Key names | Under the list, only for keyboard or gamepad: choose and close in the list; other screen and back inside a screen |
+| Inputs | Up and down choose; Enter, A or right go into a screen; Q and E or LB and RB change screen; Esc, B or right click go back one step; the gamepad's Menu button closes from anywhere. Settings and Quit game open only with Enter, A, a click or a tap |
+| Not open | During a conversation or a change of rooms. Esc closes a world map message first |
+
 ### Walking around a zone
 
 Agreed on 1 January 2027. Sizes are at 1920 by 1080.

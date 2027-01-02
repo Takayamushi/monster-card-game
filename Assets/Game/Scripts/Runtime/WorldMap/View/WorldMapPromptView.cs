@@ -81,7 +81,8 @@ namespace Game.WorldMap.View
 
         /// <summary>Whether a button is at a screen position, measured from the bottom left.</summary>
         public bool IsOnButton(Vector2 screenPosition) =>
-            ButtonPress.IsOnButton(root, screenPosition, ButtonClass);
+            ButtonPress.IsOnButton(root, screenPosition, ButtonClass)
+            || ButtonPress.IsOnButton(root, screenPosition, ButtonPress.WalkBlockingClass);
 
         /// <summary>Shows the button, and the message above it when that is open.</summary>
         public void ShowButton(string buttonText, bool isMessageOpen, string messageTitle, string messageText)

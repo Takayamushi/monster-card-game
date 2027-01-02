@@ -28,7 +28,7 @@ Everything made for the game goes under `Assets/Game/`. Folders are created when
 
 `Assets/URP/` holds what came with the Unity URP template: the sample scene, render pipeline settings, input actions and tutorial files.
 
-Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `WorldMap`, `Zones`, `Dialogue`, `Builds`.
+Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interface`, `Simulation`, `EncounterPicker`, `MainMenu`, `Settings`, `WorldMap`, `Zones`, `Dialogue`, `OverworldMenu`, `Builds`.
 
 ## Code map
 
@@ -367,6 +367,22 @@ Features: `Foundation`, `Data`, `Combat`, `Cards`, `Monsters`, `Enemy`, `Interfa
 | `Assets/Game/Tests/EditMode/Dialogue/LetterRevealTests.cs` | Letters over time, a speed of 0 and showing all |
 | `Assets/Game/Tests/EditMode/Dialogue/HoldToSkipTests.cs` | The hold time, skipping, stopping and the wheel |
 | `Assets/Game/Tests/PlayMode/Dialogue/DialogueScreenTests.cs` | Reading with each input, skipping, the opening press, narrator and missing picture, hints, steady text and the phone safe area |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/View/OverworldMenuView.cs` | The Menu button over the world and the menu: list, chosen entry, key names and the room for a screen; layouts in `UI/OverworldMenu` |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/OverworldMenuController.cs` | Opens and closes the overworld menu, switches screens and remembers the last one |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/OverworldMenuKeys.cs` | Its keys and gamepad buttons, and their names |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/OverworldMenuCommand.cs` | What they ask for |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/OverworldMenuScreen.cs` | What every screen of the menu shares; a new one is added to the menu's list without changing the menu |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/OverworldMenuPanelScreen.cs` | A screen on the right of the menu (Character, Inventory, Crafting, Deck, when built) |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/OverworldMenuFullScreen.cs` | A screen that opens over the menu and returns to its entry |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/SettingsMenuScreen.cs` | The Settings entry |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/QuitMenuScreen.cs` | The Quit game entry and its question |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/OverworldMenuWorld.cs` | The world under the menu: says whether it may open and stops while it is open |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/ZoneMenuWorld.cs` | That for a zone |
+| `Assets/Game/Scripts/Runtime/OverworldMenu/Controller/WorldMapMenuWorld.cs` | That for the world map |
+| `Assets/Game/Scripts/Editor/OverworldMenu/OverworldMenuSceneBuilder.cs` | Adds the menu to the zone and world map scenes; run again after rebuilding one; Game menu |
+| `Assets/Game/Tests/PlayMode/OverworldMenu/OverworldMenuTests.cs` | Opening, the world stopping, Settings, quitting, screens, key names and the phone safe area |
+| `Assets/Game/Tests/PlayMode/OverworldMenu/OverworldMenuWorldMapTests.cs` | Travel stopping and Esc with a message open |
+| `Assets/Game/Tests/PlayMode/OverworldMenu/TestPanelScreen.cs` | A made-up screen with a right side |
 | `Assets/Game/Scripts/Runtime/Settings/Model/PlayerPreferences.cs` | The player's choices: loads, saves and tells when one changes |
 | `Assets/Game/Scripts/Runtime/Settings/Model/AnimationSpeed.cs` | Slow, Normal, Fast or Very fast |
 | `Assets/Game/Scripts/Runtime/Settings/View/SettingsView.cs` | The Settings screen shared by every menu: rows, choices and the cursor; layouts in `UI/Settings` |

@@ -1,0 +1,36 @@
+{
+    "name": "Game.OverworldMenu.PlayModeTests",
+    "rootNamespace": "",
+    "references": [
+        "UnityEngine.TestRunner",
+        "Game.Tests.Support",
+        "Game.Tests.SafeArea",
+        "Game.OverworldMenu.Controller",
+        "Game.OverworldMenu.View",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
+        "Game.Settings.Controller",
+        "Game.WorldMap.Model",
+        "Game.WorldMap.View",
+        "Game.WorldMap.Controller",
+        "Game.Zones.Model",
+        "Game.Zones.View",
+        "Game.Zones.Controller",
+        "SharedEngine.SimpleDialogueSystem.Model",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

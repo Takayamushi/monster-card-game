@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="OverworldMenu.uss" />
+    <ui:VisualElement name="ring" class="overworld-menu__ring">
+        <ui:VisualElement name="entry" class="overworld-menu__entry">
+            <ui:Label name="entry-name" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

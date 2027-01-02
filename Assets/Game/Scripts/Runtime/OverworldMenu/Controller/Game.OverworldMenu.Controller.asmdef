@@ -1,0 +1,16 @@
+{
+    "name": "Game.OverworldMenu.Controller",
+    "rootNamespace": "Game.OverworldMenu.Controller",
+    "references": [
+        "Game.OverworldMenu.View",
+        "Game.Interface.View",
+        "Game.Interface.Controller",
+        "Game.Settings.Controller",
+        "Game.Zones.Controller",
+        "Game.WorldMap.Controller",
+        "Game.WorldMap.View",
+        "SharedEngine.SimpleDialogueSystem.Model",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": []
+}
