@@ -1,0 +1,156 @@
+@import url("../Combat/Theme.uss");
+
+.overworld-menu-layer,
+.overworld-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.overworld-menu-layer Label {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-font-definition: var(--font-bold);
+}
+
+.overworld-menu {
+    background-color: var(--color-menu-dim);
+    color: var(--color-text);
+}
+
+.overworld-menu__open {
+    position: absolute;
+    right: var(--screen-margin);
+    top: var(--screen-margin);
+    height: var(--overworld-menu-button-height);
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font-size: var(--font-size-preview);
+}
+
+/* The safe area adds its gaps here as margins, so this element has none of its own. */
+.overworld-menu__safe {
+    flex-grow: 1;
+}
+
+.overworld-menu__content {
+    flex-grow: 1;
+    flex-direction: row;
+    margin: var(--overworld-menu-margin);
+}
+
+.overworld-menu__rail {
+    width: var(--overworld-menu-list-width);
+    margin-right: 32px;
+    flex-shrink: 0;
+}
+
+.overworld-menu__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--overworld-menu-button-height);
+    margin-bottom: 20px;
+}
+
+.overworld-menu__title {
+    font-size: var(--font-size-overworld-title);
+}
+
+.overworld-menu__close {
+    height: var(--overworld-menu-button-height);
+    justify-content: center;
+    padding: 0 18px;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+    font-size: var(--font-size-preview);
+}
+
+/* Room round an entry for the outline that marks where the keys are. */
+.overworld-menu__ring {
+    margin: -2px -8px;
+    padding: 3px;
+    border-width: 5px;
+    border-radius: 17px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.overworld-menu__ring--separated {
+    margin-top: 14px;
+}
+
+.overworld-menu__ring--focused {
+    border-color: var(--color-text);
+}
+
+.overworld-menu__entry {
+    min-height: var(--overworld-menu-entry-height);
+    justify-content: center;
+    padding: 0 24px;
+    border-width: 2px;
+    border-radius: var(--radius-button);
+    border-color: var(--color-player-border);
+    background-color: var(--color-card);
+    font-size: var(--font-size-value);
+}
+
+.overworld-menu__entry--chosen {
+    background-color: var(--color-player-border);
+    color: var(--color-text-on-light);
+}
+
+.overworld-menu__space {
+    flex-grow: 1;
+}
+
+.overworld-menu__keys {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 10px 16px 2px 16px;
+    border-radius: var(--radius-button);
+    background-color: var(--color-panel);
+    color: var(--color-text-second);
+    font-size: var(--font-size-text);
+}
+
+.overworld-menu__key {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 18px 8px 0;
+}
+
+.overworld-menu__panel {
+    flex-grow: 1;
+    padding: 32px;
+    overflow: hidden;
+    border-width: 2px;
+    border-radius: var(--radius-panel);
+    border-color: var(--color-player-border);
+    background-color: var(--color-panel);
+}
+
+.overworld-menu-layer--narrow .overworld-menu__content {
+    margin: var(--overworld-menu-margin-narrow);
+}
+
+.overworld-menu-layer--narrow .overworld-menu__rail {
+    width: var(--overworld-menu-list-width-narrow);
+}
+
+/* Without a screen on the right its room stays empty, so that the world shows. */
+.overworld-menu__panel--hidden,
+.overworld-menu--hidden {
+    display: none;
+}

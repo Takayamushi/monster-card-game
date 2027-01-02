@@ -3,6 +3,7 @@ using Game.Interface.Controller;
 using Game.Interface.View;
 using Game.WorldMap.View;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Game.WorldMap.Controller
@@ -31,10 +32,14 @@ namespace Game.WorldMap.Controller
         private InputDeviceType shownDevice;
         private bool isMessageOpen;
         private bool wasPushingOnGate;
+        private bool isWaitingForRelease;
 
         public WorldMapTravel Travel { get; private set; }
         public WorldMapPromptView PromptView { get; private set; }
         public WorldMapArrowsView ArrowsView => worldMapArrowsView;
+
+        /// <summary>Set for menus: nothing is read or walked.</summary>
+        public bool IsPaused { get; set; }
 
         /// <summary>Set by the scene builder.</summary>
         public void Connect(WorldMapView view, WorldMapArrowsView arrowsView, WorldMapCamera viewCamera,
@@ -124,6 +129,20 @@ namespace Game.WorldMap.Controller
             if (shownDevice != inputDeviceTracker.InputDeviceType && !InputDeviceTracker.IsPointerBusy)
                 UseInputDevice(inputDeviceTracker.InputDeviceType);
 
+            if (IsPaused)
+            {
+                // Whatever closes the menu must be let go before it counts for walking.
+                isWaitingForRelease = true;
+                heldScreenInput.Release();
+                return;
+            }
+
+            if (isWaitingForRelease)
+            {
+                isWaitingForRelease = WalkInput.Read() != Vector2.zero || IsAnyPointerHeld();
+                return;
+            }
+
             var viewCamera = worldMapCamera.Camera;
             var held = heldScreenInput.Read(viewCamera.WorldToScreenPoint(Travel.Position));
             // Keys and the stick win over a finger or the mouse held at the same time.
@@ -135,6 +154,10 @@ namespace Game.WorldMap.Controller
             if (InteractInput.IsBackPressed)
                 Back();
         }
+
+        private static bool IsAnyPointerHeld() =>
+            Touchscreen.current?.primaryTouch.press.isPressed == true
+            || Mouse.current?.leftButton.isPressed == true;
 
         private void LateUpdate()
         {

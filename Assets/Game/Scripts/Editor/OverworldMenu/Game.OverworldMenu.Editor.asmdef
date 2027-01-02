@@ -1,0 +1,11 @@
+{
+    "name": "Game.OverworldMenu.Editor",
+    "rootNamespace": "Game.OverworldMenu.Editor",
+    "references": [
+        "Game.OverworldMenu.Controller",
+        "Game.Settings.Controller",
+        "Game.Zones.Controller",
+        "Game.WorldMap.Controller"
+    ],
+    "includePlatforms": ["Editor"]
+}

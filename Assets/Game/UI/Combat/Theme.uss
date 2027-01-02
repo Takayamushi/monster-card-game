@@ -112,6 +112,15 @@
     --font-size-map-message: 24px;
     --font-size-map-message-detail: 20px;
 
+    --color-menu-dim: rgba(23, 25, 43, 0.65);
+    --font-size-overworld-title: 44px;
+    --overworld-menu-margin: 48px;
+    --overworld-menu-margin-narrow: 32px;
+    --overworld-menu-list-width: 400px;
+    --overworld-menu-list-width-narrow: 340px;
+    --overworld-menu-entry-height: 76px;
+    --overworld-menu-button-height: 56px;
+
     /* No unit on the next two: BadgeShape reads them as plain numbers. */
     --badge-border: 2;
     --badge-point: 15;

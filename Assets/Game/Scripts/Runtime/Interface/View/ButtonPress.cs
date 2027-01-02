@@ -6,6 +6,9 @@ namespace Game.Interface.View
     /// <summary>Tells whether a press on the screen is on a button, as such a press never walks.</summary>
     public static class ButtonPress
     {
+        /// <summary>The class of elements over the world that a press does not walk from.</summary>
+        public const string WalkBlockingClass = "walk-blocking";
+
         /// <param name="screenPosition">Measured from the bottom left, as the input devices give it.</param>
         /// <param name="buttonClass">The class that marks the screen's buttons.</param>
         public static bool IsOnButton(VisualElement root, Vector2 screenPosition, string buttonClass)

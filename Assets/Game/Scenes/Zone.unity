@@ -539,6 +539,136 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1900450000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1900450001}
+  - component: {fileID: 1900450002}
+  - component: {fileID: 1900450003}
+  - component: {fileID: 1900450004}
+  - component: {fileID: 1900450005}
+  - component: {fileID: 1900450006}
+  - component: {fileID: 1900450007}
+  m_Layer: 0
+  m_Name: Overworld menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1900450001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900450000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900450002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900450000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: dc0cf5e58176c3b4195e030475ae5fa0, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 20
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &1900450003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900450000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85264d76f0de4ef3ac2dc64832f96e0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Settings.Controller::Game.Settings.Controller.SettingsController
+  settingsTemplate: {fileID: 9197481963319205126, guid: 2974008e749b4e67bb58637c61d4e559, type: 3}
+--- !u!114 &1900450004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900450000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4aa0d7835dc42748e5317cd67d68ce0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.OverworldMenu.Controller::Game.OverworldMenu.Controller.SettingsMenuScreen
+  settingsController: {fileID: 1900450003}
+--- !u!114 &1900450005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900450000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41386e4beca042029c799deb5c7e658c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.OverworldMenu.Controller::Game.OverworldMenu.Controller.QuitMenuScreen
+  quitQuestionTemplate: {fileID: 9197481963319205126, guid: 4d7825c4cf05441781f8384e583bc6f9, type: 3}
+--- !u!114 &1900450006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900450000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ef141be8def48359856b686b81eb9bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.OverworldMenu.Controller::Game.OverworldMenu.Controller.ZoneMenuWorld
+  zoneWalkController: {fileID: 425613387}
+--- !u!114 &1900450007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900450000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0f9bc53f862420a8e38a0d30fa6aa3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.OverworldMenu.Controller::Game.OverworldMenu.Controller.OverworldMenuController
+  menuTemplate: {fileID: 9197481963319205126, guid: 0184335b184044e6a821e88cd9124599, type: 3}
+  entryTemplate: {fileID: 9197481963319205126, guid: b116130f825f42e2870f4ec8d580249b, type: 3}
+  overworldMenuWorld: {fileID: 1900450006}
+  screens:
+  - {fileID: 1900450004}
+  - {fileID: 1900450005}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -548,3 +678,4 @@ SceneRoots:
   - {fileID: 920851111}
   - {fileID: 1618703421}
   - {fileID: 425613389}
+  - {fileID: 1900450001}

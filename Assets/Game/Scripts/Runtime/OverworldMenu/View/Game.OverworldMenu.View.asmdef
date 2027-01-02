@@ -1,0 +1,8 @@
+{
+    "name": "Game.OverworldMenu.View",
+    "rootNamespace": "Game.OverworldMenu.View",
+    "references": [
+        "Game.Interface.View"
+    ],
+    "includePlatforms": []
+}

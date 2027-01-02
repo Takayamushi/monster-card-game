@@ -19,7 +19,7 @@ namespace Game.Zones.Controller
     public class ZoneWalkController : MonoBehaviour
     {
         /// <summary>The class of elements that a press does not walk from.</summary>
-        public const string ButtonClass = "walk-blocking";
+        public const string ButtonClass = ButtonPress.WalkBlockingClass;
 
         private const float ClickRayLength = 500f;
 

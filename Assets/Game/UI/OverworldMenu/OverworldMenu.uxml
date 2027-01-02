@@ -1,0 +1,45 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:hints="Game.Interface.View">
+    <Style src="../Interface/InputGlyph.uss" />
+    <Style src="OverworldMenu.uss" />
+    <!-- A press on it must not walk. -->
+    <ui:VisualElement name="open-button" class="overworld-menu__open walk-blocking safe-right">
+        <hints:InputHint name="open-hint" class="input-hint--before-text" />
+        <ui:Label text="Menu" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <!-- Covers the screen, so that nothing behind the menu takes the pointer. -->
+    <ui:VisualElement name="menu" class="overworld-menu">
+        <ui:VisualElement class="overworld-menu__safe safe-left safe-right safe-bottom" picking-mode="Ignore">
+            <ui:VisualElement class="overworld-menu__content" picking-mode="Ignore">
+                <ui:VisualElement class="overworld-menu__rail" picking-mode="Ignore">
+                    <ui:VisualElement class="overworld-menu__header" picking-mode="Ignore">
+                        <ui:Label text="Menu" class="overworld-menu__title" />
+                        <ui:VisualElement name="close-button" class="overworld-menu__close">
+                            <ui:Label text="× Close" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="list" picking-mode="Ignore" />
+                    <ui:VisualElement class="overworld-menu__space" picking-mode="Ignore" />
+                    <ui:VisualElement name="key-names" class="overworld-menu__keys">
+                        <ui:VisualElement name="key-press" class="overworld-menu__key">
+                            <hints:InputHint class="input-hint--before-text" />
+                            <ui:Label name="key-action" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="key-choose" class="overworld-menu__key">
+                            <hints:InputHint class="input-hint--before-text" />
+                            <ui:Label name="key-action" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="key-other" class="overworld-menu__key">
+                            <hints:InputHint class="input-hint--before-text" />
+                            <ui:Label name="key-action" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="key-back" class="overworld-menu__key">
+                            <hints:InputHint class="input-hint--before-text" />
+                            <ui:Label name="key-action" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="panel" class="overworld-menu__panel overworld-menu__panel--hidden" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
